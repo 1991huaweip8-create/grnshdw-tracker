@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Daily Quest • Fokus, Dankbarkeit & Schritte</title>
+    <title>Fokus, Dankbarkeit & Schritte</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
@@ -23,9 +23,9 @@
     <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
             <div class="text-center space-y-2">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-2xl">⚔️</div>
-                <h1 class="text-xl font-extrabold text-white tracking-tight">Daily Quest</h1>
-                <p class="text-xs text-slate-400">Fokus, Dankbarkeit & Schritte – Cloud-Sync</p>
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-2xl">✅</div>
+                <h1 class="text-xl font-extrabold text-white tracking-tight">Tages-Tracker</h1>
+                <p class="text-xs text-slate-400">Aufgaben, Dankbarkeit & Schritte – Cloud-Sync</p>
             </div>
 
             <div id="authError" class="hidden p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-red-200 text-xs"></div>
@@ -59,7 +59,7 @@
     <!-- MAIN APP -->
     <div id="appContainer" class="hidden max-w-3xl mx-auto px-3 sm:px-5 pb-16 pt-3 sm:pt-5 space-y-5">
 
-        <!-- TOP STICKY HEADER -->
+        <!-- TOP STICKY HEADER (OHNE GOLD & OHNE SCHWERTER-ICON) -->
         <header class="sticky top-2 z-30 bg-slate-900/95 backdrop-blur-md border border-slate-800/90 rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -71,16 +71,13 @@
                             <span>Fortschritt</span>
                             <span id="headerXpText" class="text-emerald-300 font-mono">0 / 300 XP</span>
                         </div>
-                        <div class="w-28 sm:w-44 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div class="w-32 sm:w-52 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                             <div id="headerXpBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <span class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-extrabold text-xs">
-                        🪙 <span id="headerGold">0</span>
-                    </span>
                     <span class="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-300 font-extrabold text-xs">
                         🔥 <span id="headerStreak">0</span>d
                     </span>
@@ -91,12 +88,12 @@
                 </div>
             </div>
 
-            <!-- 2-REIHEN SMARTPHONE NAVIGATION (8 Tabs = 2x4 Grid auf Mobile) -->
-            <nav aria-label="Hauptmenü" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 pt-0.5">
-                <button type="button" data-tab="quests"
+            <!-- NAVIGATION (7 TABS: AUFGABEN STATT QUESTS, SHOP ENTFERNT) -->
+            <nav aria-label="Hauptmenü" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 pt-0.5">
+                <button type="button" data-tab="tasks"
                     class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-                    <span class="text-sm leading-none">⚔️</span>
-                    <span class="truncate max-w-full">Quests</span>
+                    <span class="text-sm leading-none">✅</span>
+                    <span class="truncate max-w-full">Aufgaben</span>
                 </button>
                 <button type="button" data-tab="steps"
                     class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
@@ -123,26 +120,21 @@
                     <span class="text-sm leading-none">🏆</span>
                     <span class="truncate max-w-full">Erfolge</span>
                 </button>
-                <button type="button" data-tab="shop"
-                    class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-                    <span class="text-sm leading-none">🛒</span>
-                    <span class="truncate max-w-full">Shop</span>
-                </button>
                 <button type="button" data-tab="syncBackup"
-                    class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                    class="tab-btn col-span-2 sm:col-span-1 min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
                     <span class="text-sm leading-none">☁️</span>
                     <span class="truncate max-w-full">Sync</span>
                 </button>
             </nav>
         </header>
 
-        <!-- ==================== TAB 1: QUESTS & RINGE ==================== -->
-        <section id="panel-quests" class="tab-panel space-y-5">
+        <!-- ==================== TAB 1: AUFGABEN & RINGE ==================== -->
+        <section id="panel-tasks" class="tab-panel space-y-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <p id="todayDateLabel" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Heute</p>
-                        <h2 class="text-base sm:text-lg font-bold text-white">Tages-Ringe & Routinen</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-white">Tages-Ringe & Aufgaben</h2>
                     </div>
                     <span id="tripleRingBadge" class="px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-xs font-bold text-amber-300">
                         ⭕ 0x Triple-Ring
@@ -179,7 +171,7 @@
                                 <span id="ringPctMovement" class="absolute text-xs font-extrabold text-emerald-400">0%</span>
                             </div>
                             <p class="text-xs font-bold text-white mt-1.5">Bewegung</p>
-                            <p id="ringSubMovement" class="text-[10px] text-slate-400">0/2 Quests</p>
+                            <p id="ringSubMovement" class="text-[10px] text-slate-400">0/2 Aufgaben</p>
                         </div>
 
                         <div class="bg-slate-950/90 border border-slate-800/80 rounded-2xl p-3 flex flex-col items-center text-center">
@@ -192,7 +184,7 @@
                                 <span id="ringPctFocus" class="absolute text-xs font-extrabold text-blue-400">0%</span>
                             </div>
                             <p class="text-xs font-bold text-white mt-1.5">Fokus</p>
-                            <p id="ringSubFocus" class="text-[10px] text-slate-400">0/1 Quests</p>
+                            <p id="ringSubFocus" class="text-[10px] text-slate-400">0/1 Aufgaben</p>
                         </div>
 
                         <div class="bg-slate-950/90 border border-slate-800/80 rounded-2xl p-3 flex flex-col items-center text-center">
@@ -205,13 +197,13 @@
                                 <span id="ringPctGratitude" class="absolute text-xs font-extrabold text-purple-400">0%</span>
                             </div>
                             <p class="text-xs font-bold text-white mt-1.5">Dankbarkeit</p>
-                            <p id="ringSubGratitude" class="text-[10px] text-slate-400">0/1 Quests</p>
+                            <p id="ringSubGratitude" class="text-[10px] text-slate-400">0/1 Aufgaben</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Filter & Neue Quest -->
+            <!-- Filter & Neue Aufgabe -->
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
                     <button type="button" data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Alle</button>
@@ -220,23 +212,23 @@
                     <button type="button" data-filter="gratitude" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🙏 Dankbarkeit</button>
                     <button type="button" data-filter="hygiene" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🪥 Pflege</button>
                 </div>
-                <button type="button" id="toggleNewQuestFormBtn"
+                <button type="button" id="toggleNewTaskFormBtn"
                     class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                    + Neue Routine
+                    + Neue Aufgabe
                 </button>
             </div>
 
-            <form id="newQuestForm" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-                <h3 class="text-sm font-bold text-white">Neue Routine anlegen</h3>
+            <form id="newTaskForm" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <h3 class="text-sm font-bold text-white">Neue Aufgabe anlegen</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                     <div class="sm:col-span-6">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Bezeichnung</label>
-                        <input type="text" id="newQuestTitle" required placeholder="z. B. 30 Min. Walking Pad (9°)"
+                        <input type="text" id="newTaskTitle" required placeholder="z. B. 30 Min. Walking Pad (9°)"
                             class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white outline-none">
                     </div>
                     <div class="sm:col-span-3">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Kategorie</label>
-                        <select id="newQuestCategory" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
+                        <select id="newTaskCategory" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
                             <option value="movement">Bewegung</option>
                             <option value="focus">Fokus</option>
                             <option value="gratitude">Dankbarkeit</option>
@@ -245,7 +237,7 @@
                     </div>
                     <div class="sm:col-span-3">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Tageszeit</label>
-                        <select id="newQuestTimeOfDay" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
+                        <select id="newTaskTimeOfDay" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
                             <option value="morning">Morgen</option>
                             <option value="day" selected>Tagsüber</option>
                             <option value="evening">Abend</option>
@@ -253,34 +245,28 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-12 gap-2.5 items-end">
-                    <div class="col-span-4 sm:col-span-2">
-                        <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Intervall (d)</label>
-                        <input type="number" id="newQuestInterval" min="1" max="30" value="1"
+                    <div class="col-span-6 sm:col-span-3">
+                        <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Intervall (Tage)</label>
+                        <input type="number" id="newTaskInterval" min="1" max="30" value="1"
                             class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs font-bold text-white text-center outline-none">
                     </div>
-                    <div class="col-span-4 sm:col-span-2">
+                    <div class="col-span-6 sm:col-span-3">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">XP</label>
-                        <input type="number" id="newQuestXp" min="5" max="300" step="5" value="30"
+                        <input type="number" id="newTaskXp" min="5" max="300" step="5" value="30"
                             class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs font-bold text-emerald-400 text-center outline-none">
                     </div>
-                    <div class="col-span-4 sm:col-span-2">
-                        <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Gold</label>
-                        <input type="number" id="newQuestGold" min="1" max="150" step="5" value="10"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs font-bold text-amber-400 text-center outline-none">
-                    </div>
                     <div class="col-span-12 sm:col-span-6 flex justify-end gap-2">
-                        <button type="button" id="cancelNewQuestBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer">Abbrechen</button>
+                        <button type="button" id="cancelNewTaskBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer">Abbrechen</button>
                         <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold cursor-pointer">Speichern</button>
                     </div>
                 </div>
             </form>
 
-            <div id="questsListContainer" class="space-y-5"></div>
+            <div id="tasksListContainer" class="space-y-5"></div>
         </section>
 
         <!-- ==================== TAB 2: SCHRITTE & KILOMETER ==================== -->
         <section id="panel-steps" class="tab-panel hidden space-y-5">
-            <!-- Gesamt-KPIs -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
                     <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Schritte</p>
@@ -300,7 +286,6 @@
                 </div>
             </div>
 
-            <!-- 4.000.000 Schritte Jahresziel -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -316,7 +301,6 @@
                 </div>
             </div>
 
-            <!-- Tägliche Schritte & Kilometer eintragen -->
             <form id="stepsLogForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
                     <h2 class="text-base font-bold text-white">👟 Schritte & Kilometer eintragen</h2>
@@ -348,7 +332,6 @@
                 </div>
             </form>
 
-            <!-- Realwelt-Distanzen & Meilensteine -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -360,7 +343,6 @@
                     </span>
                 </div>
 
-                <!-- Aktuelles Etappenziel -->
                 <div id="nextDistanceHighlight" class="bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-3.5 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <span id="nextDistTitle" class="text-xs font-bold text-cyan-300">Nächstes Etappenziel</span>
@@ -375,7 +357,6 @@
                 <div id="distanceMilestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
 
-            <!-- Letzte Einträge -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 class="text-sm font-bold text-white">📅 Erfasste Tage</h3>
@@ -407,7 +388,7 @@
             <form id="journalForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
                     <h2 class="text-base font-bold text-white">🙏 Bewusster Dankbarkeits-Moment</h2>
-                    <span class="text-xs font-bold text-emerald-400">+30 XP • +10 Gold</span>
+                    <span class="text-xs font-bold text-emerald-400">+30 XP</span>
                 </div>
                 <div id="journalTagsContainer" class="flex flex-wrap gap-1.5"></div>
                 <textarea id="journalTextInput" rows="3" required placeholder="Wofür bist du heute konkret dankbar? (z. B. warmes Zuhause, sauberes Wasser, ruhiger Abend...)"
@@ -476,25 +457,25 @@
             <div id="memoriesList" class="space-y-2.5"></div>
         </section>
 
-        <!-- ==================== TAB 6: ERFOLGE (ALLE 40 BADGES) ==================== -->
+        <!-- ==================== TAB 6: ERFOLGE (ALLE 40 BADGES MIT HOHEM KONTRAST) ==================== -->
         <section id="panel-album" class="tab-panel hidden space-y-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-white">🏆 Erfolge & Level-Abzeichen</h2>
-                        <p class="text-xs text-slate-400">40 Meilensteine & Pokémon-Level-Badges (bis Level 100) • Karte antippen</p>
+                        <p class="text-xs text-slate-300">40 Meilensteine & Pokémon-Level-Badges (bis Level 100) • Karte antippen</p>
                     </div>
-                    <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
+                    <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs font-extrabold">
                         0 / 40 freigeschaltet
                     </span>
                 </div>
 
                 <div class="space-y-1.5">
-                    <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
+                    <div class="flex justify-between text-[11px] text-slate-300 font-semibold">
                         <span>Gesamt-Fortschritt</span>
-                        <span id="albumCompletionPct" class="text-amber-300">0%</span>
+                        <span id="albumCompletionPct" class="text-amber-300 font-bold">0%</span>
                     </div>
-                    <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
                         <div id="albumCompletionBar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </div>
@@ -512,33 +493,7 @@
             <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
         </section>
 
-        <!-- ==================== TAB 7: BELOHNUNGS-SHOP ==================== -->
-        <section id="panel-shop" class="tab-panel hidden space-y-5">
-            <div class="flex items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-white">🛒 Belohnungs-Shop</h2>
-                    <p class="text-xs text-slate-400">Tausche Gold gegen schuldfreie Belohnungen ein</p>
-                </div>
-                <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-extrabold text-xs">
-                    🪙 <span id="shopGoldText">0</span> Gold
-                </span>
-            </div>
-
-            <form id="newRewardForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5">
-                <input type="text" id="newRewardTitle" required placeholder="Eigene Belohnung (z. B. 1 Std. Gaming ohne Reue)"
-                    class="flex-1 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
-                <input type="number" id="newRewardCost" required min="5" step="5" value="60" placeholder="Gold"
-                    class="w-full sm:w-28 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-sm font-bold text-amber-300 text-center outline-none">
-                <button type="submit"
-                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                    + Hinzufügen
-                </button>
-            </form>
-
-            <div id="shopItemsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </section>
-
-        <!-- ==================== TAB 8: CLOUD-SYNC & BACKUP ==================== -->
+        <!-- ==================== TAB 7: CLOUD-SYNC & BACKUP ==================== -->
         <section id="panel-syncBackup" class="tab-panel hidden space-y-5">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
@@ -622,17 +577,17 @@
 
             <div class="text-center space-y-1.5">
                 <h3 id="modalBadgeTitle" class="text-lg font-extrabold text-white">Titel</h3>
-                <p id="modalBadgeDesc" class="text-xs text-slate-300 leading-relaxed">Beschreibung</p>
+                <p id="modalBadgeDesc" class="text-xs text-slate-200 leading-relaxed">Beschreibung</p>
                 <p id="modalBadgeProgress" class="text-xs font-bold text-amber-300 pt-1">0 / 10</p>
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
-                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    Bilddatei-Pfad (Standard: <span id="modalDefaultPathHint" class="text-slate-300 font-mono">badges/badge_01.png</span>)
+                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+                    Bilddatei-Pfad (Standard: <span id="modalDefaultPathHint" class="text-white font-mono">badges/badge_01.png</span>)
                 </label>
                 <div class="flex gap-2">
                     <input type="text" id="modalCustomImageInput" placeholder="badges/badge_01.png"
-                        class="flex-1 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 outline-none">
+                        class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
                     <button type="button" id="saveCustomBadgeImgBtn"
                         class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">
                         Speichern
@@ -667,8 +622,8 @@
 
             let supabaseClient = null;
             let currentUser = null;
-            let activeTab = "quests";
-            let questCategoryFilter = "all";
+            let activeTab = "tasks";
+            let taskCategoryFilter = "all";
             let albumFilter = "all";
             let selectedModalBadgeId = null;
             let currentAnchorIndex = 0;
@@ -779,7 +734,6 @@
                 { id: "mcat_adventures", label: "🥾 Ausflüge & Natur" }
             ];
 
-            // REALWELT-DISTANZEN FÜR DEN SCHRITTE- & KM-TRACKER
             const DISTANCE_MILESTONES = [
                 { id: "dist_01", km: 50, icon: "🥾", title: "Megamarsch-Distanz", desc: "50 km – Die legendäre Langstrecken-Wanderung an einem Stück." },
                 { id: "dist_02", km: 100, icon: "🚴", title: "Elberadweg-Etappe", desc: "100 km – Von Dresden bis Dessau entlang der Elbe." },
@@ -802,10 +756,10 @@
                 { id: "badge_03", num: "03", rarity: "gold", icon: "⚡", defaultImg: "badges/badge_03.png", title: "Quartals-Hüter", desc: "90 Tage ununterbrochene Disziplin und Fokus.", target: 90, current: function (d) { return Math.max(d.bestStreak || 0, d.streak || 0); } },
                 { id: "badge_04", num: "04", rarity: "gold", icon: "🛡️", defaultImg: "badges/badge_04.png", title: "Halbjahres-Titan", desc: "180 Tage Konstanz – ein halbes Jahr drangeblieben.", target: 180, current: function (d) { return Math.max(d.bestStreak || 0, d.streak || 0); } },
                 { id: "badge_05", num: "05", rarity: "diamond", icon: "👑", defaultImg: "badges/badge_05.png", title: "365-Tage-Legende", desc: "Ein komplettes Jahr (365 Tage) am Stück aktiv geblieben.", target: 365, current: function (d) { return Math.max(d.bestStreak || 0, d.streak || 0); } },
-                { id: "badge_06", num: "06", rarity: "bronze", icon: "👟", defaultImg: "badges/badge_06.png", title: "Pfadfinder", desc: "Schließe 50 Bewegungs-Quests ab.", target: 50, current: function (d) { return d.totalMovementCompleted || 0; } },
-                { id: "badge_07", num: "07", rarity: "silver", icon: "🥾", defaultImg: "badges/badge_07.png", title: "Ausdauer-Läufer", desc: "Schließe 150 Bewegungs-Quests ab.", target: 150, current: function (d) { return d.totalMovementCompleted || 0; } },
-                { id: "badge_08", num: "08", rarity: "gold", icon: "⛰️", defaultImg: "badges/badge_08.png", title: "Gipfelstürmer", desc: "Schließe 250 Bewegungs-Quests ab.", target: 250, current: function (d) { return d.totalMovementCompleted || 0; } },
-                { id: "badge_09", num: "09", rarity: "diamond", icon: "🌍", defaultImg: "badges/badge_09.png", title: "Jahres-Wanderer", desc: "365 abgeschlossene Bewegungs-Routinen im Jahresverlauf.", target: 365, current: function (d) { return d.totalMovementCompleted || 0; } },
+                { id: "badge_06", num: "06", rarity: "bronze", icon: "👟", defaultImg: "badges/badge_06.png", title: "Pfadfinder", desc: "Schließe 50 Bewegungs-Aufgaben ab.", target: 50, current: function (d) { return d.totalMovementCompleted || 0; } },
+                { id: "badge_07", num: "07", rarity: "silver", icon: "🥾", defaultImg: "badges/badge_07.png", title: "Ausdauer-Läufer", desc: "Schließe 150 Bewegungs-Aufgaben ab.", target: 150, current: function (d) { return d.totalMovementCompleted || 0; } },
+                { id: "badge_08", num: "08", rarity: "gold", icon: "⛰️", defaultImg: "badges/badge_08.png", title: "Gipfelstürmer", desc: "Schließe 250 Bewegungs-Aufgaben ab.", target: 250, current: function (d) { return d.totalMovementCompleted || 0; } },
+                { id: "badge_09", num: "09", rarity: "diamond", icon: "🌍", defaultImg: "badges/badge_09.png", title: "Jahres-Wanderer", desc: "365 abgeschlossene Bewegungs-Aufgaben im Jahresverlauf.", target: 365, current: function (d) { return d.totalMovementCompleted || 0; } },
                 { id: "badge_10", num: "10", rarity: "bronze", icon: "🌱", defaultImg: "badges/badge_10.png", title: "Dankbarkeits-Keim", desc: "Speichere 30 Einträge im Dankbarkeits-Journal.", target: 30, current: function (d) { return (d.journalEntries || []).length; } },
                 { id: "badge_11", num: "11", rarity: "silver", icon: "🧭", defaultImg: "badges/badge_11.png", title: "Perspektiv-Kompass", desc: "100 bewusst festgehaltene Dankbarkeits-Momente.", target: 100, current: function (d) { return (d.journalEntries || []).length; } },
                 { id: "badge_12", num: "12", rarity: "gold", icon: "☀️", defaultImg: "badges/badge_12.png", title: "Licht-Bewahrer", desc: "200 Einträge im Dankbarkeits-Journal gesammelt.", target: 200, current: function (d) { return (d.journalEntries || []).length; } },
@@ -844,27 +798,27 @@
             const RARITY_STYLES = {
                 bronze: {
                     label: "🥉 Bronze",
-                    border: "border-amber-700/80 shadow-amber-900/20",
-                    badgeBg: "bg-amber-900/40 text-amber-300 border border-amber-700/60",
-                    glow: "from-amber-700/25 via-slate-900 to-slate-950"
+                    border: "border-amber-600/80 shadow-amber-900/25",
+                    badgeBg: "bg-amber-900/50 text-amber-200 border border-amber-600/70",
+                    glow: "from-amber-700/30 via-slate-900 to-slate-950"
                 },
                 silver: {
                     label: "🥈 Silber",
-                    border: "border-slate-400/70 shadow-slate-400/15",
-                    badgeBg: "bg-slate-700/50 text-slate-200 border border-slate-400/50",
-                    glow: "from-slate-400/20 via-slate-900 to-slate-950"
+                    border: "border-slate-300/80 shadow-slate-400/20",
+                    badgeBg: "bg-slate-700/60 text-slate-100 border border-slate-300/60",
+                    glow: "from-slate-400/25 via-slate-900 to-slate-950"
                 },
                 gold: {
                     label: "🥇 Gold",
-                    border: "border-amber-400/80 shadow-amber-500/25",
-                    badgeBg: "bg-amber-500/20 text-amber-200 border border-amber-400/60",
-                    glow: "from-amber-400/25 via-slate-900 to-slate-950"
+                    border: "border-amber-400/90 shadow-amber-500/30",
+                    badgeBg: "bg-amber-500/25 text-amber-200 border border-amber-400/70",
+                    glow: "from-amber-400/30 via-slate-900 to-slate-950"
                 },
                 diamond: {
                     label: "💎 Diamant",
-                    border: "border-cyan-400/90 shadow-cyan-400/30",
-                    badgeBg: "bg-cyan-500/25 text-cyan-200 border border-cyan-400/60",
-                    glow: "from-cyan-400/25 via-indigo-950/60 to-slate-950"
+                    border: "border-cyan-400 shadow-cyan-400/35",
+                    badgeBg: "bg-cyan-500/25 text-cyan-100 border border-cyan-400/70",
+                    glow: "from-cyan-400/30 via-indigo-950/60 to-slate-950"
                 }
             };
 
@@ -889,24 +843,19 @@
                     customBadgeImages: {},
                     stepLogs: [],
                     quests: [
-                        { id: "q_brush_morning", title: "Zähne putzen (Morgen)", category: "hygiene", timeOfDay: "morning", intervalDays: 1, lastCompletedDate: null, xp: 20, gold: 5, completed: false },
-                        { id: "q_shave", title: "Rasieren / Bartpflege", category: "hygiene", timeOfDay: "morning", intervalDays: 2, lastCompletedDate: null, xp: 30, gold: 10, completed: false },
-                        { id: "q_steps", title: "Tagesziel Schritte (11.000+) erreicht", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 50, gold: 20, completed: false },
-                        { id: "q_walk", title: "Walking Pad (9° Steigung) / Abendrunde", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, gold: 15, completed: false },
-                        { id: "q_focus", title: "Noise-Cancelling Fokus-Block (ohne News/Grübeln)", category: "focus", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, gold: 15, completed: false },
-                        { id: "q_gratitude", title: "Bewusster Dankbarkeits-Moment", category: "gratitude", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 30, gold: 10, completed: false },
-                        { id: "q_brush_evening", title: "Zähne putzen (Abend)", category: "hygiene", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 20, gold: 5, completed: false }
+                        { id: "q_brush_morning", title: "Zähne putzen (Morgen)", category: "hygiene", timeOfDay: "morning", intervalDays: 1, lastCompletedDate: null, xp: 20, completed: false },
+                        { id: "q_shave", title: "Rasieren / Bartpflege", category: "hygiene", timeOfDay: "morning", intervalDays: 2, lastCompletedDate: null, xp: 30, completed: false },
+                        { id: "q_steps", title: "Tagesziel Schritte (11.000+) erreicht", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 50, completed: false },
+                        { id: "q_walk", title: "Walking Pad (9° Steigung) / Abendrunde", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, completed: false },
+                        { id: "q_focus", title: "Noise-Cancelling Fokus-Block (ohne News/Grübeln)", category: "focus", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, completed: false },
+                        { id: "q_gratitude", title: "Bewusster Dankbarkeits-Moment", category: "gratitude", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 30, completed: false },
+                        { id: "q_brush_evening", title: "Zähne putzen (Abend)", category: "hygiene", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 20, completed: false }
                     ],
                     journalEntries: [],
                     perspectiveAnchors: DEFAULT_ANCHORS.slice(),
                     memoryCategories: DEFAULT_MEMORY_CATEGORIES.map(function (c) { return Object.assign({}, c); }),
                     daughterMemories: [],
                     vaultItems: [],
-                    shopItems: [
-                        { id: "s_gaming", title: "30 Min. Gaming ohne Reue", cost: 50 },
-                        { id: "s_snack", title: "Lieblings-Snack / Kaffee-Pause", cost: 40 },
-                        { id: "s_hobby", title: "Kleines Hobby-Budget +5€", cost: 150 }
-                    ],
                     dailyHistory: {
                         [today]: 0
                     }
@@ -925,13 +874,12 @@
                     const defaultTod = cat === "hygiene" ? "morning" : (cat === "gratitude" ? "evening" : "day");
                     return {
                         id: q.id || ("q_" + Math.random().toString(36).slice(2, 8)),
-                        title: q.title || "Routine",
+                        title: q.title || "Aufgabe",
                         category: cat,
                         timeOfDay: q.timeOfDay || defaultTod,
                         intervalDays: Math.max(1, Number(q.intervalDays) || 1),
                         lastCompletedDate: q.lastCompletedDate || (q.completed ? (raw.lastActiveDate || getTodayIso()) : null),
                         xp: Number(q.xp) || 25,
-                        gold: Number(q.gold) || 10,
                         completed: Boolean(q.completed)
                     };
                 });
@@ -970,7 +918,6 @@
                     memoryCategories: Array.isArray(raw.memoryCategories) && raw.memoryCategories.length > 0 ? raw.memoryCategories : base.memoryCategories,
                     daughterMemories: Array.isArray(raw.daughterMemories) ? raw.daughterMemories : [],
                     vaultItems: Array.isArray(raw.vaultItems) ? raw.vaultItems : [],
-                    shopItems: Array.isArray(raw.shopItems) && raw.shopItems.length > 0 ? raw.shopItems : base.shopItems,
                     dailyHistory: (raw.dailyHistory && typeof raw.dailyHistory === "object") ? raw.dailyHistory : base.dailyHistory
                 };
             }
@@ -1118,7 +1065,7 @@
                 return cats;
             }
 
-            function toggleQuest(id) {
+            function toggleTask(id) {
                 const q = gameData.quests.find(function (item) { return item.id === id; });
                 if (!q) return;
                 const today = getTodayIso();
@@ -1128,7 +1075,6 @@
                 if (q.completed) {
                     q.lastCompletedDate = today;
                     gameData.xp += q.xp;
-                    gameData.gold += q.gold;
                     gameData.totalQuestsCompleted += 1;
                     if (q.category === "movement") gameData.totalMovementCompleted += 1;
                     if (gameData.streak === 0) gameData.streak = 1;
@@ -1139,15 +1085,13 @@
                         gameData.tripleRingClaimedToday = true;
                         gameData.tripleRingsCount += 1;
                         gameData.xp += 75;
-                        gameData.gold += 25;
-                        showToast("⭕ Triple-Ring geschlossen! +75 XP • +25 Gold", "success");
+                        showToast("⭕ Triple-Ring geschlossen! +75 XP", "success");
                     } else {
-                        showToast("✅ +" + q.xp + " XP • +" + q.gold + " Gold", "success");
+                        showToast("✅ +" + q.xp + " XP", "success");
                     }
                 } else {
                     q.lastCompletedDate = null;
                     gameData.xp = Math.max(0, gameData.xp - q.xp);
-                    gameData.gold = Math.max(0, gameData.gold - q.gold);
                 }
 
                 checkAndUnlockBadges();
@@ -1155,32 +1099,31 @@
                 scheduleCloudSave();
             }
 
-            function deleteQuest(id) {
+            function deleteTask(id) {
                 gameData.quests = gameData.quests.filter(function (q) { return q.id !== id; });
                 renderAll();
                 scheduleCloudSave();
             }
 
-            function addCustomQuest(e) {
+            function addCustomTask(e) {
                 e.preventDefault();
-                const title = (byId("newQuestTitle").value || "").trim();
+                const title = (byId("newTaskTitle").value || "").trim();
                 if (!title) return;
                 gameData.quests.push({
                     id: "q_" + Date.now(),
                     title: title,
-                    category: byId("newQuestCategory").value || "movement",
-                    timeOfDay: byId("newQuestTimeOfDay").value || "day",
-                    intervalDays: Math.max(1, Number(byId("newQuestInterval").value) || 1),
+                    category: byId("newTaskCategory").value || "movement",
+                    timeOfDay: byId("newTaskTimeOfDay").value || "day",
+                    intervalDays: Math.max(1, Number(byId("newTaskInterval").value) || 1),
                     lastCompletedDate: null,
-                    xp: Math.max(5, Number(byId("newQuestXp").value) || 30),
-                    gold: Math.max(1, Number(byId("newQuestGold").value) || 10),
+                    xp: Math.max(5, Number(byId("newTaskXp").value) || 30),
                     completed: false
                 });
-                byId("newQuestForm").reset();
-                byId("newQuestForm").classList.add("hidden");
+                byId("newTaskForm").reset();
+                byId("newTaskForm").classList.add("hidden");
                 renderAll();
                 scheduleCloudSave();
-                showToast("Neue Routine gespeichert!", "success");
+                showToast("Neue Aufgabe gespeichert!", "success");
             }
 
             // ==================== SCHRITTE & KILOMETER LOGIK ====================
@@ -1243,20 +1186,12 @@
                 if (byId("stepsAvgDaily")) byId("stepsAvgDaily").textContent = formatNumberDe(avgSteps);
                 if (byId("stepsDaysCount")) byId("stepsDaysCount").textContent = String(daysCount);
 
-                // 4.000.000 Schritte Jahresziel
                 const yearTarget = 4000000;
                 const yearPct = Math.min(100, Math.round((totalSteps / yearTarget) * 1000) / 10);
-                if (byId("stepsYearGoalSub")) {
-                    byId("stepsYearGoalSub").textContent = formatNumberDe(totalSteps) + " / 4.000.000 Schritte";
-                }
-                if (byId("stepsYearGoalPct")) {
-                    byId("stepsYearGoalPct").textContent = formatNumberDe(yearPct, 1) + " %";
-                }
-                if (byId("stepsYearGoalBar")) {
-                    byId("stepsYearGoalBar").style.width = yearPct + "%";
-                }
+                if (byId("stepsYearGoalSub")) byId("stepsYearGoalSub").textContent = formatNumberDe(totalSteps) + " / 4.000.000 Schritte";
+                if (byId("stepsYearGoalPct")) byId("stepsYearGoalPct").textContent = formatNumberDe(yearPct, 1) + " %";
+                if (byId("stepsYearGoalBar")) byId("stepsYearGoalBar").style.width = yearPct + "%";
 
-                // Realwelt-Distanzen
                 let completedMilestones = 0;
                 let nextMilestone = null;
 
@@ -1299,21 +1234,18 @@
                         card.innerHTML =
                             '<div class="flex items-center justify-between gap-2">' +
                                 '<span class="text-xs font-bold ' + (done ? "text-emerald-300" : "text-white") + '">' + m.icon + " " + m.title + "</span>" +
-                                '<span class="text-[11px] font-extrabold ' + (done ? "text-emerald-400" : "text-slate-400") + '">' + (done ? "✅ " : "") + formatNumberDe(m.km) + " km</span>" +
+                                '<span class="text-[11px] font-extrabold ' + (done ? "text-emerald-400" : "text-slate-300") + '">' + (done ? "✅ " : "") + formatNumberDe(m.km) + " km</span>" +
                             "</div>" +
                             '<p class="text-[11px] text-slate-400 leading-snug">' + m.desc + "</p>" +
-                            '<div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">' +
-                                '<div class="h-full ' + (done ? "bg-emerald-400" : "bg-cyan-500") + ' rounded-full" style="width:' + pct + '%"></div>' +
+                            '<div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">' +
+                                '<div class="h-full ' + (done ? "bg-emerald-400" : "bg-cyan-500") + ' rounded-full" style="width: ' + pct + '%;"></div>' +
                             "</div>";
                         distGrid.appendChild(card);
                     });
                 }
 
-                // Verlauf
                 const listEl = byId("stepsHistoryList");
-                if (byId("stepsHistoryCount")) {
-                    byId("stepsHistoryCount").textContent = logs.length + " Einträge";
-                }
+                if (byId("stepsHistoryCount")) byId("stepsHistoryCount").textContent = logs.length + " Einträge";
                 if (listEl) {
                     listEl.innerHTML = "";
                     if (logs.length === 0) {
@@ -1341,7 +1273,7 @@
                 }
             }
 
-            // ==================== JOURNAL, TRESOR, TOCHTER, SHOP ====================
+            // ==================== JOURNAL, TRESOR, TOCHTER ====================
             function handleSaveJournalEntry(e) {
                 e.preventDefault();
                 const text = (byId("journalTextInput").value || "").trim();
@@ -1353,12 +1285,11 @@
                     text: text
                 });
                 gameData.xp += 30;
-                gameData.gold += 10;
                 byId("journalTextInput").value = "";
                 checkAndUnlockBadges();
                 renderAll();
                 scheduleCloudSave();
-                showToast("🙏 Dankbarkeits-Moment gespeichert! +30 XP • +10 Gold", "success");
+                showToast("🙏 Dankbarkeits-Moment gespeichert! +30 XP", "success");
             }
 
             function handleAddPerspectiveAnchor(e) {
@@ -1404,31 +1335,7 @@
                 showToast("👧 Erinnerung gespeichert! +25 XP", "success");
             }
 
-            function handleAddReward(e) {
-                e.preventDefault();
-                const title = (byId("newRewardTitle").value || "").trim();
-                const cost = Math.max(5, Number(byId("newRewardCost").value) || 50);
-                if (!title) return;
-                gameData.shopItems.push({ id: "s_" + Date.now(), title: title, cost: cost });
-                byId("newRewardTitle").value = "";
-                renderShop();
-                scheduleCloudSave();
-            }
-
-            function redeemReward(id) {
-                const item = gameData.shopItems.find(function (s) { return s.id === id; });
-                if (!item) return;
-                if (gameData.gold < item.cost) {
-                    showToast("Nicht genug Gold!", "error");
-                    return;
-                }
-                gameData.gold -= item.cost;
-                renderAll();
-                scheduleCloudSave();
-                showToast("🎁 Eingelöst: " + item.title, "success");
-            }
-
-            // ==================== BADGE MODAL & ALBUM (40 BADGES) ====================
+            // ==================== BADGE MODAL & ALBUM (40 BADGES + HOHER KONTRAST) ====================
             function getBadgeImageSource(badge) {
                 if (gameData.customBadgeImages && gameData.customBadgeImages[badge.id]) {
                     return gameData.customBadgeImages[badge.id];
@@ -1438,16 +1345,18 @@
 
             function createBadgeArtworkElement(badge, isUnlocked, sizeClass) {
                 const wrapper = document.createElement("div");
-                wrapper.className = sizeClass + " rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/90 flex items-center justify-center relative shrink-0";
+                wrapper.className = sizeClass + " rounded-2xl overflow-hidden bg-slate-950 border " +
+                    (isUnlocked ? "border-slate-700" : "border-slate-700/80") +
+                    " flex items-center justify-center relative shrink-0";
 
                 const imgSrc = getBadgeImageSource(badge);
                 const img = document.createElement("img");
                 img.src = imgSrc;
                 img.alt = badge.title;
-                img.className = "w-full h-full object-cover " + (isUnlocked ? "" : "grayscale opacity-45");
+                img.className = "w-full h-full object-cover " + (isUnlocked ? "" : "grayscale opacity-65 contrast-110");
 
                 const fallback = document.createElement("span");
-                fallback.className = "text-3xl hidden";
+                fallback.className = "text-3xl hidden " + (isUnlocked ? "" : "opacity-75");
                 fallback.textContent = badge.icon;
 
                 img.onerror = function () {
@@ -1478,7 +1387,7 @@
                 if (artContainer) {
                     artContainer.innerHTML = "";
                     const artEl = createBadgeArtworkElement(badge, isUnlocked, "w-full h-full");
-                    artEl.classList.remove("border", "border-slate-800/90");
+                    artEl.classList.remove("border", "border-slate-700", "border-slate-700/80");
                     artContainer.appendChild(artEl);
                 }
 
@@ -1524,7 +1433,7 @@
                     if (f === albumFilter) {
                         btn.className = "album-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer";
                     } else {
-                        btn.className = "album-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-300 border border-slate-800 hover:border-slate-700 transition cursor-pointer";
+                        btn.className = "album-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-slate-500 transition cursor-pointer";
                     }
                 });
 
@@ -1543,31 +1452,32 @@
                     const cur = badge.current(gameData);
                     const isUnl = cur >= badge.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[badge.id]);
                     const pct = Math.min(100, Math.round((Math.min(cur, badge.target) / badge.target) * 100));
+                    const visualPct = (!isUnl && cur > 0 && pct < 8) ? 8 : pct;
                     const rStyle = RARITY_STYLES[badge.rarity] || RARITY_STYLES.bronze;
 
                     const card = document.createElement("button");
                     card.type = "button";
                     card.className = isUnl
-                        ? "bg-gradient-to-b " + rStyle.glow + " border " + rStyle.border + " rounded-2xl p-3 flex flex-col items-center text-center gap-2 shadow-lg transition cursor-pointer"
-                        : "bg-slate-900/90 border border-slate-800 rounded-2xl p-3 flex flex-col items-center text-center gap-2 opacity-75 hover:opacity-100 transition cursor-pointer";
+                        ? "bg-gradient-to-b " + rStyle.glow + " border-2 " + rStyle.border + " rounded-2xl p-3 flex flex-col items-center text-center gap-2 shadow-lg transition cursor-pointer"
+                        : "bg-slate-900 border border-slate-700/90 hover:border-slate-500 rounded-2xl p-3 flex flex-col items-center text-center gap-2 transition cursor-pointer";
 
                     const art = createBadgeArtworkElement(badge, isUnl, "w-24 h-24");
                     card.appendChild(art);
 
                     const titleEl = document.createElement("p");
-                    titleEl.className = "text-xs font-extrabold leading-tight line-clamp-2 " + (isUnl ? "text-white" : "text-slate-300");
+                    titleEl.className = "text-xs font-extrabold leading-tight line-clamp-2 " + (isUnl ? "text-white" : "text-slate-100");
                     titleEl.textContent = badge.title;
                     card.appendChild(titleEl);
 
                     const progWrap = document.createElement("div");
-                    progWrap.className = "w-full space-y-1 mt-auto";
+                    progWrap.className = "w-full space-y-1.5 mt-auto pt-1";
                     progWrap.innerHTML =
-                        '<div class="flex justify-between text-[10px] font-semibold ' + (isUnl ? "text-amber-300" : "text-slate-500") + '">' +
+                        '<div class="flex justify-between text-[11px] font-bold ' + (isUnl ? "text-amber-300" : "text-slate-200") + '">' +
                             "<span>#" + badge.num + "</span>" +
                             "<span>" + (isUnl ? "Frei" : Math.min(cur, badge.target) + "/" + badge.target) + "</span>" +
                         "</div>" +
-                        '<div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden">' +
-                            '<div class="h-full ' + (isUnl ? "bg-amber-400" : "bg-slate-600") + ' rounded-full" style="width:' + pct + '%"></div>' +
+                        '<div class="w-full h-2.5 bg-slate-800 border border-slate-600 rounded-full overflow-hidden">' +
+                            '<div class="h-full ' + (isUnl ? "bg-amber-400" : "bg-emerald-400") + ' rounded-full transition-all duration-300" style="width: ' + visualPct + '%;"></div>' +
                         "</div>";
                     card.appendChild(progWrap);
 
@@ -1583,7 +1493,7 @@
                     if (t === activeTab) {
                         btn.className = "tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-500 text-slate-950 flex flex-col items-center justify-center gap-0.5 shadow transition cursor-pointer";
                     } else {
-                        btn.className = "tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-950/90 text-slate-400 hover:text-white border border-slate-800/80 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer";
+                        btn.className = "tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-950/90 text-slate-300 hover:text-white border border-slate-800/80 flex flex-col items-center justify-center gap-0.5 transition cursor-pointer";
                     }
                 });
 
@@ -1601,16 +1511,14 @@
                 if (byId("headerLevel")) byId("headerLevel").textContent = String(lvlInfo.level);
                 if (byId("headerXpText")) byId("headerXpText").textContent = lvlInfo.currentLevelXp + " / " + lvlInfo.nextLevelXp + " XP";
                 if (byId("headerXpBar")) byId("headerXpBar").style.width = lvlInfo.progressPercent + "%";
-                if (byId("headerGold")) byId("headerGold").textContent = String(gameData.gold);
                 if (byId("headerStreak")) byId("headerStreak").textContent = String(gameData.streak);
-                if (byId("shopGoldText")) byId("shopGoldText").textContent = String(gameData.gold);
 
                 if (byId("statTotalXp")) byId("statTotalXp").textContent = gameData.xp + " XP • LVL " + lvlInfo.level;
                 if (byId("statBestStreak")) byId("statBestStreak").textContent = (gameData.bestStreak || 0) + " Tage";
                 if (byId("statMoveTriple")) byId("statMoveTriple").textContent = (gameData.totalMovementCompleted || 0) + " • " + (gameData.tripleRingsCount || 0) + "x";
             }
 
-            function renderQuestsAndRings() {
+            function renderTasksAndRings() {
                 if (byId("todayDateLabel")) {
                     byId("todayDateLabel").textContent = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "long" });
                 }
@@ -1629,29 +1537,29 @@
                 const circ = 251.33;
                 if (byId("ringCircleMovement")) byId("ringCircleMovement").style.strokeDashoffset = String(circ - (circ * metrics.movement.pct) / 100);
                 if (byId("ringPctMovement")) byId("ringPctMovement").textContent = metrics.movement.pct + "%";
-                if (byId("ringSubMovement")) byId("ringSubMovement").textContent = metrics.movement.done + "/" + metrics.movement.total + " Quests";
+                if (byId("ringSubMovement")) byId("ringSubMovement").textContent = metrics.movement.done + "/" + metrics.movement.total + " Aufgaben";
 
                 if (byId("ringCircleFocus")) byId("ringCircleFocus").style.strokeDashoffset = String(circ - (circ * metrics.focus.pct) / 100);
                 if (byId("ringPctFocus")) byId("ringPctFocus").textContent = metrics.focus.pct + "%";
-                if (byId("ringSubFocus")) byId("ringSubFocus").textContent = metrics.focus.done + "/" + metrics.focus.total + " Quests";
+                if (byId("ringSubFocus")) byId("ringSubFocus").textContent = metrics.focus.done + "/" + metrics.focus.total + " Aufgaben";
 
                 if (byId("ringCircleGratitude")) byId("ringCircleGratitude").style.strokeDashoffset = String(circ - (circ * metrics.gratitude.pct) / 100);
                 if (byId("ringPctGratitude")) byId("ringPctGratitude").textContent = metrics.gratitude.pct + "%";
-                if (byId("ringSubGratitude")) byId("ringSubGratitude").textContent = metrics.gratitude.done + "/" + metrics.gratitude.total + " Quests";
+                if (byId("ringSubGratitude")) byId("ringSubGratitude").textContent = metrics.gratitude.done + "/" + metrics.gratitude.total + " Aufgaben";
 
                 document.querySelectorAll(".filter-btn").forEach(function (btn) {
                     const f = btn.getAttribute("data-filter");
-                    btn.className = f === questCategoryFilter
+                    btn.className = f === taskCategoryFilter
                         ? "filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer"
                         : "filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 transition cursor-pointer";
                 });
 
-                const container = byId("questsListContainer");
+                const container = byId("tasksListContainer");
                 if (!container) return;
                 container.innerHTML = "";
 
                 const sections = [
-                    { key: "morning", label: "🌅 Morgen-Routinen" },
+                    { key: "morning", label: "🌅 Morgen-Aufgaben" },
                     { key: "day", label: "☀️ Tages-Fokus & Bewegung" },
                     { key: "evening", label: "🌙 Abend-Abschluss" }
                 ];
@@ -1659,7 +1567,7 @@
                 sections.forEach(function (sec) {
                     const items = gameData.quests.filter(function (q) {
                         const matchTod = (q.timeOfDay || "day") === sec.key;
-                        const matchCat = questCategoryFilter === "all" || q.category === questCategoryFilter;
+                        const matchCat = taskCategoryFilter === "all" || q.category === taskCategoryFilter;
                         return matchTod && matchCat;
                     });
                     if (items.length === 0) return;
@@ -1682,15 +1590,15 @@
                             (q.completed ? "bg-emerald-500 text-slate-950" : "bg-slate-950 border border-slate-700 text-transparent") + '">✓</span>' +
                             '<div class="min-w-0">' +
                                 '<p class="text-sm font-bold truncate ' + (q.completed ? "line-through text-slate-400" : "text-white") + '">' + q.title + "</p>" +
-                                '<p class="text-[11px] text-slate-400">+' + q.xp + " XP • +" + q.gold + " Gold" + (q.intervalDays > 1 ? " • Alle " + q.intervalDays + " Tage" : "") + "</p>" +
+                                '<p class="text-[11px] text-slate-400">+' + q.xp + " XP" + (q.intervalDays > 1 ? " • Alle " + q.intervalDays + " Tage" : "") + "</p>" +
                             "</div>";
-                        left.addEventListener("click", function () { toggleQuest(q.id); });
+                        left.addEventListener("click", function () { toggleTask(q.id); });
 
                         const del = document.createElement("button");
                         del.type = "button";
                         del.className = "text-xs text-slate-600 hover:text-red-400 p-1.5 cursor-pointer";
                         del.textContent = "✕";
-                        del.addEventListener("click", function () { deleteQuest(q.id); });
+                        del.addEventListener("click", function () { deleteTask(q.id); });
 
                         row.appendChild(left);
                         row.appendChild(del);
@@ -1734,6 +1642,7 @@
                 if (!list) return;
                 list.innerHTML = "";
                 (gameData.journalEntries || []).slice(0, 25).forEach(function (entry) {
+                    const bodyText = entry.text || entry.content || entry.note || entry.message || "";
                     const card = document.createElement("div");
                     card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-1.5";
                     card.innerHTML =
@@ -1741,7 +1650,7 @@
                             "<span>" + formatDeDate(entry.date) + "</span>" +
                             '<span class="text-purple-300 font-semibold">' + (entry.tags || []).join(" • ") + "</span>" +
                         "</div>" +
-                        '<p class="text-sm text-slate-100 leading-relaxed">' + entry.text + "</p>";
+                        '<p class="text-sm text-slate-100 leading-relaxed">' + bodyText + "</p>";
                     list.appendChild(card);
                 });
             }
@@ -1758,11 +1667,12 @@
                 }
                 archive.innerHTML = "";
                 items.slice(0, 25).forEach(function (v) {
+                    const bodyText = v.text || v.thought || v.content || v.note || "";
                     const card = document.createElement("div");
                     card.className = "bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 space-y-1";
                     card.innerHTML =
                         '<p class="text-[11px] text-blue-400 font-semibold">🔒 Eingeschlossen am ' + formatDeDate(v.date) + "</p>" +
-                        '<p class="text-xs text-slate-300">' + v.text + "</p>";
+                        '<p class="text-xs text-slate-300">' + bodyText + "</p>";
                     archive.appendChild(card);
                 });
             }
@@ -1783,6 +1693,7 @@
                 list.innerHTML = "";
                 (gameData.daughterMemories || []).slice(0, 30).forEach(function (m) {
                     const cat = (gameData.memoryCategories || []).find(function (c) { return c.id === m.categoryId; });
+                    const bodyText = m.text || m.content || m.quote || m.note || m.title || "";
                     const card = document.createElement("div");
                     card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-1";
                     card.innerHTML =
@@ -1790,29 +1701,7 @@
                             '<span class="text-pink-300 font-bold">' + (cat ? cat.label : "Moment") + "</span>" +
                             "<span>" + formatDeDate(m.date) + "</span>" +
                         "</div>" +
-                        '<p class="text-sm text-white">' + m.text + "</p>";
-                    list.appendChild(card);
-                });
-            }
-
-            function renderShop() {
-                const list = byId("shopItemsList");
-                if (!list) return;
-                list.innerHTML = "";
-                (gameData.shopItems || []).forEach(function (item) {
-                    const card = document.createElement("div");
-                    card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3";
-                    card.innerHTML =
-                        '<div>' +
-                            '<p class="text-sm font-bold text-white">' + item.title + "</p>" +
-                            '<p class="text-xs font-extrabold text-amber-300 mt-0.5">🪙 ' + item.cost + " Gold</p>" +
-                        "</div>";
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.className = "px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer shrink-0";
-                    btn.textContent = "Einlösen";
-                    btn.addEventListener("click", function () { redeemReward(item.id); });
-                    card.appendChild(btn);
+                        '<p class="text-sm text-white">' + bodyText + "</p>";
                     list.appendChild(card);
                 });
             }
@@ -1820,27 +1709,26 @@
             function renderAll() {
                 renderTabs();
                 renderHeaderAndStats();
-                renderQuestsAndRings();
+                renderTasksAndRings();
                 renderStepsPanel();
                 renderJournal();
                 renderVault();
                 renderMemories();
                 renderAlbum();
-                renderShop();
             }
 
             // ==================== EVENT LISTENERS ====================
             document.querySelectorAll(".tab-btn").forEach(function (btn) {
                 btn.addEventListener("click", function () {
-                    activeTab = btn.getAttribute("data-tab") || "quests";
+                    activeTab = btn.getAttribute("data-tab") || "tasks";
                     renderTabs();
                 });
             });
 
             document.querySelectorAll(".filter-btn").forEach(function (btn) {
                 btn.addEventListener("click", function () {
-                    questCategoryFilter = btn.getAttribute("data-filter") || "all";
-                    renderQuestsAndRings();
+                    taskCategoryFilter = btn.getAttribute("data-filter") || "all";
+                    renderTasksAndRings();
                 });
             });
 
@@ -1885,9 +1773,9 @@
                 });
             }
 
-            if (byId("toggleNewQuestFormBtn")) byId("toggleNewQuestFormBtn").addEventListener("click", function () { byId("newQuestForm").classList.toggle("hidden"); });
-            if (byId("cancelNewQuestBtn")) byId("cancelNewQuestBtn").addEventListener("click", function () { byId("newQuestForm").classList.add("hidden"); });
-            if (byId("newQuestForm")) byId("newQuestForm").addEventListener("submit", addCustomQuest);
+            if (byId("toggleNewTaskFormBtn")) byId("toggleNewTaskFormBtn").addEventListener("click", function () { byId("newTaskForm").classList.toggle("hidden"); });
+            if (byId("cancelNewTaskBtn")) byId("cancelNewTaskBtn").addEventListener("click", function () { byId("newTaskForm").classList.add("hidden"); });
+            if (byId("newTaskForm")) byId("newTaskForm").addEventListener("submit", addCustomTask);
 
             if (byId("stepsLogForm")) byId("stepsLogForm").addEventListener("submit", handleSaveStepLog);
 
@@ -1900,7 +1788,6 @@
             if (byId("toggleVaultArchiveBtn")) byId("toggleVaultArchiveBtn").addEventListener("click", function () { isVaultOpen = !isVaultOpen; renderVault(); });
 
             if (byId("memoryForm")) byId("memoryForm").addEventListener("submit", handleSaveMemory);
-            if (byId("newRewardForm")) byId("newRewardForm").addEventListener("submit", handleAddReward);
 
             if (byId("closeBadgeModalBtn")) byId("closeBadgeModalBtn").addEventListener("click", closeBadgeModal);
             if (byId("badgeDetailModal")) {
@@ -1938,7 +1825,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement("a");
                     a.href = url;
-                    a.download = "daily-quest-backup-" + getTodayIso() + ".json";
+                    a.download = "tages-tracker-backup-" + getTodayIso() + ".json";
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
