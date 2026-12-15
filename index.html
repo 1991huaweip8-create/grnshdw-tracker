@@ -1680,10 +1680,12 @@
             function renderMemories() {
                 const sel = byId("memoryCategorySelect");
                 if (sel && sel.options.length === 0) {
-                    (gameData.memoryCategories || DEFAULT_MEMORY_CATEGORIES).forEach(function (c) {
+                    (gameData.memoryCategories || DEFAULT_MEMORY_CATEGORIES).forEach(function (c, idx) {
                         const opt = document.createElement("option");
-                        opt.value = c.id;
-                        opt.textContent = c.label;
+                        const rawName = c.label || c.name || c.title || c.text || c.category || ("Kategorie " + (idx + 1));
+                        const prefix = c.icon || c.emoji ? (c.icon || c.emoji) + " " : "";
+                        opt.value = c.id || ("mcat_" + idx);
+                        opt.textContent = prefix + rawName;
                         sel.appendChild(opt);
                     });
                 }
@@ -1692,13 +1694,16 @@
                 if (!list) return;
                 list.innerHTML = "";
                 (gameData.daughterMemories || []).slice(0, 30).forEach(function (m) {
-                    const cat = (gameData.memoryCategories || []).find(function (c) { return c.id === m.categoryId; });
+                    const cat = (gameData.memoryCategories || []).find(function (c) { return c.id === m.categoryId || c.id === m.category; });
+                    const catLabel = cat
+                        ? ((cat.icon || cat.emoji ? (cat.icon || cat.emoji) + " " : "") + (cat.label || cat.name || cat.title || cat.text || "Moment"))
+                        : (m.categoryLabel || m.categoryName || "Moment");
                     const bodyText = m.text || m.content || m.quote || m.note || m.title || "";
                     const card = document.createElement("div");
                     card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-1";
                     card.innerHTML =
                         '<div class="flex items-center justify-between text-[11px] text-slate-400">' +
-                            '<span class="text-pink-300 font-bold">' + (cat ? cat.label : "Moment") + "</span>" +
+                            '<span class="text-pink-300 font-bold">' + catLabel + "</span>" +
                             "<span>" + formatDeDate(m.date) + "</span>" +
                         "</div>" +
                         '<p class="text-sm text-white">' + bodyText + "</p>";
