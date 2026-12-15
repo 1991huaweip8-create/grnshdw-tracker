@@ -133,15 +133,15 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Desktop Navigation (6 Tabs) -->
-                <nav class="hidden sm:grid grid-cols-6 gap-1.5 pt-1">
-                    <button type="button" data-tab="quests" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">⚔️ Quests</button>
-                    <button type="button" data-tab="journal" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🙏 Journal</button>
-                    <button type="button" data-tab="vault" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Tresor</button>
-                    <button type="button" data-tab="album" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🏆 Album</button>
-                    <button type="button" data-tab="shop" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🎁 Shop</button>
-                    <button type="button" data-tab="syncBackup" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">☁️ Sync</button>
+                <!-- Desktop Navigation (7 Tabs) -->
+                <nav class="hidden sm:grid grid-cols-7 gap-1 pt-1">
+                    <button type="button" data-tab="quests" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">⚔️ Quests</button>
+                    <button type="button" data-tab="journal" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🙏 Journal</button>
+                    <button type="button" data-tab="memories" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">👧 Tochter</button>
+                    <button type="button" data-tab="vault" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Tresor</button>
+                    <button type="button" data-tab="album" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏆 Album</button>
+                    <button type="button" data-tab="shop" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎁 Shop</button>
+                    <button type="button" data-tab="syncBackup" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">☁️ Sync</button>
                 </nav>
             </div>
         </header>
@@ -343,7 +343,113 @@
                 </div>
             </section>
 
-            <!-- TAB 3: GRÜBEL-STOPP / BRAIN-DUMP TRESOR -->
+            <!-- TAB 3: ERINNERUNGS-TAGEBUCH TOCHTER & ANPASSBARE KATEGORIEN -->
+            <section id="panel-memories" class="tab-panel hidden space-y-5">
+                <!-- Header & Button für Kategorie-Verwaltung -->
+                <div class="bg-gradient-to-br from-rose-950/35 via-slate-900 to-slate-900 border border-rose-500/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-white">👧 Erinnerungs-Tagebuch</h2>
+                            <p class="text-xs text-slate-400">Lustige Sprüche, Meilensteine & besondere Momente festhalten</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="memoryXpBadge" class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">
+                                +20 XP (0/2 heute)
+                            </span>
+                            <button type="button" id="toggleMemoryCatManagerBtn"
+                                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer">
+                                ⚙️ Kategorien anpassen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ausklappbares Panel: Kategorien anpassen (Erstellen, Bearbeiten, Löschen) -->
+                    <div id="memoryCatManagerPanel" class="hidden pt-3 border-t border-rose-500/20 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-300">Eigene Kategorien verwalten</h3>
+                            <span id="memoryCatEditModeHint" class="text-[11px] text-slate-400">Neue Kategorie hinzufügen oder bestehende anklicken</span>
+                        </div>
+
+                        <form id="memoryCategoryForm" class="grid grid-cols-12 gap-2">
+                            <input type="text" id="memCatEmojiInput" maxlength="4" value="✨" required placeholder="Emoji"
+                                class="col-span-2 sm:col-span-2 bg-slate-950 border border-slate-800 focus:border-rose-500 rounded-xl px-2 py-2 text-center text-sm text-white outline-none">
+                            <input type="text" id="memCatNameInput" required placeholder="Kategorie-Name (z. B. Erste Male)"
+                                class="col-span-6 sm:col-span-5 bg-slate-950 border border-slate-800 focus:border-rose-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
+                            <select id="memCatColorInput"
+                                class="col-span-4 sm:col-span-3 bg-slate-950 border border-slate-800 focus:border-rose-500 rounded-xl px-2.5 py-2 text-xs font-semibold text-white outline-none">
+                                <option value="rose">🌸 Rosa / Rot</option>
+                                <option value="amber">🌟 Gold / Gelb</option>
+                                <option value="emerald">🌿 Grün / Mint</option>
+                                <option value="blue">💧 Blau / Himmel</option>
+                                <option value="purple">🔮 Violett / Lavendel</option>
+                            </select>
+                            <button type="submit" id="saveMemCatBtn"
+                                class="col-span-12 sm:col-span-2 py-2 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+                                + Speichern
+                            </button>
+                        </form>
+
+                        <div id="memoryCategoriesManageList" class="space-y-1.5 pt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Schnell-Erfassungsformular für Erinnerungen -->
+                <form id="memoryEntryForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 id="memoryFormHeading" class="text-sm sm:text-base font-bold text-white">Neue Erinnerung festhalten</h3>
+                        <div class="flex items-center gap-2">
+                            <input type="date" id="memoryDateInput" required
+                                class="bg-slate-950 border border-slate-800 focus:border-rose-500 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 outline-none">
+                            <button type="button" id="memoryFavoriteToggleBtn"
+                                class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-slate-400 hover:border-rose-500/50 transition cursor-pointer">
+                                🤍 Favorit
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamische Kategorie-Chips -->
+                    <div class="space-y-1.5">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Kategorie wählen</span>
+                        <div id="memoryCategoryChipsBar" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <input type="text" id="memoryTitleInput" placeholder="Kurzer Titel oder Anlass (optional, z. B. Im Zoo beim Elefanten)"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-rose-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        <textarea id="memoryTextInput" rows="3" required placeholder="Was hat sie gesagt oder gemacht? Schreibe den Spruch oder Moment hier auf..."
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-rose-500 rounded-xl p-3.5 text-sm text-white placeholder-slate-500 outline-none transition"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" id="cancelEditMemoryBtn" class="hidden px-3.5 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-300 cursor-pointer">
+                            Abbrechen
+                        </button>
+                        <div class="flex-1"></div>
+                        <button type="submit" id="saveMemorySubmitBtn"
+                            class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-rose-500/20 transition cursor-pointer">
+                            👧 Erinnerung speichern
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Suche & Kategorie-Filter für die Timeline -->
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="search" id="memorySearchInput" placeholder="🔍 Erinnerungen oder Sprüche durchsuchen..."
+                            class="flex-1 bg-slate-900 border border-slate-800 focus:border-rose-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
+                        <span id="memoryTotalCountLabel" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-400 self-start sm:self-auto shrink-0">
+                            0 Erinnerungen
+                        </span>
+                    </div>
+
+                    <div id="memoryTimelineFilterBar" class="flex flex-wrap gap-1.5"></div>
+
+                    <!-- Chronologische Erinnerungs-Karten -->
+                    <div id="memoriesTimelineContainer" class="space-y-3"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: GRÜBEL-STOPP / BRAIN-DUMP TRESOR -->
             <section id="panel-vault" class="tab-panel hidden space-y-5">
                 <form id="vaultForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                     <div class="flex items-start justify-between gap-2">
@@ -509,28 +615,28 @@
                         </label>
                     </div>
                 </div>
-            </section>
-        </main>
-
-        <!-- MOBILE BOTTOM NAVIGATION (6 TABS) -->
-        <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-1.5 py-1.5 grid grid-cols-6 gap-1">
-            <button type="button" data-tab="quests" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">⚔️</span><span>Quests</span>
+        <!-- MOBILE BOTTOM NAVIGATION (7 TABS) -->
+        <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-1 py-1.5 grid grid-cols-7 gap-0.5">
+            <button type="button" data-tab="quests" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">⚔️</span><span>Quests</span>
             </button>
-            <button type="button" data-tab="journal" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">🙏</span><span>Journal</span>
+            <button type="button" data-tab="journal" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🙏</span><span>Journal</span>
             </button>
-            <button type="button" data-tab="vault" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">🧠</span><span>Tresor</span>
+            <button type="button" data-tab="memories" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">👧</span><span>Tochter</span>
             </button>
-            <button type="button" data-tab="album" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">🏆</span><span>Album</span>
+            <button type="button" data-tab="vault" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🧠</span><span>Tresor</span>
             </button>
-            <button type="button" data-tab="shop" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">🎁</span><span>Shop</span>
+            <button type="button" data-tab="album" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🏆</span><span>Album</span>
             </button>
-            <button type="button" data-tab="syncBackup" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">☁️</span><span>Sync</span>
+            <button type="button" data-tab="shop" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🎁</span><span>Shop</span>
+            </button>
+            <button type="button" data-tab="syncBackup" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">☁️</span><span>Sync</span>
             </button>
         </nav>
     </div>
@@ -602,6 +708,12 @@
             let currentAnchorIndex = 0;
             let selectedJournalTags = ["Alltagskomfort"];
             let isVaultOpen = false;
+            let selectedMemoryCategoryId = "mcat_quotes";
+            let memoryTimelineFilter = "all";
+            let memorySearchQuery = "";
+            let memoryIsFavoriteDraft = false;
+            let editingMemoryId = null;
+            let editingMemoryCatId = null;
             let saveTimer = null;
 
             function byId(id) {
@@ -776,6 +888,42 @@
                 "Alltagskomfort",
                 "Natur"
             ];
+
+            const DEFAULT_MEMORY_CATEGORIES = [
+                { id: "mcat_quotes", emoji: "💬", name: "Lustige Sprüche", color: "rose" },
+                { id: "mcat_milestones", emoji: "🌟", name: "Meilensteine", color: "amber" },
+                { id: "mcat_moments", emoji: "🎨", name: "Gemeinsame Momente", color: "emerald" },
+                { id: "mcat_fun", emoji: "😂", name: "Quatsch & Lachen", color: "blue" },
+                { id: "mcat_thoughts", emoji: "💡", name: "Schlaue Gedanken", color: "purple" }
+            ];
+
+            const MEMORY_COLOR_THEMES = {
+                rose: {
+                    chipActive: "bg-rose-500/25 border-rose-400 text-rose-200",
+                    badge: "bg-rose-500/15 border-rose-500/35 text-rose-300",
+                    cardBorder: "border-rose-500/25"
+                },
+                amber: {
+                    chipActive: "bg-amber-500/25 border-amber-400 text-amber-200",
+                    badge: "bg-amber-500/15 border-amber-500/35 text-amber-300",
+                    cardBorder: "border-amber-500/25"
+                },
+                emerald: {
+                    chipActive: "bg-emerald-500/25 border-emerald-400 text-emerald-200",
+                    badge: "bg-emerald-500/15 border-emerald-500/35 text-emerald-300",
+                    cardBorder: "border-emerald-500/25"
+                },
+                blue: {
+                    chipActive: "bg-blue-500/25 border-blue-400 text-blue-200",
+                    badge: "bg-blue-500/15 border-blue-500/35 text-blue-300",
+                    cardBorder: "border-blue-500/25"
+                },
+                purple: {
+                    chipActive: "bg-purple-500/25 border-purple-400 text-purple-200",
+                    badge: "bg-purple-500/15 border-purple-500/35 text-purple-300",
+                    cardBorder: "border-purple-500/25"
+                }
+            };
 
             const BADGE_CATALOG = [
                 {
@@ -1041,6 +1189,7 @@
                     tripleRingClaimedToday: false,
                     vaultUsesToday: 0,
                     totalVaultCount: 0,
+                    memoryUsesToday: 0,
                     journalStreak: 0,
                     lastJournalDate: null,
                     unlockedBadgeDates: {},
@@ -1053,6 +1202,8 @@
                     ],
                     journalEntries: [],
                     perspectiveAnchors: DEFAULT_ANCHORS.slice(),
+                    memoryCategories: DEFAULT_MEMORY_CATEGORIES.map(function (c) { return Object.assign({}, c); }),
+                    daughterMemories: [],
                     vaultItems: [],
                     shopItems: [
                         { id: "s_gaming", title: "30 Min. Gaming ohne Reue", cost: 50 },
@@ -1083,6 +1234,7 @@
                     tripleRingClaimedToday: Boolean(raw.tripleRingClaimedToday),
                     vaultUsesToday: Number(raw.vaultUsesToday) || 0,
                     totalVaultCount: Number(raw.totalVaultCount) || (Array.isArray(raw.vaultItems) ? raw.vaultItems.length : 0),
+                    memoryUsesToday: Number(raw.memoryUsesToday) || 0,
                     journalStreak: Number(raw.journalStreak) || 0,
                     lastJournalDate: raw.lastJournalDate || null,
                     unlockedBadgeDates: (raw.unlockedBadgeDates && typeof raw.unlockedBadgeDates === "object") ? raw.unlockedBadgeDates : {},
@@ -1092,6 +1244,10 @@
                     perspectiveAnchors: Array.isArray(raw.perspectiveAnchors) && raw.perspectiveAnchors.length > 0
                         ? raw.perspectiveAnchors
                         : base.perspectiveAnchors,
+                    memoryCategories: Array.isArray(raw.memoryCategories) && raw.memoryCategories.length > 0
+                        ? raw.memoryCategories
+                        : base.memoryCategories,
+                    daughterMemories: Array.isArray(raw.daughterMemories) ? raw.daughterMemories : [],
                     vaultItems: Array.isArray(raw.vaultItems) ? raw.vaultItems : [],
                     shopItems: Array.isArray(raw.shopItems) && raw.shopItems.length > 0 ? raw.shopItems : base.shopItems,
                     dailyHistory: (raw.dailyHistory && typeof raw.dailyHistory === "object") ? raw.dailyHistory : base.dailyHistory
@@ -1139,6 +1295,7 @@
                     });
                     gameData.tripleRingClaimedToday = false;
                     gameData.vaultUsesToday = 0;
+                    gameData.memoryUsesToday = 0;
                     gameData.lastActiveDate = today;
                     if (typeof gameData.dailyHistory[today] !== "number") {
                         gameData.dailyHistory[today] = 0;
@@ -1470,37 +1627,141 @@
                 scheduleCloudSave();
             }
 
-            // 9. GRÜBEL-STOPP-TRESOR AKTIONEN
-            function handleSaveVault(event) {
-                event.preventDefault();
-                const input = byId("vaultThoughtInput");
-                const text = input ? input.value.trim() : "";
-                if (!text) return;
+            // 9B. ERINNERUNGS-TAGEBUCH TOCHTER & KATEGORIEN-LOGIK
+            function getMemoryCategoryById(catId) {
+                const cats = gameData.memoryCategories || DEFAULT_MEMORY_CATEGORIES;
+                return cats.find(function (c) { return c.id === catId; }) || cats[0] || {
+                    id: "mcat_fallback",
+                    emoji: "👧",
+                    name: "Erinnerung",
+                    color: "rose"
+                };
+            }
 
-                const today = getTodayIso();
-                gameData.vaultItems.unshift({
-                    id: "v_" + Date.now(),
-                    date: today,
-                    time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
-                    text: text
-                });
+            function resetMemoryForm() {
+                editingMemoryId = null;
+                memoryIsFavoriteDraft = false;
+                byId("memoryFormHeading").textContent = "Neue Erinnerung festhalten";
+                byId("saveMemorySubmitBtn").textContent = "👧 Erinnerung speichern";
+                byId("cancelEditMemoryBtn").classList.add("hidden");
+                byId("memoryDateInput").value = getTodayIso();
+                byId("memoryTitleInput").value = "";
+                byId("memoryTextInput").value = "";
+                updateFavoriteDraftButton();
+            }
 
-                gameData.totalVaultCount = (gameData.totalVaultCount || 0) + 1;
-                input.value = "";
-                isVaultOpen = false;
-
-                if ((gameData.vaultUsesToday || 0) < 2) {
-                    gameData.vaultUsesToday = (gameData.vaultUsesToday || 0) + 1;
-                    gameData.xp += 25;
-                    gameData.gold += 10;
-                    showToast("🔒 Gedanke im Tresor verschlossen! +25 XP & +10 Gold – Kopf frei!", "success");
+            function updateFavoriteDraftButton() {
+                const btn = byId("memoryFavoriteToggleBtn");
+                if (!btn) return;
+                if (memoryIsFavoriteDraft) {
+                    btn.textContent = "❤️ Herzensmoment";
+                    btn.className = "px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500 text-xs font-bold text-rose-200 transition cursor-pointer";
                 } else {
-                    showToast("🔒 Gedanke sicher im Tresor verschlossen – du kannst ihn jetzt loslassen.", "info");
+                    btn.textContent = "🤍 Favorit";
+                    btn.className = "px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-slate-400 hover:border-rose-500/50 transition cursor-pointer";
+                }
+            }
+
+            function handleSaveMemoryEntry(event) {
+                event.preventDefault();
+                const dateVal = byId("memoryDateInput").value || getTodayIso();
+                const titleVal = byId("memoryTitleInput").value.trim();
+                const textVal = byId("memoryTextInput").value.trim();
+                if (!textVal) return;
+
+                if (!Array.isArray(gameData.daughterMemories)) {
+                    gameData.daughterMemories = [];
                 }
 
-                checkAndAwardTripleRingBonus();
+                const cats = gameData.memoryCategories || DEFAULT_MEMORY_CATEGORIES;
+                const activeCatId = cats.some(function (c) { return c.id === selectedMemoryCategoryId; })
+                    ? selectedMemoryCategoryId
+                    : (cats[0] ? cats[0].id : "mcat_quotes");
+
+                if (editingMemoryId) {
+                    const idx = gameData.daughterMemories.findIndex(function (m) { return m.id === editingMemoryId; });
+                    if (idx !== -1) {
+                        gameData.daughterMemories[idx] = Object.assign({}, gameData.daughterMemories[idx], {
+                            date: dateVal,
+                            categoryId: activeCatId,
+                            title: titleVal,
+                            text: textVal,
+                            isFavorite: memoryIsFavoriteDraft
+                        });
+                    }
+                    showToast("👧 Erinnerung aktualisiert!", "success");
+                } else {
+                    gameData.daughterMemories.unshift({
+                        id: "mem_" + Date.now(),
+                        date: dateVal,
+                        categoryId: activeCatId,
+                        title: titleVal,
+                        text: textVal,
+                        isFavorite: memoryIsFavoriteDraft,
+                        createdAt: new Date().toISOString()
+                    });
+
+                    if ((gameData.memoryUsesToday || 0) < 2) {
+                        gameData.memoryUsesToday = (gameData.memoryUsesToday || 0) + 1;
+                        gameData.xp += 20;
+                        showToast("👧 Erinnerung gespeichert! +20 XP", "success");
+                    } else {
+                        showToast("👧 Erinnerung gespeichert!", "success");
+                    }
+                }
+
+                // Chronologisch nach Datum (neueste zuerst) sortieren
+                gameData.daughterMemories.sort(function (a, b) {
+                    if (a.date === b.date) {
+                        return (b.createdAt || "").localeCompare(a.createdAt || "");
+                    }
+                    return b.date.localeCompare(a.date);
+                });
+
+                resetMemoryForm();
                 evaluateNewBadgeUnlocks();
                 renderAll();
+                scheduleCloudSave();
+            }
+
+            function handleSaveMemoryCategory(event) {
+                event.preventDefault();
+                const emojiVal = byId("memCatEmojiInput").value.trim() || "✨";
+                const nameVal = byId("memCatNameInput").value.trim();
+                const colorVal = byId("memCatColorInput").value || "rose";
+                if (!nameVal) return;
+
+                if (!Array.isArray(gameData.memoryCategories)) {
+                    gameData.memoryCategories = DEFAULT_MEMORY_CATEGORIES.map(function (c) { return Object.assign({}, c); });
+                }
+
+                if (editingMemoryCatId) {
+                    const cat = gameData.memoryCategories.find(function (c) { return c.id === editingMemoryCatId; });
+                    if (cat) {
+                        cat.emoji = emojiVal;
+                        cat.name = nameVal;
+                        cat.color = colorVal;
+                    }
+                    editingMemoryCatId = null;
+                    byId("saveMemCatBtn").textContent = "+ Speichern";
+                    byId("memoryCatEditModeHint").textContent = "Neue Kategorie hinzufügen oder bestehende anklicken";
+                    showToast("⚙️ Kategorie aktualisiert!", "success");
+                } else {
+                    const newCatId = "mcat_" + Date.now();
+                    gameData.memoryCategories.push({
+                        id: newCatId,
+                        emoji: emojiVal,
+                        name: nameVal,
+                        color: colorVal
+                    });
+                    selectedMemoryCategoryId = newCatId;
+                    showToast("✨ Neue Kategorie „" + nameVal + "“ erstellt!", "success");
+                }
+
+                byId("memCatEmojiInput").value = "✨";
+                byId("memCatNameInput").value = "";
+                byId("memCatColorInput").value = "rose";
+                renderMemories();
                 scheduleCloudSave();
             }
 
@@ -1796,6 +2057,258 @@
                     card.appendChild(topRow);
                     card.appendChild(ul);
                     listEl.appendChild(card);
+                });
+            }
+
+            function renderMemories() {
+                const cats = gameData.memoryCategories || DEFAULT_MEMORY_CATEGORIES;
+                if (!cats.some(function (c) { return c.id === selectedMemoryCategoryId; }) && cats.length > 0) {
+                    selectedMemoryCategoryId = cats[0].id;
+                }
+
+                const uses = Math.min(2, gameData.memoryUsesToday || 0);
+                byId("memoryXpBadge").textContent = uses < 2 ? ("+20 XP (" + uses + "/2 heute)") : "✓ Tages-XP gesichert";
+
+                const dateInput = byId("memoryDateInput");
+                if (dateInput && !dateInput.value) {
+                    dateInput.value = getTodayIso();
+                }
+                updateFavoriteDraftButton();
+
+                // 1. Kategorie-Verwaltungsliste rendern
+                const manageList = byId("memoryCategoriesManageList");
+                manageList.innerHTML = "";
+                cats.forEach(function (cat) {
+                    const theme = MEMORY_COLOR_THEMES[cat.color] || MEMORY_COLOR_THEMES.rose;
+                    const row = document.createElement("div");
+                    row.className = "flex items-center justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2";
+
+                    const left = document.createElement("div");
+                    left.className = "flex items-center gap-2 min-w-0";
+                    const pill = document.createElement("span");
+                    pill.className = "px-2.5 py-0.5 rounded-full border text-xs font-bold truncate " + theme.badge;
+                    pill.textContent = cat.emoji + " " + cat.name;
+                    left.appendChild(pill);
+
+                    const btns = document.createElement("div");
+                    btns.className = "flex items-center gap-1 shrink-0";
+
+                    const editBtn = document.createElement("button");
+                    editBtn.type = "button";
+                    editBtn.className = "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 cursor-pointer";
+                    editBtn.textContent = "✏️ Bearbeiten";
+                    editBtn.addEventListener("click", function () {
+                        editingMemoryCatId = cat.id;
+                        byId("memCatEmojiInput").value = cat.emoji;
+                        byId("memCatNameInput").value = cat.name;
+                        byId("memCatColorInput").value = cat.color || "rose";
+                        byId("saveMemCatBtn").textContent = "✓ Ändern";
+                        byId("memoryCatEditModeHint").textContent = "Bearbeite: " + cat.emoji + " " + cat.name;
+                    });
+
+                    const delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "px-2 py-1 rounded-lg text-slate-500 hover:text-red-400 hover:bg-slate-800 text-xs cursor-pointer";
+                    delBtn.textContent = "🗑️";
+                    delBtn.title = "Kategorie löschen";
+                    delBtn.addEventListener("click", function () {
+                        if (cats.length <= 1) {
+                            showToast("Mindestens eine Kategorie muss erhalten bleiben.", "error");
+                            return;
+                        }
+                        gameData.memoryCategories = gameData.memoryCategories.filter(function (c) { return c.id !== cat.id; });
+                        if (memoryTimelineFilter === cat.id) memoryTimelineFilter = "all";
+                        if (editingMemoryCatId === cat.id) {
+                            editingMemoryCatId = null;
+                            byId("saveMemCatBtn").textContent = "+ Speichern";
+                        }
+                        renderMemories();
+                        scheduleCloudSave();
+                        showToast("Kategorie gelöscht.", "info");
+                    });
+
+                    btns.appendChild(editBtn);
+                    btns.appendChild(delBtn);
+                    row.appendChild(left);
+                    row.appendChild(btns);
+                    manageList.appendChild(row);
+                });
+
+                // 2. Kategorie-Auswahl-Chips im Erfassungsformular
+                const chipsBar = byId("memoryCategoryChipsBar");
+                chipsBar.innerHTML = "";
+                cats.forEach(function (cat) {
+                    const isSelected = cat.id === selectedMemoryCategoryId;
+                    const theme = MEMORY_COLOR_THEMES[cat.color] || MEMORY_COLOR_THEMES.rose;
+                    const chip = document.createElement("button");
+                    chip.type = "button";
+                    chip.className = "px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer " +
+                        (isSelected
+                            ? theme.chipActive
+                            : "bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-600");
+                    chip.textContent = cat.emoji + " " + cat.name;
+                    chip.addEventListener("click", function () {
+                        selectedMemoryCategoryId = cat.id;
+                        renderMemories();
+                    });
+                    chipsBar.appendChild(chip);
+                });
+
+                // 3. Timeline Filter-Leiste
+                const filterBar = byId("memoryTimelineFilterBar");
+                filterBar.innerHTML = "";
+
+                function createFilterChip(id, label) {
+                    const active = memoryTimelineFilter === id;
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer " +
+                        (active
+                            ? "bg-rose-500 text-slate-950"
+                            : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white");
+                    b.textContent = label;
+                    b.addEventListener("click", function () {
+                        memoryTimelineFilter = id;
+                        renderMemories();
+                    });
+                    return b;
+                }
+
+                filterBar.appendChild(createFilterChip("all", "Alle"));
+                filterBar.appendChild(createFilterChip("favorites", "❤️ Favoriten"));
+                cats.forEach(function (cat) {
+                    filterBar.appendChild(createFilterChip(cat.id, cat.emoji + " " + cat.name));
+                });
+
+                // 4. Erinnerungs-Timeline Karten rendern
+                const allMemories = gameData.daughterMemories || [];
+                const qLower = (memorySearchQuery || "").trim().toLowerCase();
+
+                const filteredMemories = allMemories.filter(function (mem) {
+                    if (memoryTimelineFilter === "favorites" && !mem.isFavorite) return false;
+                    if (memoryTimelineFilter !== "all" && memoryTimelineFilter !== "favorites" && mem.categoryId !== memoryTimelineFilter) {
+                        return false;
+                    }
+                    if (qLower) {
+                        const hay = ((mem.title || "") + " " + (mem.text || "")).toLowerCase();
+                        if (hay.indexOf(qLower) === -1) return false;
+                    }
+                    return true;
+                });
+
+                byId("memoryTotalCountLabel").textContent = filteredMemories.length +
+                    (filteredMemories.length === 1 ? " Erinnerung" : " Erinnerungen");
+
+                const timelineEl = byId("memoriesTimelineContainer");
+                timelineEl.innerHTML = "";
+
+                if (filteredMemories.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "bg-slate-900/60 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400";
+                    empty.textContent = allMemories.length === 0
+                        ? "Noch keine Erinnerungen erfasst. Halte oben den ersten Spruch oder Moment deiner Tochter fest!"
+                        : "Keine Erinnerungen für diesen Filter oder Suchbegriff gefunden.";
+                    timelineEl.appendChild(empty);
+                    return;
+                }
+
+                filteredMemories.forEach(function (mem) {
+                    const cat = getMemoryCategoryById(mem.categoryId);
+                    const theme = MEMORY_COLOR_THEMES[cat.color] || MEMORY_COLOR_THEMES.rose;
+
+                    const card = document.createElement("div");
+                    card.className = "bg-slate-900 border rounded-2xl p-4 space-y-2.5 shadow-md transition " + theme.cardBorder;
+
+                    const topRow = document.createElement("div");
+                    topRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+                    const metaLeft = document.createElement("div");
+                    metaLeft.className = "flex flex-wrap items-center gap-2";
+
+                    const dateBadge = document.createElement("span");
+                    dateBadge.className = "text-xs font-bold text-slate-300";
+                    const fDate = new Date(mem.date + "T00:00:00").toLocaleDateString("de-DE", {
+                        weekday: "short",
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric"
+                    });
+                    dateBadge.textContent = "📅 " + fDate;
+
+                    const catBadge = document.createElement("span");
+                    catBadge.className = "px-2.5 py-0.5 rounded-full border text-[11px] font-bold " + theme.badge;
+                    catBadge.textContent = cat.emoji + " " + cat.name;
+
+                    metaLeft.appendChild(dateBadge);
+                    metaLeft.appendChild(catBadge);
+
+                    const actionsRight = document.createElement("div");
+                    actionsRight.className = "flex items-center gap-1";
+
+                    const favBtn = document.createElement("button");
+                    favBtn.type = "button";
+                    favBtn.title = "Herzensmoment umschalten";
+                    favBtn.className = "p-1.5 rounded-lg hover:bg-slate-800 text-sm cursor-pointer";
+                    favBtn.textContent = mem.isFavorite ? "❤️" : "🤍";
+                    favBtn.addEventListener("click", function () {
+                        mem.isFavorite = !mem.isFavorite;
+                        renderMemories();
+                        scheduleCloudSave();
+                    });
+
+                    const editMemBtn = document.createElement("button");
+                    editMemBtn.type = "button";
+                    editMemBtn.title = "Erinnerung bearbeiten";
+                    editMemBtn.className = "p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 text-xs cursor-pointer";
+                    editMemBtn.textContent = "✏️";
+                    editMemBtn.addEventListener("click", function () {
+                        editingMemoryId = mem.id;
+                        selectedMemoryCategoryId = mem.categoryId;
+                        memoryIsFavoriteDraft = Boolean(mem.isFavorite);
+                        byId("memoryFormHeading").textContent = "Erinnerung bearbeiten";
+                        byId("saveMemorySubmitBtn").textContent = "✓ Änderungen speichern";
+                        byId("cancelEditMemoryBtn").classList.remove("hidden");
+                        byId("memoryDateInput").value = mem.date;
+                        byId("memoryTitleInput").value = mem.title || "";
+                        byId("memoryTextInput").value = mem.text || "";
+                        renderMemories();
+                        byId("memoryEntryForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+                    });
+
+                    const delMemBtn = document.createElement("button");
+                    delMemBtn.type = "button";
+                    delMemBtn.title = "Erinnerung löschen";
+                    delMemBtn.className = "p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-slate-800 text-xs cursor-pointer";
+                    delMemBtn.textContent = "🗑️";
+                    delMemBtn.addEventListener("click", function () {
+                        gameData.daughterMemories = gameData.daughterMemories.filter(function (m) { return m.id !== mem.id; });
+                        if (editingMemoryId === mem.id) resetMemoryForm();
+                        renderMemories();
+                        scheduleCloudSave();
+                        showToast("Erinnerung gelöscht.", "info");
+                    });
+
+                    actionsRight.appendChild(favBtn);
+                    actionsRight.appendChild(editMemBtn);
+                    actionsRight.appendChild(delMemBtn);
+
+                    topRow.appendChild(metaLeft);
+                    topRow.appendChild(actionsRight);
+                    card.appendChild(topRow);
+
+                    if (mem.title) {
+                        const titleEl = document.createElement("h4");
+                        titleEl.className = "text-sm font-extrabold text-white";
+                        titleEl.textContent = mem.title;
+                        card.appendChild(titleEl);
+                    }
+
+                    const bodyEl = document.createElement("p");
+                    bodyEl.className = "text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line";
+                    bodyEl.textContent = mem.text;
+                    card.appendChild(bodyEl);
+
+                    timelineEl.appendChild(card);
                 });
             }
 
@@ -2097,6 +2610,7 @@
                 renderHeader();
                 renderQuestsAndRings();
                 renderJournal();
+                renderMemories();
                 renderVault();
                 renderAlbumAndShop();
                 renderSyncAndStats();
@@ -2181,6 +2695,25 @@
                 });
 
                 byId("journalForm").addEventListener("submit", handleSaveJournal);
+
+                // Erinnerungs-Tagebuch Tochter & Kategorien
+                byId("toggleMemoryCatManagerBtn").addEventListener("click", function () {
+                    byId("memoryCatManagerPanel").classList.toggle("hidden");
+                });
+                byId("memoryCategoryForm").addEventListener("submit", handleSaveMemoryCategory);
+                byId("memoryFavoriteToggleBtn").addEventListener("click", function () {
+                    memoryIsFavoriteDraft = !memoryIsFavoriteDraft;
+                    updateFavoriteDraftButton();
+                });
+                byId("cancelEditMemoryBtn").addEventListener("click", function () {
+                    resetMemoryForm();
+                    renderMemories();
+                });
+                byId("memoryEntryForm").addEventListener("submit", handleSaveMemoryEntry);
+                byId("memorySearchInput").addEventListener("input", function (e) {
+                    memorySearchQuery = e.target.value || "";
+                    renderMemories();
+                });
 
                 // Tresor
                 byId("vaultForm").addEventListener("submit", handleSaveVault);
