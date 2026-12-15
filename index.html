@@ -109,9 +109,9 @@
                     </div>
                 </div>
 
-                <!-- Level, XP-Balken, Gold & Streak -->
+                <!-- Level, XP-Balken & Streak (ohne Gold) -->
                 <div class="grid grid-cols-12 gap-2 items-center bg-slate-900/90 border border-slate-800/80 rounded-2xl p-2.5">
-                    <div class="col-span-7 sm:col-span-8 flex items-center gap-2.5">
+                    <div class="col-span-9 sm:col-span-10 flex items-center gap-2.5">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-slate-950 font-extrabold flex flex-col items-center justify-center shrink-0 shadow-md shadow-emerald-500/20">
                             <span class="text-[9px] uppercase leading-none opacity-80">LVL</span>
                             <span id="headerLevel" class="text-base leading-tight">1</span>
@@ -127,11 +127,7 @@
                         </div>
                     </div>
 
-                    <div class="col-span-5 sm:col-span-4 flex items-center justify-end gap-1.5">
-                        <div class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-1" title="Verfügbares Gold">
-                            <span class="text-sm">🪙</span>
-                            <span id="headerGold" class="text-xs sm:text-sm font-bold text-amber-400">0</span>
-                        </div>
+                    <div class="col-span-3 sm:col-span-2 flex items-center justify-end">
                         <div class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-1" title="Aktuelle Tages-Serie">
                             <span class="text-sm">🔥</span>
                             <span id="headerStreak" class="text-xs sm:text-sm font-bold text-orange-400">0</span>
@@ -139,7 +135,7 @@
                     </div>
                 </div>
 
-                <!-- 2-REIHEN SMARTPHONE NAVIGATION (grid-cols-4 auf Mobile, >=44px Touch-Höhe, kein Abschneiden) -->
+                <!-- 2-REIHEN SMARTPHONE NAVIGATION (7 Tabs: Quests, Journal, Tresor, Tochter, Erfolge, Statistik, Sync) -->
                 <nav aria-label="Hauptmenü" class="grid grid-cols-4 sm:flex sm:flex-wrap gap-1.5 pt-0.5">
                     <button type="button" data-tab="quests"
                         class="tab-btn min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 transition cursor-pointer">
@@ -166,10 +162,10 @@
                         <span class="text-sm leading-none">🏆</span>
                         <span class="truncate max-w-full">Erfolge</span>
                     </button>
-                    <button type="button" data-tab="shop"
+                    <button type="button" data-tab="stats"
                         class="tab-btn min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 transition cursor-pointer">
-                        <span class="text-sm leading-none">🛒</span>
-                        <span class="truncate max-w-full">Shop</span>
+                        <span class="text-sm leading-none">📊</span>
+                        <span class="truncate max-w-full">Statistik</span>
                     </button>
                     <button type="button" data-tab="syncBackup"
                         class="tab-btn col-span-2 sm:col-span-1 min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 transition cursor-pointer">
@@ -261,7 +257,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-slate-800/80">
-                        <span id="tripleRingHint" class="text-slate-400">Alle 3 Ringe auf 100% = +50 XP & +20 Gold Kombo-Bonus</span>
+                        <span id="tripleRingHint" class="text-slate-400">Alle 3 Ringe auf 100% = +50 XP Kombo-Bonus</span>
                         <span id="questsOverallText" class="font-bold text-emerald-400">0 / 0 Quests</span>
                     </div>
                 </div>
@@ -330,17 +326,12 @@
                     </div>
 
                     <div class="grid grid-cols-12 gap-2.5 items-end pt-1">
-                        <div class="col-span-4 sm:col-span-3">
-                            <label for="newQuestXp" class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">XP</label>
+                        <div class="col-span-5 sm:col-span-4">
+                            <label for="newQuestXp" class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">XP-Belohnung</label>
                             <input type="number" id="newQuestXp" min="5" max="250" step="5" value="25"
                                 class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-2 py-2 text-xs font-bold text-emerald-400 text-center outline-none">
                         </div>
-                        <div class="col-span-4 sm:col-span-3">
-                            <label for="newQuestGold" class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Gold</label>
-                            <input type="number" id="newQuestGold" min="1" max="150" step="5" value="10"
-                                class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-2 py-2 text-xs font-bold text-amber-400 text-center outline-none">
-                        </div>
-                        <div class="col-span-4 sm:col-span-6 flex justify-end gap-2">
+                        <div class="col-span-7 sm:col-span-8 flex justify-end gap-2">
                             <button type="button" id="cancelNewQuestBtn" class="px-3 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer">Abbrechen</button>
                             <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold cursor-pointer">Speichern</button>
                         </div>
@@ -385,7 +376,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">Dankbarkeits-Check-in</h2>
-                            <p class="text-xs text-slate-400">1–3 Stichpunkte. Erster Eintrag heute: +40 XP & +15 Gold.</p>
+                            <p class="text-xs text-slate-400">1–3 Stichpunkte. Erster Eintrag heute: +40 XP.</p>
                         </div>
                         <span id="journalStreakBadge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold shrink-0">
                             🙏 0 Tage
@@ -407,7 +398,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <span id="journalBonusStatus" class="text-xs text-emerald-400 font-semibold">✨ Tages-Bonus bereit (+40 XP & +15 Gold)</span>
+                        <span id="journalBonusStatus" class="text-xs text-emerald-400 font-semibold">✨ Tages-Bonus bereit (+40 XP)</span>
                         <button type="submit"
                             class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
                             🙏 Eintrag speichern
@@ -435,7 +426,7 @@
                             </p>
                         </div>
                         <span id="vaultUsesBadge" class="px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs font-bold shrink-0">
-                            +25 XP & +10 Gold (0/2 heute)
+                            +25 XP (0/2 heute)
                         </span>
                     </div>
 
@@ -577,16 +568,16 @@
                 </div>
             </section>
 
-            <!-- TAB 5: ERFOLGE (20 LANGZEIT-MEILENSTEINE BIS 365+ TAGE & LEVEL 100) -->
+            <!-- TAB 5: ERFOLGE (40 MEILENSTEINE INKL. LEVEL 5 BIS LEVEL 100 IN 5ER-SCHRITTEN) -->
             <section id="panel-album" class="tab-panel hidden space-y-5">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">🏆 Erfolge</h2>
-                            <p class="text-xs text-slate-400">20 Langzeit-Meilensteine (bis 365+ Tage & Level 100) • Karte antippen</p>
+                            <p class="text-xs text-slate-400">40 Meilensteine (bis 365+ Tage & Level 5–100) • Karte antippen</p>
                         </div>
                         <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
-                            0 / 20 freigeschaltet
+                            0 / 40 freigeschaltet
                         </span>
                     </div>
 
@@ -601,7 +592,7 @@
                     </div>
 
                     <div class="flex flex-wrap gap-1.5 pt-1" id="albumFilterBar">
-                        <button type="button" data-album-filter="all" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Alle (20)</button>
+                        <button type="button" data-album-filter="all" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Alle (40)</button>
                         <button type="button" data-album-filter="unlocked" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">✨ Freigeschaltet</button>
                         <button type="button" data-album-filter="bronze" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🥉 Bronze</button>
                         <button type="button" data-album-filter="silver" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🥈 Silber</button>
@@ -613,50 +604,67 @@
                 <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
             </section>
 
-            <!-- TAB 6: BELOHNUNGS-SHOP -->
-            <section id="panel-shop" class="tab-panel hidden space-y-5">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-bold text-white">🛒 Belohnungs-Shop</h2>
-                        <p class="text-xs text-slate-400">Tausche Gold gegen schuldfreie Belohnungen ein</p>
-                    </div>
-                    <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-extrabold text-xs">
-                        🪙 <span id="shopGoldText">0</span> Gold
-                    </span>
+            <!-- TAB 6: STATISTIK & ANALYSE -->
+            <section id="panel-stats" class="tab-panel hidden space-y-5">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-1 shadow-lg">
+                    <h2 class="text-base sm:text-lg font-bold text-white">📊 Statistik & Fortschritt</h2>
+                    <p class="text-xs text-slate-400">Auswertung deiner bisherigen Routinen, Streaks und Meilensteine</p>
                 </div>
 
-                <form id="newRewardForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="newRewardTitle" required placeholder="Eigene Belohnung (z. B. 1 Std. Serie schauen)"
-                        class="flex-1 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
-                    <input type="number" id="newRewardCost" required min="5" step="5" value="60" placeholder="Gold"
-                        class="w-full sm:w-28 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-sm font-bold text-amber-300 text-center outline-none">
-                    <button type="submit"
-                        class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
-                        + Hinzufügen
-                    </button>
-                </form>
-
-                <div id="shopItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-            </section>
-
-            <!-- TAB 7: CLOUD-SYNC, STATISTIK, BACKUP & KONFIGURATION -->
-            <section id="panel-syncBackup" class="tab-panel hidden space-y-5">
-                <!-- Kompakt-Statistik -->
+                <!-- 6 Kennzahlen-Karten -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
                         <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-XP & Level</p>
                         <p id="statTotalXp" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-1">0 XP • LVL 1</p>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
-                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bester Streak</p>
-                        <p id="statBestStreak" class="text-base sm:text-lg font-extrabold text-orange-400 mt-1">0 Tage</p>
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Aktueller / Bester Streak</p>
+                        <p id="statBestStreak" class="text-base sm:text-lg font-extrabold text-orange-400 mt-1">0 / 0 Tage</p>
                     </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 col-span-2 sm:col-span-1">
-                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bewegung / Triple-Ringe</p>
-                        <p id="statMoveTriple" class="text-base sm:text-lg font-extrabold text-amber-400 mt-1">0 • 0x</p>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Triple-Ringe (100%)</p>
+                        <p id="statTripleRings" class="text-base sm:text-lg font-extrabold text-amber-400 mt-1">0x</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Quests erledigt</p>
+                        <p id="statQuestsTotal" class="text-base sm:text-lg font-extrabold text-teal-300 mt-1">0 (🏃 0)</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Journal & Tresor</p>
+                        <p id="statJournalVault" class="text-base sm:text-lg font-extrabold text-blue-300 mt-1">🙏 0 • 🧠 0</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Erfolge & Tochter</p>
+                        <p id="statBadgesMemories" class="text-base sm:text-lg font-extrabold text-rose-300 mt-1">🏆 0/40 • 👧 0</p>
                     </div>
                 </div>
 
+                <!-- 7-Tage Aktivitätsverlauf (Balkendiagramm aus dailyHistory) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">📅 Aktivität der letzten 7 Tage</h3>
+                            <p class="text-[11px] text-slate-400">Abgeschlossene Tages-Quests pro Tag</p>
+                        </div>
+                        <span id="stat7DaySum" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+                            0 Quests
+                        </span>
+                    </div>
+                    <div id="stats7DayChart" class="grid grid-cols-7 gap-2 items-end h-36 pt-4 px-1 bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3"></div>
+                </div>
+
+                <!-- Kategorie-Aufteilung der aktiven Routinen -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                    <div>
+                        <h3 class="text-sm font-bold text-white">🧩 Routinen nach Kategorie</h3>
+                        <p class="text-[11px] text-slate-400">Verteilung deiner eingerichteten Aufgaben</p>
+                    </div>
+                    <div id="statsCategoryBreakdown" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 7: CLOUD-SYNC, BACKUP & KONFIGURATION -->
+            <section id="panel-syncBackup" class="tab-panel hidden space-y-5">
                 <!-- Cloud-Sync Karte -->
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1020,7 +1028,7 @@
                 byId("registerBtn").addEventListener("click", executeRegister);
             }
 
-            // 3. LEVEL-SYSTEM & 20 LANGZEIT-ERFOLGE
+            // 3. LEVEL-SYSTEM & 40 LANGZEIT-ERFOLGE (INCL. LVL 5 BIS LVL 100)
             function getLevelFromXp(totalXp) {
                 const xp = Math.max(0, Number(totalXp) || 0);
                 const maxLevel = 100;
@@ -1109,7 +1117,29 @@
                 { id: "badge_17", num: "17", rarity: "diamond", icon: "🌌", defaultImg: "badges/badge_17.png", title: "Unerschütterlicher Geist", desc: "500 Gedanken im Tresor – absolute mentale Klarheit.", target: 500, current: function (d) { return d.totalVaultCount || (d.vaultItems || []).length; } },
                 { id: "badge_18", num: "18", rarity: "silver", icon: "⭕", defaultImg: "badges/badge_18.png", title: "Perfekter Einklang", desc: "Schließe 50x alle 3 Aktivitäts-Ringe an einem Tag.", target: 50, current: function (d) { return d.tripleRingsCount || 0; } },
                 { id: "badge_19", num: "19", rarity: "gold", icon: "💠", defaultImg: "badges/badge_19.png", title: "Triple-Ring-Großmeister", desc: "300 perfekte Tage mit allen 3 geschlossenen Ringen.", target: 300, current: function (d) { return d.tripleRingsCount || 0; } },
-                { id: "badge_20", num: "20", rarity: "diamond", icon: "🐉", defaultImg: "badges/badge_20.png", title: "Level 100 Avatar", desc: "Erreiche das maximale Level 100 durch langfristige Konstanz.", target: 100, current: function (d) { return getLevelFromXp(d.xp || 0).level; } }
+                { id: "badge_20", num: "20", rarity: "diamond", icon: "🐉", defaultImg: "badges/badge_20.png", title: "Level 100 Avatar", desc: "Erreiche das maximale Level 100 durch langfristige Konstanz.", target: 100, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+
+                // LEVEL-MEILENSTEINE (LVL 5 BIS LVL 100 IN 5ER-SCHRITTEN)
+                { id: "badge_21", num: "21", rarity: "bronze", icon: "⚡", defaultImg: "badges/badge_21.png", title: "Level 5 • Pikachu", desc: "Erreiche Level 5 im Daily Quest Tracker.", target: 5, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_22", num: "22", rarity: "bronze", icon: "🔥", defaultImg: "badges/badge_22.png", title: "Level 10 • Glumanda", desc: "Erreiche Level 10 im Daily Quest Tracker.", target: 10, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_23", num: "23", rarity: "bronze", icon: "💧", defaultImg: "badges/badge_23.png", title: "Level 15 • Schiggy", desc: "Erreiche Level 15 im Daily Quest Tracker.", target: 15, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_24", num: "24", rarity: "bronze", icon: "🌿", defaultImg: "badges/badge_24.png", title: "Level 20 • Bisasam", desc: "Erreiche Level 20 im Daily Quest Tracker.", target: 20, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_25", num: "25", rarity: "bronze", icon: "🦊", defaultImg: "badges/badge_25.png", title: "Level 25 • Evoli", desc: "Erreiche Level 25 im Daily Quest Tracker.", target: 25, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_26", num: "26", rarity: "silver", icon: "🔥", defaultImg: "badges/badge_26.png", title: "Level 30 • Glutexo", desc: "Erreiche Level 30 im Daily Quest Tracker.", target: 30, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_27", num: "27", rarity: "silver", icon: "💧", defaultImg: "badges/badge_27.png", title: "Level 35 • Schillok", desc: "Erreiche Level 35 im Daily Quest Tracker.", target: 35, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_28", num: "28", rarity: "silver", icon: "🌿", defaultImg: "badges/badge_28.png", title: "Level 40 • Bisaknosp", desc: "Erreiche Level 40 im Daily Quest Tracker.", target: 40, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_29", num: "29", rarity: "silver", icon: "👻", defaultImg: "badges/badge_29.png", title: "Level 45 • Gengar", desc: "Erreiche Level 45 im Daily Quest Tracker.", target: 45, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_30", num: "30", rarity: "silver", icon: "🥄", defaultImg: "badges/badge_30.png", title: "Level 50 • Simsala", desc: "Erreiche Level 50 im Daily Quest Tracker.", target: 50, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_31", num: "31", rarity: "gold", icon: "💪", defaultImg: "badges/badge_31.png", title: "Level 55 • Machomei", desc: "Erreiche Level 55 im Daily Quest Tracker.", target: 55, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_32", num: "32", rarity: "gold", icon: "🐕", defaultImg: "badges/badge_32.png", title: "Level 60 • Arkani", desc: "Erreiche Level 60 im Daily Quest Tracker.", target: 60, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_33", num: "33", rarity: "gold", icon: "🌊", defaultImg: "badges/badge_33.png", title: "Level 65 • Garados", desc: "Erreiche Level 65 im Daily Quest Tracker.", target: 65, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_34", num: "34", rarity: "gold", icon: "💤", defaultImg: "badges/badge_34.png", title: "Level 70 • Relaxo", desc: "Erreiche Level 70 im Daily Quest Tracker.", target: 70, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_35", num: "35", rarity: "gold", icon: "🐢", defaultImg: "badges/badge_35.png", title: "Level 75 • Turtok", desc: "Erreiche Level 75 im Daily Quest Tracker.", target: 75, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_36", num: "36", rarity: "diamond", icon: "🌺", defaultImg: "badges/badge_36.png", title: "Level 80 • Bisaflor", desc: "Erreiche Level 80 im Daily Quest Tracker.", target: 80, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_37", num: "37", rarity: "diamond", icon: "🔥", defaultImg: "badges/badge_37.png", title: "Level 85 • Glurak", desc: "Erreiche Level 85 im Daily Quest Tracker.", target: 85, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_38", num: "38", rarity: "diamond", icon: "🐉", defaultImg: "badges/badge_38.png", title: "Level 90 • Dragoran", desc: "Erreiche Level 90 im Daily Quest Tracker.", target: 90, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_39", num: "39", rarity: "diamond", icon: "🧬", defaultImg: "badges/badge_39.png", title: "Level 95 • Mewtu", desc: "Erreiche Level 95 im Daily Quest Tracker.", target: 95, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_40", num: "40", rarity: "diamond", icon: "✨", defaultImg: "badges/badge_40.png", title: "Level 100 • Mew", desc: "Erreiche Level 100 – der legendäre Gen-1-Gipfel.", target: 100, current: function (d) { return getLevelFromXp(d.xp || 0).level; } }
             ];
 
             const RARITY_STYLES = {
@@ -1159,24 +1189,19 @@
                     unlockedBadgeDates: {},
                     customBadgeImages: {},
                     quests: [
-                        { id: "q_brush_morning", title: "Zähne putzen (Morgen)", category: "hygiene", timeOfDay: "morning", intervalDays: 1, lastCompletedDate: null, xp: 20, gold: 5, completed: false },
-                        { id: "q_shave", title: "Rasieren / Bartpflege", category: "hygiene", timeOfDay: "morning", intervalDays: 2, lastCompletedDate: null, xp: 30, gold: 10, completed: false },
-                        { id: "q_steps", title: "Tagesziel Schritte (11.000+) erreicht", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 50, gold: 20, completed: false },
-                        { id: "q_walk", title: "Walking Pad / Abendrunde absolviert", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, gold: 15, completed: false },
-                        { id: "q_focus", title: "Noise-Cancelling Fokus-Block (ohne News/Grübeln)", category: "focus", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, gold: 15, completed: false },
-                        { id: "q_gratitude", title: "Bewusster Dankbarkeits-Moment", category: "gratitude", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 30, gold: 10, completed: false },
-                        { id: "q_brush_evening", title: "Zähne putzen (Abend)", category: "hygiene", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 20, gold: 5, completed: false }
+                        { id: "q_brush_morning", title: "Zähne putzen (Morgen)", category: "hygiene", timeOfDay: "morning", intervalDays: 1, lastCompletedDate: null, xp: 20, completed: false },
+                        { id: "q_shave", title: "Rasieren / Bartpflege", category: "hygiene", timeOfDay: "morning", intervalDays: 2, lastCompletedDate: null, xp: 30, completed: false },
+                        { id: "q_steps", title: "Tagesziel Schritte (11.000+) erreicht", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 50, completed: false },
+                        { id: "q_walk", title: "Walking Pad / Abendrunde absolviert", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, completed: false },
+                        { id: "q_focus", title: "Noise-Cancelling Fokus-Block (ohne News/Grübeln)", category: "focus", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, completed: false },
+                        { id: "q_gratitude", title: "Bewusster Dankbarkeits-Moment", category: "gratitude", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 30, completed: false },
+                        { id: "q_brush_evening", title: "Zähne putzen (Abend)", category: "hygiene", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 20, completed: false }
                     ],
                     journalEntries: [],
                     perspectiveAnchors: DEFAULT_ANCHORS.slice(),
                     memoryCategories: DEFAULT_MEMORY_CATEGORIES.map(function (c) { return Object.assign({}, c); }),
                     daughterMemories: [],
                     vaultItems: [],
-                    shopItems: [
-                        { id: "s_gaming", title: "30 Min. Gaming ohne Reue", cost: 50 },
-                        { id: "s_snack", title: "Lieblings-Snack / Kaffee-Pause", cost: 40 },
-                        { id: "s_hobby", title: "Kleines Hobby-Budget +5€", cost: 150 }
-                    ],
                     dailyHistory: {
                         [today]: 0
                     }
@@ -1201,7 +1226,6 @@
                         intervalDays: Math.max(1, Number(q.intervalDays) || 1),
                         lastCompletedDate: q.lastCompletedDate || (q.completed ? (raw.lastActiveDate || getTodayIso()) : null),
                         xp: Number(q.xp) || 25,
-                        gold: Number(q.gold) || 10,
                         completed: Boolean(q.completed)
                     };
                 });
@@ -1233,7 +1257,6 @@
                         : base.memoryCategories,
                     daughterMemories: Array.isArray(raw.daughterMemories) ? raw.daughterMemories : [],
                     vaultItems: Array.isArray(raw.vaultItems) ? raw.vaultItems : [],
-                    shopItems: Array.isArray(raw.shopItems) && raw.shopItems.length > 0 ? raw.shopItems : base.shopItems,
                     dailyHistory: (raw.dailyHistory && typeof raw.dailyHistory === "object") ? raw.dailyHistory : base.dailyHistory
                 };
 
@@ -1333,7 +1356,6 @@
                         if (interval <= 1) {
                             return Object.assign({}, q, { completed: false });
                         }
-                        // Bei Intervall-Quests prüfen, ob der Cooldown abgelaufen ist
                         if (q.lastCompletedDate) {
                             const elapsed = diffDaysBetweenIso(q.lastCompletedDate, today);
                             const stillCooling = elapsed < interval;
@@ -1509,7 +1531,6 @@
 
             function computeRingMetrics() {
                 const today = getTodayIso();
-                // Nur aktive (nicht im Cooldown befindliche) Quests zählen für die Tages-Ringe
                 const movQuests = gameData.quests.filter(function (q) {
                     return q.category === "movement" && !getQuestIntervalStatus(q).isInCooldown;
                 });
@@ -1556,8 +1577,7 @@
                     gameData.tripleRingClaimedToday = true;
                     gameData.tripleRingsCount = (gameData.tripleRingsCount || 0) + 1;
                     gameData.xp += 50;
-                    gameData.gold += 20;
-                    showToast("⭕ Triple-Ring-Kombo! Alle 3 Ringe auf 100%: +50 XP & +20 Gold!", "success");
+                    showToast("⭕ Triple-Ring-Kombo! Alle 3 Ringe auf 100%: +50 XP!", "success");
                 }
             }
 
@@ -1584,7 +1604,6 @@
                 const today = getTodayIso();
                 const status = getQuestIntervalStatus(q);
 
-                // Wenn Intervall-Quest im Cooldown (an einem früheren Tag erledigt), nicht einfach umschalten
                 if (status.isInCooldown) {
                     showToast("⏳ Nächste Fälligkeit am " + formatShortDateDe(status.nextDueIso), "info");
                     return;
@@ -1596,17 +1615,15 @@
                 if (nextState) {
                     q.lastCompletedDate = today;
                     gameData.xp += Number(q.xp) || 0;
-                    gameData.gold += Number(q.gold) || 0;
                     gameData.totalQuestsCompleted += 1;
                     if (q.category === "movement") {
                         gameData.totalMovementCompleted += 1;
                     }
                     const intervalHint = (q.intervalDays || 1) > 1 ? " • Nächste Fälligkeit in " + q.intervalDays + " Tagen" : "";
-                    showToast("✅ +" + q.xp + " XP & +" + q.gold + " Gold" + intervalHint, "success");
+                    showToast("✅ +" + q.xp + " XP" + intervalHint, "success");
                 } else {
                     q.lastCompletedDate = null;
                     gameData.xp = Math.max(0, gameData.xp - (Number(q.xp) || 0));
-                    gameData.gold = Math.max(0, gameData.gold - (Number(q.gold) || 0));
                     gameData.totalQuestsCompleted = Math.max(0, gameData.totalQuestsCompleted - 1);
                     if (q.category === "movement") {
                         gameData.totalMovementCompleted = Math.max(0, gameData.totalMovementCompleted - 1);
@@ -1627,7 +1644,6 @@
                 const category = byId("newQuestCategory").value || "hygiene";
                 const intervalDays = Math.max(1, Number(byId("newQuestInterval").value) || 1);
                 const xp = Math.max(5, Number(byId("newQuestXp").value) || 25);
-                const gold = Math.max(1, Number(byId("newQuestGold").value) || 10);
 
                 if (!title) return;
 
@@ -1639,7 +1655,6 @@
                     intervalDays: intervalDays,
                     lastCompletedDate: null,
                     xp: xp,
-                    gold: gold,
                     completed: false
                 });
 
@@ -1686,7 +1701,6 @@
 
                 if (!alreadyLoggedToday) {
                     gameData.xp += 40;
-                    gameData.gold += 15;
 
                     if (gameData.lastJournalDate) {
                         const diff = diffDaysBetweenIso(gameData.lastJournalDate, today);
@@ -1707,11 +1721,10 @@
                         openGratitudeQuest.completed = true;
                         openGratitudeQuest.lastCompletedDate = today;
                         gameData.xp += Number(openGratitudeQuest.xp) || 0;
-                        gameData.gold += Number(openGratitudeQuest.gold) || 0;
                         gameData.totalQuestsCompleted += 1;
                     }
 
-                    showToast("🙏 Dankbarkeits-Eintrag gespeichert! +40 XP & +15 Gold!", "success");
+                    showToast("🙏 Dankbarkeits-Eintrag gespeichert! +40 XP!", "success");
                 } else {
                     showToast("🙏 Weiterer Dankbarkeits-Eintrag gespeichert!", "info");
                 }
@@ -1767,8 +1780,7 @@
                 if (usesToday < 2) {
                     gameData.vaultUsesToday = usesToday + 1;
                     gameData.xp += 25;
-                    gameData.gold += 10;
-                    showToast("🔒 Im Tresor weggeschlossen! +25 XP & +10 Gold", "success");
+                    showToast("🔒 Im Tresor weggeschlossen! +25 XP", "success");
                 } else {
                     showToast("🔒 Sicher im Tresor abgelegt & losgelassen.", "info");
                 }
@@ -1970,55 +1982,124 @@
                 scheduleCloudSave();
             }
 
-            // 10. SHOP LOGIK
-            function buyShopItem(itemId) {
-                const item = gameData.shopItems.find(function (s) { return s.id === itemId; });
-                if (!item) return;
-                if (gameData.gold < item.cost) {
-                    showToast("Nicht genug Gold! Dir fehlen noch " + (item.cost - gameData.gold) + " Gold.", "error");
-                    return;
-                }
-                gameData.gold -= item.cost;
-                showToast("🎉 Eingelöst: " + item.title + " (-" + item.cost + " Gold)", "success");
-                renderAll();
-                scheduleCloudSave();
-            }
-
-            function addShopItem(event) {
-                event.preventDefault();
-                const title = (byId("newRewardTitle").value || "").trim();
-                const cost = Math.max(5, Number(byId("newRewardCost").value) || 50);
-                if (!title) return;
-                gameData.shopItems.push({
-                    id: "s_" + Date.now(),
-                    title: title,
-                    cost: cost
-                });
-                byId("newRewardTitle").value = "";
-                showToast("Belohnung im Shop hinzugefügt!", "success");
-                renderShop();
-                scheduleCloudSave();
-            }
-
-            function deleteShopItem(itemId) {
-                gameData.shopItems = gameData.shopItems.filter(function (s) { return s.id !== itemId; });
-                renderShop();
-                scheduleCloudSave();
-            }
-
-            // 11. RENDER-FUNKTIONEN
+            // 10. RENDER-FUNKTIONEN (HEADER & STATISTIK)
             function renderHeaderAndStats() {
                 const lvlInfo = getLevelFromXp(gameData.xp);
                 if (byId("headerLevel")) byId("headerLevel").textContent = String(lvlInfo.level);
                 if (byId("headerXpText")) byId("headerXpText").textContent = lvlInfo.currentLevelXp + " / " + lvlInfo.nextLevelXp + " XP";
                 if (byId("headerXpBar")) byId("headerXpBar").style.width = lvlInfo.progressPercent + "%";
-                if (byId("headerGold")) byId("headerGold").textContent = String(gameData.gold);
                 if (byId("headerStreak")) byId("headerStreak").textContent = String(gameData.streak);
-                if (byId("shopGoldText")) byId("shopGoldText").textContent = String(gameData.gold);
+
+                // Statistik-Karten
+                let unlockedBadgesCount = 0;
+                BADGE_CATALOG.forEach(function (b) {
+                    const isUnl = b.current(gameData) >= b.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[b.id]);
+                    if (isUnl) unlockedBadgesCount += 1;
+                });
 
                 if (byId("statTotalXp")) byId("statTotalXp").textContent = gameData.xp + " XP • LVL " + lvlInfo.level;
-                if (byId("statBestStreak")) byId("statBestStreak").textContent = (gameData.bestStreak || 0) + " Tage";
-                if (byId("statMoveTriple")) byId("statMoveTriple").textContent = (gameData.totalMovementCompleted || 0) + " • " + (gameData.tripleRingsCount || 0) + "x";
+                if (byId("statBestStreak")) byId("statBestStreak").textContent = (gameData.streak || 0) + " / " + (gameData.bestStreak || 0) + " Tage";
+                if (byId("statTripleRings")) byId("statTripleRings").textContent = (gameData.tripleRingsCount || 0) + "x";
+                if (byId("statQuestsTotal")) byId("statQuestsTotal").textContent = (gameData.totalQuestsCompleted || 0) + " (🏃 " + (gameData.totalMovementCompleted || 0) + ")";
+                if (byId("statJournalVault")) byId("statJournalVault").textContent = "🙏 " + (gameData.journalEntries || []).length + " • 🧠 " + (gameData.totalVaultCount || 0);
+                if (byId("statBadgesMemories")) byId("statBadgesMemories").textContent = "🏆 " + unlockedBadgesCount + "/" + BADGE_CATALOG.length + " • 👧 " + (gameData.daughterMemories || []).length;
+
+                // 7-Tage Aktivitätsdiagramm
+                const chartEl = byId("stats7DayChart");
+                if (chartEl) {
+                    chartEl.innerHTML = "";
+                    const today = getTodayIso();
+                    const days = [];
+                    let maxCount = 1;
+                    let sum7 = 0;
+
+                    for (let i = 6; i >= 0; i--) {
+                        const iso = addDaysToIso(today, -i);
+                        const val = Number((gameData.dailyHistory && gameData.dailyHistory[iso]) || 0);
+                        if (val > maxCount) maxCount = val;
+                        sum7 += val;
+                        const dObj = new Date(iso + "T00:00:00");
+                        const wd = dObj.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "");
+                        days.push({ iso: iso, label: wd, count: val, isToday: i === 0 });
+                    }
+
+                    if (byId("stat7DaySum")) {
+                        byId("stat7DaySum").textContent = sum7 + (sum7 === 1 ? " Quest" : " Quests");
+                    }
+
+                    days.forEach(function (day) {
+                        const col = document.createElement("div");
+                        col.className = "flex flex-col items-center justify-end h-full gap-1.5";
+
+                        const valLabel = document.createElement("span");
+                        valLabel.className = "text-[10px] font-mono font-bold " + (day.count > 0 ? "text-emerald-400" : "text-slate-600");
+                        valLabel.textContent = String(day.count);
+
+                        const barWrap = document.createElement("div");
+                        barWrap.className = "w-full max-w-[28px] flex-1 bg-slate-900 rounded-lg flex items-end overflow-hidden p-0.5";
+
+                        const bar = document.createElement("div");
+                        const heightPct = day.count > 0 ? Math.max(12, Math.round((day.count / maxCount) * 100)) : 4;
+                        bar.style.height = heightPct + "%";
+                        bar.className = day.count > 0
+                            ? (day.isToday ? "w-full rounded-md bg-gradient-to-t from-emerald-500 to-teal-300 transition-all duration-500" : "w-full rounded-md bg-emerald-500/75 transition-all duration-500")
+                            : "w-full rounded-md bg-slate-800";
+
+                        barWrap.appendChild(bar);
+
+                        const dayLabel = document.createElement("span");
+                        dayLabel.className = "text-[10px] font-bold " + (day.isToday ? "text-white" : "text-slate-400");
+                        dayLabel.textContent = day.label;
+
+                        col.appendChild(valLabel);
+                        col.appendChild(barWrap);
+                        col.appendChild(dayLabel);
+                        chartEl.appendChild(col);
+                    });
+                }
+
+                // Kategorie-Verteilung der Routinen
+                const catContainer = byId("statsCategoryBreakdown");
+                if (catContainer) {
+                    catContainer.innerHTML = "";
+                    const totalQ = gameData.quests.length || 1;
+                    const cats = [
+                        { key: "hygiene", label: "🪥 Hygiene & Basis", barClass: "bg-teal-400" },
+                        { key: "movement", label: "🏃 Bewegung", barClass: "bg-emerald-400" },
+                        { key: "focus", label: "🎧 Fokus", barClass: "bg-blue-400" },
+                        { key: "gratitude", label: "🙏 Dankbarkeit", barClass: "bg-amber-400" }
+                    ];
+
+                    cats.forEach(function (c) {
+                        const count = gameData.quests.filter(function (q) { return q.category === c.key; }).length;
+                        const pct = gameData.quests.length > 0 ? Math.round((count / totalQ) * 100) : 0;
+
+                        const row = document.createElement("div");
+                        row.className = "space-y-1";
+
+                        const top = document.createElement("div");
+                        top.className = "flex justify-between text-xs font-semibold";
+                        const nameSpan = document.createElement("span");
+                        nameSpan.className = "text-slate-200";
+                        nameSpan.textContent = c.label;
+                        const countSpan = document.createElement("span");
+                        countSpan.className = "text-slate-400 font-mono";
+                        countSpan.textContent = count + " (" + pct + "%)";
+                        top.appendChild(nameSpan);
+                        top.appendChild(countSpan);
+
+                        const track = document.createElement("div");
+                        track.className = "w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800";
+                        const fill = document.createElement("div");
+                        fill.className = "h-full rounded-full transition-all duration-500 " + c.barClass;
+                        fill.style.width = pct + "%";
+                        track.appendChild(fill);
+
+                        row.appendChild(top);
+                        row.appendChild(track);
+                        catContainer.appendChild(row);
+                    });
+                }
             }
 
             function renderQuestsAndRings() {
@@ -2033,7 +2114,6 @@
 
                 const metrics = computeRingMetrics();
 
-                // Konzentrisches 3-Ringe-Emblem
                 const cMove = byId("concentricMove");
                 const cFocus = byId("concentricFocus");
                 const cGrat = byId("concentricGratitude");
@@ -2044,7 +2124,6 @@
                 const avgPct = Math.round((metrics.movement.pct + metrics.focus.pct + metrics.gratitude.pct) / 3);
                 if (byId("concentricCenterText")) byId("concentricCenterText").textContent = avgPct + "%";
 
-                // 3 Einzelringe
                 const circ = 251.33;
                 const rMov = byId("ringCircleMovement");
                 const rFoc = byId("ringCircleFocus");
@@ -2075,8 +2154,8 @@
                 }
                 if (byId("tripleRingHint")) {
                     byId("tripleRingHint").textContent = gameData.tripleRingClaimedToday
-                        ? "✨ Tages-Kombo-Bonus (+50 XP & +20 Gold) heute eingesammelt!"
-                        : "Alle 3 Ringe auf 100% = +50 XP & +20 Gold Kombo-Bonus";
+                        ? "✨ Tages-Kombo-Bonus (+50 XP) heute eingesammelt!"
+                        : "Alle 3 Ringe auf 100% = +50 XP Kombo-Bonus";
                 }
 
                 const activeDueQuests = gameData.quests.filter(function (q) { return !getQuestIntervalStatus(q).isInCooldown; });
@@ -2085,7 +2164,6 @@
                     byId("questsOverallText").textContent = totalDone + " / " + activeDueQuests.length + " fällige Quests";
                 }
 
-                // Filter-Buttons Ebene B
                 document.querySelectorAll(".filter-btn").forEach(function (btn) {
                     const f = btn.getAttribute("data-filter");
                     if (f === questCategoryFilter) {
@@ -2118,7 +2196,6 @@
                     gratitude: { label: "🙏 Dankbarkeit", badge: "bg-amber-500/15 text-amber-300 border-amber-500/30" }
                 };
 
-                // Ebene A: Gruppierung nach Tageszeit
                 const timePhases = [
                     { key: "morning", title: "🌅 Morgen-Routine", desc: "Start in den Tag" },
                     { key: "day", title: "☀️ Tagsüber & Bewegung", desc: "Aktivität & Fokus" },
@@ -2202,7 +2279,6 @@
                         catBadge.textContent = meta.label;
                         metaRow.appendChild(catBadge);
 
-                        // Intervall-Badge (Option 2)
                         if (intervalStatus.isInterval) {
                             const intBadge = document.createElement("span");
                             if (isCooling) {
@@ -2219,8 +2295,8 @@
                         }
 
                         const rewardText = document.createElement("span");
-                        rewardText.className = "text-[11px] font-mono text-slate-400";
-                        rewardText.textContent = "+" + quest.xp + " XP • +" + quest.gold + " 🪙";
+                        rewardText.className = "text-[11px] font-mono text-emerald-400/90";
+                        rewardText.textContent = "+" + quest.xp + " XP";
                         metaRow.appendChild(rewardText);
 
                         infoWrap.appendChild(titleEl);
@@ -2265,7 +2341,7 @@
                 if (byId("journalBonusStatus")) {
                     byId("journalBonusStatus").textContent = loggedToday
                         ? "✅ Tages-Bonus heute bereits erhalten"
-                        : "✨ Tages-Bonus bereit (+40 XP & +15 Gold)";
+                        : "✨ Tages-Bonus bereit (+40 XP)";
                 }
 
                 const tagsBar = byId("journalTagsBar");
@@ -2359,7 +2435,7 @@
             function renderVault() {
                 const uses = gameData.vaultUsesToday || 0;
                 if (byId("vaultUsesBadge")) {
-                    byId("vaultUsesBadge").textContent = "+25 XP & +10 Gold (" + Math.min(uses, 2) + "/2 heute)";
+                    byId("vaultUsesBadge").textContent = "+25 XP (" + Math.min(uses, 2) + "/2 heute)";
                 }
 
                 const items = gameData.vaultItems || [];
@@ -2432,7 +2508,6 @@
                     }
                 }
 
-                // 1. Kategorien-Verwaltungsliste
                 const manageList = byId("memoryCategoriesManageList");
                 if (manageList) {
                     manageList.innerHTML = "";
@@ -2480,7 +2555,6 @@
                     });
                 }
 
-                // 2. Kategorie-Auswahlchips im Formular
                 const chipsBar = byId("memoryCategoryChipsBar");
                 if (chipsBar) {
                     chipsBar.innerHTML = "";
@@ -2501,7 +2575,6 @@
                     });
                 }
 
-                // 3. Timeline Filter-Leiste
                 const filterBar = byId("memoryTimelineFilterBar");
                 if (filterBar) {
                     filterBar.innerHTML = "";
@@ -2528,7 +2601,6 @@
                     });
                 }
 
-                // 4. Gefilterte Erinnerungs-Timeline
                 const q = (memorySearchQuery || "").toLowerCase().trim();
                 const filtered = memories.filter(function (m) {
                     if (memoryTimelineFilter === "favorites" && !m.favorite) return false;
@@ -2639,7 +2711,7 @@
                 });
             }
 
-            // 12. ERFOLGE & DETAIL-MODAL
+            // 11. ERFOLGE & DETAIL-MODAL
             function getBadgeImageSource(badge) {
                 if (gameData.customBadgeImages && gameData.customBadgeImages[badge.id]) {
                     return gameData.customBadgeImages[badge.id];
@@ -2869,57 +2941,6 @@
                 });
             }
 
-            function renderShop() {
-                const grid = byId("shopItemsGrid");
-                if (!grid) return;
-                grid.innerHTML = "";
-
-                gameData.shopItems.forEach(function (item) {
-                    const canAfford = gameData.gold >= item.cost;
-                    const card = document.createElement("div");
-                    card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3";
-
-                    const left = document.createElement("div");
-                    left.className = "min-w-0";
-                    const titleEl = document.createElement("p");
-                    titleEl.className = "text-sm font-bold text-white truncate";
-                    titleEl.textContent = item.title;
-                    const costEl = document.createElement("p");
-                    costEl.className = "text-xs font-bold text-amber-400 mt-0.5";
-                    costEl.textContent = "🪙 " + item.cost + " Gold";
-                    left.appendChild(titleEl);
-                    left.appendChild(costEl);
-
-                    const right = document.createElement("div");
-                    right.className = "flex items-center gap-1.5 shrink-0";
-
-                    const buyBtn = document.createElement("button");
-                    buyBtn.type = "button";
-                    buyBtn.className = canAfford
-                        ? "px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer"
-                        : "px-3.5 py-2 rounded-xl bg-slate-800 text-slate-500 font-bold text-xs cursor-not-allowed";
-                    buyBtn.textContent = "Einlösen";
-                    buyBtn.addEventListener("click", function () {
-                        buyShopItem(item.id);
-                    });
-
-                    const delBtn = document.createElement("button");
-                    delBtn.type = "button";
-                    delBtn.className = "w-8 h-8 rounded-xl bg-slate-950 hover:bg-red-950 text-slate-500 hover:text-red-300 text-xs flex items-center justify-center cursor-pointer";
-                    delBtn.textContent = "✕";
-                    delBtn.addEventListener("click", function () {
-                        deleteShopItem(item.id);
-                    });
-
-                    right.appendChild(buyBtn);
-                    right.appendChild(delBtn);
-
-                    card.appendChild(left);
-                    card.appendChild(right);
-                    grid.appendChild(card);
-                });
-            }
-
             function renderTabs() {
                 document.querySelectorAll(".tab-btn").forEach(function (btn) {
                     const t = btn.getAttribute("data-tab");
@@ -2951,10 +2972,9 @@
                 renderVault();
                 renderMemories();
                 renderAlbum();
-                renderShop();
             }
 
-            // 13. EVENT-LISTENER REGISTRIERUNG
+            // 12. EVENT-LISTENER REGISTRIERUNG
             document.querySelectorAll(".tab-btn").forEach(function (btn) {
                 btn.addEventListener("click", function () {
                     activeTab = btn.getAttribute("data-tab") || "quests";
@@ -3083,11 +3103,6 @@
                 });
             }
 
-            // Shop
-            if (byId("newRewardForm")) {
-                byId("newRewardForm").addEventListener("submit", addShopItem);
-            }
-
             // Sync, Backup & Supabase Config
             if (byId("manualSyncBtn")) {
                 byId("manualSyncBtn").addEventListener("click", async function () {
@@ -3157,7 +3172,7 @@
             if (byId("logoutBtn")) byId("logoutBtn").addEventListener("click", handleLogout);
             if (byId("syncTabLogoutBtn")) byId("syncTabLogoutBtn").addEventListener("click", handleLogout);
 
-            // 14. APP START & BESTEHENDE SESSION PRÜFEN
+            // 13. APP START & BESTEHENDE SESSION PRÜFEN
             async function bootstrapApp() {
                 let ready = initSupabaseClient();
                 if (!ready) {
