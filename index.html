@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Schutz vor Suchmaschinen-Indexierung & Crawler-Scans -->
+    <meta name="robots" content="noindex, nofollow">
+    <!-- PWA & Vollbild-Metadaten für Android / iOS Startbildschirm -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <title>Daily Quest & Focus Tracker</title>
+
+    <!-- Supabase JS SDK v2 (UMD) mit automatischem Fallback auf unpkg -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
+            onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';"></script>
+
+    <!-- Tailwind CSS für modernes, responsives Dark-Mode-UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+    <!-- ==================== TOAST / BENACHRICHTIGUNGS-BANNER ==================== -->
+    <div id="toast-container" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+    <!-- ==================== LOGIN-SCREEN (VORGESCHALTET) ==================== -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+        <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-3xl shadow-inner">
+                    ⚔️
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Daily Quest Tracker</h1>
+                <p class="text-xs sm:text-sm text-slate-400">Geschützter Cloud-Bereich • Bitte anmelden</p>
+            </div>
+
+            <form id="login-form" novalidate class="space-y-4">
+                <div>
+                    <label for="login-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">E-Mail-Adresse</label>
+                    <input type="email" id="login-email" required autocomplete="email" placeholder="deine@email.de"
+                        class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 outline-none transition">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Passwort</label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••••••"
+                        class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 outline-none transition">
+                </div>
+
+                <button type="submit" id="btn-login-submit"
+                    class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer flex items-center justify-center gap-2">
+                    <span id="btn-login-label">Anmelden</span>
+                </button>
+
+                <!-- Sichtbare Diagnose- und Fehlerbox direkt unter dem Button -->
+                <div id="login-error-box" role="alert" class="hidden rounded-xl bg-red-950/80 border border-red-500/50 px-3.5 py-3 text-xs text-red-200 leading-relaxed break-words"></div>
+                <div id="login-status-box" class="hidden rounded-xl bg-emerald-950/70 border border-emerald-500/40 px-3.5 py-2.5 text-xs text-emerald-200 leading-relaxed"></div>
+            </form>
+
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+                <span>🔒 Row Level Security aktiv</span>
+                <span id="sdk-health-indicator">☁️ Supabase Cloud</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HAUPT-APP-CONTAINER ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col pb-24 sm:pb-10">
+
+        <!-- TOP HEADER MIT LEVEL, XP, GOLD, STREAK & CLOUD-STATUS -->
+        <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+            <div class="max-w-3xl mx-auto px-4 py-3 space-y-2.5">
+                <!-- Obere Zeile: Titel, Cloud-Badge, User & Logout -->
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-xl shrink-0">⚔️</span>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h1 class="text-sm sm:text-base font-extrabold text-white truncate">Daily Quest Tracker</h1>
+                                <span id="demo-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                                    VORSCHAU
+                                </span>
+                            </div>
+                            <p id="header-user-email" class="text-[11px] text-slate-400 truncate">Angemeldet</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <!-- Cloud-Status-Badge -->
+                        <span id="cloud-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 transition">
+                            💾 Lokal
+                        </span>
+                        <button type="button" onclick="handleLogout()" title="Abmelden"
+                            class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Untere Zeile: Level-Badge, XP-Balken, Gold & Streak -->
+                <div class="grid grid-cols-12 gap-2.5 items-center bg-slate-900/90 border border-slate-800/80 rounded-2xl p-2.5">
+                    <!-- Level & XP -->
+                    <div class="col-span-7 sm:col-span-8 flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-slate-950 font-extrabold flex flex-col items-center justify-center shrink-0 shadow-md shadow-emerald-500/20">
+                            <span class="text-[9px] uppercase leading-none opacity-80">LVL</span>
+                            <span id="header-level" class="text-base leading-tight">1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-baseline text-[11px] mb-1">
+                                <span class="font-semibold text-slate-300">Erfahrung</span>
+                                <span id="header-xp-text" class="font-mono text-emerald-400 font-semibold">0 / 250 XP</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                                <div id="header-xp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gold & Streak + Freeze -->
+                    <div class="col-span-5 sm:col-span-4 flex items-center justify-end gap-1.5 sm:gap-2">
+                        <div class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-1" title="Verfügbares Gold für den Loot-Shop">
+                            <span class="text-sm">🪙</span>
+                            <span id="header-gold" class="text-xs sm:text-sm font-bold text-amber-400">0</span>
+                        </div>
+                        <div class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-1.5" title="Aktuelle Tages-Serie & monatlicher Streak-Freeze">
+                            <span class="text-sm">🔥</span>
+                            <span id="header-streak" class="text-xs sm:text-sm font-bold text-orange-400">0</span>
+                            <span id="header-freeze" class="text-[11px] font-semibold text-sky-400 pl-1 border-l border-slate-800" title="Monatlicher Streak-Freeze aktiv">🛡️1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden sm:grid grid-cols-5 gap-1.5 pt-1">
+                    <button type="button" data-tab="quests" onclick="switchTab('quests')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">⚔️ Quests</button>
+                    <button type="button" data-tab="stats" onclick="switchTab('stats')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">📊 Statistik</button>
+                    <button type="button" data-tab="badges" onclick="switchTab('badges')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">🏅 Badges</button>
+                    <button type="button" data-tab="shop" onclick="switchTab('shop')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">🎁 Loot-Shop</button>
+                    <button type="button" data-tab="sync" onclick="switchTab('sync')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">☁️ Sync</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ==================== HAUPTINHALT DER TABS ==================== -->
+        <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 sm:py-6 space-y-6">
+
+            <!-- TAB 1: QUESTS & ROUTINEN -->
+            <section id="tab-quests" class="tab-panel space-y-5">
+                <!-- Tages-Fortschritt Karte -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p id="today-date-label" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Heute</p>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Tages-Fortschritt</h2>
+                        </div>
+                        <div class="text-right">
+                            <span id="today-percent-text" class="text-2xl font-extrabold text-white">0%</span>
+                            <p id="today-count-text" class="text-xs text-slate-400">0 / 0 Routinen</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div id="today-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
+                        <span>🔥 Streak-Ziel: Mind. 50% (oder 2 Routinen) erledigen</span>
+                        <span id="today-xp-earned" class="text-emerald-400 font-semibold">+0 XP heute</span>
+                    </div>
+                </div>
+
+                <!-- Button zum Hinzufügen neuer Quests / Routinen -->
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Deine Routinen & Quests</h3>
+                    <button type="button" onclick="openQuestModal()"
+                        class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-emerald-500/20 transition cursor-pointer flex items-center gap-1.5">
+                        <span>+</span>
+                        <span>Neue Quest / Routine</span>
+                    </button>
+                </div>
+
+                <!-- Liste der täglichen Routinen -->
+                <div class="space-y-2.5">
+                    <div id="daily-quests-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Liste der einmaligen To-Dos (falls vorhanden) -->
+                <div id="todo-quests-wrapper" class="hidden space-y-2.5 pt-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">Einmalige Side-Quests (To-Dos)</h3>
+                    <div id="todo-quests-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: STATISTIK (WOCHE & MONAT) -->
+            <section id="tab-stats" class="tab-panel hidden space-y-5">
+                <!-- Umschalter Woche / Monat + Testdaten-Toggle -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                    <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+                        <button type="button" id="btn-stats-week" onclick="setStatsView('week')"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-slate-950">
+                            Wochenansicht
+                        </button>
+                        <button type="button" id="btn-stats-month" onclick="setStatsView('month')"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white">
+                            Monatsansicht
+                        </button>
+                    </div>
+
+                    <button type="button" id="btn-toggle-demo" onclick="toggleDemoData()"
+                        class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 transition cursor-pointer">
+                        🧪 Testdaten-Vorschau (35 Tage)
+                    </button>
+                </div>
+
+                <!-- WOCHENANSICHT (Mo-So) -->
+                <div id="stats-week-panel" class="space-y-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <!-- Navigation Kalenderwoche -->
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="shiftStatsWeek(-1)"
+                                class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 transition cursor-pointer" title="Vorherige Woche">
+                                ◀
+                            </button>
+                            <div class="text-center">
+                                <h3 id="week-range-title" class="text-sm sm:text-base font-bold text-white">Aktuelle Woche</h3>
+                                <p id="week-range-subtitle" class="text-xs text-slate-400">Mo – So</p>
+                            </div>
+                            <button type="button" onclick="shiftStatsWeek(1)"
+                                class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 transition cursor-pointer" title="Nächste Woche">
+                                ▶
+                            </button>
+                        </div>
+
+                        <!-- KPI-Karten Woche -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-3.5 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Wochen-Quote</p>
+                                <p id="week-avg-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0%</p>
+                            </div>
+                            <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-3.5 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Wochen-XP</p>
+                                <p id="week-total-xp" class="text-2xl sm:text-3xl font-extrabold text-indigo-400 mt-1">0 XP</p>
+                            </div>
+                        </div>
+
+                        <!-- 7-Tage-Balkendiagramm (Mo - So) -->
+                        <div class="pt-2">
+                            <div id="week-bars-container" class="grid grid-cols-7 gap-2 items-end h-44 pt-6 px-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MONATSANSICHT -->
+                <div id="stats-month-panel" class="hidden space-y-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-5">
+                        <!-- Navigation Monat -->
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="shiftStatsMonth(-1)"
+                                class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 transition cursor-pointer" title="Vorheriger Monat">
+                                ◀
+                            </button>
+                            <div class="text-center">
+                                <h3 id="month-title" class="text-base sm:text-lg font-bold text-white">Monat</h3>
+                                <p id="month-subtitle" class="text-xs text-slate-400">Monatsübersicht & Kalender</p>
+                            </div>
+                            <button type="button" onclick="shiftStatsMonth(1)"
+                                class="p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 transition cursor-pointer" title="Nächster Monat">
+                                ▶
+                            </button>
+                        </div>
+
+                        <!-- Monats-Gesamtquote -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-3.5 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Monats-Gesamtquote</p>
+                                <p id="month-avg-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0%</p>
+                            </div>
+                            <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-3.5 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Monats-XP</p>
+                                <p id="month-total-xp" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">0 XP</p>
+                            </div>
+                        </div>
+
+                        <!-- Wochen-Aufschlüsselung innerhalb des Monats -->
+                        <div class="space-y-2.5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Wochen-Aufschlüsselung im Monat</h4>
+                            <div id="month-weeks-breakdown" class="space-y-2"></div>
+                        </div>
+
+                        <!-- Interaktive Kalender-Heatmap -->
+                        <div class="space-y-2.5 pt-2 border-t border-slate-800">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Kalender-Heatmap (Tag antippen)</h4>
+                                <div class="flex items-center gap-1 text-[10px] text-slate-400">
+                                    <span>0%</span>
+                                    <span class="w-3 h-3 rounded bg-slate-800 inline-block"></span>
+                                    <span class="w-3 h-3 rounded bg-emerald-900 inline-block"></span>
+                                    <span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span>
+                                    <span class="w-3 h-3 rounded bg-emerald-400 inline-block"></span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+
+                            <!-- Wochentags-Header -->
+                            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-500">
+                                <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+                            </div>
+                            <div id="month-heatmap-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+                            <!-- Detail-Box beim Anklicken eines Kalendertages -->
+                            <div id="heatmap-day-detail" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 flex items-center justify-between">
+                                <span>Tippe auf einen Tag im Kalender für Details.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: BADGES / MEILENSTEINE -->
+            <section id="tab-badges" class="tab-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white">Meilenstein-Badges</h2>
+                        <p class="text-xs text-slate-400">Schalte Abzeichen durch Konstanz, Fokus und Level-Ups frei.</p>
+                    </div>
+                    <span id="badges-unlocked-count" class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
+                        0 / 8
+                    </span>
+                </div>
+                <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- TAB 4: LOOT-SHOP -->
+            <section id="tab-shop" class="tab-panel hidden space-y-5">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white">Belohnungs-Shop</h2>
+                        <p class="text-xs text-slate-400">Tausche verdientes Gold gegen schuldfreie Real-Life-Belohnungen.</p>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-extrabold text-sm shrink-0">
+                        🪙 <span id="shop-gold-balance">0</span> Gold
+                    </div>
+                </div>
+
+                <!-- Neue eigene Belohnung anlegen -->
+                <form id="add-reward-form" onsubmit="handleAddReward(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">+ Eigene Belohnung hinzufügen</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <input type="text" id="reward-icon-input" value="🎁" maxlength="4" aria-label="Icon"
+                            class="sm:col-span-2 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-center text-base outline-none">
+                        <input type="text" id="reward-title-input" required placeholder="z. B. Klemmbaustein-Set / Gaming-Abend"
+                            class="sm:col-span-6 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
+                        <input type="number" id="reward-cost-input" required min="10" step="10" value="150" placeholder="Gold"
+                            class="sm:col-span-2 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3 py-2.5 text-sm text-amber-300 font-bold text-center outline-none">
+                        <button type="submit"
+                            class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+                            Anlegen
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Liste der Belohnungen -->
+                <div id="rewards-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- TAB 5: CLOUD SYNC & BACKUP -->
+            <section id="tab-sync" class="tab-panel hidden space-y-4">
+                <!-- Supabase Live-Sync Karte -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Supabase Cloud-Synchronisation</h2>
+                            <p id="sync-tab-status-text" class="text-xs text-emerald-400 mt-0.5">Verbunden & automatisch synchronisiert</p>
+                            <p id="sync-last-updated" class="text-[11px] text-slate-400 mt-1">Noch keine Synchronisation in dieser Sitzung</p>
+                        </div>
+                        <button type="button" onclick="manualCloudSync()"
+                            class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition cursor-pointer shrink-0">
+                            🔄 Jetzt synchronisieren
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1-Klick JSON-Backup Download & Import -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <h3 class="text-sm font-bold text-white">Lokales JSON-Backup (Sicherheitsnetz)</h3>
+                    <p class="text-xs text-slate-400">Lade deinen kompletten Spielstand als Datei herunter oder stelle ein früheres Backup wieder her.</p>
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <button type="button" onclick="downloadJsonBackup()"
+                            class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition cursor-pointer">
+                            ⬇️ JSON-Backup herunterladen
+                        </button>
+                        <label class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer">
+                            ⬆️ JSON-Backup importieren
+                            <input type="file" accept=".json,application/json" onchange="handleJsonFileUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Copy/Paste Sync-Code -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white">Direkter Text-Sync-Code</h3>
+                        <button type="button" onclick="copySyncCode()"
+                            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 transition cursor-pointer">
+                            📋 Code kopieren
+                        </button>
+                    </div>
+                    <textarea id="sync-code-box" rows="4" placeholder="Hier erscheint dein Export-Code oder füge einen Code zum Importieren ein..."
+                        class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl p-3 text-xs font-mono text-slate-300 outline-none"></textarea>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="importSyncCode()"
+                            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition cursor-pointer">
+                            📥 Text-Code einspielen
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- MOBILE BOTTOM NAVIGATION BAR -->
+        <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1">
+            <button type="button" data-tab="quests" onclick="switchTab('quests')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">⚔️</span><span>Quests</span>
+            </button>
+            <button type="button" data-tab="stats" onclick="switchTab('stats')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">📊</span><span>Statistik</span>
+            </button>
+            <button type="button" data-tab="badges" onclick="switchTab('badges')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">🏅</span><span>Badges</span>
+            </button>
+            <button type="button" data-tab="shop" onclick="switchTab('shop')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">🎁</span><span>Shop</span>
+            </button>
+            <button type="button" data-tab="sync" onclick="switchTab('sync')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">☁️</span><span>Sync</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==================== MODAL: NEUE QUEST / QUEST BEARBEITEN ==================== -->
+    <div id="quest-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="quest-modal-title" class="text-base sm:text-lg font-extrabold text-white">Neue Quest / Routine</h3>
+                <button type="button" onclick="closeQuestModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">✕</button>
+            </div>
+
+            <form id="quest-form" onsubmit="handleSaveQuest(event)" class="space-y-4">
+                <input type="hidden" id="quest-edit-id">
+
+                <!-- Icon-Auswahl -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Icon wählen</label>
+                    <div id="icon-picker-grid" class="grid grid-cols-8 gap-1.5"></div>
+                    <input type="hidden" id="quest-icon-value" value="⚡">
+                </div>
+
+                <!-- Titel -->
+                <div>
+                    <label for="quest-title-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Titel</label>
+                    <input type="text" id="quest-title-input" required placeholder="z. B. 11.000 Schritte oder 30 Min. Walking Pad"
+                        class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
+                </div>
+
+                <!-- Beschreibung -->
+                <div>
+                    <label for="quest-desc-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Beschreibung (optional)</label>
+                    <input type="text" id="quest-desc-input" placeholder="Kurze Notiz oder Zielvorgabe"
+                        class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
+                </div>
+
+                <!-- Kategorie & XP -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="quest-category-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Kategorie</label>
+                        <select id="quest-category-input"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                            <option value="Bewegung">🏃 Bewegung</option>
+                            <option value="Fokus">🎧 Fokus</option>
+                            <option value="Mindset">🙏 Mindset</option>
+                            <option value="Ordnung">🗂️ Ordnung & Hobby</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="quest-xp-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">XP-Belohnung</label>
+                        <select id="quest-xp-input"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-sm text-emerald-400 font-bold outline-none">
+                            <option value="25">+25 XP (Leicht)</option>
+                            <option value="50" selected>+50 XP (Standard)</option>
+                            <option value="75">+75 XP (Fokus)</option>
+                            <option value="100">+100 XP (Main Quest)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Typ: Täglich vs. Einmaliges To-Do -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Rhythmus</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="quest-type" value="daily" checked class="peer sr-only">
+                            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 text-center text-xs font-bold text-slate-300 peer-checked:text-emerald-300 transition">
+                                🔁 Tägliche Routine
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="quest-type" value="todo" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 peer-checked:border-indigo-500 peer-checked:bg-indigo-500/10 text-center text-xs font-bold text-slate-300 peer-checked:text-indigo-300 transition">
+                                📌 Einmaliges To-Do
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeQuestModal()"
+                        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition cursor-pointer">
+                        Abbrechen
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                        Speichern
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== VOLLSTÄNDIGE JAVASCRIPT-LOGIK ==================== -->
+    <script>
+        /**
+         * DAILY QUEST & FOCUS TRACKER - COMPLETE ENGINE
+         * Alle Funktionen sind vollständig in einem zusammenhängenden Block definiert.
+         */
+
+        // 1. SUPABASE KONFIGURATION
+        const SUPABASE_URL = 'https://bwakvyrlwhixckboneoc.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3YWt2eXJsd2hpeGNrYm9uZW9jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMDczMTYsImV4cCI6MjExMjg4MzMxNn0._JMUi79ABMGyDpi6WnbPD_XBkE3_P6wJUm9-bSw9bGo';
+
+        const LOCAL_STORAGE_KEY = 'daily_quest_tracker_v2';
+        const LEGACY_KEYS = ['dq_tracker_v2', 'daily_quest_tracker_v1'];
+        const QUEST_ICONS = ['🏃', '🥾', '🎧', '🙏', '⚡', '🔥', '📚', '🗂️', '💧', '🧘', '💪', '🎯', '🌿', '🧠', '✨', '🏆'];
+
+        let supabaseClient = null;
+        let sdkInitError = null;
+        let currentUser = null;
+        let isLoggingIn = false;
+        let saveTimeoutId = null;
+
+        // Navigations- und Statistik-Zustand
+        let activeTab = 'quests';
+        let statsView = 'week'; // 'week' | 'month'
+        let weekOffset = 0;
+        let monthOffset = 0;
+        let isDemoMode = false;
+        let realStateBackup = null;
+
+        // 2. STANDARD-DATENSTRUKTUR & BADGES
+        const DEFAULT_QUESTS = [
+            {
+                id: 'q_steps',
+                icon: '🏃',
+                title: 'Bewegungs-Ziel (11.000 Schritte / 9° Walking Pad)',
+                desc: 'Tägliches Schrittziel oder aktive Steigungseinheit absolvieren',
+                category: 'Bewegung',
+                xp: 100,
+                type: 'daily',
+                completed: false
+            },
+            {
+                id: 'q_focus',
+                icon: '🎧',
+                title: 'Fokus & Abschirmung (30 Min. Deep Focus)',
+                desc: 'Ungestörter Fokus-Block mit Kopfhörern ohne Handy-Ablenkung',
+                category: 'Fokus',
+                xp: 75,
+                type: 'daily',
+                completed: false
+            },
+            {
+                id: 'q_gratitude',
+                icon: '🙏',
+                title: 'Dankbarkeits-Check-in',
+                desc: 'Kurz 3 Dinge festhalten, die heute gut gelaufen sind',
+                category: 'Mindset',
+                xp: 50,
+                type: 'daily',
+                completed: false
+            },
+            {
+                id: 'q_bonus',
+                icon: '🗂️',
+                title: 'Bonus-Quest: Ordnung / Hobby-Fortschritt',
+                desc: '20 Min. Karten sortieren, Fotos bearbeiten oder Haushalt',
+                category: 'Ordnung',
+                xp: 50,
+                type: 'daily',
+                completed: false
+            }
+        ];
+
+        const DEFAULT_REWARDS = [
+            { id: 'r_gaming', icon: '🎮', title: '2 Std. ungestörte Gaming-Session', cost: 100 },
+            { id: 'r_card', icon: '🃏', title: 'Neue Einzelkarte für den Binder', cost: 250 },
+            { id: 'r_bricks', icon: '🧱', title: 'Neues Klemmbaustein-Set gönnen', cost: 500 },
+            { id: 'r_coffee', icon: '☕', title: 'Spezialitäten-Kaffee & Snack-Pause', cost: 75 }
+        ];
+
+        const BADGE_DEFINITIONS = [
+            { id: 'b_first_step', icon: '🌱', title: 'Erster Schritt', desc: 'Schließe deine allererste Quest ab.', check: (s) => s.stats.totalCompleted >= 1 },
+            { id: 'b_streak_3', icon: '🔥', title: '3-Tage-Funke', desc: 'Halte eine Tages-Serie von 3 Tagen.', check: (s) => s.bestStreak >= 3 },
+            { id: 'b_streak_7', icon: '⚡', title: 'Perfekte Woche', desc: 'Erreiche einen 7-Tage-Streak.', check: (s) => s.bestStreak >= 7 },
+            { id: 'b_streak_30', icon: '👑', title: 'Unaufhaltsam (30 Tage)', desc: 'Halte 30 Tage am Stück durch.', check: (s) => s.bestStreak >= 30 },
+            { id: 'b_level_5', icon: '🛡️', title: 'Aufsteiger (Level 5)', desc: 'Erreiche Charakter-Level 5.', check: (s) => getLevelInfo(s.xp).level >= 5 },
+            { id: 'b_level_10', icon: '⚔️', title: 'Veteran (Level 10)', desc: 'Erreiche Charakter-Level 10.', check: (s) => getLevelInfo(s.xp).level >= 10 },
+            { id: 'b_quests_50', icon: '🎯', title: '50 Quests gemeistert', desc: 'Erledige insgesamt 50 Routinen oder Quests.', check: (s) => s.stats.totalCompleted >= 50 },
+            { id: 'b_shopper', icon: '🎁', title: 'Belohnungs-Jäger', desc: 'Löse deine erste Belohnung im Shop ein.', check: (s) => s.stats.rewardsClaimed >= 1 }
+        ];
+
+        function getTodayStr(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getCurrentMonthKey(dateObj = new Date()) {
+            return getTodayStr(dateObj).slice(0, 7); // YYYY-MM
+        }
+
+        function createDefaultState() {
+            const today = getTodayStr();
+            return {
+                version: 3,
+                xp: 0,
+                gold: 0,
+                streak: 0,
+                bestStreak: 0,
+                streakFreezes: 1,
+                lastFreezeResetMonth: getCurrentMonthKey(),
+                activeDate: today,
+                quests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
+                rewards: JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
+                unlockedBadges: [],
+                history: {
+                    [today]: { completedCount: 0, totalDaily: DEFAULT_QUESTS.length, percent: 0, xpEarned: 0 }
+                },
+                stats: {
+                    totalCompleted: 0,
+                    rewardsClaimed: 0
+                }
+            };
+        }
+
+        let state = createDefaultState();
+
+        // 3. SUPABASE CLIENT & CLOUD-STATUS-FUNKTIONEN
+        function initSupabaseClient() {
+            if (supabaseClient) return supabaseClient;
+            try {
+                if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+                    sdkInitError = 'Supabase SDK konnte nicht geladen werden. Bitte Internetverbindung prüfen.';
+                    return null;
+                }
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                    auth: {
+                        persistSession: true,
+                        autoRefreshToken: true,
+                        detectSessionInUrl: true
+                    }
+                });
+                sdkInitError = null;
+                return supabaseClient;
+            } catch (err) {
+                sdkInitError = 'Supabase-Fehler: ' + (err?.message || String(err));
+                return null;
+            }
+        }
+
+        /**
+         * Aktualisiert den Cloud-Sync-Status-Badge im Header und im Sync-Tab.
+         * @param {'syncing'|'synced'|'error'|'offline'} type
+         * @param {string} [message]
+         */
+        function setCloudStatus(type, message) {
+            const badge = document.getElementById('cloud-status-badge');
+            const syncTabText = document.getElementById('sync-tab-status-text');
+
+            const config = {
+                syncing: {
+                    label: message || '⏳ Sync...',
+                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition',
+                    tabColor: 'text-xs text-amber-300 mt-0.5'
+                },
+                synced: {
+                    label: message || '☁️ Synchronisiert',
+                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition',
+                    tabColor: 'text-xs text-emerald-400 mt-0.5'
+                },
+                error: {
+                    label: message || '⚠️ Sync-Fehler',
+                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-300 border border-red-500/40 transition',
+                    tabColor: 'text-xs text-red-400 mt-0.5'
+                },
+                offline: {
+                    label: message || '💾 Lokal',
+                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 transition',
+                    tabColor: 'text-xs text-slate-400 mt-0.5'
+                }
+            };
+
+            const current = config[type] || config.offline;
+            if (badge) {
+                badge.textContent = current.label;
+                badge.className = current.classes;
+            }
+            if (syncTabText) {
+                syncTabText.textContent = current.label;
+                syncTabText.className = current.tabColor;
+            }
+        }
+
+        /**
+         * Migriert geladene Daten sauber auf das aktuelle Schema, ohne Felder zu verlieren.
+         */
+        function migrateState(raw) {
+            const base = createDefaultState();
+            if (!raw || typeof raw !== 'object') return base;
+
+            const merged = {
+                ...base,
+                ...raw,
+                quests: Array.isArray(raw.quests) ? raw.quests : base.quests,
+                rewards: Array.isArray(raw.rewards) ? raw.rewards : base.rewards,
+                unlockedBadges: Array.isArray(raw.unlockedBadges) ? raw.unlockedBadges : [],
+                history: (raw.history && typeof raw.history === 'object') ? raw.history : base.history,
+                stats: {
+                    ...base.stats,
+                    ...(raw.stats || {})
+                }
+            };
+            return merged;
+        }
+
+        function readLocalBackup() {
+            const keysToTry = [LOCAL_STORAGE_KEY, ...LEGACY_KEYS];
+            for (const key of keysToTry) {
+                try {
+                    const str = localStorage.getItem(key);
+                    if (str) {
+                        const parsed = JSON.parse(str);
+                        if (parsed && typeof parsed === 'object') {
+                            return migrateState(parsed);
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Lokaler Cache konnte nicht gelesen werden:', e);
+                }
+            }
+            return null;
+        }
+
+        function writeLocalBackup() {
+            if (isDemoMode) return;
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('localStorage Schreibfehler:', e);
+            }
+        }
+
+        /**
+         * Speichert in localStorage und per Supabase Upsert in 'user_progress'.
+         */
+        async function saveToCloud(immediate = false) {
+            if (isDemoMode) return;
+            writeLocalBackup();
+
+            const client = initSupabaseClient();
+            if (!client || !currentUser) {
+                setCloudStatus('offline', '💾 Lokal gespeichert');
+                return;
+            }
+
+            const executeUpsert = async () => {
+                setCloudStatus('syncing', '⏳ Sync...');
+                try {
+                    const { error } = await client
+                        .from('user_progress')
+                        .upsert({
+                            user_id: currentUser.id,
+                            game_data: state,
+                            updated_at: new Date().toISOString()
+                        }, { onConflict: 'user_id' });
+
+                    if (error) throw error;
+
+                    setCloudStatus('synced', '☁️ Synchronisiert');
+                    const tsEl = document.getElementById('sync-last-updated');
+                    if (tsEl) {
+                        const nowStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                        tsEl.textContent = `Zuletzt synchronisiert: Heute, ${nowStr} Uhr`;
+                    }
+                } catch (err) {
+                    console.error('Supabase Save Fehler:', err);
+                    setCloudStatus('error', '⚠️ Sync-Fehler');
+                }
+            };
+
+            clearTimeout(saveTimeoutId);
+            if (immediate) {
+                await executeUpsert();
+            } else {
+                setCloudStatus('syncing', '⏳ Sync...');
+                saveTimeoutId = setTimeout(executeUpsert, 350);
+            }
+        }
+
+        /**
+         * Lädt den Spielstand aus Supabase ('user_progress') oder migriert den lokalen Stand.
+         */
+        async function loadFromCloud() {
+            const client = initSupabaseClient();
+            if (!client || !currentUser) {
+                state = readLocalBackup() || createDefaultState();
+                setCloudStatus('offline', '💾 Lokal');
+                return;
+            }
+
+            setCloudStatus('syncing', '⏳ Lade Cloud...');
+            try {
+                const { data, error } = await client
+                    .from('user_progress')
+                    .select('game_data, updated_at')
+                    .eq('user_id', currentUser.id)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                if (data && data.game_data) {
+                    state = migrateState(data.game_data);
+                    writeLocalBackup();
+                    setCloudStatus('synced', '☁️ Synchronisiert');
+                    const tsEl = document.getElementById('sync-last-updated');
+                    if (tsEl && data.updated_at) {
+                        const dt = new Date(data.updated_at);
+                        tsEl.textContent = `Cloud-Stand vom ${dt.toLocaleDateString('de-DE')} um ${dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`;
+                    }
+                } else {
+                    const localExisting = readLocalBackup();
+                    if (localExisting && (localExisting.xp > 0 || localExisting.stats.totalCompleted > 0)) {
+                        state = localExisting;
+                        showToast('☁️ Lokaler Spielstand wurde in die Cloud übertragen!', 'success');
+                    } else {
+                        state = createDefaultState();
+                    }
+                    await saveToCloud(true);
+                }
+            } catch (err) {
+                console.error('Supabase Load Fehler:', err);
+                state = readLocalBackup() || createDefaultState();
+                setCloudStatus('error', '⚠️ Sync-Fehler');
+                showToast('⚠️ Cloud-Ladefehler: ' + (err?.message || 'Bitte Verbindung prüfen.'), 'warning');
+            }
+        }
+
+        // 4. AUTHENTIFIZIERUNG & SESSION-EINSTIEG
+        function showLoginFeedback(type, message) {
+            const errorBox = document.getElementById('login-error-box');
+            const statusBox = document.getElementById('login-status-box');
+            if (!errorBox || !statusBox) return;
+
+            errorBox.classList.add('hidden');
+            statusBox.classList.add('hidden');
+
+            if (type === 'error' && message) {
+                errorBox.textContent = message;
+                errorBox.classList.remove('hidden');
+            } else if (type === 'status' && message) {
+                statusBox.textContent = message;
+                statusBox.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Wechselt nach erfolgreichem Login in die authentifizierte Haupt-App.
+         */
+        async function enterAuthenticatedApp(user) {
+            if (!user) return;
+            currentUser = user;
+
+            const authScreen = document.getElementById('auth-screen');
+            const appShell = document.getElementById('app-shell');
+
+            if (authScreen) {
+                authScreen.classList.add('hidden');
+                authScreen.style.display = 'none';
+            }
+            if (appShell) {
+                appShell.classList.remove('hidden');
+                appShell.style.display = 'flex';
+            }
+
+            const emailEl = document.getElementById('header-user-email');
+            if (emailEl) {
+                emailEl.textContent = user.email || 'Angemeldet';
+            }
+
+            await loadFromCloud();
+            checkDailyRollover();
+            renderAll();
+        }
+
+        async function handleLogin(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            if (isLoggingIn) return;
+
+            const emailInput = document.getElementById('login-email');
+            const passwordInput = document.getElementById('login-password');
+            const submitBtn = document.getElementById('btn-login-submit');
+            const btnLabel = document.getElementById('btn-login-label');
+
+            const email = (emailInput?.value || '').trim();
+            const password = passwordInput?.value || '';
+
+            if (!email || !password) {
+                showLoginFeedback('error', '⚠️ Bitte gib E-Mail-Adresse und Passwort ein.');
+                return;
+            }
+
+            const client = initSupabaseClient();
+            if (!client) {
+                showLoginFeedback('error', '⚠️ ' + (sdkInitError || 'Supabase SDK nicht bereit.'));
+                return;
+            }
+
+            isLoggingIn = true;
+            if (submitBtn) submitBtn.disabled = true;
+            if (btnLabel) btnLabel.textContent = '⏳ Anmeldung läuft...';
+            showLoginFeedback('status', 'Verbinde mit Supabase...');
+
+            try {
+                const { data, error } = await client.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+
+                if (data && data.user) {
+                    showLoginFeedback('status', '✅ Erfolgreich angemeldet! Lade Spielstand...');
+                    await enterAuthenticatedApp(data.user);
+                    showLoginFeedback('clear', '');
+                } else {
+                    showLoginFeedback('error', '⚠️ Keine Benutzerdaten vom Server erhalten.');
+                }
+            } catch (err) {
+                console.error('Login Fehler:', err);
+                let msg = err?.message || 'Unbekannter Fehler beim Login.';
+                if (msg.toLowerCase().includes('invalid login credentials')) {
+                    msg = 'E-Mail oder Passwort ist falsch.';
+                } else if (msg.toLowerCase().includes('email not confirmed')) {
+                    msg = 'E-Mail-Adresse wurde noch nicht bestätigt.';
+                }
+                showLoginFeedback('error', '⚠️ ' + msg);
+            } finally {
+                isLoggingIn = false;
+                if (submitBtn) submitBtn.disabled = false;
+                if (btnLabel) btnLabel.textContent = 'Anmelden';
+            }
+        }
+
+        async function handleLogout() {
+            clearTimeout(saveTimeoutId);
+            if (isDemoMode) {
+                isDemoMode = false;
+                realStateBackup = null;
+            }
+            const client = initSupabaseClient();
+            if (client) {
+                await client.auth.signOut();
+            }
+            currentUser = null;
+
+            const authScreen = document.getElementById('auth-screen');
+            const appShell = document.getElementById('app-shell');
+            if (appShell) {
+                appShell.classList.add('hidden');
+                appShell.style.display = 'none';
+            }
+            if (authScreen) {
+                authScreen.classList.remove('hidden');
+                authScreen.style.display = 'flex';
+            }
+            const pwInput = document.getElementById('login-password');
+            if (pwInput) pwInput.value = '';
+            showLoginFeedback('clear', '');
+            showToast('Erfolgreich abgemeldet.', 'info');
+        }
+
+        // 5. SPIELLOGIK: LEVEL, TAGESWECHSEL, STREAKS & BADGES
+        function getLevelInfo(totalXp) {
+            const xpPerLevel = 250;
+            const level = Math.floor(totalXp / xpPerLevel) + 1;
+            const currentLevelXp = totalXp % xpPerLevel;
+            const percent = Math.min(100, Math.round((currentLevelXp / xpPerLevel) * 100));
+            return { level, currentLevelXp, xpPerLevel, percent };
+        }
+
+        function checkDailyRollover() {
+            if (isDemoMode) return;
+            const today = getTodayStr();
+            const currentMonth = getCurrentMonthKey();
+            let changed = false;
+
+            // Monatlichen Streak-Freeze auffüllen
+            if (state.lastFreezeResetMonth !== currentMonth) {
+                state.streakFreezes = 1;
+                state.lastFreezeResetMonth = currentMonth;
+                changed = true;
+            }
+
+            if (state.activeDate !== today) {
+                // Prüfen, ob der vorherige aktive Tag erfolgreich war (>= 50% der Daily Quests)
+                const prevEntry = state.history[state.activeDate];
+                const prevSuccess = prevEntry && prevEntry.percent >= 50;
+
+                // Differenz in Tagen berechnen
+                const dPrev = new Date(state.activeDate + 'T00:00:00');
+                const dToday = new Date(today + 'T00:00:00');
+                const diffDays = Math.round((dToday - dPrev) / (1000 * 60 * 60 * 24));
+
+                if (diffDays === 1) {
+                    if (!prevSuccess && state.streak > 0) {
+                        if (state.streakFreezes > 0) {
+                            state.streakFreezes -= 1;
+                            showToast('🛡️ Streak-Freeze hat deine Tages-Serie gerettet!', 'info');
+                        } else {
+                            state.streak = 0;
+                        }
+                    }
+                } else if (diffDays > 1) {
+                    // Mehrere Tage inaktiv -> max. 1 Tag über Freeze abfangbar
+                    if (diffDays === 2 && prevSuccess && state.streakFreezes > 0) {
+                        state.streakFreezes -= 1;
+                        showToast('🛡️ Streak-Freeze hat einen Pausentag überbrückt!', 'info');
+                    } else {
+                        state.streak = 0;
+                    }
+                }
+
+                // Tägliche Quests für den neuen Tag zurücksetzen
+                state.quests = state.quests.map(q => q.type === 'daily' ? { ...q, completed: false } : q);
+                state.activeDate = today;
+                updateTodayHistorySnapshot();
+                changed = true;
+            } else if (!state.history[today]) {
+                updateTodayHistorySnapshot();
+                changed = true;
+            }
+
+            if (changed) {
+                saveToCloud();
+            }
+        }
+
+        function updateTodayHistorySnapshot() {
+            const today = getTodayStr();
+            const dailyQuests = state.quests.filter(q => q.type === 'daily');
+            const completedDaily = dailyQuests.filter(q => q.completed);
+            const totalDaily = dailyQuests.length;
+            const completedCount = completedDaily.length;
+            const percent = totalDaily > 0 ? Math.round((completedCount / totalDaily) * 100) : 0;
+            const xpEarned = completedDaily.reduce((sum, q) => sum + (Number(q.xp) || 0), 0);
+
+            const prevEntry = state.history[today] || { percent: 0 };
+            state.history[today] = {
+                completedCount,
+                totalDaily,
+                percent,
+                xpEarned
+            };
+
+            // Streak erhöhen, sobald heute erstmals >= 50% erreicht wurden
+            if (prevEntry.percent < 50 && percent >= 50) {
+                state.streak += 1;
+                if (state.streak > state.bestStreak) {
+                    state.bestStreak = state.streak;
+                }
+                showToast(`🔥 Tages-Serie auf ${state.streak} Tage erhöht!`, 'success');
+            }
+        }
+
+        function evaluateBadges() {
+            let newlyUnlocked = 0;
+            BADGE_DEFINITIONS.forEach(badge => {
+                if (!state.unlockedBadges.includes(badge.id) && badge.check(state)) {
+                    state.unlockedBadges.push(badge.id);
+                    newlyUnlocked++;
+                    showToast(`🏅 Neues Badge freigeschaltet: ${badge.title}!`, 'success');
+                }
+            });
+            return newlyUnlocked > 0;
+        }
+
+        // 6. QUEST-INTERAKTIONEN (ABHAKEN, ANLEGEN, BEARBEITEN, LÖSCHEN)
+        function toggleQuestCompletion(questId) {
+            const quest = state.quests.find(q => q.id === questId);
+            if (!quest) return;
+
+            const oldLevel = getLevelInfo(state.xp).level;
+            const xpVal = Number(quest.xp) || 50;
+            const goldVal = Math.max(5, Math.round(xpVal / 5));
+
+            if (!quest.completed) {
+                quest.completed = true;
+                state.xp += xpVal;
+                state.gold += goldVal;
+                state.stats.totalCompleted += 1;
+
+                const newLevel = getLevelInfo(state.xp).level;
+                if (newLevel > oldLevel) {
+                    showToast(`🎉 LEVEL UP! Du bist jetzt Level ${newLevel}!`, 'success');
+                } else {
+                    showToast(`+${xpVal} XP & +${goldVal} Gold verdient!`, 'success');
+                }
+            } else {
+                quest.completed = false;
+                state.xp = Math.max(0, state.xp - xpVal);
+                state.gold = Math.max(0, state.gold - goldVal);
+                state.stats.totalCompleted = Math.max(0, state.stats.totalCompleted - 1);
+            }
+
+            if (quest.type === 'daily') {
+                updateTodayHistorySnapshot();
+            }
+
+            evaluateBadges();
+            renderAll();
+            saveToCloud();
+        }
+
+        function deleteQuest(questId) {
+            state.quests = state.quests.filter(q => q.id !== questId);
+            updateTodayHistorySnapshot();
+            renderAll();
+            saveToCloud();
+            showToast('Quest entfernt.', 'info');
+        }
+
+        function openQuestModal(questId = null) {
+            const modal = document.getElementById('quest-modal');
+            const titleEl = document.getElementById('quest-modal-title');
+            const editIdEl = document.getElementById('quest-edit-id');
+            const titleInput = document.getElementById('quest-title-input');
+            const descInput = document.getElementById('quest-desc-input');
+            const catInput = document.getElementById('quest-category-input');
+            const xpInput = document.getElementById('quest-xp-input');
+
+            renderIconPicker('⚡');
+
+            if (questId) {
+                const q = state.quests.find(item => item.id === questId);
+                if (!q) return;
+                titleEl.textContent = 'Quest / Routine bearbeiten';
+                editIdEl.value = q.id;
+                titleInput.value = q.title;
+                descInput.value = q.desc || '';
+                catInput.value = q.category || 'Bewegung';
+                xpInput.value = String(q.xp || 50);
+                renderIconPicker(q.icon || '⚡');
+                const radio = document.querySelector(`input[name="quest-type"][value="${q.type || 'daily'}"]`);
+                if (radio) radio.checked = true;
+            } else {
+                titleEl.textContent = 'Neue Quest / Routine hinzufügen';
+                editIdEl.value = '';
+                titleInput.value = '';
+                descInput.value = '';
+                catInput.value = 'Bewegung';
+                xpInput.value = '50';
+                const radio = document.querySelector('input[name="quest-type"][value="daily"]');
+                if (radio) radio.checked = true;
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => titleInput.focus(), 50);
+        }
+
+        function closeQuestModal() {
+            document.getElementById('quest-modal').classList.add('hidden');
+        }
+
+        function renderIconPicker(selectedIcon) {
+            const grid = document.getElementById('icon-picker-grid');
+            const hiddenInput = document.getElementById('quest-icon-value');
+            hiddenInput.value = selectedIcon;
+
+            grid.innerHTML = QUEST_ICONS.map(icon => {
+                const isSelected = icon === selectedIcon;
+                return `
+                    <button type="button" onclick="renderIconPicker('${icon}')"
+                        class="h-9 rounded-lg text-base flex items-center justify-center border transition cursor-pointer ${
+                            isSelected
+                                ? 'bg-emerald-500/20 border-emerald-500 scale-105'
+                                : 'bg-slate-950 border-slate-800 hover:border-slate-600'
+                        }">
+                        ${icon}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function handleSaveQuest(event) {
+            event.preventDefault();
+            const editId = document.getElementById('quest-edit-id').value;
+            const icon = document.getElementById('quest-icon-value').value || '⚡';
+            const title = document.getElementById('quest-title-input').value.trim();
+            const desc = document.getElementById('quest-desc-input').value.trim();
+            const category = document.getElementById('quest-category-input').value;
+            const xp = parseInt(document.getElementById('quest-xp-input').value, 10) || 50;
+            const type = document.querySelector('input[name="quest-type"]:checked')?.value || 'daily';
+
+            if (!title) return;
+
+            if (editId) {
+                const idx = state.quests.findIndex(q => q.id === editId);
+                if (idx !== -1) {
+                    state.quests[idx] = {
+                        ...state.quests[idx],
+                        icon, title, desc, category, xp, type
+                    };
+                    showToast('Quest aktualisiert!', 'success');
+                }
+            } else {
+                state.quests.push({
+                    id: 'q_' + Date.now(),
+                    icon,
+                    title,
+                    desc,
+                    category,
+                    xp,
+                    type,
+                    completed: false
+                });
+                showToast('Neue Quest angelegt!', 'success');
+            }
+
+            updateTodayHistorySnapshot();
+            closeQuestModal();
+            renderAll();
+            saveToCloud();
+        }
+
+        // 7. LOOT-SHOP INTERAKTIONEN
+        function handleAddReward(event) {
+            event.preventDefault();
+            const icon = document.getElementById('reward-icon-input').value.trim() || '🎁';
+            const title = document.getElementById('reward-title-input').value.trim();
+            const cost = parseInt(document.getElementById('reward-cost-input').value, 10) || 100;
+
+            if (!title) return;
+
+            state.rewards.push({
+                id: 'r_' + Date.now(),
+                icon,
+                title,
+                cost: Math.max(10, cost)
+            });
+
+            document.getElementById('reward-title-input').value = '';
+            renderAll();
+            saveToCloud();
+            showToast('Neue Belohnung im Shop angelegt!', 'success');
+        }
+
+        function claimReward(rewardId) {
+            const reward = state.rewards.find(r => r.id === rewardId);
+            if (!reward) return;
+
+            if (state.gold < reward.cost) {
+                showToast(`Nicht genug Gold! Dir fehlen noch ${reward.cost - state.gold} Gold.`, 'warning');
+                return;
+            }
+
+            state.gold -= reward.cost;
+            state.stats.rewardsClaimed += 1;
+            evaluateBadges();
+            renderAll();
+            saveToCloud();
+            showToast(`🎉 Belohnung eingelöst: ${reward.icon} ${reward.title}!`, 'success');
+        }
+
+        function deleteReward(rewardId) {
+            state.rewards = state.rewards.filter(r => r.id !== rewardId);
+            renderAll();
+            saveToCloud();
+            showToast('Belohnung entfernt.', 'info');
+        }
+
+        // 8. STATISTIK: WOCHEN-, MONATS- & TESTDATEN-LOGIK
+        function setStatsView(view) {
+            statsView = view;
+            const weekBtn = document.getElementById('btn-stats-week');
+            const monthBtn = document.getElementById('btn-stats-month');
+            const weekPanel = document.getElementById('stats-week-panel');
+            const monthPanel = document.getElementById('stats-month-panel');
+
+            if (view === 'week') {
+                weekBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-slate-950';
+                monthBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white';
+                weekPanel.classList.remove('hidden');
+                monthPanel.classList.add('hidden');
+            } else {
+                monthBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-slate-950';
+                weekBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white';
+                monthPanel.classList.remove('hidden');
+                weekPanel.classList.add('hidden');
+            }
+            renderStats();
+        }
+
+        function shiftStatsWeek(delta) {
+            weekOffset += delta;
+            renderStats();
+        }
+
+        function shiftStatsMonth(delta) {
+            monthOffset += delta;
+            renderStats();
+        }
+
+        function toggleDemoData() {
+            const btn = document.getElementById('btn-toggle-demo');
+            const demoBadge = document.getElementById('demo-badge');
+
+            if (!isDemoMode) {
+                realStateBackup = JSON.parse(JSON.stringify(state));
+                isDemoMode = true;
+
+                // 35 Tage realistische Verlaufsdaten generieren
+                const simulatedHistory = {};
+                const pattern = [100, 75, 100, 50, 100, 100, 75, 0, 100, 100, 75, 100, 50, 100, 100, 75, 100, 100, 25, 100, 75, 100, 100, 75, 100, 100, 50, 100, 75, 100, 100, 75, 100, 100, 75];
+                for (let i = 34; i >= 0; i--) {
+                    const d = new Date();
+                    d.setDate(d.getDate() - i);
+                    const key = getTodayStr(d);
+                    const pct = pattern[i % pattern.length];
+                    const total = 4;
+                    const done = Math.round((pct / 100) * total);
+                    simulatedHistory[key] = {
+                        completedCount: done,
+                        totalDaily: total,
+                        percent: pct,
+                        xpEarned: done * 65
+                    };
+                }
+                state.history = simulatedHistory;
+                btn.textContent = '🔙 Echten Spielstand wiederherstellen';
+                btn.classList.add('border-amber-500', 'bg-amber-500/20');
+                demoBadge.classList.remove('hidden');
+                showToast('🧪 35 Tage Testdaten geladen (Cloud bleibt unberührt).', 'info');
+            } else {
+                if (realStateBackup) {
+                    state = realStateBackup;
+                    realStateBackup = null;
+                }
+                isDemoMode = false;
+                btn.textContent = '🧪 Testdaten-Vorschau (35 Tage)';
+                btn.classList.remove('border-amber-500', 'bg-amber-500/20');
+                demoBadge.classList.add('hidden');
+                showToast('✅ Echter Spielstand wieder aktiv.', 'success');
+            }
+
+            renderAll();
+        }
+
+        function getMondayOfWeek(baseDate, offsetWeeks = 0) {
+            const d = new Date(baseDate);
+            d.setHours(0, 0, 0, 0);
+            const day = d.getDay(); // 0 = So, 1 = Mo
+            const diffToMonday = day === 0 ? -6 : 1 - day;
+            d.setDate(d.getDate() + diffToMonday + offsetWeeks * 7);
+            return d;
+        }
+
+        function renderStats() {
+            // A) WOCHENANSICHT RENDERN
+            const monday = getMondayOfWeek(new Date(), weekOffset);
+            const sunday = new Date(monday);
+            sunday.setDate(monday.getDate() + 6);
+
+            const weekTitleEl = document.getElementById('week-range-title');
+            const weekSubEl = document.getElementById('week-range-subtitle');
+            if (weekOffset === 0) {
+                weekTitleEl.textContent = 'Aktuelle Woche';
+            } else if (weekOffset === -1) {
+                weekTitleEl.textContent = 'Letzte Woche';
+            } else {
+                weekTitleEl.textContent = `Kalenderwoche (${weekOffset > 0 ? '+' + weekOffset : weekOffset})`;
+            }
+            weekSubEl.textContent = `${monday.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })} – ${sunday.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
+
+            const dayLabels = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+            const todayStr = getTodayStr();
+            let sumPercent = 0;
+            let countedDays = 0;
+            let sumXp = 0;
+            let barsHtml = '';
+
+            for (let i = 0; i < 7; i++) {
+                const cur = new Date(monday);
+                cur.setDate(monday.getDate() + i);
+                const key = getTodayStr(cur);
+                const entry = state.history[key];
+                const isFuture = key > todayStr;
+                const pct = entry ? entry.percent : 0;
+                const xp = entry ? (entry.xpEarned || 0) : 0;
+
+                if (!isFuture) {
+                    sumPercent += pct;
+                    countedDays++;
+                    sumXp += xp;
+                }
+
+                const barHeight = Math.max(6, pct);
+                const isToday = key === todayStr;
+                const barColor = isFuture
+                    ? 'bg-slate-800/40'
+                    : pct >= 75
+                        ? 'bg-emerald-400'
+                        : pct >= 50
+                            ? 'bg-teal-500'
+                            : pct > 0
+                                ? 'bg-amber-500'
+                                : 'bg-slate-800';
+
+                barsHtml += `
+                    <div class="flex flex-col items-center h-full justify-end gap-1.5">
+                        <span class="text-[10px] font-bold ${isFuture ? 'text-slate-600' : 'text-slate-300'}">${isFuture ? '-' : pct + '%'}</span>
+                        <div class="w-full max-w-[34px] h-28 bg-slate-950 rounded-xl border ${isToday ? 'border-emerald-500/70' : 'border-slate-800'} p-1 flex items-end">
+                            <div class="w-full rounded-lg transition-all duration-500 ${barColor}" style="height: ${isFuture ? 6 : barHeight}%"></div>
+                        </div>
+                        <span class="text-[11px] font-bold ${isToday ? 'text-emerald-400' : 'text-slate-400'}">${dayLabels[i]}</span>
+                    </div>
+                `;
+            }
+
+            const avgWeekPct = countedDays > 0 ? Math.round(sumPercent / countedDays) : 0;
+            document.getElementById('week-avg-percent').textContent = `${avgWeekPct}%`;
+            document.getElementById('week-total-xp').textContent = `${sumXp} XP`;
+            document.getElementById('week-bars-container').innerHTML = barsHtml;
+
+            // B) MONATSANSICHT RENDERN
+            const refDate = new Date();
+            refDate.setDate(1);
+            refDate.setMonth(refDate.getMonth() + monthOffset);
+            const year = refDate.getFullYear();
+            const month = refDate.getMonth();
+
+            document.getElementById('month-title').textContent = refDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            let monthPctSum = 0;
+            let monthDaysCounted = 0;
+            let monthXpSum = 0;
+
+            // Wochen-Buckets innerhalb des Monats (Tag 1-7, 8-14, 15-21, 22-28, 29-31)
+            const weekBuckets = [];
+            for (let startDay = 1; startDay <= daysInMonth; startDay += 7) {
+                const endDay = Math.min(daysInMonth, startDay + 6);
+                let bSum = 0;
+                let bCount = 0;
+                for (let d = startDay; d <= endDay; d++) {
+                    const k = getTodayStr(new Date(year, month, d));
+                    if (k <= todayStr) {
+                        const e = state.history[k];
+                        bSum += e ? e.percent : 0;
+                        bCount++;
+                    }
+                }
+                weekBuckets.push({
+                    label: `${String(startDay).padStart(2, '0')}. – ${String(endDay).padStart(2, '0')}.`,
+                    avg: bCount > 0 ? Math.round(bSum / bCount) : null
+                });
+            }
+
+            document.getElementById('month-weeks-breakdown').innerHTML = weekBuckets.map((wb, idx) => {
+                const val = wb.avg !== null ? wb.avg : 0;
+                return `
+                    <div class="bg-slate-950 border border-slate-800/80 rounded-xl p-2.5 space-y-1.5">
+                        <div class="flex justify-between text-xs">
+                            <span class="font-semibold text-slate-300">Woche ${idx + 1} <span class="text-slate-500">(${wb.label})</span></span>
+                            <span class="font-bold ${wb.avg !== null ? 'text-emerald-400' : 'text-slate-600'}">${wb.avg !== null ? val + '%' : 'Offen'}</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${val}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Heatmap-Grid (Mo-So ausgerichtet)
+            const firstWeekday = new Date(year, month, 1).getDay(); // 0=So
+            const leadingEmpty = firstWeekday === 0 ? 6 : firstWeekday - 1;
+            let heatmapHtml = '';
+
+            for (let empty = 0; empty < leadingEmpty; empty++) {
+                heatmapHtml += `<div class="aspect-square rounded-lg bg-transparent"></div>`;
+            }
+
+            for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+                const dObj = new Date(year, month, dayNum);
+                const k = getTodayStr(dObj);
+                const isFuture = k > todayStr;
+                const entry = state.history[k];
+                const pct = entry ? entry.percent : 0;
+                const xp = entry ? (entry.xpEarned || 0) : 0;
+                const done = entry ? entry.completedCount : 0;
+                const tot = entry ? entry.totalDaily : state.quests.filter(q => q.type === 'daily').length;
+
+                if (!isFuture) {
+                    monthPctSum += pct;
+                    monthDaysCounted++;
+                    monthXpSum += xp;
+                }
+
+                let cellClass = 'bg-slate-800/60 text-slate-400 border-slate-800';
+                if (isFuture) {
+                    cellClass = 'bg-slate-950/60 text-slate-600 border-slate-900';
+                } else if (pct === 100) {
+                    cellClass = 'bg-emerald-400 text-slate-950 font-extrabold border-emerald-300';
+                } else if (pct >= 75) {
+                    cellClass = 'bg-emerald-600 text-white font-bold border-emerald-500';
+                } else if (pct >= 50) {
+                    cellClass = 'bg-emerald-800/90 text-emerald-100 font-semibold border-emerald-700';
+                } else if (pct > 0) {
+                    cellClass = 'bg-amber-600/60 text-amber-100 border-amber-500/50';
+                }
+
+                const formattedDate = dObj.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+                heatmapHtml += `
+                    <button type="button"
+                        onclick="showHeatmapDetail('${formattedDate}', ${pct}, ${done}, ${tot}, ${isFuture})"
+                        class="aspect-square rounded-lg border text-xs flex items-center justify-center transition hover:scale-105 cursor-pointer ${cellClass}">
+                        ${dayNum}
+                    </button>
+                `;
+            }
+
+            const avgMonthPct = monthDaysCounted > 0 ? Math.round(monthPctSum / monthDaysCounted) : 0;
+            document.getElementById('month-avg-percent').textContent = `${avgMonthPct}%`;
+            document.getElementById('month-total-xp').textContent = `${monthXpSum} XP`;
+            document.getElementById('month-heatmap-grid').innerHTML = heatmapHtml;
+        }
+
+        function showHeatmapDetail(dateLabel, percent, done, total, isFuture) {
+            const box = document.getElementById('heatmap-day-detail');
+            if (!box) return;
+            if (isFuture) {
+                box.innerHTML = `<span class="font-semibold text-slate-400">${dateLabel}</span><span class="text-slate-500">Liegt in der Zukunft</span>`;
+            } else {
+                box.innerHTML = `
+                    <span class="font-bold text-white">${dateLabel}</span>
+                    <span class="font-bold text-emerald-400">${percent}% erledigt (${done}/${total} Routinen)</span>
+                `;
+            }
+        }
+
+        // 9. SYNC & BACKUP WERKZEUGE
+        async function manualCloudSync() {
+            if (isDemoMode) {
+                showToast('Bitte erst Testdaten-Vorschau beenden.', 'warning');
+                return;
+            }
+            await saveToCloud(true);
+            showToast('☁️ Cloud-Synchronisation abgeschlossen!', 'success');
+        }
+
+        function downloadJsonBackup() {
+            const exportObj = isDemoMode && realStateBackup ? realStateBackup : state;
+            const jsonStr = JSON.stringify(exportObj, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `daily-quest-backup-${getTodayStr()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('⬇️ JSON-Backup heruntergeladen!', 'success');
+        }
+
+        function handleJsonFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (isDemoMode) {
+                        isDemoMode = false;
+                        realStateBackup = null;
+                        document.getElementById('demo-badge').classList.add('hidden');
+                    }
+                    state = migrateState(parsed);
+                    renderAll();
+                    await saveToCloud(true);
+                    showToast('✅ JSON-Backup erfolgreich importiert & synchronisiert!', 'success');
+                } catch (err) {
+                    showToast('⚠️ Ungültige JSON-Datei.', 'warning');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function copySyncCode() {
+            const box = document.getElementById('sync-code-box');
+            const exportObj = isDemoMode && realStateBackup ? realStateBackup : state;
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(exportObj))));
+            box.value = encoded;
+            box.select();
+            document.execCommand('copy');
+            showToast('📋 Sync-Code in die Zwischenablage kopiert!', 'success');
+        }
+
+        async function importSyncCode() {
+            const box = document.getElementById('sync-code-box');
+            const raw = (box.value || '').trim();
+            if (!raw) {
+                showToast('Bitte zuerst einen Sync-Code einfügen.', 'warning');
+                return;
+            }
+            try {
+                const decodedStr = decodeURIComponent(escape(atob(raw)));
+                const parsed = JSON.parse(decodedStr);
+                if (isDemoMode) {
+                    isDemoMode = false;
+                    realStateBackup = null;
+                    document.getElementById('demo-badge').classList.add('hidden');
+                }
+                state = migrateState(parsed);
+                renderAll();
+                await saveToCloud(true);
+                showToast('✅ Spielstand aus Sync-Code wiederhergestellt!', 'success');
+            } catch (err) {
+                showToast('⚠️ Sync-Code ist ungültig oder beschädigt.', 'warning');
+            }
+        }
+
+        // 10. UI-RENDERING & NAVIGATION
+        function switchTab(tabName) {
+            activeTab = tabName;
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById(`tab-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabName;
+                if (isTarget) {
+                    btn.classList.add('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            if (tabName === 'stats') renderStats();
+            if (tabName === 'sync') {
+                const box = document.getElementById('sync-code-box');
+                if (box && !box.value) {
+                    const exportObj = isDemoMode && realStateBackup ? realStateBackup : state;
+                    box.value = btoa(unescape(encodeURIComponent(JSON.stringify(exportObj))));
+                }
+            }
+        }
+
+        function renderHeader() {
+            const lvl = getLevelInfo(state.xp);
+            document.getElementById('header-level').textContent = lvl.level;
+            document.getElementById('header-xp-text').textContent = `${lvl.currentLevelXp} / ${lvl.xpPerLevel} XP`;
+            document.getElementById('header-xp-bar').style.width = `${lvl.percent}%`;
+            document.getElementById('header-gold').textContent = state.gold;
+            document.getElementById('header-streak').textContent = state.streak;
+            document.getElementById('header-freeze').textContent = `🛡️${state.streakFreezes}`;
+        }
+
+        function renderQuests() {
+            const today = getTodayStr();
+            const dateFormatted = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long' });
+            document.getElementById('today-date-label').textContent = dateFormatted;
+
+            const dailyQuests = state.quests.filter(q => q.type === 'daily');
+            const todoQuests = state.quests.filter(q => q.type !== 'daily');
+            const completedDaily = dailyQuests.filter(q => q.completed);
+
+            const pct = dailyQuests.length > 0 ? Math.round((completedDaily.length / dailyQuests.length) * 100) : 0;
+            const todayXp = state.history[today]?.xpEarned || completedDaily.reduce((s, q) => s + (Number(q.xp) || 0), 0);
+
+            document.getElementById('today-percent-text').textContent = `${pct}%`;
+            document.getElementById('today-count-text').textContent = `${completedDaily.length} / ${dailyQuests.length} Routinen`;
+            document.getElementById('today-progress-bar').style.width = `${pct}%`;
+            document.getElementById('today-xp-earned').textContent = `+${todayXp} XP heute`;
+
+            const renderQuestCard = (q) => `
+                <div class="group bg-slate-900 border ${q.completed ? 'border-emerald-500/40 bg-emerald-950/15' : 'border-slate-800 hover:border-slate-700'} rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition">
+                    <button type="button" onclick="toggleQuestCompletion('${q.id}')" aria-label="Quest abhaken"
+                        class="w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
+                            q.completed
+                                ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-extrabold shadow-md shadow-emerald-500/30'
+                                : 'border-slate-600 hover:border-emerald-400 bg-slate-950'
+                        }">
+                        ${q.completed ? '✓' : ''}
+                    </button>
+
+                    <div class="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-xl shrink-0">
+                        ${q.icon || '⚡'}
+                    </div>
+
+                    <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleQuestCompletion('${q.id}')">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h4 class="text-sm font-bold ${q.completed ? 'line-through text-slate-400' : 'text-white'} truncate">
+                                ${q.title}
+                            </h4>
+                        </div>
+                        ${q.desc ? `<p class="text-xs text-slate-400 truncate mt-0.5">${q.desc}</p>` : ''}
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[10px] font-semibold text-slate-300">
+                                ${q.category || 'Routine'}
+                            </span>
+                            <span class="text-[11px] font-bold text-emerald-400">+${q.xp} XP</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="openQuestModal('${q.id}')" title="Bearbeiten"
+                            class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer text-xs">
+                            ✏️
+                        </button>
+                        <button type="button" onclick="deleteQuest('${q.id}')" title="Löschen"
+                            class="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800 transition cursor-pointer text-xs">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const dailyContainer = document.getElementById('daily-quests-list');
+            dailyContainer.innerHTML = dailyQuests.length > 0
+                ? dailyQuests.map(renderQuestCard).join('')
+                : `<div class="bg-slate-900/60 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Noch keine täglichen Routinen angelegt. Klicke oben auf „+ Neue Quest / Routine“.</div>`;
+
+            const todoWrapper = document.getElementById('todo-quests-wrapper');
+            const todoContainer = document.getElementById('todo-quests-list');
+            if (todoQuests.length > 0) {
+                todoWrapper.classList.remove('hidden');
+                todoContainer.innerHTML = todoQuests.map(renderQuestCard).join('');
+            } else {
+                todoWrapper.classList.add('hidden');
+            }
+        }
+
+        function renderBadges() {
+            const unlockedSet = new Set(state.unlockedBadges);
+            document.getElementById('badges-unlocked-count').textContent = `${unlockedSet.size} / ${BADGE_DEFINITIONS.length}`;
+
+            document.getElementById('badges-grid').innerHTML = BADGE_DEFINITIONS.map(b => {
+                const isUnlocked = unlockedSet.has(b.id);
+                return `
+                    <div class="rounded-2xl p-4 border flex items-center gap-3.5 transition ${
+                        isUnlocked
+                            ? 'bg-slate-900 border-indigo-500/40 shadow-md shadow-indigo-500/10'
+                            : 'bg-slate-900/40 border-slate-800/70 opacity-60'
+                    }">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${
+                            isUnlocked ? 'bg-indigo-500/20 border border-indigo-500/40' : 'bg-slate-950 border border-slate-800 grayscale'
+                        }">
+                            ${b.icon}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-sm font-bold text-white truncate">${b.title}</h4>
+                                ${isUnlocked ? '<span class="text-[10px] font-bold text-emerald-400">✓ Frei</span>' : ''}
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">${b.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderShop() {
+            document.getElementById('shop-gold-balance').textContent = state.gold;
+
+            document.getElementById('rewards-list').innerHTML = state.rewards.map(r => {
+                const canAfford = state.gold >= r.cost;
+                return `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl">${r.icon}</span>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">${r.title}</h4>
+                                    <p class="text-xs font-bold text-amber-400 mt-0.5">🪙 ${r.cost} Gold</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="deleteReward('${r.id}')" title="Belohnung löschen"
+                                class="text-slate-500 hover:text-red-400 text-xs p-1 cursor-pointer">✕</button>
+                        </div>
+
+                        <button type="button" onclick="claimReward('${r.id}')"
+                            class="w-full py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                                canAfford
+                                    ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
+                                    : 'bg-slate-950 border border-slate-800 text-slate-500'
+                            }">
+                            ${canAfford ? 'Einlösen' : `Noch ${r.cost - state.gold} Gold nötig`}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderQuests();
+            renderStats();
+            renderBadges();
+            renderShop();
+            switchTab(activeTab);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+                info: 'bg-slate-900/95 border-slate-700 text-slate-200'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 11. INITIALISIERUNG BEIM SEITENSTART
+        window.onload = async function () {
+            const loginForm = document.getElementById('login-form');
+            const loginBtn = document.getElementById('btn-login-submit');
+            const sdkIndicator = document.getElementById('sdk-health-indicator');
+
+            if (loginForm) loginForm.addEventListener('submit', handleLogin);
+            if (loginBtn) loginBtn.addEventListener('click', handleLogin);
+
+            const client = initSupabaseClient();
+            if (!client) {
+                if (sdkIndicator) sdkIndicator.textContent = '⚠️ SDK-Ladefehler';
+                showLoginFeedback('error', '⚠️ ' + (sdkInitError || 'Supabase SDK konnte nicht geladen werden.'));
+                return;
+            } else if (sdkIndicator) {
+                sdkIndicator.textContent = '☁️ Supabase bereit';
+            }
+
+            // Auth-State-Listener für Sitzungswechsel
+            client.auth.onAuthStateChange((event, session) => {
+                if (event === 'SIGNED_OUT') {
+                    currentUser = null;
+                }
+            });
+
+            // Prüfen, ob bereits eine gültige Session gespeichert ist
+            try {
+                const { data: { session }, error } = await client.auth.getSession();
+                if (error) {
+                    showLoginFeedback('error', '⚠️ Session-Prüfung: ' + error.message);
+                }
+                if (session && session.user) {
+                    await enterAuthenticatedApp(session.user);
+                } else {
+                    document.getElementById('auth-screen').classList.remove('hidden');
+                    document.getElementById('app-shell').classList.add('hidden');
+                }
+            } catch (err) {
+                document.getElementById('auth-screen').classList.remove('hidden');
+                document.getElementById('app-shell').classList.add('hidden');
+                showLoginFeedback('error', '⚠️ Initialisierungsfehler: ' + (err?.message || String(err)));
+            }
+
+            // Mitternachts-Check alle 60 Sekunden
+            setInterval(() => {
+                if (!currentUser || !state || isDemoMode) return;
+                const beforeDate = state.activeDate;
+                checkDailyRollover();
+                if (beforeDate !== state.activeDate) {
+                    renderAll();
+                }
+            }, 60000);
+        };
+    </script>
+</body>
+</html>
