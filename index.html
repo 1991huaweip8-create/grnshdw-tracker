@@ -145,12 +145,14 @@
                 </div>
 
                 <!-- Desktop Navigation Tabs -->
-                <nav class="hidden sm:grid grid-cols-5 gap-1.5 pt-1">
-                    <button type="button" data-tab="quests" onclick="switchTab('quests')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">⚔️ Quests</button>
-                    <button type="button" data-tab="stats" onclick="switchTab('stats')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">📊 Statistik</button>
-                    <button type="button" data-tab="badges" onclick="switchTab('badges')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">🏅 Badges</button>
-                    <button type="button" data-tab="shop" onclick="switchTab('shop')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">🎁 Loot-Shop</button>
-                    <button type="button" data-tab="sync" onclick="switchTab('sync')" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer">☁️ Sync</button>
+                <nav class="hidden sm:grid grid-cols-7 gap-1 pt-1">
+                    <button type="button" data-tab="quests" onclick="switchTab('quests')" class="nav-tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">⚔️ Quests</button>
+                    <button type="button" data-tab="journal" onclick="switchTab('journal')" class="nav-tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🙏 Journal</button>
+                    <button type="button" data-tab="vault" onclick="switchTab('vault')" class="nav-tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Tresor</button>
+                    <button type="button" data-tab="stats" onclick="switchTab('stats')" class="nav-tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">📊 Statistik</button>
+                    <button type="button" data-tab="badges" onclick="switchTab('badges')" class="nav-tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🏅 Badges</button>
+                    <button type="button" data-tab="shop" onclick="switchTab('shop')" class="nav-tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🎁 Shop</button>
+                    <button type="button" data-tab="sync" onclick="switchTab('sync')" class="nav-tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">☁️ Sync</button>
                 </nav>
             </div>
         </header>
@@ -160,18 +162,75 @@
 
             <!-- TAB 1: QUESTS & ROUTINEN -->
             <section id="tab-quests" class="tab-panel space-y-5">
-                <!-- Tages-Fortschritt Karte -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                <!-- Tages-Fortschritt & 3 Aktivitäts-Ringe Karte -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <p id="today-date-label" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Heute</p>
-                            <h2 class="text-base sm:text-lg font-bold text-white">Tages-Fortschritt</h2>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Tages-Fortschritt & Ringe</h2>
                         </div>
                         <div class="text-right">
                             <span id="today-percent-text" class="text-2xl font-extrabold text-white">0%</span>
                             <p id="today-count-text" class="text-xs text-slate-400">0 / 0 Routinen</p>
                         </div>
                     </div>
+
+                    <!-- 3 Konzentrische SVG-Aktivitäts-Ringe (Bewegung, Fokus, Dankbarkeit) -->
+                    <div class="grid grid-cols-12 gap-3 items-center bg-slate-950/90 border border-slate-800/90 rounded-2xl p-3.5">
+                        <div class="col-span-5 sm:col-span-4 flex items-center justify-center">
+                            <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                                    <!-- Hintergrund-Ringe -->
+                                    <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="8"></circle>
+                                    <circle cx="60" cy="60" r="38" fill="none" stroke="#1e293b" stroke-width="8"></circle>
+                                    <circle cx="60" cy="60" r="26" fill="none" stroke="#1e293b" stroke-width="8"></circle>
+
+                                    <!-- Äußerer Ring: Bewegung (Emerald) -->
+                                    <circle id="ring-movement" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="8"
+                                        stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"
+                                        class="transition-all duration-700"></circle>
+                                    <!-- Mittlerer Ring: Fokus (Sky/Cyan) -->
+                                    <circle id="ring-focus" cx="60" cy="60" r="38" fill="none" stroke="#38bdf8" stroke-width="8"
+                                        stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76"
+                                        class="transition-all duration-700"></circle>
+                                    <!-- Innerer Ring: Dankbarkeit (Amber/Gold) -->
+                                    <circle id="ring-gratitude" cx="60" cy="60" r="26" fill="none" stroke="#fbbf24" stroke-width="8"
+                                        stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"
+                                        class="transition-all duration-700"></circle>
+                                </svg>
+                                <span id="rings-center-icon" class="absolute text-base sm:text-lg font-extrabold text-white">⚡</span>
+                            </div>
+                        </div>
+
+                        <div class="col-span-7 sm:col-span-8 space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="flex items-center gap-1.5 font-semibold text-emerald-400">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                                    🏃 Bewegung
+                                </span>
+                                <span id="ring-movement-pct" class="font-mono font-bold text-slate-200">0%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="flex items-center gap-1.5 font-semibold text-sky-400">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+                                    🎧 Fokus & Ruhe
+                                </span>
+                                <span id="ring-focus-pct" class="font-mono font-bold text-slate-200">0%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="flex items-center gap-1.5 font-semibold text-amber-400">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                                    🙏 Dankbarkeit
+                                </span>
+                                <span id="ring-gratitude-pct" class="font-mono font-bold text-slate-200">0%</span>
+                            </div>
+                            <div class="pt-1.5 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                                <span id="triple-ring-status" class="text-slate-400">Alle 3 Ringe = +50 XP Kombo</span>
+                                <span id="triple-ring-total-badge" class="font-bold text-amber-300">⭕ 0x</span>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                         <div id="today-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
@@ -200,6 +259,186 @@
                 <div id="todo-quests-wrapper" class="hidden space-y-2.5 pt-2">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">Einmalige Side-Quests (To-Dos)</h3>
                     <div id="todo-quests-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 1B: DANKBARKEITS-JOURNAL & PERSPEKTIV-ANKER -->
+            <section id="tab-journal" class="tab-panel hidden space-y-5">
+                <!-- Perspektiv-Anker Karte -->
+                <div class="bg-gradient-to-br from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">
+                            🧭 Perspektiv-Anker
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleAddAnchorForm()"
+                                class="px-2.5 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 transition cursor-pointer">
+                                + Eigener Anker
+                            </button>
+                            <button type="button" onclick="shufflePerspectiveAnchor()"
+                                class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-[11px] font-bold text-amber-200 transition cursor-pointer">
+                                🔄 Nächster Impuls
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="perspective-anchor-text" class="text-sm sm:text-base font-medium text-amber-100 leading-relaxed">
+                        „Sauberes Trinkwasser direkt aus dem Hahn und ein ruhiges, sicheres Zuhause.“
+                    </p>
+
+                    <!-- Optionales Eingabefeld für eigene Perspektiv-Anker -->
+                    <form id="add-anchor-form" onsubmit="handleAddPerspectiveAnchor(event)" class="hidden pt-2 border-t border-amber-500/20 flex gap-2">
+                        <input type="text" id="new-anchor-input" required placeholder="Eigener Perspektiv-Anker (z. B. Spaziergang im Wald)..."
+                            class="flex-1 bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
+                        <button type="submit"
+                            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+                            Speichern
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Schnell-Eintrag Dankbarkeits-Journal -->
+                <form id="journal-entry-form" onsubmit="handleSaveJournalEntry(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Dankbarkeits-Check-in</h2>
+                            <p class="text-xs text-slate-400">1–3 kurze Stichpunkte reichen. Der erste Eintrag heute bringt +40 XP & +15 Gold.</p>
+                        </div>
+                        <span id="journal-streak-badge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold shrink-0">
+                            🙏 0 Tage
+                        </span>
+                    </div>
+
+                    <!-- Schnell-Tags -->
+                    <div class="space-y-1.5">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Schnell-Tags (antippen)</span>
+                        <div id="journal-tags-container" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <!-- 3 schnelle Eingabefelder -->
+                    <div class="space-y-2.5">
+                        <input type="text" id="journal-item-1" required placeholder="1. Wofür bin ich heute dankbar? (Pflichtfeld)"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        <input type="text" id="journal-item-2" placeholder="2. Was lief heute gut oder hat mir Ruhe gegeben? (optional)"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        <input type="text" id="journal-item-3" placeholder="3. Ein kleiner Moment, den ich nicht als selbstverständlich nehme (optional)"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <span id="journal-today-reward-hint" class="text-xs text-emerald-400 font-semibold">
+                            ✨ Tages-Bonus bereit: +40 XP & +15 Gold
+                        </span>
+                        <button type="submit"
+                            class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
+                            🙏 Eintrag speichern
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Chronologisches Archiv der Einträge -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Dein Dankbarkeits-Archiv</h3>
+                        <span id="journal-total-count" class="text-xs text-slate-500">0 Einträge</span>
+                    </div>
+                    <div id="journal-entries-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 1C: GRÜBEL-STOPP / BRAIN-DUMP TRESOR -->
+            <section id="tab-vault" class="tab-panel hidden space-y-5">
+                <!-- Eingabebox zum Wegschließen unveränderbarer Gedanken -->
+                <form id="vault-form" onsubmit="handleLockThought(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Grübel-Stopp & Gedanken-Tresor</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">
+                                Lege Gedanken über Dinge, die du gerade nicht ändern kannst, hier ab. Ein Klick schließt sie weg und gibt deinen Fokus frei.
+                            </p>
+                        </div>
+                        <span id="vault-daily-reward-badge" class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-bold shrink-0">
+                            +25 XP (0/2 heute)
+                        </span>
+                    </div>
+
+                    <!-- Kategorie-Pills -->
+                    <div class="space-y-1.5">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bereich</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="vault-category" value="Unveränderbares" checked class="peer sr-only">
+                                <div class="py-2 px-2.5 rounded-xl bg-slate-950 border border-slate-800 peer-checked:border-sky-500 peer-checked:bg-sky-500/15 text-center text-xs font-bold text-slate-400 peer-checked:text-sky-300 transition">
+                                    🌊 Unveränderbares
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="vault-category" value="Arbeit & Alltag" class="peer sr-only">
+                                <div class="py-2 px-2.5 rounded-xl bg-slate-950 border border-slate-800 peer-checked:border-sky-500 peer-checked:bg-sky-500/15 text-center text-xs font-bold text-slate-400 peer-checked:text-sky-300 transition">
+                                    💼 Arbeit & Alltag
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="vault-category" value="Zukunfts-Sorgen" class="peer sr-only">
+                                <div class="py-2 px-2.5 rounded-xl bg-slate-950 border border-slate-800 peer-checked:border-sky-500 peer-checked:bg-sky-500/15 text-center text-xs font-bold text-slate-400 peer-checked:text-sky-300 transition">
+                                    🔮 Zukunfts-Sorgen
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="vault-category" value="Sonstiges" class="peer sr-only">
+                                <div class="py-2 px-2.5 rounded-xl bg-slate-950 border border-slate-800 peer-checked:border-sky-500 peer-checked:bg-sky-500/15 text-center text-xs font-bold text-slate-400 peer-checked:text-sky-300 transition">
+                                    💭 Sonstiges
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <textarea id="vault-thought-input" rows="3" required placeholder="Was schwirrt gerade im Kopf herum? Kurz aufschreiben und wegschließen..."
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl p-3.5 text-sm text-white placeholder-slate-500 outline-none transition"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400">🔒 Wird sofort unsichtbar archiviert</span>
+                        <button type="submit"
+                            class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/20 transition cursor-pointer flex items-center gap-1.5">
+                            <span>🔒</span>
+                            <span>In den Tresor & loslassen</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Abgeschlossener Tresor (Standardmäßig eingeklappt / geschützt) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">🔐</span>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">Abgeschlossener Tresor</h3>
+                                <p id="vault-locked-count-text" class="text-xs text-slate-400">0 Gedanken sicher weggeschlossen</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btn-toggle-vault-reveal" onclick="toggleVaultReveal()"
+                                class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition cursor-pointer">
+                                👁️ Anzeigen
+                            </button>
+                            <button type="button" id="btn-purge-vault" onclick="purgeVaultArchive()"
+                                class="hidden px-3 py-1.5 rounded-xl bg-red-950/70 hover:bg-red-900/70 border border-red-500/40 text-xs font-semibold text-red-200 transition cursor-pointer">
+                                🗑️ Tresor leeren
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Eingeklappter Zustand -->
+                    <div id="vault-sealed-banner" class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-4 text-center space-y-1">
+                        <p class="text-xs font-semibold text-slate-300">🛡️ Alle abgelegten Gedanken sind sicher verschlossen.</p>
+                        <p class="text-[11px] text-slate-500">Du musst dich jetzt nicht mehr darum kümmern.</p>
+                    </div>
+
+                    <!-- Aufgeklappte Liste -->
+                    <div id="vault-archive-list" class="hidden space-y-2 pt-1"></div>
                 </div>
             </section>
 
@@ -333,10 +572,10 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-white">Meilenstein-Badges</h2>
-                        <p class="text-xs text-slate-400">Schalte Abzeichen durch Konstanz, Fokus und Level-Ups frei.</p>
+                        <p class="text-xs text-slate-400">Schalte Abzeichen durch Konstanz, Fokus, Dankbarkeit und Level-Ups frei.</p>
                     </div>
                     <span id="badges-unlocked-count" class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
-                        0 / 8
+                        0 / 11
                     </span>
                 </div>
                 <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -429,22 +668,28 @@
             </section>
         </main>
 
-        <!-- MOBILE BOTTOM NAVIGATION BAR -->
-        <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1">
-            <button type="button" data-tab="quests" onclick="switchTab('quests')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">⚔️</span><span>Quests</span>
+        <!-- MOBILE BOTTOM NAVIGATION BAR (7 KOMPAKTE TABS) -->
+        <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-1 py-1.5 grid grid-cols-7 gap-0.5">
+            <button type="button" data-tab="quests" onclick="switchTab('quests')" class="nav-tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">⚔️</span><span>Quests</span>
             </button>
-            <button type="button" data-tab="stats" onclick="switchTab('stats')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">📊</span><span>Statistik</span>
+            <button type="button" data-tab="journal" onclick="switchTab('journal')" class="nav-tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🙏</span><span>Journal</span>
             </button>
-            <button type="button" data-tab="badges" onclick="switchTab('badges')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">🏅</span><span>Badges</span>
+            <button type="button" data-tab="vault" onclick="switchTab('vault')" class="nav-tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🧠</span><span>Tresor</span>
             </button>
-            <button type="button" data-tab="shop" onclick="switchTab('shop')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">🎁</span><span>Shop</span>
+            <button type="button" data-tab="stats" onclick="switchTab('stats')" class="nav-tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">📊</span><span>Stats</span>
             </button>
-            <button type="button" data-tab="sync" onclick="switchTab('sync')" class="nav-tab-btn py-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
-                <span class="text-base">☁️</span><span>Sync</span>
+            <button type="button" data-tab="badges" onclick="switchTab('badges')" class="nav-tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🏅</span><span>Badges</span>
+            </button>
+            <button type="button" data-tab="shop" onclick="switchTab('shop')" class="nav-tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">🎁</span><span>Shop</span>
+            </button>
+            <button type="button" data-tab="sync" onclick="switchTab('sync')" class="nav-tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
+                <span class="text-sm">☁️</span><span>Sync</span>
             </button>
         </nav>
     </div>
@@ -566,58 +811,23 @@
         let monthOffset = 0;
         let isDemoMode = false;
         let realStateBackup = null;
+        let currentAnchorIndex = 0;
+        let selectedJournalTags = ['Alltagskomfort'];
+        let isVaultRevealed = false;
+
+        const JOURNAL_QUICK_TAGS = ['Gesundheit', 'Familie', 'Ruhe & Fokus', 'Alltagskomfort', 'Natur', 'Hobby & Freude'];
+
+        const DEFAULT_PERSPECTIVE_ANCHORS = [
+            'Sauberes Trinkwasser direkt aus dem Hahn – in jeder Sekunde verfügbar.',
+            'Ein ruhiges, sicheres Zuhause mit verlässlicher Heizung und Strom.',
+            'Die Freiheit, abends mit Kopfhörern abzuschalten und ungestört im eigenen Tempo zu sein.',
+            'Zugang zu moderner medizinischer Versorgung und gesunden Lebensmitteln.',
+            'Ein friedlicher Spaziergang in der Natur ohne Lärm oder Gefahr.',
+            'Zeit und Raum für eigene Interessen, Klemmbausteine, Karten und kleine Fortschritte.'
+        ];
 
         // 2. STANDARD-DATENSTRUKTUR & BADGES
-        const DEFAULT_QUESTS = [
-            {
-                id: 'q_steps',
-                icon: '🏃',
-                title: 'Bewegungs-Ziel (11.000 Schritte / 9° Walking Pad)',
-                desc: 'Tägliches Schrittziel oder aktive Steigungseinheit absolvieren',
-                category: 'Bewegung',
-                xp: 100,
-                type: 'daily',
-                completed: false
-            },
-            {
-                id: 'q_focus',
-                icon: '🎧',
-                title: 'Fokus & Abschirmung (30 Min. Deep Focus)',
-                desc: 'Ungestörter Fokus-Block mit Kopfhörern ohne Handy-Ablenkung',
-                category: 'Fokus',
-                xp: 75,
-                type: 'daily',
-                completed: false
-            },
-            {
-                id: 'q_gratitude',
-                icon: '🙏',
-                title: 'Dankbarkeits-Check-in',
-                desc: 'Kurz 3 Dinge festhalten, die heute gut gelaufen sind',
-                category: 'Mindset',
-                xp: 50,
-                type: 'daily',
-                completed: false
-            },
-            {
-                id: 'q_bonus',
-                icon: '🗂️',
-                title: 'Bonus-Quest: Ordnung / Hobby-Fortschritt',
-                desc: '20 Min. Karten sortieren, Fotos bearbeiten oder Haushalt',
-                category: 'Ordnung',
-                xp: 50,
-                type: 'daily',
-                completed: false
-            }
-        ];
-
-        const DEFAULT_REWARDS = [
-            { id: 'r_gaming', icon: '🎮', title: '2 Std. ungestörte Gaming-Session', cost: 100 },
-            { id: 'r_card', icon: '🃏', title: 'Neue Einzelkarte für den Binder', cost: 250 },
-            { id: 'r_bricks', icon: '🧱', title: 'Neues Klemmbaustein-Set gönnen', cost: 500 },
-            { id: 'r_coffee', icon: '☕', title: 'Spezialitäten-Kaffee & Snack-Pause', cost: 75 }
-        ];
-
+// ... existing code ... -->
         const BADGE_DEFINITIONS = [
             { id: 'b_first_step', icon: '🌱', title: 'Erster Schritt', desc: 'Schließe deine allererste Quest ab.', check: (s) => s.stats.totalCompleted >= 1 },
             { id: 'b_streak_3', icon: '🔥', title: '3-Tage-Funke', desc: 'Halte eine Tages-Serie von 3 Tagen.', check: (s) => s.bestStreak >= 3 },
@@ -626,24 +836,16 @@
             { id: 'b_level_5', icon: '🛡️', title: 'Aufsteiger (Level 5)', desc: 'Erreiche Charakter-Level 5.', check: (s) => getLevelInfo(s.xp).level >= 5 },
             { id: 'b_level_10', icon: '⚔️', title: 'Veteran (Level 10)', desc: 'Erreiche Charakter-Level 10.', check: (s) => getLevelInfo(s.xp).level >= 10 },
             { id: 'b_quests_50', icon: '🎯', title: '50 Quests gemeistert', desc: 'Erledige insgesamt 50 Routinen oder Quests.', check: (s) => s.stats.totalCompleted >= 50 },
-            { id: 'b_shopper', icon: '🎁', title: 'Belohnungs-Jäger', desc: 'Löse deine erste Belohnung im Shop ein.', check: (s) => s.stats.rewardsClaimed >= 1 }
+            { id: 'b_shopper', icon: '🎁', title: 'Belohnungs-Jäger', desc: 'Löse deine erste Belohnung im Shop ein.', check: (s) => s.stats.rewardsClaimed >= 1 },
+            { id: 'b_journal_7', icon: '🙏', title: 'Dankbarkeits-Anker', desc: 'Halte 7 Einträge im Dankbarkeits-Journal fest.', check: (s) => (s.journalEntries?.length || 0) >= 7 },
+            { id: 'b_vault_10', icon: '🧠', title: 'Gedanken-Meister', desc: 'Schließe 10 Grübel-Gedanken im Tresor weg.', check: (s) => (s.stats.thoughtsReleasedTotal || s.vaultEntries?.length || 0) >= 10 },
+            { id: 'b_rings_5', icon: '⭕', title: '3-Ringe-Perfektion', desc: 'Schließe an 5 Tagen alle 3 Aktivitäts-Ringe.', check: (s) => (s.stats.tripleRingsCompletedTotal || 0) >= 5 }
         ];
-
-        function getTodayStr(dateObj = new Date()) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function getCurrentMonthKey(dateObj = new Date()) {
-            return getTodayStr(dateObj).slice(0, 7); // YYYY-MM
-        }
-
+// ... existing code ... -->
         function createDefaultState() {
             const today = getTodayStr();
             return {
-                version: 3,
+                version: 4,
                 xp: 0,
                 gold: 0,
                 streak: 0,
@@ -654,84 +856,25 @@
                 quests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
                 rewards: JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
                 unlockedBadges: [],
+                journalEntries: [],
+                perspectiveAnchors: [...DEFAULT_PERSPECTIVE_ANCHORS],
+                journalStreak: 0,
+                lastJournalDate: null,
+                vaultEntries: [],
+                vaultRewardsTodayCount: 0,
+                tripleRingBonusClaimedToday: false,
                 history: {
                     [today]: { completedCount: 0, totalDaily: DEFAULT_QUESTS.length, percent: 0, xpEarned: 0 }
                 },
                 stats: {
                     totalCompleted: 0,
-                    rewardsClaimed: 0
+                    rewardsClaimed: 0,
+                    thoughtsReleasedTotal: 0,
+                    tripleRingsCompletedTotal: 0
                 }
             };
         }
-
-        let state = createDefaultState();
-
-        // 3. SUPABASE CLIENT & CLOUD-STATUS-FUNKTIONEN
-        function initSupabaseClient() {
-            if (supabaseClient) return supabaseClient;
-            try {
-                if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-                    sdkInitError = 'Supabase SDK konnte nicht geladen werden. Bitte Internetverbindung prüfen.';
-                    return null;
-                }
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-                    auth: {
-                        persistSession: true,
-                        autoRefreshToken: true,
-                        detectSessionInUrl: true
-                    }
-                });
-                sdkInitError = null;
-                return supabaseClient;
-            } catch (err) {
-                sdkInitError = 'Supabase-Fehler: ' + (err?.message || String(err));
-                return null;
-            }
-        }
-
-        /**
-         * Aktualisiert den Cloud-Sync-Status-Badge im Header und im Sync-Tab.
-         * @param {'syncing'|'synced'|'error'|'offline'} type
-         * @param {string} [message]
-         */
-        function setCloudStatus(type, message) {
-            const badge = document.getElementById('cloud-status-badge');
-            const syncTabText = document.getElementById('sync-tab-status-text');
-
-            const config = {
-                syncing: {
-                    label: message || '⏳ Sync...',
-                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition',
-                    tabColor: 'text-xs text-amber-300 mt-0.5'
-                },
-                synced: {
-                    label: message || '☁️ Synchronisiert',
-                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition',
-                    tabColor: 'text-xs text-emerald-400 mt-0.5'
-                },
-                error: {
-                    label: message || '⚠️ Sync-Fehler',
-                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-300 border border-red-500/40 transition',
-                    tabColor: 'text-xs text-red-400 mt-0.5'
-                },
-                offline: {
-                    label: message || '💾 Lokal',
-                    classes: 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 transition',
-                    tabColor: 'text-xs text-slate-400 mt-0.5'
-                }
-            };
-
-            const current = config[type] || config.offline;
-            if (badge) {
-                badge.textContent = current.label;
-                badge.className = current.classes;
-            }
-            if (syncTabText) {
-                syncTabText.textContent = current.label;
-                syncTabText.className = current.tabColor;
-            }
-        }
-
+// ... existing code ... -->
         /**
          * Migriert geladene Daten sauber auf das aktuelle Schema, ohne Felder zu verlieren.
          */
@@ -745,6 +888,15 @@
                 quests: Array.isArray(raw.quests) ? raw.quests : base.quests,
                 rewards: Array.isArray(raw.rewards) ? raw.rewards : base.rewards,
                 unlockedBadges: Array.isArray(raw.unlockedBadges) ? raw.unlockedBadges : [],
+                journalEntries: Array.isArray(raw.journalEntries) ? raw.journalEntries : [],
+                perspectiveAnchors: Array.isArray(raw.perspectiveAnchors) && raw.perspectiveAnchors.length > 0
+                    ? raw.perspectiveAnchors
+                    : [...DEFAULT_PERSPECTIVE_ANCHORS],
+                vaultEntries: Array.isArray(raw.vaultEntries) ? raw.vaultEntries : [],
+                vaultRewardsTodayCount: Number(raw.vaultRewardsTodayCount) || 0,
+                tripleRingBonusClaimedToday: Boolean(raw.tripleRingBonusClaimedToday),
+                journalStreak: Number(raw.journalStreak) || 0,
+                lastJournalDate: raw.lastJournalDate || null,
                 history: (raw.history && typeof raw.history === 'object') ? raw.history : base.history,
                 stats: {
                     ...base.stats,
@@ -753,1174 +905,441 @@
             };
             return merged;
         }
-
-        function readLocalBackup() {
-            const keysToTry = [LOCAL_STORAGE_KEY, ...LEGACY_KEYS];
-            for (const key of keysToTry) {
-                try {
-                    const str = localStorage.getItem(key);
-                    if (str) {
-                        const parsed = JSON.parse(str);
-                        if (parsed && typeof parsed === 'object') {
-                            return migrateState(parsed);
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Lokaler Cache konnte nicht gelesen werden:', e);
-                }
-            }
-            return null;
-        }
-
-        function writeLocalBackup() {
-            if (isDemoMode) return;
-            try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.warn('localStorage Schreibfehler:', e);
-            }
-        }
-
-        /**
-         * Speichert in localStorage und per Supabase Upsert in 'user_progress'.
-         */
-        async function saveToCloud(immediate = false) {
-            if (isDemoMode) return;
-            writeLocalBackup();
-
-            const client = initSupabaseClient();
-            if (!client || !currentUser) {
-                setCloudStatus('offline', '💾 Lokal gespeichert');
-                return;
-            }
-
-            const executeUpsert = async () => {
-                setCloudStatus('syncing', '⏳ Sync...');
-                try {
-                    const { error } = await client
-                        .from('user_progress')
-                        .upsert({
-                            user_id: currentUser.id,
-                            game_data: state,
-                            updated_at: new Date().toISOString()
-                        }, { onConflict: 'user_id' });
-
-                    if (error) throw error;
-
-                    setCloudStatus('synced', '☁️ Synchronisiert');
-                    const tsEl = document.getElementById('sync-last-updated');
-                    if (tsEl) {
-                        const nowStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                        tsEl.textContent = `Zuletzt synchronisiert: Heute, ${nowStr} Uhr`;
-                    }
-                } catch (err) {
-                    console.error('Supabase Save Fehler:', err);
-                    setCloudStatus('error', '⚠️ Sync-Fehler');
-                }
-            };
-
-            clearTimeout(saveTimeoutId);
-            if (immediate) {
-                await executeUpsert();
-            } else {
-                setCloudStatus('syncing', '⏳ Sync...');
-                saveTimeoutId = setTimeout(executeUpsert, 350);
-            }
-        }
-
-        /**
-         * Lädt den Spielstand aus Supabase ('user_progress') oder migriert den lokalen Stand.
-         */
-        async function loadFromCloud() {
-            const client = initSupabaseClient();
-            if (!client || !currentUser) {
-                state = readLocalBackup() || createDefaultState();
-                setCloudStatus('offline', '💾 Lokal');
-                return;
-            }
-
-            setCloudStatus('syncing', '⏳ Lade Cloud...');
-            try {
-                const { data, error } = await client
-                    .from('user_progress')
-                    .select('game_data, updated_at')
-                    .eq('user_id', currentUser.id)
-                    .maybeSingle();
-
-                if (error) throw error;
-
-                if (data && data.game_data) {
-                    state = migrateState(data.game_data);
-                    writeLocalBackup();
-                    setCloudStatus('synced', '☁️ Synchronisiert');
-                    const tsEl = document.getElementById('sync-last-updated');
-                    if (tsEl && data.updated_at) {
-                        const dt = new Date(data.updated_at);
-                        tsEl.textContent = `Cloud-Stand vom ${dt.toLocaleDateString('de-DE')} um ${dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`;
-                    }
-                } else {
-                    const localExisting = readLocalBackup();
-                    if (localExisting && (localExisting.xp > 0 || localExisting.stats.totalCompleted > 0)) {
-                        state = localExisting;
-                        showToast('☁️ Lokaler Spielstand wurde in die Cloud übertragen!', 'success');
-                    } else {
-                        state = createDefaultState();
-                    }
-                    await saveToCloud(true);
-                }
-            } catch (err) {
-                console.error('Supabase Load Fehler:', err);
-                state = readLocalBackup() || createDefaultState();
-                setCloudStatus('error', '⚠️ Sync-Fehler');
-                showToast('⚠️ Cloud-Ladefehler: ' + (err?.message || 'Bitte Verbindung prüfen.'), 'warning');
-            }
-        }
-
-        // 4. AUTHENTIFIZIERUNG & SESSION-EINSTIEG
-        function showLoginFeedback(type, message) {
-            const errorBox = document.getElementById('login-error-box');
-            const statusBox = document.getElementById('login-status-box');
-            if (!errorBox || !statusBox) return;
-
-            errorBox.classList.add('hidden');
-            statusBox.classList.add('hidden');
-
-            if (type === 'error' && message) {
-                errorBox.textContent = message;
-                errorBox.classList.remove('hidden');
-            } else if (type === 'status' && message) {
-                statusBox.textContent = message;
-                statusBox.classList.remove('hidden');
-            }
-        }
-
-        /**
-         * Wechselt nach erfolgreichem Login in die authentifizierte Haupt-App.
-         */
-        async function enterAuthenticatedApp(user) {
-            if (!user) return;
-            currentUser = user;
-
-            const authScreen = document.getElementById('auth-screen');
-            const appShell = document.getElementById('app-shell');
-
-            if (authScreen) {
-                authScreen.classList.add('hidden');
-                authScreen.style.display = 'none';
-            }
-            if (appShell) {
-                appShell.classList.remove('hidden');
-                appShell.style.display = 'flex';
-            }
-
-            const emailEl = document.getElementById('header-user-email');
-            if (emailEl) {
-                emailEl.textContent = user.email || 'Angemeldet';
-            }
-
-            await loadFromCloud();
-            checkDailyRollover();
-            renderAll();
-        }
-
-        async function handleLogin(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-            if (isLoggingIn) return;
-
-            const emailInput = document.getElementById('login-email');
-            const passwordInput = document.getElementById('login-password');
-            const submitBtn = document.getElementById('btn-login-submit');
-            const btnLabel = document.getElementById('btn-login-label');
-
-            const email = (emailInput?.value || '').trim();
-            const password = passwordInput?.value || '';
-
-            if (!email || !password) {
-                showLoginFeedback('error', '⚠️ Bitte gib E-Mail-Adresse und Passwort ein.');
-                return;
-            }
-
-            const client = initSupabaseClient();
-            if (!client) {
-                showLoginFeedback('error', '⚠️ ' + (sdkInitError || 'Supabase SDK nicht bereit.'));
-                return;
-            }
-
-            isLoggingIn = true;
-            if (submitBtn) submitBtn.disabled = true;
-            if (btnLabel) btnLabel.textContent = '⏳ Anmeldung läuft...';
-            showLoginFeedback('status', 'Verbinde mit Supabase...');
-
-            try {
-                const { data, error } = await client.auth.signInWithPassword({ email, password });
-                if (error) throw error;
-
-                if (data && data.user) {
-                    showLoginFeedback('status', '✅ Erfolgreich angemeldet! Lade Spielstand...');
-                    await enterAuthenticatedApp(data.user);
-                    showLoginFeedback('clear', '');
-                } else {
-                    showLoginFeedback('error', '⚠️ Keine Benutzerdaten vom Server erhalten.');
-                }
-            } catch (err) {
-                console.error('Login Fehler:', err);
-                let msg = err?.message || 'Unbekannter Fehler beim Login.';
-                if (msg.toLowerCase().includes('invalid login credentials')) {
-                    msg = 'E-Mail oder Passwort ist falsch.';
-                } else if (msg.toLowerCase().includes('email not confirmed')) {
-                    msg = 'E-Mail-Adresse wurde noch nicht bestätigt.';
-                }
-                showLoginFeedback('error', '⚠️ ' + msg);
-            } finally {
-                isLoggingIn = false;
-                if (submitBtn) submitBtn.disabled = false;
-                if (btnLabel) btnLabel.textContent = 'Anmelden';
-            }
-        }
-
-        async function handleLogout() {
-            clearTimeout(saveTimeoutId);
-            if (isDemoMode) {
-                isDemoMode = false;
-                realStateBackup = null;
-            }
-            const client = initSupabaseClient();
-            if (client) {
-                await client.auth.signOut();
-            }
-            currentUser = null;
-
-            const authScreen = document.getElementById('auth-screen');
-            const appShell = document.getElementById('app-shell');
-            if (appShell) {
-                appShell.classList.add('hidden');
-                appShell.style.display = 'none';
-            }
-            if (authScreen) {
-                authScreen.classList.remove('hidden');
-                authScreen.style.display = 'flex';
-            }
-            const pwInput = document.getElementById('login-password');
-            if (pwInput) pwInput.value = '';
-            showLoginFeedback('clear', '');
-            showToast('Erfolgreich abgemeldet.', 'info');
-        }
-
-        // 5. SPIELLOGIK: LEVEL, TAGESWECHSEL, STREAKS & BADGES
-        function getLevelInfo(totalXp) {
-            const xpPerLevel = 250;
-            const level = Math.floor(totalXp / xpPerLevel) + 1;
-            const currentLevelXp = totalXp % xpPerLevel;
-            const percent = Math.min(100, Math.round((currentLevelXp / xpPerLevel) * 100));
-            return { level, currentLevelXp, xpPerLevel, percent };
-        }
-
-        function checkDailyRollover() {
-            if (isDemoMode) return;
-            const today = getTodayStr();
-            const currentMonth = getCurrentMonthKey();
-            let changed = false;
-
-            // Monatlichen Streak-Freeze auffüllen
-            if (state.lastFreezeResetMonth !== currentMonth) {
-                state.streakFreezes = 1;
-                state.lastFreezeResetMonth = currentMonth;
-                changed = true;
-            }
-
-            if (state.activeDate !== today) {
-                // Prüfen, ob der vorherige aktive Tag erfolgreich war (>= 50% der Daily Quests)
-                const prevEntry = state.history[state.activeDate];
-                const prevSuccess = prevEntry && prevEntry.percent >= 50;
-
-                // Differenz in Tagen berechnen
-                const dPrev = new Date(state.activeDate + 'T00:00:00');
-                const dToday = new Date(today + 'T00:00:00');
-                const diffDays = Math.round((dToday - dPrev) / (1000 * 60 * 60 * 24));
-
-                if (diffDays === 1) {
-                    if (!prevSuccess && state.streak > 0) {
-                        if (state.streakFreezes > 0) {
-                            state.streakFreezes -= 1;
-                            showToast('🛡️ Streak-Freeze hat deine Tages-Serie gerettet!', 'info');
-                        } else {
-                            state.streak = 0;
-                        }
-                    }
-                } else if (diffDays > 1) {
-                    // Mehrere Tage inaktiv -> max. 1 Tag über Freeze abfangbar
-                    if (diffDays === 2 && prevSuccess && state.streakFreezes > 0) {
-                        state.streakFreezes -= 1;
-                        showToast('🛡️ Streak-Freeze hat einen Pausentag überbrückt!', 'info');
-                    } else {
-                        state.streak = 0;
-                    }
-                }
-
+// ... existing code ... -->
                 // Tägliche Quests für den neuen Tag zurücksetzen
                 state.quests = state.quests.map(q => q.type === 'daily' ? { ...q, completed: false } : q);
                 state.activeDate = today;
+                state.tripleRingBonusClaimedToday = false;
+                state.vaultRewardsTodayCount = 0;
+
+                // Journal-Streak prüfen, falls mehr als 1 Tag Pause war
+                if (state.lastJournalDate) {
+                    const dLastJ = new Date(state.lastJournalDate + 'T00:00:00');
+                    const diffJ = Math.round((dToday - dLastJ) / (1000 * 60 * 60 * 24));
+                    if (diffJ > 1) {
+                        state.journalStreak = 0;
+                    }
+                }
+
                 updateTodayHistorySnapshot();
                 changed = true;
             } else if (!state.history[today]) {
                 updateTodayHistorySnapshot();
                 changed = true;
             }
-
-            if (changed) {
-                saveToCloud();
-            }
-        }
-
-        function updateTodayHistorySnapshot() {
-            const today = getTodayStr();
-            const dailyQuests = state.quests.filter(q => q.type === 'daily');
-            const completedDaily = dailyQuests.filter(q => q.completed);
-            const totalDaily = dailyQuests.length;
-            const completedCount = completedDaily.length;
-            const percent = totalDaily > 0 ? Math.round((completedCount / totalDaily) * 100) : 0;
-            const xpEarned = completedDaily.reduce((sum, q) => sum + (Number(q.xp) || 0), 0);
-
-            const prevEntry = state.history[today] || { percent: 0 };
-            state.history[today] = {
-                completedCount,
-                totalDaily,
-                percent,
-                xpEarned
-            };
-
-            // Streak erhöhen, sobald heute erstmals >= 50% erreicht wurden
-            if (prevEntry.percent < 50 && percent >= 50) {
-                state.streak += 1;
-                if (state.streak > state.bestStreak) {
-                    state.bestStreak = state.streak;
-                }
-                showToast(`🔥 Tages-Serie auf ${state.streak} Tage erhöht!`, 'success');
-            }
-        }
-
-        function evaluateBadges() {
-            let newlyUnlocked = 0;
-            BADGE_DEFINITIONS.forEach(badge => {
-                if (!state.unlockedBadges.includes(badge.id) && badge.check(state)) {
-                    state.unlockedBadges.push(badge.id);
-                    newlyUnlocked++;
-                    showToast(`🏅 Neues Badge freigeschaltet: ${badge.title}!`, 'success');
-                }
-            });
-            return newlyUnlocked > 0;
-        }
-
-        // 6. QUEST-INTERAKTIONEN (ABHAKEN, ANLEGEN, BEARBEITEN, LÖSCHEN)
-        function toggleQuestCompletion(questId) {
-            const quest = state.quests.find(q => q.id === questId);
-            if (!quest) return;
-
-            const oldLevel = getLevelInfo(state.xp).level;
-            const xpVal = Number(quest.xp) || 50;
-            const goldVal = Math.max(5, Math.round(xpVal / 5));
-
-            if (!quest.completed) {
-                quest.completed = true;
-                state.xp += xpVal;
-                state.gold += goldVal;
-                state.stats.totalCompleted += 1;
-
-                const newLevel = getLevelInfo(state.xp).level;
-                if (newLevel > oldLevel) {
-                    showToast(`🎉 LEVEL UP! Du bist jetzt Level ${newLevel}!`, 'success');
-                } else {
-                    showToast(`+${xpVal} XP & +${goldVal} Gold verdient!`, 'success');
-                }
-            } else {
-                quest.completed = false;
-                state.xp = Math.max(0, state.xp - xpVal);
-                state.gold = Math.max(0, state.gold - goldVal);
-                state.stats.totalCompleted = Math.max(0, state.stats.totalCompleted - 1);
-            }
-
+// ... existing code ... -->
             if (quest.type === 'daily') {
                 updateTodayHistorySnapshot();
             }
 
+            checkTripleRingBonus();
             evaluateBadges();
             renderAll();
             saveToCloud();
         }
-
-        function deleteQuest(questId) {
-            state.quests = state.quests.filter(q => q.id !== questId);
+// ... existing code ... -->
             updateTodayHistorySnapshot();
-            renderAll();
-            saveToCloud();
-            showToast('Quest entfernt.', 'info');
-        }
-
-        function openQuestModal(questId = null) {
-            const modal = document.getElementById('quest-modal');
-            const titleEl = document.getElementById('quest-modal-title');
-            const editIdEl = document.getElementById('quest-edit-id');
-            const titleInput = document.getElementById('quest-title-input');
-            const descInput = document.getElementById('quest-desc-input');
-            const catInput = document.getElementById('quest-category-input');
-            const xpInput = document.getElementById('quest-xp-input');
-
-            renderIconPicker('⚡');
-
-            if (questId) {
-                const q = state.quests.find(item => item.id === questId);
-                if (!q) return;
-                titleEl.textContent = 'Quest / Routine bearbeiten';
-                editIdEl.value = q.id;
-                titleInput.value = q.title;
-                descInput.value = q.desc || '';
-                catInput.value = q.category || 'Bewegung';
-                xpInput.value = String(q.xp || 50);
-                renderIconPicker(q.icon || '⚡');
-                const radio = document.querySelector(`input[name="quest-type"][value="${q.type || 'daily'}"]`);
-                if (radio) radio.checked = true;
-            } else {
-                titleEl.textContent = 'Neue Quest / Routine hinzufügen';
-                editIdEl.value = '';
-                titleInput.value = '';
-                descInput.value = '';
-                catInput.value = 'Bewegung';
-                xpInput.value = '50';
-                const radio = document.querySelector('input[name="quest-type"][value="daily"]');
-                if (radio) radio.checked = true;
-            }
-
-            modal.classList.remove('hidden');
-            setTimeout(() => titleInput.focus(), 50);
-        }
-
-        function closeQuestModal() {
-            document.getElementById('quest-modal').classList.add('hidden');
-        }
-
-        function renderIconPicker(selectedIcon) {
-            const grid = document.getElementById('icon-picker-grid');
-            const hiddenInput = document.getElementById('quest-icon-value');
-            hiddenInput.value = selectedIcon;
-
-            grid.innerHTML = QUEST_ICONS.map(icon => {
-                const isSelected = icon === selectedIcon;
-                return `
-                    <button type="button" onclick="renderIconPicker('${icon}')"
-                        class="h-9 rounded-lg text-base flex items-center justify-center border transition cursor-pointer ${
-                            isSelected
-                                ? 'bg-emerald-500/20 border-emerald-500 scale-105'
-                                : 'bg-slate-950 border-slate-800 hover:border-slate-600'
-                        }">
-                        ${icon}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function handleSaveQuest(event) {
-            event.preventDefault();
-            const editId = document.getElementById('quest-edit-id').value;
-            const icon = document.getElementById('quest-icon-value').value || '⚡';
-            const title = document.getElementById('quest-title-input').value.trim();
-            const desc = document.getElementById('quest-desc-input').value.trim();
-            const category = document.getElementById('quest-category-input').value;
-            const xp = parseInt(document.getElementById('quest-xp-input').value, 10) || 50;
-            const type = document.querySelector('input[name="quest-type"]:checked')?.value || 'daily';
-
-            if (!title) return;
-
-            if (editId) {
-                const idx = state.quests.findIndex(q => q.id === editId);
-                if (idx !== -1) {
-                    state.quests[idx] = {
-                        ...state.quests[idx],
-                        icon, title, desc, category, xp, type
-                    };
-                    showToast('Quest aktualisiert!', 'success');
-                }
-            } else {
-                state.quests.push({
-                    id: 'q_' + Date.now(),
-                    icon,
-                    title,
-                    desc,
-                    category,
-                    xp,
-                    type,
-                    completed: false
-                });
-                showToast('Neue Quest angelegt!', 'success');
-            }
-
-            updateTodayHistorySnapshot();
+            checkTripleRingBonus();
             closeQuestModal();
             renderAll();
             saveToCloud();
         }
 
-        // 7. LOOT-SHOP INTERAKTIONEN
-        function handleAddReward(event) {
-            event.preventDefault();
-            const icon = document.getElementById('reward-icon-input').value.trim() || '🎁';
-            const title = document.getElementById('reward-title-input').value.trim();
-            const cost = parseInt(document.getElementById('reward-cost-input').value, 10) || 100;
+        // 6B. 3 AKTIVITÄTS-RINGE, DANKBARKEITS-JOURNAL & GRÜBEL-STOPP-TRESOR
+        function calculateDailyRings() {
+            const today = getTodayStr();
+            const dailyQuests = state.quests.filter(q => q.type === 'daily');
 
-            if (!title) return;
+            // 1) Bewegung
+            const movQuests = dailyQuests.filter(q => q.category === 'Bewegung');
+            const movDone = movQuests.filter(q => q.completed).length;
+            const movementPct = movQuests.length > 0 ? Math.round((movDone / movQuests.length) * 100) : 0;
 
-            state.rewards.push({
-                id: 'r_' + Date.now(),
-                icon,
-                title,
-                cost: Math.max(10, cost)
-            });
-
-            document.getElementById('reward-title-input').value = '';
-            renderAll();
-            saveToCloud();
-            showToast('Neue Belohnung im Shop angelegt!', 'success');
-        }
-
-        function claimReward(rewardId) {
-            const reward = state.rewards.find(r => r.id === rewardId);
-            if (!reward) return;
-
-            if (state.gold < reward.cost) {
-                showToast(`Nicht genug Gold! Dir fehlen noch ${reward.cost - state.gold} Gold.`, 'warning');
-                return;
+            // 2) Fokus (Fokus-Quests + heutige Tresor-Einträge als Fokus-Boost)
+            const focQuests = dailyQuests.filter(q => q.category === 'Fokus' || q.category === 'Ordnung');
+            const focDone = focQuests.filter(q => q.completed).length;
+            const hasVaultToday = (state.vaultEntries || []).some(v => v.date === today);
+            let focusPct = 0;
+            if (focQuests.length > 0) {
+                focusPct = Math.round((focDone / focQuests.length) * 100);
+                if (hasVaultToday && focusPct < 100) {
+                    focusPct = Math.min(100, focusPct + 50);
+                }
+            } else if (hasVaultToday) {
+                focusPct = 100;
             }
 
-            state.gold -= reward.cost;
-            state.stats.rewardsClaimed += 1;
+            // 3) Dankbarkeit (Mindset-Quests ODER heutiger Journal-Eintrag füllt den Ring auf 100%)
+            const gratQuests = dailyQuests.filter(q => q.category === 'Mindset');
+            const gratDone = gratQuests.filter(q => q.completed).length;
+            const hasJournalToday = (state.journalEntries || []).some(j => j.date === today);
+            let gratitudePct = gratQuests.length > 0 ? Math.round((gratDone / gratQuests.length) * 100) : 0;
+            if (hasJournalToday) {
+                gratitudePct = 100;
+            }
+
+            return { movementPct, focusPct, gratitudePct };
+        }
+
+        function checkTripleRingBonus() {
+            if (isDemoMode) return;
+            const { movementPct, focusPct, gratitudePct } = calculateDailyRings();
+            if (movementPct >= 100 && focusPct >= 100 && gratitudePct >= 100 && !state.tripleRingBonusClaimedToday) {
+                state.tripleRingBonusClaimedToday = true;
+                state.xp += 50;
+                state.gold += 20;
+                state.stats.tripleRingsCompletedTotal = (state.stats.tripleRingsCompletedTotal || 0) + 1;
+                showToast('⭕ TRIPLE-RING-KOMBO! Alle 3 Ringe geschlossen: +50 XP & +20 Gold!', 'success');
+            }
+        }
+
+        function renderRings() {
+            const { movementPct, focusPct, gratitudePct } = calculateDailyRings();
+
+            const setCircleProgress = (id, radius, pct) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const circumference = 2 * Math.PI * radius;
+                const clamped = Math.max(0, Math.min(100, pct));
+                const offset = circumference - (clamped / 100) * circumference;
+                el.style.strokeDasharray = `${circumference.toFixed(2)}`;
+                el.style.strokeDashoffset = `${offset.toFixed(2)}`;
+            };
+
+            setCircleProgress('ring-movement', 50, movementPct);
+            setCircleProgress('ring-focus', 38, focusPct);
+            setCircleProgress('ring-gratitude', 26, gratitudePct);
+
+            const movEl = document.getElementById('ring-movement-pct');
+            const focEl = document.getElementById('ring-focus-pct');
+            const graEl = document.getElementById('ring-gratitude-pct');
+            if (movEl) movEl.textContent = `${movementPct}%`;
+            if (focEl) focEl.textContent = `${focusPct}%`;
+            if (graEl) graEl.textContent = `${gratitudePct}%`;
+
+            const allClosed = movementPct >= 100 && focusPct >= 100 && gratitudePct >= 100;
+            const centerIcon = document.getElementById('rings-center-icon');
+            const statusText = document.getElementById('triple-ring-status');
+            const totalBadge = document.getElementById('triple-ring-total-badge');
+
+            if (centerIcon) centerIcon.textContent = allClosed ? '👑' : '⚡';
+            if (statusText) {
+                statusText.textContent = state.tripleRingBonusClaimedToday
+                    ? '✅ Tages-Kombo (+50 XP) gesichert!'
+                    : 'Alle 3 Ringe = +50 XP Kombo';
+                statusText.className = state.tripleRingBonusClaimedToday ? 'text-emerald-400 font-semibold' : 'text-slate-400';
+            }
+            if (totalBadge) {
+                totalBadge.textContent = `⭕ ${state.stats.tripleRingsCompletedTotal || 0}x`;
+            }
+        }
+
+        // Dankbarkeits-Journal Funktionen
+        function shufflePerspectiveAnchor() {
+            const anchors = state.perspectiveAnchors || DEFAULT_PERSPECTIVE_ANCHORS;
+            if (anchors.length <= 1) return;
+            currentAnchorIndex = (currentAnchorIndex + 1) % anchors.length;
+            renderJournal();
+        }
+
+        function toggleAddAnchorForm() {
+            const form = document.getElementById('add-anchor-form');
+            if (!form) return;
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                document.getElementById('new-anchor-input')?.focus();
+            }
+        }
+
+        function handleAddPerspectiveAnchor(event) {
+            event.preventDefault();
+            const input = document.getElementById('new-anchor-input');
+            const text = (input?.value || '').trim();
+            if (!text) return;
+
+            state.perspectiveAnchors.push(text);
+            currentAnchorIndex = state.perspectiveAnchors.length - 1;
+            input.value = '';
+            document.getElementById('add-anchor-form').classList.add('hidden');
+            renderJournal();
+            saveToCloud();
+            showToast('🧭 Eigener Perspektiv-Anker gespeichert!', 'success');
+        }
+
+        function toggleJournalTag(tag) {
+            if (selectedJournalTags.includes(tag)) {
+                selectedJournalTags = selectedJournalTags.filter(t => t !== tag);
+            } else {
+                selectedJournalTags.push(tag);
+            }
+            renderJournal();
+        }
+
+        function handleSaveJournalEntry(event) {
+            event.preventDefault();
+            const i1 = (document.getElementById('journal-item-1')?.value || '').trim();
+            const i2 = (document.getElementById('journal-item-2')?.value || '').trim();
+            const i3 = (document.getElementById('journal-item-3')?.value || '').trim();
+
+            const items = [i1, i2, i3].filter(Boolean);
+            if (items.length === 0) return;
+
+            const today = getTodayStr();
+            const alreadyHadEntryToday = (state.journalEntries || []).some(e => e.date === today);
+
+            const entry = {
+                id: 'j_' + Date.now(),
+                date: today,
+                time: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
+                items,
+                tags: [...selectedJournalTags]
+            };
+
+            state.journalEntries.unshift(entry);
+
+            if (!alreadyHadEntryToday) {
+                state.xp += 40;
+                state.gold += 15;
+
+                // Journal-Streak aktualisieren
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yStr = getTodayStr(yesterday);
+
+                if (state.lastJournalDate === yStr) {
+                    state.journalStreak = (state.journalStreak || 0) + 1;
+                } else if (state.lastJournalDate !== today) {
+                    state.journalStreak = 1;
+                }
+                state.lastJournalDate = today;
+
+                // Offene tägliche Dankbarkeits-Quest automatisch abhaken
+                const openGratQuest = state.quests.find(q => q.type === 'daily' && q.category === 'Mindset' && !q.completed);
+                if (openGratQuest) {
+                    openGratQuest.completed = true;
+                    const qXp = Number(openGratQuest.xp) || 50;
+                    state.xp += qXp;
+                    state.gold += Math.max(5, Math.round(qXp / 5));
+                    state.stats.totalCompleted += 1;
+                    updateTodayHistorySnapshot();
+                }
+
+                showToast('🙏 Dankbarkeits-Eintrag gespeichert! +40 XP & +15 Gold!', 'success');
+            } else {
+                showToast('🙏 Weiterer Dankbarkeits-Impuls hinzugefügt!', 'success');
+            }
+
+            document.getElementById('journal-item-1').value = '';
+            document.getElementById('journal-item-2').value = '';
+            document.getElementById('journal-item-3').value = '';
+
+            checkTripleRingBonus();
             evaluateBadges();
             renderAll();
             saveToCloud();
-            showToast(`🎉 Belohnung eingelöst: ${reward.icon} ${reward.title}!`, 'success');
         }
 
-        function deleteReward(rewardId) {
-            state.rewards = state.rewards.filter(r => r.id !== rewardId);
+        function deleteJournalEntry(entryId) {
+            state.journalEntries = state.journalEntries.filter(e => e.id !== entryId);
             renderAll();
             saveToCloud();
-            showToast('Belohnung entfernt.', 'info');
+            showToast('Eintrag entfernt.', 'info');
         }
 
-        // 8. STATISTIK: WOCHEN-, MONATS- & TESTDATEN-LOGIK
-        function setStatsView(view) {
-            statsView = view;
-            const weekBtn = document.getElementById('btn-stats-week');
-            const monthBtn = document.getElementById('btn-stats-month');
-            const weekPanel = document.getElementById('stats-week-panel');
-            const monthPanel = document.getElementById('stats-month-panel');
+        function renderJournal() {
+            const anchors = state.perspectiveAnchors || DEFAULT_PERSPECTIVE_ANCHORS;
+            const safeIdx = currentAnchorIndex % anchors.length;
+            const anchorEl = document.getElementById('perspective-anchor-text');
+            if (anchorEl) anchorEl.textContent = `„${anchors[safeIdx]}“`;
 
-            if (view === 'week') {
-                weekBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-slate-950';
-                monthBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white';
-                weekPanel.classList.remove('hidden');
-                monthPanel.classList.add('hidden');
-            } else {
-                monthBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-slate-950';
-                weekBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white';
-                monthPanel.classList.remove('hidden');
-                weekPanel.classList.add('hidden');
-            }
-            renderStats();
-        }
+            const streakBadge = document.getElementById('journal-streak-badge');
+            if (streakBadge) streakBadge.textContent = `🙏 ${state.journalStreak || 0} Tage`;
 
-        function shiftStatsWeek(delta) {
-            weekOffset += delta;
-            renderStats();
-        }
-
-        function shiftStatsMonth(delta) {
-            monthOffset += delta;
-            renderStats();
-        }
-
-        function toggleDemoData() {
-            const btn = document.getElementById('btn-toggle-demo');
-            const demoBadge = document.getElementById('demo-badge');
-
-            if (!isDemoMode) {
-                realStateBackup = JSON.parse(JSON.stringify(state));
-                isDemoMode = true;
-
-                // 35 Tage realistische Verlaufsdaten generieren
-                const simulatedHistory = {};
-                const pattern = [100, 75, 100, 50, 100, 100, 75, 0, 100, 100, 75, 100, 50, 100, 100, 75, 100, 100, 25, 100, 75, 100, 100, 75, 100, 100, 50, 100, 75, 100, 100, 75, 100, 100, 75];
-                for (let i = 34; i >= 0; i--) {
-                    const d = new Date();
-                    d.setDate(d.getDate() - i);
-                    const key = getTodayStr(d);
-                    const pct = pattern[i % pattern.length];
-                    const total = 4;
-                    const done = Math.round((pct / 100) * total);
-                    simulatedHistory[key] = {
-                        completedCount: done,
-                        totalDaily: total,
-                        percent: pct,
-                        xpEarned: done * 65
-                    };
-                }
-                state.history = simulatedHistory;
-                btn.textContent = '🔙 Echten Spielstand wiederherstellen';
-                btn.classList.add('border-amber-500', 'bg-amber-500/20');
-                demoBadge.classList.remove('hidden');
-                showToast('🧪 35 Tage Testdaten geladen (Cloud bleibt unberührt).', 'info');
-            } else {
-                if (realStateBackup) {
-                    state = realStateBackup;
-                    realStateBackup = null;
-                }
-                isDemoMode = false;
-                btn.textContent = '🧪 Testdaten-Vorschau (35 Tage)';
-                btn.classList.remove('border-amber-500', 'bg-amber-500/20');
-                demoBadge.classList.add('hidden');
-                showToast('✅ Echter Spielstand wieder aktiv.', 'success');
-            }
-
-            renderAll();
-        }
-
-        function getMondayOfWeek(baseDate, offsetWeeks = 0) {
-            const d = new Date(baseDate);
-            d.setHours(0, 0, 0, 0);
-            const day = d.getDay(); // 0 = So, 1 = Mo
-            const diffToMonday = day === 0 ? -6 : 1 - day;
-            d.setDate(d.getDate() + diffToMonday + offsetWeeks * 7);
-            return d;
-        }
-
-        function renderStats() {
-            // A) WOCHENANSICHT RENDERN
-            const monday = getMondayOfWeek(new Date(), weekOffset);
-            const sunday = new Date(monday);
-            sunday.setDate(monday.getDate() + 6);
-
-            const weekTitleEl = document.getElementById('week-range-title');
-            const weekSubEl = document.getElementById('week-range-subtitle');
-            if (weekOffset === 0) {
-                weekTitleEl.textContent = 'Aktuelle Woche';
-            } else if (weekOffset === -1) {
-                weekTitleEl.textContent = 'Letzte Woche';
-            } else {
-                weekTitleEl.textContent = `Kalenderwoche (${weekOffset > 0 ? '+' + weekOffset : weekOffset})`;
-            }
-            weekSubEl.textContent = `${monday.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })} – ${sunday.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
-
-            const dayLabels = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-            const todayStr = getTodayStr();
-            let sumPercent = 0;
-            let countedDays = 0;
-            let sumXp = 0;
-            let barsHtml = '';
-
-            for (let i = 0; i < 7; i++) {
-                const cur = new Date(monday);
-                cur.setDate(monday.getDate() + i);
-                const key = getTodayStr(cur);
-                const entry = state.history[key];
-                const isFuture = key > todayStr;
-                const pct = entry ? entry.percent : 0;
-                const xp = entry ? (entry.xpEarned || 0) : 0;
-
-                if (!isFuture) {
-                    sumPercent += pct;
-                    countedDays++;
-                    sumXp += xp;
-                }
-
-                const barHeight = Math.max(6, pct);
-                const isToday = key === todayStr;
-                const barColor = isFuture
-                    ? 'bg-slate-800/40'
-                    : pct >= 75
-                        ? 'bg-emerald-400'
-                        : pct >= 50
-                            ? 'bg-teal-500'
-                            : pct > 0
-                                ? 'bg-amber-500'
-                                : 'bg-slate-800';
-
-                barsHtml += `
-                    <div class="flex flex-col items-center h-full justify-end gap-1.5">
-                        <span class="text-[10px] font-bold ${isFuture ? 'text-slate-600' : 'text-slate-300'}">${isFuture ? '-' : pct + '%'}</span>
-                        <div class="w-full max-w-[34px] h-28 bg-slate-950 rounded-xl border ${isToday ? 'border-emerald-500/70' : 'border-slate-800'} p-1 flex items-end">
-                            <div class="w-full rounded-lg transition-all duration-500 ${barColor}" style="height: ${isFuture ? 6 : barHeight}%"></div>
-                        </div>
-                        <span class="text-[11px] font-bold ${isToday ? 'text-emerald-400' : 'text-slate-400'}">${dayLabels[i]}</span>
-                    </div>
-                `;
-            }
-
-            const avgWeekPct = countedDays > 0 ? Math.round(sumPercent / countedDays) : 0;
-            document.getElementById('week-avg-percent').textContent = `${avgWeekPct}%`;
-            document.getElementById('week-total-xp').textContent = `${sumXp} XP`;
-            document.getElementById('week-bars-container').innerHTML = barsHtml;
-
-            // B) MONATSANSICHT RENDERN
-            const refDate = new Date();
-            refDate.setDate(1);
-            refDate.setMonth(refDate.getMonth() + monthOffset);
-            const year = refDate.getFullYear();
-            const month = refDate.getMonth();
-
-            document.getElementById('month-title').textContent = refDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
-
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-            let monthPctSum = 0;
-            let monthDaysCounted = 0;
-            let monthXpSum = 0;
-
-            // Wochen-Buckets innerhalb des Monats (Tag 1-7, 8-14, 15-21, 22-28, 29-31)
-            const weekBuckets = [];
-            for (let startDay = 1; startDay <= daysInMonth; startDay += 7) {
-                const endDay = Math.min(daysInMonth, startDay + 6);
-                let bSum = 0;
-                let bCount = 0;
-                for (let d = startDay; d <= endDay; d++) {
-                    const k = getTodayStr(new Date(year, month, d));
-                    if (k <= todayStr) {
-                        const e = state.history[k];
-                        bSum += e ? e.percent : 0;
-                        bCount++;
-                    }
-                }
-                weekBuckets.push({
-                    label: `${String(startDay).padStart(2, '0')}. – ${String(endDay).padStart(2, '0')}.`,
-                    avg: bCount > 0 ? Math.round(bSum / bCount) : null
-                });
-            }
-
-            document.getElementById('month-weeks-breakdown').innerHTML = weekBuckets.map((wb, idx) => {
-                const val = wb.avg !== null ? wb.avg : 0;
-                return `
-                    <div class="bg-slate-950 border border-slate-800/80 rounded-xl p-2.5 space-y-1.5">
-                        <div class="flex justify-between text-xs">
-                            <span class="font-semibold text-slate-300">Woche ${idx + 1} <span class="text-slate-500">(${wb.label})</span></span>
-                            <span class="font-bold ${wb.avg !== null ? 'text-emerald-400' : 'text-slate-600'}">${wb.avg !== null ? val + '%' : 'Offen'}</span>
-                        </div>
-                        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
-                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${val}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Heatmap-Grid (Mo-So ausgerichtet)
-            const firstWeekday = new Date(year, month, 1).getDay(); // 0=So
-            const leadingEmpty = firstWeekday === 0 ? 6 : firstWeekday - 1;
-            let heatmapHtml = '';
-
-            for (let empty = 0; empty < leadingEmpty; empty++) {
-                heatmapHtml += `<div class="aspect-square rounded-lg bg-transparent"></div>`;
-            }
-
-            for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-                const dObj = new Date(year, month, dayNum);
-                const k = getTodayStr(dObj);
-                const isFuture = k > todayStr;
-                const entry = state.history[k];
-                const pct = entry ? entry.percent : 0;
-                const xp = entry ? (entry.xpEarned || 0) : 0;
-                const done = entry ? entry.completedCount : 0;
-                const tot = entry ? entry.totalDaily : state.quests.filter(q => q.type === 'daily').length;
-
-                if (!isFuture) {
-                    monthPctSum += pct;
-                    monthDaysCounted++;
-                    monthXpSum += xp;
-                }
-
-                let cellClass = 'bg-slate-800/60 text-slate-400 border-slate-800';
-                if (isFuture) {
-                    cellClass = 'bg-slate-950/60 text-slate-600 border-slate-900';
-                } else if (pct === 100) {
-                    cellClass = 'bg-emerald-400 text-slate-950 font-extrabold border-emerald-300';
-                } else if (pct >= 75) {
-                    cellClass = 'bg-emerald-600 text-white font-bold border-emerald-500';
-                } else if (pct >= 50) {
-                    cellClass = 'bg-emerald-800/90 text-emerald-100 font-semibold border-emerald-700';
-                } else if (pct > 0) {
-                    cellClass = 'bg-amber-600/60 text-amber-100 border-amber-500/50';
-                }
-
-                const formattedDate = dObj.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
-                heatmapHtml += `
-                    <button type="button"
-                        onclick="showHeatmapDetail('${formattedDate}', ${pct}, ${done}, ${tot}, ${isFuture})"
-                        class="aspect-square rounded-lg border text-xs flex items-center justify-center transition hover:scale-105 cursor-pointer ${cellClass}">
-                        ${dayNum}
-                    </button>
-                `;
-            }
-
-            const avgMonthPct = monthDaysCounted > 0 ? Math.round(monthPctSum / monthDaysCounted) : 0;
-            document.getElementById('month-avg-percent').textContent = `${avgMonthPct}%`;
-            document.getElementById('month-total-xp').textContent = `${monthXpSum} XP`;
-            document.getElementById('month-heatmap-grid').innerHTML = heatmapHtml;
-        }
-
-        function showHeatmapDetail(dateLabel, percent, done, total, isFuture) {
-            const box = document.getElementById('heatmap-day-detail');
-            if (!box) return;
-            if (isFuture) {
-                box.innerHTML = `<span class="font-semibold text-slate-400">${dateLabel}</span><span class="text-slate-500">Liegt in der Zukunft</span>`;
-            } else {
-                box.innerHTML = `
-                    <span class="font-bold text-white">${dateLabel}</span>
-                    <span class="font-bold text-emerald-400">${percent}% erledigt (${done}/${total} Routinen)</span>
-                `;
-            }
-        }
-
-        // 9. SYNC & BACKUP WERKZEUGE
-        async function manualCloudSync() {
-            if (isDemoMode) {
-                showToast('Bitte erst Testdaten-Vorschau beenden.', 'warning');
-                return;
-            }
-            await saveToCloud(true);
-            showToast('☁️ Cloud-Synchronisation abgeschlossen!', 'success');
-        }
-
-        function downloadJsonBackup() {
-            const exportObj = isDemoMode && realStateBackup ? realStateBackup : state;
-            const jsonStr = JSON.stringify(exportObj, null, 2);
-            const blob = new Blob([jsonStr], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `daily-quest-backup-${getTodayStr()}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('⬇️ JSON-Backup heruntergeladen!', 'success');
-        }
-
-        function handleJsonFileUpload(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = async function (e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (isDemoMode) {
-                        isDemoMode = false;
-                        realStateBackup = null;
-                        document.getElementById('demo-badge').classList.add('hidden');
-                    }
-                    state = migrateState(parsed);
-                    renderAll();
-                    await saveToCloud(true);
-                    showToast('✅ JSON-Backup erfolgreich importiert & synchronisiert!', 'success');
-                } catch (err) {
-                    showToast('⚠️ Ungültige JSON-Datei.', 'warning');
-                }
-            };
-            reader.readAsText(file);
-            event.target.value = '';
-        }
-
-        function copySyncCode() {
-            const box = document.getElementById('sync-code-box');
-            const exportObj = isDemoMode && realStateBackup ? realStateBackup : state;
-            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(exportObj))));
-            box.value = encoded;
-            box.select();
-            document.execCommand('copy');
-            showToast('📋 Sync-Code in die Zwischenablage kopiert!', 'success');
-        }
-
-        async function importSyncCode() {
-            const box = document.getElementById('sync-code-box');
-            const raw = (box.value || '').trim();
-            if (!raw) {
-                showToast('Bitte zuerst einen Sync-Code einfügen.', 'warning');
-                return;
-            }
-            try {
-                const decodedStr = decodeURIComponent(escape(atob(raw)));
-                const parsed = JSON.parse(decodedStr);
-                if (isDemoMode) {
-                    isDemoMode = false;
-                    realStateBackup = null;
-                    document.getElementById('demo-badge').classList.add('hidden');
-                }
-                state = migrateState(parsed);
-                renderAll();
-                await saveToCloud(true);
-                showToast('✅ Spielstand aus Sync-Code wiederhergestellt!', 'success');
-            } catch (err) {
-                showToast('⚠️ Sync-Code ist ungültig oder beschädigt.', 'warning');
-            }
-        }
-
-        // 10. UI-RENDERING & NAVIGATION
-        function switchTab(tabName) {
-            activeTab = tabName;
-            document.querySelectorAll('.tab-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            const activePanel = document.getElementById(`tab-${tabName}`);
-            if (activePanel) activePanel.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-                const isTarget = btn.getAttribute('data-tab') === tabName;
-                if (isTarget) {
-                    btn.classList.add('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
-                    btn.classList.remove('text-slate-400');
-                } else {
-                    btn.classList.remove('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
-                    btn.classList.add('text-slate-400');
-                }
-            });
-
-            if (tabName === 'stats') renderStats();
-            if (tabName === 'sync') {
-                const box = document.getElementById('sync-code-box');
-                if (box && !box.value) {
-                    const exportObj = isDemoMode && realStateBackup ? realStateBackup : state;
-                    box.value = btoa(unescape(encodeURIComponent(JSON.stringify(exportObj))));
-                }
-            }
-        }
-
-        function renderHeader() {
-            const lvl = getLevelInfo(state.xp);
-            document.getElementById('header-level').textContent = lvl.level;
-            document.getElementById('header-xp-text').textContent = `${lvl.currentLevelXp} / ${lvl.xpPerLevel} XP`;
-            document.getElementById('header-xp-bar').style.width = `${lvl.percent}%`;
-            document.getElementById('header-gold').textContent = state.gold;
-            document.getElementById('header-streak').textContent = state.streak;
-            document.getElementById('header-freeze').textContent = `🛡️${state.streakFreezes}`;
-        }
-
-        function renderQuests() {
             const today = getTodayStr();
-            const dateFormatted = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long' });
-            document.getElementById('today-date-label').textContent = dateFormatted;
+            const hasToday = (state.journalEntries || []).some(e => e.date === today);
+            const rewardHint = document.getElementById('journal-today-reward-hint');
+            if (rewardHint) {
+                rewardHint.textContent = hasToday
+                    ? '✅ Tages-Bonus (+40 XP) heute bereits erhalten'
+                    : '✨ Tages-Bonus bereit: +40 XP & +15 Gold';
+                rewardHint.className = hasToday ? 'text-xs text-slate-400 font-medium' : 'text-xs text-emerald-400 font-semibold';
+            }
 
-            const dailyQuests = state.quests.filter(q => q.type === 'daily');
-            const todoQuests = state.quests.filter(q => q.type !== 'daily');
-            const completedDaily = dailyQuests.filter(q => q.completed);
-
-            const pct = dailyQuests.length > 0 ? Math.round((completedDaily.length / dailyQuests.length) * 100) : 0;
-            const todayXp = state.history[today]?.xpEarned || completedDaily.reduce((s, q) => s + (Number(q.xp) || 0), 0);
-
-            document.getElementById('today-percent-text').textContent = `${pct}%`;
-            document.getElementById('today-count-text').textContent = `${completedDaily.length} / ${dailyQuests.length} Routinen`;
-            document.getElementById('today-progress-bar').style.width = `${pct}%`;
-            document.getElementById('today-xp-earned').textContent = `+${todayXp} XP heute`;
-
-            const renderQuestCard = (q) => `
-                <div class="group bg-slate-900 border ${q.completed ? 'border-emerald-500/40 bg-emerald-950/15' : 'border-slate-800 hover:border-slate-700'} rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition">
-                    <button type="button" onclick="toggleQuestCompletion('${q.id}')" aria-label="Quest abhaken"
-                        class="w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
-                            q.completed
-                                ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-extrabold shadow-md shadow-emerald-500/30'
-                                : 'border-slate-600 hover:border-emerald-400 bg-slate-950'
-                        }">
-                        ${q.completed ? '✓' : ''}
-                    </button>
-
-                    <div class="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-xl shrink-0">
-                        ${q.icon || '⚡'}
-                    </div>
-
-                    <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleQuestCompletion('${q.id}')">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h4 class="text-sm font-bold ${q.completed ? 'line-through text-slate-400' : 'text-white'} truncate">
-                                ${q.title}
-                            </h4>
-                        </div>
-                        ${q.desc ? `<p class="text-xs text-slate-400 truncate mt-0.5">${q.desc}</p>` : ''}
-                        <div class="flex items-center gap-2 mt-1.5">
-                            <span class="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[10px] font-semibold text-slate-300">
-                                ${q.category || 'Routine'}
-                            </span>
-                            <span class="text-[11px] font-bold text-emerald-400">+${q.xp} XP</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="openQuestModal('${q.id}')" title="Bearbeiten"
-                            class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer text-xs">
-                            ✏️
+            const tagsContainer = document.getElementById('journal-tags-container');
+            if (tagsContainer) {
+                tagsContainer.innerHTML = JOURNAL_QUICK_TAGS.map(tag => {
+                    const active = selectedJournalTags.includes(tag);
+                    return `
+                        <button type="button" onclick="toggleJournalTag('${tag}')"
+                            class="px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                                active
+                                    ? 'bg-amber-500/20 border-amber-500 text-amber-300'
+                                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-600'
+                            }">
+                            ${active ? '✓ ' : '+ '}${tag}
                         </button>
-                        <button type="button" onclick="deleteQuest('${q.id}')" title="Löschen"
-                            class="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800 transition cursor-pointer text-xs">
-                            🗑️
-                        </button>
+                    `;
+                }).join('');
+            }
+
+            const entries = state.journalEntries || [];
+            const countEl = document.getElementById('journal-total-count');
+            if (countEl) countEl.textContent = `${entries.length} ${entries.length === 1 ? 'Eintrag' : 'Einträge'}`;
+
+            const listEl = document.getElementById('journal-entries-list');
+            if (!listEl) return;
+
+            if (entries.length === 0) {
+                listEl.innerHTML = `<div class="bg-slate-900/60 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Noch keine Dankbarkeits-Einträge vorhanden. Starte oben mit deinem ersten Impuls!</div>`;
+                return;
+            }
+
+            listEl.innerHTML = entries.map(entry => {
+                const dateLabel = new Date(entry.date + 'T00:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+                const tagsHtml = (entry.tags || []).map(t => `<span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-[10px] font-semibold text-amber-300">${t}</span>`).join('');
+                const itemsHtml = (entry.items || []).map(item => `<li class="text-xs sm:text-sm text-slate-200 flex items-start gap-2"><span class="text-amber-400 mt-0.5">✦</span><span>${item}</span></li>`).join('');
+
+                return `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-bold text-slate-300">📅 ${dateLabel}</span>
+                                ${entry.time ? `<span class="text-[11px] text-slate-500">${entry.time} Uhr</span>` : ''}
+                                ${tagsHtml}
+                            </div>
+                            <button type="button" onclick="deleteJournalEntry('${entry.id}')" title="Eintrag löschen"
+                                class="text-slate-500 hover:text-red-400 text-xs p-1 cursor-pointer">🗑️
+                            </button>
+                        </div>
+                        <ul class="space-y-1.5 pl-0.5">${itemsHtml}</ul>
                     </div>
-                </div>
-            `;
+                `;
+            }).join('');
+        }
 
-            const dailyContainer = document.getElementById('daily-quests-list');
-            dailyContainer.innerHTML = dailyQuests.length > 0
-                ? dailyQuests.map(renderQuestCard).join('')
-                : `<div class="bg-slate-900/60 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Noch keine täglichen Routinen angelegt. Klicke oben auf „+ Neue Quest / Routine“.</div>`;
+        // Grübel-Stopp / Brain-Dump Tresor Funktionen
+        function handleLockThought(event) {
+            event.preventDefault();
+            const textarea = document.getElementById('vault-thought-input');
+            const text = (textarea?.value || '').trim();
+            if (!text) return;
 
-            const todoWrapper = document.getElementById('todo-quests-wrapper');
-            const todoContainer = document.getElementById('todo-quests-list');
-            if (todoQuests.length > 0) {
-                todoWrapper.classList.remove('hidden');
-                todoContainer.innerHTML = todoQuests.map(renderQuestCard).join('');
+            const category = document.querySelector('input[name="vault-category"]:checked')?.value || 'Unveränderbares';
+            const today = getTodayStr();
+
+            state.vaultEntries.unshift({
+                id: 'v_' + Date.now(),
+                date: today,
+                time: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
+                category,
+                text
+            });
+
+            state.stats.thoughtsReleasedTotal = (state.stats.thoughtsReleasedTotal || 0) + 1;
+            textarea.value = '';
+
+            // Tresor bleibt beim Wegschließen bewusst eingeklappt
+            isVaultRevealed = false;
+
+            if ((state.vaultRewardsTodayCount || 0) < 2) {
+                state.vaultRewardsTodayCount = (state.vaultRewardsTodayCount || 0) + 1;
+                state.xp += 25;
+                state.gold += 10;
+                showToast('🔒 Gedanke sicher im Tresor weggeschlossen! +25 XP & +10 Gold!', 'success');
             } else {
-                todoWrapper.classList.add('hidden');
+                showToast('🔒 Gedanke sicher im Tresor weggeschlossen – Kopf frei!', 'info');
+            }
+
+            checkTripleRingBonus();
+            evaluateBadges();
+            renderAll();
+            saveToCloud();
+        }
+
+        function toggleVaultReveal() {
+            isVaultRevealed = !isVaultRevealed;
+            renderVault();
+        }
+
+        function purgeVaultArchive() {
+            state.vaultEntries = [];
+            isVaultRevealed = false;
+            renderVault();
+            saveToCloud();
+            showToast('🗑️ Tresor-Archiv vollständig geleert.', 'info');
+        }
+
+        function renderVault() {
+            const entries = state.vaultEntries || [];
+            const rewardBadge = document.getElementById('vault-daily-reward-badge');
+            const countText = document.getElementById('vault-locked-count-text');
+            const toggleBtn = document.getElementById('btn-toggle-vault-reveal');
+            const purgeBtn = document.getElementById('btn-purge-vault');
+            const sealedBanner = document.getElementById('vault-sealed-banner');
+            const archiveList = document.getElementById('vault-archive-list');
+
+            const usedRewards = Math.min(2, state.vaultRewardsTodayCount || 0);
+            if (rewardBadge) {
+                rewardBadge.textContent = usedRewards < 2
+                    ? `+25 XP (${usedRewards}/2 heute)`
+                    : '✓ Tages-XP erreicht';
+            }
+
+            if (countText) {
+                countText.textContent = `${entries.length} ${entries.length === 1 ? 'Gedanke' : 'Gedanken'} sicher weggeschlossen`;
+            }
+
+            if (toggleBtn) {
+                toggleBtn.textContent = isVaultRevealed ? '🙈 Wegschließen' : '👁️ Anzeigen';
+            }
+
+            if (purgeBtn) {
+                if (isVaultRevealed && entries.length > 0) {
+                    purgeBtn.classList.remove('hidden');
+                } else {
+                    purgeBtn.classList.add('hidden');
+                }
+            }
+
+            if (!sealedBanner || !archiveList) return;
+
+            if (!isVaultRevealed) {
+                sealedBanner.classList.remove('hidden');
+                archiveList.classList.add('hidden');
+            } else {
+                sealedBanner.classList.add('hidden');
+                archiveList.classList.remove('hidden');
+
+                if (entries.length === 0) {
+                    archiveList.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">Der Tresor ist aktuell leer.</p>`;
+                } else {
+                    archiveList.innerHTML = entries.map(v => {
+                        const dateLabel = new Date(v.date + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                        return `
+                            <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-3 space-y-1">
+                                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                    <span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 font-semibold">${v.category}</span>
+                                    <span>${dateLabel} • ${v.time || ''} Uhr</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">${v.text}</p>
+                            </div>
+                        `;
+                    }).join('');
+                }
             }
         }
 
-        function renderBadges() {
-            const unlockedSet = new Set(state.unlockedBadges);
-            document.getElementById('badges-unlocked-count').textContent = `${unlockedSet.size} / ${BADGE_DEFINITIONS.length}`;
-
-            document.getElementById('badges-grid').innerHTML = BADGE_DEFINITIONS.map(b => {
-                const isUnlocked = unlockedSet.has(b.id);
-                return `
-                    <div class="rounded-2xl p-4 border flex items-center gap-3.5 transition ${
-                        isUnlocked
-                            ? 'bg-slate-900 border-indigo-500/40 shadow-md shadow-indigo-500/10'
-                            : 'bg-slate-900/40 border-slate-800/70 opacity-60'
-                    }">
-                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${
-                            isUnlocked ? 'bg-indigo-500/20 border border-indigo-500/40' : 'bg-slate-950 border border-slate-800 grayscale'
-                        }">
-                            ${b.icon}
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <h4 class="text-sm font-bold text-white truncate">${b.title}</h4>
-                                ${isUnlocked ? '<span class="text-[10px] font-bold text-emerald-400">✓ Frei</span>' : ''}
-                            </div>
-                            <p class="text-xs text-slate-400 mt-0.5">${b.desc}</p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderShop() {
-            document.getElementById('shop-gold-balance').textContent = state.gold;
-
-            document.getElementById('rewards-list').innerHTML = state.rewards.map(r => {
-                const canAfford = state.gold >= r.cost;
-                return `
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <span class="text-2xl">${r.icon}</span>
-                                <div>
-                                    <h4 class="text-sm font-bold text-white">${r.title}</h4>
-                                    <p class="text-xs font-bold text-amber-400 mt-0.5">🪙 ${r.cost} Gold</p>
-                                </div>
-                            </div>
-                            <button type="button" onclick="deleteReward('${r.id}')" title="Belohnung löschen"
-                                class="text-slate-500 hover:text-red-400 text-xs p-1 cursor-pointer">✕</button>
-                        </div>
-
-                        <button type="button" onclick="claimReward('${r.id}')"
-                            class="w-full py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                                canAfford
-                                    ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                                    : 'bg-slate-950 border border-slate-800 text-slate-500'
-                            }">
-                            ${canAfford ? 'Einlösen' : `Noch ${r.cost - state.gold} Gold nötig`}
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
+        // 7. LOOT-SHOP INTERAKTIONEN
+// ... existing code ... -->
         function renderAll() {
             renderHeader();
+            renderRings();
             renderQuests();
+            renderJournal();
+            renderVault();
             renderStats();
             renderBadges();
             renderShop();
             switchTab(activeTab);
         }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-
-            const colors = {
-                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
-                warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
-                info: 'bg-slate-900/95 border-slate-700 text-slate-200'
-            };
-
-            const toast = document.createElement('div');
-            toast.className = `px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(8px)';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // 11. INITIALISIERUNG BEIM SEITENSTART
-        window.onload = async function () {
-            const loginForm = document.getElementById('login-form');
-            const loginBtn = document.getElementById('btn-login-submit');
-            const sdkIndicator = document.getElementById('sdk-health-indicator');
-
-            if (loginForm) loginForm.addEventListener('submit', handleLogin);
-            if (loginBtn) loginBtn.addEventListener('click', handleLogin);
-
-            const client = initSupabaseClient();
-            if (!client) {
-                if (sdkIndicator) sdkIndicator.textContent = '⚠️ SDK-Ladefehler';
-                showLoginFeedback('error', '⚠️ ' + (sdkInitError || 'Supabase SDK konnte nicht geladen werden.'));
-                return;
-            } else if (sdkIndicator) {
-                sdkIndicator.textContent = '☁️ Supabase bereit';
-            }
-
-            // Auth-State-Listener für Sitzungswechsel
-            client.auth.onAuthStateChange((event, session) => {
-                if (event === 'SIGNED_OUT') {
-                    currentUser = null;
-                }
-            });
-
-            // Prüfen, ob bereits eine gültige Session gespeichert ist
-            try {
-                const { data: { session }, error } = await client.auth.getSession();
-                if (error) {
-                    showLoginFeedback('error', '⚠️ Session-Prüfung: ' + error.message);
-                }
-                if (session && session.user) {
-                    await enterAuthenticatedApp(session.user);
-                } else {
-                    document.getElementById('auth-screen').classList.remove('hidden');
-                    document.getElementById('app-shell').classList.add('hidden');
-                }
-            } catch (err) {
-                document.getElementById('auth-screen').classList.remove('hidden');
-                document.getElementById('app-shell').classList.add('hidden');
-                showLoginFeedback('error', '⚠️ Initialisierungsfehler: ' + (err?.message || String(err)));
-            }
-
-            // Mitternachts-Check alle 60 Sekunden
-            setInterval(() => {
-                if (!currentUser || !state || isDemoMode) return;
-                const beforeDate = state.activeDate;
-                checkDailyRollover();
-                if (beforeDate !== state.activeDate) {
-                    renderAll();
-                }
-            }, 60000);
-        };
-    </script>
-</body>
-</html>
+// ... existing code ... -->
