@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- Suchmaschinen- und Crawler-Schutz -->
+    <!-- Crawler- & Suchmaschinenschutz -->
     <meta name="robots" content="noindex, nofollow">
     <!-- PWA & Vollbild-Metadaten für Mobilgeräte -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,7 +114,7 @@
                         <div class="flex-1 min-w-0">
                             <div class="flex justify-between items-baseline text-[11px] mb-1">
                                 <span class="font-semibold text-slate-300">Erfahrung</span>
-                                <span id="headerXpText" class="font-mono text-emerald-400 font-semibold">0 / 250 XP</span>
+                                <span id="headerXpText" class="font-mono text-emerald-400 font-semibold">0 / 300 XP</span>
                             </div>
                             <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                                 <div id="headerXpBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -133,15 +133,15 @@
                         </div>
                     </div>
                 </div>
-                <!-- Desktop Navigation (7 Tabs) -->
-                <nav class="hidden sm:grid grid-cols-7 gap-1 pt-1">
-                    <button type="button" data-tab="quests" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">⚔️ Quests</button>
-                    <button type="button" data-tab="journal" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🙏 Journal</button>
-                    <button type="button" data-tab="vault" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Tresor</button>
-                    <button type="button" data-tab="album" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏆 Album</button>
-                    <button type="button" data-tab="stats" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">📊 Statistik</button>
-                    <button type="button" data-tab="shop" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🛒 Shop</button>
-                    <button type="button" data-tab="syncBackup" class="tab-btn py-2 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">☁️ Sync</button>
+
+                <!-- Desktop Navigation (6 Tabs) -->
+                <nav class="hidden sm:grid grid-cols-6 gap-1.5 pt-1">
+                    <button type="button" data-tab="quests" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">⚔️ Quests</button>
+                    <button type="button" data-tab="journal" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🙏 Journal</button>
+                    <button type="button" data-tab="vault" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Tresor</button>
+                    <button type="button" data-tab="album" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🏆 Album</button>
+                    <button type="button" data-tab="shop" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">🎁 Shop</button>
+                    <button type="button" data-tab="syncBackup" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer">☁️ Sync</button>
                 </nav>
             </div>
         </header>
@@ -151,7 +151,7 @@
 
             <!-- TAB 1: QUESTS & 3 AKTIVITÄTS-RINGE -->
             <section id="panel-quests" class="tab-panel space-y-5">
-                <!-- 3 Visuelle SVG-Aktivitäts-Ringe nebeneinander -->
+                <!-- 3 Visuelle SVG-Aktivitäts-Ringe -->
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                     <div class="flex items-center justify-between gap-2">
                         <div>
@@ -394,52 +394,13 @@
                 </div>
             </section>
 
-            <!-- TAB 4: STATISTIK -->
-            <section id="panel-stats" class="tab-panel hidden space-y-5">
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-XP</p>
-                        <p id="statTotalXp" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Aktuelles Level (Max 100)</p>
-                        <p id="statLevel" class="text-2xl font-extrabold text-white mt-1">Level 1</p>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Längster Streak</p>
-                        <p id="statBestStreak" class="text-2xl font-extrabold text-orange-400 mt-1">0 Tage</p>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Bewegungs-Quests</p>
-                        <p id="statMovementTotal" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Triple-Ringe</p>
-                        <p id="statTripleRings" class="text-2xl font-extrabold text-amber-400 mt-1">0x</p>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Journal & Tresor</p>
-                        <p id="statJournalVaultCombined" class="text-xl font-extrabold text-blue-400 mt-1">0 / 0</p>
-                    </div>
-                </div>
-
-                <!-- 7-Tage-Übersicht erledigter Quests -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold text-white">7-Tage-Übersicht</h3>
-                        <p class="text-xs text-slate-400">Erledigte Quests pro Tag in den letzten 7 Tagen</p>
-                    </div>
-                    <div id="sevenDayChart" class="grid grid-cols-7 gap-2 items-end h-40 pt-6"></div>
-                </div>
-            </section>
-
-            <!-- TAB 5: SAMMELALBUM & KI-BADGES -->
+            <!-- TAB 4: KI-BADGE SAMMELALBUM (20 LANGZEIT-MEILENSTEINE BIS 365+ TAGE & LEVEL 100) -->
             <section id="panel-album" class="tab-panel hidden space-y-5">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">🏆 KI-Badge Sammelalbum</h2>
-                            <p class="text-xs text-slate-400">20 Langzeit-Meilensteine (bis 365+ Tage & Level 100) • Antippen für Details & KI-Bild</p>
+                            <p class="text-xs text-slate-400">20 Langzeit-Meilensteine (bis 365+ Tage & Level 100) • Karte antippen für Details</p>
                         </div>
                         <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
                             0 / 20 freigeschaltet
@@ -472,11 +433,11 @@
                 <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
             </section>
 
-            <!-- TAB 6: BELOHNUNGS-SHOP -->
+            <!-- TAB 5: BELOHNUNGS-SHOP -->
             <section id="panel-shop" class="tab-panel hidden space-y-5">
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-white">🛒 Belohnungs-Shop</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-white">🎁 Belohnungs-Shop</h2>
                         <p class="text-xs text-slate-400">Tausche Gold gegen schuldfreie Belohnungen ein</p>
                     </div>
                     <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-extrabold text-xs">
@@ -498,29 +459,78 @@
                 <div id="shopItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </section>
 
-            <!-- TAB 7: SYNC & BACKUP -->
-        <!-- MOBILE BOTTOM NAVIGATION (7 TABS) -->
-        <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-1 py-1.5 grid grid-cols-7 gap-0.5">
-            <button type="button" data-tab="quests" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
-                <span class="text-sm">⚔️</span><span>Quests</span>
+            <!-- TAB 6: CLOUD-SYNC, STATISTIK & BACKUP -->
+            <section id="panel-syncBackup" class="tab-panel hidden space-y-5">
+                <!-- Kompakt-Statistik -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-XP & Level</p>
+                        <p id="statTotalXp" class="text-lg font-extrabold text-emerald-400 mt-1">0 XP • LVL 1</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bester Streak</p>
+                        <p id="statBestStreak" class="text-lg font-extrabold text-orange-400 mt-1">0 Tage</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 col-span-2 sm:col-span-1">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bewegung / Triple-Ringe</p>
+                        <p id="statMoveTriple" class="text-lg font-extrabold text-amber-400 mt-1">0 • 0x</p>
+                    </div>
+                </div>
+
+                <!-- Cloud-Sync Karte -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base font-bold text-white">☁️ Supabase Cloud-Sync</h2>
+                            <p id="syncDetailStatus" class="text-xs text-emerald-400 mt-0.5">Verbunden mit user_progress</p>
+                        </div>
+                        <button type="button" id="manualSyncBtn"
+                            class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+                            Jetzt synchronisieren
+                        </button>
+                    </div>
+                    <p id="lastSyncTimestamp" class="text-xs text-slate-400">Automatischer Sync bei jeder Änderung aktiv.</p>
+                </div>
+
+                <!-- Lokales JSON-Backup -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">💾 Lokales JSON-Backup</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Sichere deinen kompletten Spielstand als Datei oder stelle ihn wieder her.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" id="downloadBackupBtn"
+                            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition cursor-pointer">
+                            ⬇️ Backup herunterladen (.json)
+                        </button>
+                        <label class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer">
+                            ⬆️ Backup wiederherstellen
+                            <input type="file" id="uploadBackupInput" accept=".json,application/json" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- MOBILE BOTTOM NAVIGATION (6 TABS) -->
+        <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-1.5 py-1.5 grid grid-cols-6 gap-1">
+            <button type="button" data-tab="quests" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">⚔️</span><span>Quests</span>
             </button>
-            <button type="button" data-tab="journal" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
-                <span class="text-sm">🙏</span><span>Journal</span>
+            <button type="button" data-tab="journal" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">🙏</span><span>Journal</span>
             </button>
-            <button type="button" data-tab="vault" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
-                <span class="text-sm">🧠</span><span>Tresor</span>
+            <button type="button" data-tab="vault" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">🧠</span><span>Tresor</span>
             </button>
-            <button type="button" data-tab="album" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
-                <span class="text-sm">🏆</span><span>Album</span>
+            <button type="button" data-tab="album" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">🏆</span><span>Album</span>
             </button>
-            <button type="button" data-tab="stats" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
-                <span class="text-sm">📊</span><span>Stats</span>
+            <button type="button" data-tab="shop" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">🎁</span><span>Shop</span>
             </button>
-            <button type="button" data-tab="shop" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
-                <span class="text-sm">🛒</span><span>Shop</span>
-            </button>
-            <button type="button" data-tab="syncBackup" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[9px] font-bold transition cursor-pointer">
-                <span class="text-sm">☁️</span><span>Sync</span>
+            <button type="button" data-tab="syncBackup" class="tab-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition cursor-pointer">
+                <span class="text-base">☁️</span><span>Sync</span>
             </button>
         </nav>
     </div>
@@ -559,7 +569,7 @@
             <!-- Optionaler eigener KI-Bildpfad / URL -->
             <div class="space-y-2 pt-2 border-t border-slate-800">
                 <label for="modalCustomImageInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    KI-Bilddatei (z. B. <span id="modalDefaultPathHint" class="text-slate-300 font-mono">badges/badge_01.png</span> oder URL)
+                    KI-Bilddatei (Standard: <span id="modalDefaultPathHint" class="text-slate-300 font-mono">badges/badge_01.png</span>)
                 </label>
                 <div class="flex gap-2">
                     <input type="text" id="modalCustomImageInput" placeholder="badges/badge_01.png"
@@ -581,7 +591,7 @@
             // 1. SUPABASE KONFIGURATION
             const SUPABASE_URL = "https://bwakvyrlwhixckboneoc.supabase.co";
             const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3YWt2eXJsd2hpeGNrYm9uZW9jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMDczMTYsImV4cCI6MjExMjg4MzMxNn0._JMUi79ABMGyDpi6WnbPD_XBkE3_P6wJUm9-bSw9bGo";
-            const LOCAL_CACHE_KEY = "dq_tracker_cached_gamedata_v4";
+            const LOCAL_CACHE_KEY = "dq_tracker_cached_gamedata_v5";
 
             let supabaseClient = null;
             let currentUser = null;
@@ -594,7 +604,6 @@
             let isVaultOpen = false;
             let saveTimer = null;
 
-            // Hilfsfunktionen für DOM-Zugriff & Fehleranzeige
             function byId(id) {
                 return document.getElementById(id);
             }
@@ -639,7 +648,7 @@
                 return year + "-" + month + "-" + day;
             }
 
-            // 2. SUPABASE CLIENT INITIALISIEREN & LOGIN SOFORT BINDEN
+            // 2. SUPABASE CLIENT INITIALISIEREN & LOGIN SOFORT REGISTRIEREN
             function initSupabaseClient() {
                 const statusEl = byId("sdkStatusText");
                 try {
@@ -652,7 +661,7 @@
                         return true;
                     } else {
                         if (statusEl) {
-                            statusEl.textContent = "⚠️ SDK lädt noch...";
+                            statusEl.textContent = "⏳ SDK lädt...";
                             statusEl.className = "text-amber-400";
                         }
                         return false;
@@ -724,7 +733,6 @@
                 }
             }
 
-            // Login-Formular & Button direkt beim Laden verbinden
             const loginFormEl = byId("loginForm");
             const loginBtnEl = byId("loginBtn");
             if (loginFormEl) {
@@ -732,13 +740,27 @@
             }
             if (loginBtnEl) {
                 loginBtnEl.addEventListener("click", function (e) {
-                    if (loginFormEl) {
-                        executeLogin(e);
-                    }
+                    executeLogin(e);
                 });
             }
 
-            // 3. STANDARD-DATENSTRUKTUR & SCHEMA-MIGRATION
+            // 3. LEVEL-BERECHNUNG & 20 LANGZEIT-MEILENSTEINE
+            function getLevelFromXp(totalXp) {
+                const xp = Math.max(0, Number(totalXp) || 0);
+                const maxLevel = 100;
+                const xpPerLevel = 300;
+                const rawLevel = Math.floor(xp / xpPerLevel) + 1;
+                const level = Math.min(maxLevel, rawLevel);
+                const currentLevelXp = level >= maxLevel ? xpPerLevel : (xp % xpPerLevel);
+                const progressPercent = level >= maxLevel ? 100 : Math.min(100, Math.round((currentLevelXp / xpPerLevel) * 100));
+                return {
+                    level: level,
+                    currentLevelXp: currentLevelXp,
+                    nextLevelXp: xpPerLevel,
+                    progressPercent: progressPercent
+                };
+            }
+
             const DEFAULT_ANCHORS = [
                 "Fließendes sauberes Wasser direkt aus dem Hahn",
                 "Ein ruhiges, warmes Zuhause ohne akute Gefahr",
@@ -755,9 +777,7 @@
                 "Natur"
             ];
 
-            // 20 LANGZEIT-MEILENSTEINE BIS 365+ TAGE & LEVEL 100
             const BADGE_CATALOG = [
-                // STREAK MEILENSTEINE (7d -> 365d)
                 {
                     id: "badge_01",
                     num: "01",
@@ -813,8 +833,6 @@
                     target: 365,
                     current: function (d) { return Math.max(d.bestStreak || 0, d.streak || 0); }
                 },
-
-                // BEWEGUNG & SCHRITTE MEILENSTEINE (50 -> 365)
                 {
                     id: "badge_06",
                     num: "06",
@@ -859,8 +877,6 @@
                     target: 365,
                     current: function (d) { return d.totalMovementCompleted || 0; }
                 },
-
-                // DANKBARKEIT MEILENSTEINE (30 -> 365)
                 {
                     id: "badge_10",
                     num: "10",
@@ -905,8 +921,6 @@
                     target: 365,
                     current: function (d) { return (d.journalEntries || []).length; }
                 },
-
-                // FOKUS & GRÜBEL-TRESOR MEILENSTEINE (25 -> 500)
                 {
                     id: "badge_14",
                     num: "14",
@@ -951,8 +965,6 @@
                     target: 500,
                     current: function (d) { return d.totalVaultCount || (d.vaultItems || []).length; }
                 },
-
-                // TRIPLE-RING & LEVEL MEILENSTEINE (bis 300 Triple-Ringe & Level 100)
                 {
                     id: "badge_18",
                     num: "18",
@@ -1085,7 +1097,6 @@
                     dailyHistory: (raw.dailyHistory && typeof raw.dailyHistory === "object") ? raw.dailyHistory : base.dailyHistory
                 };
 
-                // Rückwirkende Freischaltdaten für bereits erreichte Badges setzen
                 const today = getTodayIso();
                 BADGE_CATALOG.forEach(function (b) {
                     if (b.current(migrated) >= b.target && !migrated.unlockedBadgeDates[b.id]) {
@@ -1094,73 +1105,6 @@
                 });
 
                 return migrated;
-            }
-            ];
-
-            function defaultGameData() {
-                const today = getTodayIso();
-                return {
-                    xp: 0,
-                    gold: 0,
-            // 6. LEVEL-, RING- & GAMIFICATION-LOGIK (LEVEL SKALIERT BIS LEVEL 100)
-            function getLevelFromXp(totalXp) {
-                const xp = Math.max(0, Number(totalXp) || 0);
-                const maxLevel = 100;
-                const xpPerLevel = 300;
-                const rawLevel = Math.floor(xp / xpPerLevel) + 1;
-                const level = Math.min(maxLevel, rawLevel);
-                const currentLevelXp = level >= maxLevel ? xpPerLevel : (xp % xpPerLevel);
-                const progressPercent = level >= maxLevel ? 100 : Math.min(100, Math.round((currentLevelXp / xpPerLevel) * 100));
-                return { level: level, currentLevelXp: currentLevelXp, nextLevelXp: xpPerLevel, progressPercent: progressPercent };
-            }
-
-            function evaluateNewBadgeUnlocks() {
-                const today = getTodayIso();
-                let newlyUnlocked = false;
-                if (!gameData.unlockedBadgeDates) {
-                    gameData.unlockedBadgeDates = {};
-                }
-                BADGE_CATALOG.forEach(function (badge) {
-                    const curVal = badge.current(gameData);
-                    if (curVal >= badge.target && !gameData.unlockedBadgeDates[badge.id]) {
-                        gameData.unlockedBadgeDates[badge.id] = today;
-                        newlyUnlocked = true;
-                        showToast("🏆 Neues Sammel-Badge freigeschaltet: " + badge.title + "!", "success");
-                    }
-                });
-                return newlyUnlocked;
-            }
-                };
-            }
-
-            let gameData = defaultGameData();
-
-            function migrateGameData(raw) {
-                const base = defaultGameData();
-                if (!raw || typeof raw !== "object") return base;
-
-                return {
-                    xp: Number(raw.xp) || 0,
-                    gold: Number(raw.gold) || 0,
-                    streak: Number(raw.streak) || 0,
-                    bestStreak: Number(raw.bestStreak) || 0,
-                    lastActiveDate: raw.lastActiveDate || base.lastActiveDate,
-                    totalQuestsCompleted: Number(raw.totalQuestsCompleted) || 0,
-                    tripleRingsCount: Number(raw.tripleRingsCount) || 0,
-                    tripleRingClaimedToday: Boolean(raw.tripleRingClaimedToday),
-                    vaultUsesToday: Number(raw.vaultUsesToday) || 0,
-                    totalVaultCount: Number(raw.totalVaultCount) || (Array.isArray(raw.vaultItems) ? raw.vaultItems.length : 0),
-                    journalStreak: Number(raw.journalStreak) || 0,
-                    lastJournalDate: raw.lastJournalDate || null,
-                    quests: Array.isArray(raw.quests) && raw.quests.length > 0 ? raw.quests : base.quests,
-                    journalEntries: Array.isArray(raw.journalEntries) ? raw.journalEntries : [],
-                    perspectiveAnchors: Array.isArray(raw.perspectiveAnchors) && raw.perspectiveAnchors.length > 0
-                        ? raw.perspectiveAnchors
-                        : base.perspectiveAnchors,
-                    vaultItems: Array.isArray(raw.vaultItems) ? raw.vaultItems : [],
-                    shopItems: Array.isArray(raw.shopItems) && raw.shopItems.length > 0 ? raw.shopItems : base.shopItems,
-                    dailyHistory: (raw.dailyHistory && typeof raw.dailyHistory === "object") ? raw.dailyHistory : base.dailyHistory
-                };
             }
 
             // 4. TAGESWECHSEL-CHECK (ROLLOVER)
@@ -1176,14 +1120,11 @@
                         const diffDays = Math.round((dToday - dLast) / (1000 * 60 * 60 * 24));
                         const completedYesterday = gameData.quests.filter(function (q) { return q.completed; }).length;
 
-                        if (diffDays === 1 && completedYesterday > 0) {
-                            // Streak bleibt bestehen und steigt beim ersten Abschluss heute
-                        } else if (diffDays > 1 || completedYesterday === 0) {
+                        if (diffDays > 1 || completedYesterday === 0) {
                             gameData.streak = 0;
                         }
                     }
 
-                    // Journal-Streak prüfen
                     if (gameData.lastJournalDate) {
                         const dToday = new Date(today + "T00:00:00");
                         const dLastJ = new Date(gameData.lastJournalDate + "T00:00:00");
@@ -1193,7 +1134,6 @@
                         }
                     }
 
-                    // Tägliche Werte zurücksetzen
                     gameData.quests = gameData.quests.map(function (q) {
                         return Object.assign({}, q, { completed: false });
                     });
@@ -1345,14 +1285,22 @@
                 showAuthError("");
             }
 
-            // 6. LEVEL-, RING- & GAMIFICATION-LOGIK
-            function getLevelFromXp(totalXp) {
-                const xp = Math.max(0, Number(totalXp) || 0);
-                const xpPerLevel = 250;
-                const level = Math.floor(xp / xpPerLevel) + 1;
-                const currentLevelXp = xp % xpPerLevel;
-                const progressPercent = Math.min(100, Math.round((currentLevelXp / xpPerLevel) * 100));
-                return { level: level, currentLevelXp: currentLevelXp, nextLevelXp: xpPerLevel, progressPercent: progressPercent };
+            // 6. RING- & GAMIFICATION-LOGIK
+            function evaluateNewBadgeUnlocks() {
+                const today = getTodayIso();
+                let newlyUnlocked = false;
+                if (!gameData.unlockedBadgeDates) {
+                    gameData.unlockedBadgeDates = {};
+                }
+                BADGE_CATALOG.forEach(function (badge) {
+                    const curVal = badge.current(gameData);
+                    if (curVal >= badge.target && !gameData.unlockedBadgeDates[badge.id]) {
+                        gameData.unlockedBadgeDates[badge.id] = today;
+                        newlyUnlocked = true;
+                        showToast("🏆 Neues Sammel-Badge freigeschaltet: " + badge.title + "!", "success");
+                    }
+                });
+                return newlyUnlocked;
             }
 
             function computeRingMetrics() {
@@ -1496,7 +1444,6 @@
                     }
                     gameData.lastJournalDate = today;
 
-                    // Offene Dankbarkeits-Quest automatisch abhaken
                     const openGratitudeQuest = gameData.quests.find(function (q) {
                         return q.category === "gratitude" && !q.completed;
                     });
@@ -1557,44 +1504,10 @@
                 scheduleCloudSave();
             }
 
-            // 9. GRÜBEL-STOPP-TRESOR AKTIONEN
-            function handleSaveVault(event) {
-                event.preventDefault();
-                const input = byId("vaultThoughtInput");
-                const text = input ? input.value.trim() : "";
-                if (!text) return;
-
-                const today = getTodayIso();
-                gameData.vaultItems.unshift({
-                    id: "v_" + Date.now(),
-                    date: today,
-                    time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
-                    text: text
-                });
-
-                gameData.totalVaultCount = (gameData.totalVaultCount || 0) + 1;
-                input.value = "";
-                isVaultOpen = false;
-
-                if ((gameData.vaultUsesToday || 0) < 2) {
-                    gameData.vaultUsesToday = (gameData.vaultUsesToday || 0) + 1;
-                    gameData.xp += 25;
-                    gameData.gold += 10;
-                    showToast("🔒 Gedanke im Tresor verschlossen! +25 XP & +10 Gold – Kopf frei!", "success");
-                } else {
-                    showToast("🔒 Gedanke sicher im Tresor verschlossen – du kannst ihn jetzt loslassen.", "info");
-                }
-
-                checkAndAwardTripleRingBonus();
-                renderAll();
-                scheduleCloudSave();
-            }
-
-            // 10. RENDER-FUNKTIONEN (SAUBERE DOM-ERSTELLUNG OHNE STRING-ESCAPING-RISIKO)
+            // 10. RENDER-FUNKTIONEN
             function switchTab(tabName) {
                 activeTab = tabName;
-                const panels = document.querySelectorAll(".tab-panel");
-                panels.forEach(function (panel) {
+                document.querySelectorAll(".tab-panel").forEach(function (panel) {
                     if (panel.id === "panel-" + tabName) {
                         panel.classList.remove("hidden");
                     } else {
@@ -1602,8 +1515,7 @@
                     }
                 });
 
-                const buttons = document.querySelectorAll(".tab-btn");
-                buttons.forEach(function (btn) {
+                document.querySelectorAll(".tab-btn").forEach(function (btn) {
                     const isMatch = btn.getAttribute("data-tab") === tabName;
                     if (isMatch) {
                         btn.classList.add("bg-emerald-500/20", "text-emerald-300", "border", "border-emerald-500/30");
@@ -1679,7 +1591,6 @@
                 const doneQuests = gameData.quests.filter(function (q) { return q.completed; }).length;
                 byId("questsOverallText").textContent = doneQuests + " / " + totalQuests + " Quests";
 
-                // Filter-Buttons aktualisieren
                 document.querySelectorAll(".filter-btn").forEach(function (btn) {
                     const f = btn.getAttribute("data-filter");
                     if (f === questCategoryFilter) {
@@ -1689,7 +1600,6 @@
                     }
                 });
 
-                // Quests-Liste aufbauen
                 const listEl = byId("questsListContainer");
                 listEl.innerHTML = "";
 
@@ -1791,7 +1701,6 @@
                     statusEl.className = "text-xs text-emerald-400 font-semibold";
                 }
 
-                // Schnell-Tags rendern
                 const tagsBar = byId("journalTagsBar");
                 tagsBar.innerHTML = "";
                 QUICK_JOURNAL_TAGS.forEach(function (tag) {
@@ -1814,7 +1723,6 @@
                     tagsBar.appendChild(btn);
                 });
 
-                // Einträge rendern
                 const entries = gameData.journalEntries || [];
                 byId("journalCountLabel").textContent = entries.length + (entries.length === 1 ? " Eintrag" : " Einträge");
                 const listEl = byId("journalListContainer");
@@ -1937,17 +1845,6 @@
                 });
             }
 
-            function renderStats() {
-                const lvlInfo = getLevelFromXp(gameData.xp);
-                byId("statTotalXp").textContent = String(gameData.xp || 0);
-                byId("statLevel").textContent = "Level " + lvlInfo.level + " / 100";
-                byId("statBestStreak").textContent = (gameData.bestStreak || 0) + " Tage";
-                byId("statMovementTotal").textContent = String(gameData.totalMovementCompleted || 0);
-                byId("statTripleRings").textContent = (gameData.tripleRingsCount || 0) + "x";
-                const jCount = (gameData.journalEntries || []).length;
-                const vCount = gameData.totalVaultCount || (gameData.vaultItems || []).length;
-                byId("statJournalVaultCombined").textContent = jCount + " 🙏 / " + vCount + " 🧠";
-            // HILFSFUNKTION: KI-BILD MIT GRACEFUL EMBLEM-FALLBACK ERZEUGEN
             function createBadgeArtworkElement(badge, isUnlocked, sizeClasses) {
                 const wrapper = document.createElement("div");
                 const rStyle = RARITY_STYLES[badge.rarity] || RARITY_STYLES.bronze;
@@ -2042,7 +1939,6 @@
                 byId("albumCompletionPct").textContent = pctTotal + "%";
                 byId("albumCompletionBar").style.width = pctTotal + "%";
 
-                // Album-Filter Buttons stylen
                 document.querySelectorAll(".album-filter-btn").forEach(function (btn) {
                     const f = btn.getAttribute("data-album-filter");
                     if (f === albumFilter) {
@@ -2079,7 +1975,6 @@
                         openBadgeDetailModal(badge.id);
                     });
 
-                    // Karten-Header (Nummer & Seltenheits-Pill)
                     const topMeta = document.createElement("div");
                     topMeta.className = "flex items-center justify-between gap-1 w-full";
 
@@ -2094,10 +1989,8 @@
                     topMeta.appendChild(numPill);
                     topMeta.appendChild(rarPill);
 
-                    // KI-Bild / Emblem
                     const artBox = createBadgeArtworkElement(badge, isUnlocked, "w-full aspect-square");
 
-                    // Titel & Fortschritt
                     const footerBox = document.createElement("div");
                     footerBox.className = "space-y-1.5 w-full";
 
@@ -2193,13 +2086,20 @@
                 });
             }
 
+            function renderSyncAndStats() {
+                const lvlInfo = getLevelFromXp(gameData.xp);
+                byId("statTotalXp").textContent = (gameData.xp || 0) + " XP • LVL " + lvlInfo.level;
+                byId("statBestStreak").textContent = (gameData.bestStreak || 0) + " Tage";
+                byId("statMoveTriple").textContent = (gameData.totalMovementCompleted || 0) + " • " + (gameData.tripleRingsCount || 0) + "x";
+            }
+
             function renderAll() {
                 renderHeader();
                 renderQuestsAndRings();
                 renderJournal();
                 renderVault();
-                renderStats();
                 renderAlbumAndShop();
+                renderSyncAndStats();
                 switchTab(activeTab);
             }
 
@@ -2256,7 +2156,48 @@
                     const list = gameData.perspectiveAnchors || DEFAULT_ANCHORS;
                     if (list.length > 1) {
                         currentAnchorIndex = (currentAnchorIndex + 1) % list.length;
-                // Album Filter & Detail-Modal Events
+                        renderJournal();
+                    }
+                });
+
+                byId("toggleAnchorFormBtn").addEventListener("click", function () {
+                    byId("newAnchorForm").classList.toggle("hidden");
+                });
+
+                byId("newAnchorForm").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const text = byId("newAnchorInput").value.trim();
+                    if (!text) return;
+                    if (!Array.isArray(gameData.perspectiveAnchors)) {
+                        gameData.perspectiveAnchors = DEFAULT_ANCHORS.slice();
+                    }
+                    gameData.perspectiveAnchors.push(text);
+                    currentAnchorIndex = gameData.perspectiveAnchors.length - 1;
+                    byId("newAnchorInput").value = "";
+                    byId("newAnchorForm").classList.add("hidden");
+                    renderJournal();
+                    scheduleCloudSave();
+                    showToast("🧭 Neuer Perspektiv-Anker gespeichert!", "success");
+                });
+
+                byId("journalForm").addEventListener("submit", handleSaveJournal);
+
+                // Tresor
+                byId("vaultForm").addEventListener("submit", handleSaveVault);
+                byId("toggleVaultArchiveBtn").addEventListener("click", function () {
+                    isVaultOpen = !isVaultOpen;
+                    renderVault();
+                });
+
+                byId("clearVaultBtn").addEventListener("click", function () {
+                    gameData.vaultItems = [];
+                    isVaultOpen = false;
+                    renderVault();
+                    scheduleCloudSave();
+                    showToast("🗑️ Tresor geleert.", "info");
+                });
+
+                // Album Filter & Detail-Modal
                 document.querySelectorAll(".album-filter-btn").forEach(function (btn) {
                     btn.addEventListener("click", function () {
                         albumFilter = btn.getAttribute("data-album-filter");
@@ -2354,12 +2295,10 @@
             window.addEventListener("load", async function () {
                 bindUiEvents();
 
-                // Warte kurz falls CDN-Script noch initialisiert
                 if (!initSupabaseClient()) {
                     setTimeout(initSupabaseClient, 600);
                 }
 
-                // Bestehende aktive Session prüfen
                 if (supabaseClient) {
                     try {
                         const sessionRes = await supabaseClient.auth.getSession();
