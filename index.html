@@ -59,7 +59,7 @@
     <!-- MAIN APP -->
     <div id="appContainer" class="hidden max-w-3xl mx-auto px-3 sm:px-5 pb-16 pt-3 sm:pt-5 space-y-5">
 
-        <!-- TOP STICKY HEADER (OHNE GOLD & OHNE SCHWERTER-ICON) -->
+        <!-- TOP STICKY HEADER -->
         <header class="sticky top-2 z-30 bg-slate-900/95 backdrop-blur-md border border-slate-800/90 rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -71,13 +71,17 @@
                             <span>Fortschritt</span>
                             <span id="headerXpText" class="text-emerald-300 font-mono">0 / 300 XP</span>
                         </div>
-                        <div class="w-32 sm:w-52 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div class="w-28 sm:w-52 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                             <div id="headerXpBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <span id="headerShieldBadge" title="Streak-Schild (1x pro Woche verfügbar)"
+                        class="px-2 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs">
+                        🛡️ 1/1
+                    </span>
                     <span class="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-300 font-extrabold text-xs">
                         🔥 <span id="headerStreak">0</span>d
                     </span>
@@ -88,7 +92,7 @@
                 </div>
             </div>
 
-            <!-- NAVIGATION (7 TABS: AUFGABEN STATT QUESTS, SHOP ENTFERNT) -->
+            <!-- NAVIGATION (7 TABS) -->
             <nav aria-label="Hauptmenü" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 pt-0.5">
                 <button type="button" data-tab="tasks"
                     class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
@@ -130,6 +134,8 @@
 
         <!-- ==================== TAB 1: AUFGABEN & RINGE ==================== -->
         <section id="panel-tasks" class="tab-panel space-y-5">
+
+            <!-- TAGES-RINGE -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -203,6 +209,50 @@
                 </div>
             </div>
 
+            <!-- WOCHEN-ZIEL-KISTE & WOCHEN-BILANZ + STREAK-SCHILD -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span id="weekLabelText" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📦 Wochen-Bilanz (KW)</span>
+                        <h3 class="text-sm sm:text-base font-bold text-white">Wochen-Ziel-Kiste & Streak-Schutz</h3>
+                    </div>
+                    <span id="shieldStatusPill" class="px-2.5 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-200 text-[11px] font-bold">
+                        🛡️ Streak-Schild aktiv (1/1 diese Woche)
+                    </span>
+                </div>
+
+                <!-- 7 Wochentage Mo-So -->
+                <div id="weekDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+                <!-- Wochen-Kiste Fortschritt -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <p id="weeklyChestStatusText" class="text-xs font-bold text-white">0 / 5 aktive Tage für die Wochen-Kiste</p>
+                            <p id="weeklyStepsSummaryText" class="text-[11px] text-slate-400">Wochenschritte: 0 / 56.000</p>
+                        </div>
+                        <button type="button" id="claimWeeklyChestBtn" disabled
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-500 font-extrabold text-xs transition">
+                            🔒 Kiste (+150 XP)
+                        </button>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                        <div id="weeklyChestBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZUFALLS-ERINNERUNG („DAMALS AM...“) -->
+            <div id="randomMemoryCard" class="hidden bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-indigo-500/35 rounded-2xl p-4 space-y-2 shadow-lg">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="randomMemoryBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">🕰️ Damals am ...</span>
+                    <button type="button" id="shuffleMemoryBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">
+                        🎲 Nächste Erinnerung
+                    </button>
+                </div>
+                <p id="randomMemoryText" class="text-sm text-white leading-relaxed"></p>
+            </div>
+
             <!-- Filter & Neue Aufgabe -->
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
@@ -267,6 +317,31 @@
 
         <!-- ==================== TAB 2: SCHRITTE & KILOMETER ==================== -->
         <section id="panel-steps" class="tab-panel hidden space-y-5">
+
+            <!-- 1-KLICK SCHNELL-BUTTONS OBEN UNTER SCHRITTE -->
+            <div class="bg-slate-900 border border-emerald-500/35 rounded-2xl p-4 space-y-3 shadow-lg">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-white">⚡ 1-Klick Schnell-Eintrag (Heute)</h2>
+                        <p class="text-[11px] text-slate-400">Addiert Schritte für heute & hakt ab 8.000 Schritten das Tagesziel automatisch ab</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" id="quickStepsGoalBtn"
+                        class="py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
+                        <span>🎯 +8.000 Schritte (Ziel)</span>
+                    </button>
+                    <button type="button" id="quickStepsPlus1kBtn"
+                        class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <span>👟 +1.000 Schritte</span>
+                    </button>
+                    <button type="button" id="quickWalkingPadBtn"
+                        class="py-3 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <span>🏃 Walking Pad 30 Min.</span>
+                    </button>
+                </div>
+            </div>
+
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
                     <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Schritte</p>
@@ -303,8 +378,8 @@
 
             <form id="stepsLogForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-bold text-white">👟 Schritte & Kilometer eintragen</h2>
-                    <span class="text-[11px] text-slate-400">Leer = Auto-Berechnung (0,75 m/Schritt)</span>
+                    <h2 class="text-base font-bold text-white">👟 Schritte & Kilometer manuell eintragen</h2>
+                    <span class="text-[11px] text-amber-300 font-semibold">1 XP pro 500 Schritte</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                     <div class="sm:col-span-4">
@@ -313,13 +388,13 @@
                             class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
                     </div>
                     <div class="sm:col-span-4">
-                        <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Schritte</label>
+                        <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Schritte (Tageswert)</label>
                         <input type="number" id="stepsCountInput" required min="1" max="150000" step="1" placeholder="z. B. 11450"
                             class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs font-bold text-emerald-300 outline-none">
                     </div>
                     <div class="sm:col-span-4">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Kilometer (optional)</label>
-                        <input type="number" id="stepsKmInput" min="0" max="200" step="0.01" placeholder="z. B. 8,60"
+                        <input type="number" id="stepsKmInput" min="0" max="200" step="0.01" placeholder="Auto: 0,75 m/Schritt"
                             class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-xl px-3 py-2.5 text-xs font-bold text-cyan-300 outline-none">
                     </div>
                 </div>
@@ -457,16 +532,16 @@
             <div id="memoriesList" class="space-y-2.5"></div>
         </section>
 
-        <!-- ==================== TAB 6: ERFOLGE (ALLE 40 BADGES MIT HOHEM KONTRAST) ==================== -->
+        <!-- ==================== TAB 6: ERFOLGE (45 BADGES INKL. GEHEIM-BADGES 41-45) ==================== -->
         <section id="panel-album" class="tab-panel hidden space-y-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-white">🏆 Erfolge & Level-Abzeichen</h2>
-                        <p class="text-xs text-slate-300">40 Meilensteine & Pokémon-Level-Badges (bis Level 100) • Karte antippen</p>
+                        <p class="text-xs text-slate-300">45 Meilensteine, Pokémon-Badges & Geheim-Erfolge • Karte antippen</p>
                     </div>
                     <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs font-extrabold">
-                        0 / 40 freigeschaltet
+                        0 / 45 freigeschaltet
                     </span>
                 </div>
 
@@ -481,8 +556,9 @@
                 </div>
 
                 <div class="flex flex-wrap gap-1.5 pt-1" id="albumFilterBar">
-                    <button type="button" data-album-filter="all" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Alle (40)</button>
+                    <button type="button" data-album-filter="all" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Alle (45)</button>
                     <button type="button" data-album-filter="unlocked" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">✨ Freigeschaltet</button>
+                    <button type="button" data-album-filter="secret" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🕵️ Geheim (5)</button>
                     <button type="button" data-album-filter="bronze" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🥉 Bronze</button>
                     <button type="button" data-album-filter="silver" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🥈 Silber</button>
                     <button type="button" data-album-filter="gold" class="album-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🥇 Gold</button>
@@ -605,7 +681,7 @@
             const DEFAULT_SUPABASE_URL = "https://bwakvyrlwhixckboneoc.supabase.co";
             const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3YWt2eXJsd2hpeGNrYm9uZW9jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMDczMTYsImV4cCI6MjExMjg4MzMxNn0._JMUi79ABMGyDpi6WnbPD_XBkE3_P6wJUm9-bSw9bGo";
             const CFG_STORAGE_KEY = "dq_tracker_supabase_cfg_v1";
-            const LOCAL_CACHE_KEY = "dq_tracker_cached_gamedata_v7";
+            const LOCAL_CACHE_KEY = "dq_tracker_cached_gamedata_v8";
 
             function getActiveSupabaseConfig() {
                 try {
@@ -630,6 +706,7 @@
             let selectedJournalTags = ["Alltagskomfort"];
             let isVaultOpen = false;
             let saveTimer = null;
+            let randomMemoryPointer = 0;
 
             function byId(id) {
                 return document.getElementById(id);
@@ -641,6 +718,43 @@
                 const m = String(now.getMonth() + 1).padStart(2, "0");
                 const d = String(now.getDate()).padStart(2, "0");
                 return y + "-" + m + "-" + d;
+            }
+
+            function dateToIso(dt) {
+                const y = dt.getFullYear();
+                const m = String(dt.getMonth() + 1).padStart(2, "0");
+                const d = String(dt.getDate()).padStart(2, "0");
+                return y + "-" + m + "-" + d;
+            }
+
+            function getIsoWeekKey(isoDateStr) {
+                const d = new Date((isoDateStr || getTodayIso()) + "T12:00:00");
+                const dayNum = (d.getDay() + 6) % 7;
+                d.setDate(d.getDate() - dayNum + 3);
+                const firstThursday = new Date(d.getFullYear(), 0, 4);
+                const firstDayNum = (firstThursday.getDay() + 6) % 7;
+                firstThursday.setDate(firstThursday.getDate() - firstDayNum + 3);
+                const weekNo = 1 + Math.round((d - firstThursday) / 604800000);
+                return d.getFullYear() + "-W" + String(weekNo).padStart(2, "0");
+            }
+
+            function getCurrentWeekDays() {
+                const now = new Date();
+                const dayIdx = (now.getDay() + 6) % 7; // 0 = Mo, 6 = So
+                const monday = new Date(now);
+                monday.setDate(now.getDate() - dayIdx);
+                const labels = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+                const list = [];
+                for (let i = 0; i < 7; i++) {
+                    const dt = new Date(monday);
+                    dt.setDate(monday.getDate() + i);
+                    list.push({
+                        label: labels[i],
+                        iso: dateToIso(dt),
+                        dayNum: dt.getDate()
+                    });
+                }
+                return list;
             }
 
             function formatDeDate(isoStr) {
@@ -658,6 +772,10 @@
                     minimumFractionDigits: decimals || 0,
                     maximumFractionDigits: decimals || 0
                 });
+            }
+
+            function calcStepXp(steps) {
+                return Math.floor((Math.max(0, Number(steps) || 0)) / 500);
             }
 
             function showAuthMessages(errMsg, infoMsg) {
@@ -700,7 +818,7 @@
                     setTimeout(function () {
                         if (el.parentNode) el.parentNode.removeChild(el);
                     }, 300);
-                }, 2600);
+                }, 2800);
             }
 
             function getLevelFromXp(totalXp) {
@@ -722,7 +840,7 @@
             const DEFAULT_ANCHORS = [
                 "Fließendes, sauberes Trinkwasser direkt aus der Leitung ist für Milliarden Menschen nicht selbstverständlich.",
                 "Ein ruhiges, warmes Zuhause und Noise-Cancelling-Ruhe am Abend sind echter Alltagsluxus.",
-                "Gesunde Beine, die jeden Tag über 11.000 Schritte tragen können, sind keine Selbstverständlichkeit.",
+                "Gesunde Beine, die jeden Tag über 8.000 Schritte tragen können, sind keine Selbstverständlichkeit.",
                 "Zeit mit der eigenen Familie und das Lachen der Tochter sind unbezahlbare Momente."
             ];
 
@@ -749,7 +867,7 @@
                 { id: "dist_12", km: 40075, icon: "🌍", title: "Kompletter Erdumfang", desc: "40.075 km – Einmal komplett um den Äquator herum." }
             ];
 
-            // ALLE 40 BADGES (01-20 MEILENSTEINE + 21-40 LEVEL 5 BIS LEVEL 100)
+            // ALLE 45 BADGES (01-20 MEILENSTEINE, 21-40 LEVEL 5-100, 41-45 GEHEIM-BADGES)
             const BADGE_CATALOG = [
                 { id: "badge_01", num: "01", rarity: "bronze", icon: "🔥", defaultImg: "badges/badge_01.png", title: "Wochen-Funke", desc: "Halte eine Tages-Serie von 7 Tagen am Stück.", target: 7, current: function (d) { return Math.max(d.bestStreak || 0, d.streak || 0); } },
                 { id: "badge_02", num: "02", rarity: "silver", icon: "🕯️", defaultImg: "badges/badge_02.png", title: "Monats-Flamme", desc: "Halte deine Routine-Serie volle 30 Tage lang.", target: 30, current: function (d) { return Math.max(d.bestStreak || 0, d.streak || 0); } },
@@ -773,10 +891,10 @@
                 { id: "badge_20", num: "20", rarity: "diamond", icon: "🐉", defaultImg: "badges/badge_20.png", title: "Level 100 Avatar", desc: "Erreiche das maximale Level 100 durch langfristige Konstanz.", target: 100, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
 
                 // LEVEL-BADGES 5 BIS 100 (BADGE_21 BIS BADGE_40)
-                { id: "badge_21", num: "21", rarity: "bronze", icon: "🌱", defaultImg: "badges/badge_21.png", title: "Level 5 • Pikachu", desc: "Erreiche Level 5 (1.200 XP).", target: 5, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_21", num: "21", rarity: "bronze", icon: "🌱", defaultImg: "badges/badge_21.png", title: "Level 5 • Bisasam", desc: "Erreiche Level 5 (1.200 XP).", target: 5, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_22", num: "22", rarity: "bronze", icon: "🔥", defaultImg: "badges/badge_22.png", title: "Level 10 • Glumanda", desc: "Erreiche Level 10 (2.700 XP).", target: 10, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_23", num: "23", rarity: "bronze", icon: "💧", defaultImg: "badges/badge_23.png", title: "Level 15 • Schiggy", desc: "Erreiche Level 15 (4.200 XP).", target: 15, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
-                { id: "badge_24", num: "24", rarity: "bronze", icon: "⚡", defaultImg: "badges/badge_24.png", title: "Level 20 • Bisasam", desc: "Erreiche Level 20 (5.700 XP).", target: 20, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_24", num: "24", rarity: "bronze", icon: "⚡", defaultImg: "badges/badge_24.png", title: "Level 20 • Pikachu", desc: "Erreiche Level 20 (5.700 XP).", target: 20, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_25", num: "25", rarity: "bronze", icon: "🦊", defaultImg: "badges/badge_25.png", title: "Level 25 • Evoli", desc: "Erreiche Level 25 (7.200 XP).", target: 25, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_26", num: "26", rarity: "silver", icon: "🌿", defaultImg: "badges/badge_26.png", title: "Level 30 • Bisaknosp", desc: "Erreiche Level 30 (8.700 XP).", target: 30, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_27", num: "27", rarity: "silver", icon: "🔥", defaultImg: "badges/badge_27.png", title: "Level 35 • Glutexo", desc: "Erreiche Level 35 (10.200 XP).", target: 35, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
@@ -785,14 +903,25 @@
                 { id: "badge_30", num: "30", rarity: "silver", icon: "🐲", defaultImg: "badges/badge_30.png", title: "Level 50 • Dragonir", desc: "Erreiche Level 50 (14.700 XP).", target: 50, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_31", num: "31", rarity: "gold", icon: "🌺", defaultImg: "badges/badge_31.png", title: "Level 55 • Bisaflor", desc: "Erreiche Level 55 (16.200 XP).", target: 55, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_32", num: "32", rarity: "gold", icon: "🛡️", defaultImg: "badges/badge_32.png", title: "Level 60 • Turtok", desc: "Erreiche Level 60 (17.700 XP).", target: 60, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
-                { id: "badge_33", num: "33", rarity: "gold", icon: "🐉", defaultImg: "badges/badge_33.png", title: "Level 65 • Glurak", desc: "Erreiche Level 65 (19.200 XP).", target: 65, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
-                { id: "badge_34", num: "34", rarity: "gold", icon: "👾", defaultImg: "badges/badge_34.png", title: "Level 70 • Gengar", desc: "Erreiche Level 70 (20.700 XP).", target: 70, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_33", num: "33", rarity: "gold", icon: "👻", defaultImg: "badges/badge_33.png", title: "Level 65 • Gengar", desc: "Erreiche Level 65 (19.200 XP).", target: 65, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+                { id: "badge_34", num: "34", rarity: "gold", icon: "🐉", defaultImg: "badges/badge_34.png", title: "Level 70 • Glurak", desc: "Erreiche Level 70 (20.700 XP).", target: 70, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_35", num: "35", rarity: "gold", icon: "🐺", defaultImg: "badges/badge_35.png", title: "Level 75 • Arkani", desc: "Erreiche Level 75 (22.200 XP).", target: 75, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_36", num: "36", rarity: "gold", icon: "🐲", defaultImg: "badges/badge_36.png", title: "Level 80 • Dragoran", desc: "Erreiche Level 80 (23.700 XP).", target: 80, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_37", num: "37", rarity: "diamond", icon: "⚡", defaultImg: "badges/badge_37.png", title: "Level 85 • Zapdos", desc: "Erreiche Level 85 (25.200 XP).", target: 85, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_38", num: "38", rarity: "diamond", icon: "🔥", defaultImg: "badges/badge_38.png", title: "Level 90 • Lavados", desc: "Erreiche Level 90 (26.700 XP).", target: 90, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "badge_39", num: "39", rarity: "diamond", icon: "🌊", defaultImg: "badges/badge_39.png", title: "Level 95 • Garados", desc: "Erreiche Level 95 (28.200 XP).", target: 95, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
-                { id: "badge_40", num: "40", rarity: "diamond", icon: "👑", defaultImg: "badges/badge_40.png", title: "Level 100 • Mewtu-Meister", desc: "Erreiche Level 100 (29.700 XP) – Höchste Meisterschaft.", target: 100, current: function (d) { return getLevelFromXp(d.xp || 0).level; } }
+                { id: "badge_40", num: "40", rarity: "diamond", icon: "👑", defaultImg: "badges/badge_40.png", title: "Level 100 • Mewtu-Meister", desc: "Erreiche Level 100 (29.700 XP) – Höchste Meisterschaft.", target: 100, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
+
+                // VERSTECKTE GEHEIM-BADGES (41-45)
+                { id: "badge_41", num: "41", secret: true, rarity: "silver", icon: "🦉", defaultImg: "badges/badge_41.png", title: "Nacht-Wanderer", desc: "Geheim-Erfolg: Trage nach 22:00 Uhr noch Schritte ein.", target: 1, current: function (d) { return (d.secretFlags && d.secretFlags.nightOwl) ? 1 : 0; } },
+                { id: "badge_42", num: "42", secret: true, rarity: "gold", icon: "🥾", defaultImg: "badges/badge_42.png", title: "20k-Endurance-Marsch", desc: "Geheim-Erfolg: Erreiche mindestens 20.000 Schritte an einem einzigen Tag.", target: 20000, current: function (d) {
+                    let maxS = 0;
+                    (d.stepLogs || []).forEach(function (l) { if ((Number(l.steps) || 0) > maxS) maxS = Number(l.steps) || 0; });
+                    return maxS;
+                } },
+                { id: "badge_43", num: "43", secret: true, rarity: "silver", icon: "🌅", defaultImg: "badges/badge_43.png", title: "Frühaufsteher-Fokus", desc: "Geheim-Erfolg: Hake vor 06:30 Uhr morgens bereits eine Aufgabe ab.", target: 1, current: function (d) { return (d.secretFlags && d.secretFlags.earlyBird) ? 1 : 0; } },
+                { id: "badge_44", num: "44", secret: true, rarity: "gold", icon: "📦", defaultImg: "badges/badge_44.png", title: "Wochen-Schatzsucher", desc: "Geheim-Erfolg: Öffne 4 Wochen-Ziel-Kisten.", target: 4, current: function (d) { return d.weeklyChestsOpened || 0; } },
+                { id: "badge_45", num: "45", secret: true, rarity: "diamond", icon: "💖", defaultImg: "badges/badge_45.png", title: "Familien-Chronist", desc: "Geheim-Erfolg: Halte 25 schöne Tochter-Momente fest.", target: 25, current: function (d) { return (d.daughterMemories || []).length; } }
             ];
 
             const RARITY_STYLES = {
@@ -830,6 +959,12 @@
                     streak: 0,
                     bestStreak: 0,
                     lastActiveDate: today,
+                    shieldWeekKey: getIsoWeekKey(today),
+                    shieldAvailable: true,
+                    shieldUsedDates: [],
+                    weeklyChestsOpened: 0,
+                    claimedWeeklyChests: {},
+                    secretFlags: { nightOwl: false, earlyBird: false },
                     totalQuestsCompleted: 0,
                     totalMovementCompleted: 0,
                     tripleRingsCount: 0,
@@ -845,7 +980,7 @@
                     quests: [
                         { id: "q_brush_morning", title: "Zähne putzen (Morgen)", category: "hygiene", timeOfDay: "morning", intervalDays: 1, lastCompletedDate: null, xp: 20, completed: false },
                         { id: "q_shave", title: "Rasieren / Bartpflege", category: "hygiene", timeOfDay: "morning", intervalDays: 2, lastCompletedDate: null, xp: 30, completed: false },
-                        { id: "q_steps", title: "Tagesziel Schritte (11.000+) erreicht", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 50, completed: false },
+                        { id: "q_steps", title: "Tagesziel Schritte (8.000+) erreicht", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 50, completed: false },
                         { id: "q_walk", title: "Walking Pad (9° Steigung) / Abendrunde", category: "movement", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, completed: false },
                         { id: "q_focus", title: "Noise-Cancelling Fokus-Block (ohne News/Grübeln)", category: "focus", timeOfDay: "day", intervalDays: 1, lastCompletedDate: null, xp: 40, completed: false },
                         { id: "q_gratitude", title: "Bewusster Dankbarkeits-Moment", category: "gratitude", timeOfDay: "evening", intervalDays: 1, lastCompletedDate: null, xp: 30, completed: false },
@@ -894,12 +1029,20 @@
                     })
                     : [];
 
+                const currentWk = getIsoWeekKey(getTodayIso());
+
                 return {
                     xp: Number(raw.xp) || 0,
                     gold: Number(raw.gold) || 0,
                     streak: Number(raw.streak) || 0,
                     bestStreak: Number(raw.bestStreak) || 0,
                     lastActiveDate: raw.lastActiveDate || base.lastActiveDate,
+                    shieldWeekKey: raw.shieldWeekKey || currentWk,
+                    shieldAvailable: raw.shieldWeekKey === currentWk ? (raw.shieldAvailable !== false) : true,
+                    shieldUsedDates: Array.isArray(raw.shieldUsedDates) ? raw.shieldUsedDates : [],
+                    weeklyChestsOpened: Number(raw.weeklyChestsOpened) || 0,
+                    claimedWeeklyChests: (raw.claimedWeeklyChests && typeof raw.claimedWeeklyChests === "object") ? raw.claimedWeeklyChests : {},
+                    secretFlags: (raw.secretFlags && typeof raw.secretFlags === "object") ? raw.secretFlags : { nightOwl: false, earlyBird: false },
                     totalQuestsCompleted: Number(raw.totalQuestsCompleted) || 0,
                     totalMovementCompleted: Number(raw.totalMovementCompleted) || 0,
                     tripleRingsCount: Number(raw.tripleRingsCount) || 0,
@@ -929,14 +1072,44 @@
                 return Math.round((b - a) / 86400000);
             }
 
+            function markTodayActiveInHistory() {
+                const today = getTodayIso();
+                if (!gameData.dailyHistory || typeof gameData.dailyHistory !== "object") {
+                    gameData.dailyHistory = {};
+                }
+                gameData.dailyHistory[today] = (Number(gameData.dailyHistory[today]) || 0) + 1;
+            }
+
             function performDailyRollover() {
                 const today = getTodayIso();
+                const currentWk = getIsoWeekKey(today);
+
+                // Wöchentliches Streak-Schild erneuern
+                if (gameData.shieldWeekKey !== currentWk) {
+                    gameData.shieldWeekKey = currentWk;
+                    gameData.shieldAvailable = true;
+                }
+
                 const last = gameData.lastActiveDate || today;
                 if (last !== today) {
                     const diff = daysBetweenIso(last, today);
-                    if (diff > 1) {
+                    if (diff === 2 && gameData.streak > 0 && gameData.shieldAvailable) {
+                        // 1 Tag verpasst -> Streak-Schild schützt die Serie automatisch!
+                        gameData.shieldAvailable = false;
+                        const missedDate = new Date(today + "T12:00:00");
+                        missedDate.setDate(missedDate.getDate() - 1);
+                        const missedIso = dateToIso(missedDate);
+                        if (!Array.isArray(gameData.shieldUsedDates)) gameData.shieldUsedDates = [];
+                        if (gameData.shieldUsedDates.indexOf(missedIso) < 0) {
+                            gameData.shieldUsedDates.push(missedIso);
+                        }
+                        setTimeout(function () {
+                            showToast("🛡️ Streak-Schild hat deine " + gameData.streak + "-Tage-Serie gerettet!", "info");
+                        }, 600);
+                    } else if (diff > 1) {
                         gameData.streak = 0;
                     }
+
                     gameData.tripleRingClaimedToday = false;
                     gameData.vaultUsesToday = 0;
                     gameData.memoryUsesToday = 0;
@@ -960,6 +1133,7 @@
                 BADGE_CATALOG.forEach(function (b) {
                     if (!gameData.unlockedBadgeDates[b.id] && b.current(gameData) >= b.target) {
                         gameData.unlockedBadgeDates[b.id] = today;
+                        showToast("🏆 Erfolg freigeschaltet: " + b.title + "!", "success");
                     }
                 });
             }
@@ -1060,7 +1234,6 @@
                     }
                 });
 
-                // Journal-Einträge von heute zählen automatisch für den Dankbarkeits-Ring mit
                 const hasJournalToday = (gameData.journalEntries || []).some(function (e) {
                     return e.date === today;
                 });
@@ -1078,12 +1251,25 @@
                 return cats;
             }
 
-            function toggleTask(id) {
+            function checkTripleRingCompletion() {
+                const m = computeRingMetrics();
+                if (!gameData.tripleRingClaimedToday && m.movement.pct === 100 && m.focus.pct === 100 && m.gratitude.pct === 100) {
+                    gameData.tripleRingClaimedToday = true;
+                    gameData.tripleRingsCount += 1;
+                    gameData.xp += 75;
+                    showToast("⭕ Triple-Ring geschlossen! +75 XP", "success");
+                }
+            }
+
+            function toggleTask(id, forceComplete) {
                 const q = gameData.quests.find(function (item) { return item.id === id; });
                 if (!q) return;
                 const today = getTodayIso();
                 const wasCompleted = q.completed;
-                q.completed = !wasCompleted;
+                const nextState = typeof forceComplete === "boolean" ? forceComplete : !wasCompleted;
+                if (nextState === wasCompleted) return;
+
+                q.completed = nextState;
 
                 if (q.completed) {
                     q.lastCompletedDate = today;
@@ -1092,16 +1278,17 @@
                     if (q.category === "movement") gameData.totalMovementCompleted += 1;
                     if (gameData.streak === 0) gameData.streak = 1;
                     gameData.bestStreak = Math.max(gameData.bestStreak, gameData.streak);
+                    markTodayActiveInHistory();
 
-                    const m = computeRingMetrics();
-                    if (!gameData.tripleRingClaimedToday && m.movement.pct === 100 && m.focus.pct === 100 && m.gratitude.pct === 100) {
-                        gameData.tripleRingClaimedToday = true;
-                        gameData.tripleRingsCount += 1;
-                        gameData.xp += 75;
-                        showToast("⭕ Triple-Ring geschlossen! +75 XP", "success");
-                    } else {
-                        showToast("✅ +" + q.xp + " XP", "success");
+                    // Geheim-Badge 43: Frühaufsteher vor 06:30 Uhr
+                    const now = new Date();
+                    if (now.getHours() < 6 || (now.getHours() === 6 && now.getMinutes() < 30)) {
+                        if (!gameData.secretFlags) gameData.secretFlags = {};
+                        gameData.secretFlags.earlyBird = true;
                     }
+
+                    showToast("✅ +" + q.xp + " XP", "success");
+                    checkTripleRingCompletion();
                 } else {
                     q.lastCompletedDate = null;
                     gameData.xp = Math.max(0, gameData.xp - q.xp);
@@ -1139,9 +1326,240 @@
                 showToast("Neue Aufgabe gespeichert!", "success");
             }
 
-            // ==================== SCHRITTE & KILOMETER LOGIK ====================
-            function calcStepXp(steps) {
-                return Math.floor((Math.max(0, Number(steps) || 0)) / 500);
+            // ==================== WOCHEN-ZIEL-KISTE & STREAK-SCHILD ====================
+            function getWeeklyStats() {
+                const weekDays = getCurrentWeekDays();
+                const today = getTodayIso();
+                let activeDays = 0;
+                let weekSteps = 0;
+
+                const dayStates = weekDays.map(function (wd) {
+                    const stepLog = (gameData.stepLogs || []).find(function (s) { return s.date === wd.iso; });
+                    const stepsForDay = stepLog ? (Number(stepLog.steps) || 0) : 0;
+                    weekSteps += stepsForDay;
+
+                    const hasHistory = Boolean(gameData.dailyHistory && gameData.dailyHistory[wd.iso] > 0);
+                    const hasJournal = (gameData.journalEntries || []).some(function (j) { return j.date === wd.iso; });
+                    const isShielded = (gameData.shieldUsedDates || []).indexOf(wd.iso) >= 0;
+                    const isDone = stepsForDay > 0 || hasHistory || hasJournal;
+
+                    if (isDone) activeDays += 1;
+
+                    return {
+                        label: wd.label,
+                        iso: wd.iso,
+                        dayNum: wd.dayNum,
+                        isToday: wd.iso === today,
+                        isDone: isDone,
+                        isShielded: isShielded,
+                        steps: stepsForDay
+                    };
+                });
+
+                return {
+                    weekKey: getIsoWeekKey(today),
+                    dayStates: dayStates,
+                    activeDays: activeDays,
+                    weekSteps: weekSteps
+                };
+            }
+
+            function claimWeeklyChest() {
+                const stats = getWeeklyStats();
+                if (!gameData.claimedWeeklyChests) gameData.claimedWeeklyChests = {};
+                if (gameData.claimedWeeklyChests[stats.weekKey]) return;
+                if (stats.activeDays < 5) {
+                    showToast("Noch " + (5 - stats.activeDays) + " aktive Tage bis zur Wochen-Kiste.", "info");
+                    return;
+                }
+                gameData.claimedWeeklyChests[stats.weekKey] = true;
+                gameData.weeklyChestsOpened = (gameData.weeklyChestsOpened || 0) + 1;
+                gameData.xp += 150;
+                checkAndUnlockBadges();
+                renderAll();
+                scheduleCloudSave();
+                showToast("🎁 Wochen-Ziel-Kiste geöffnet! +150 XP", "success");
+            }
+
+            function renderWeeklySection() {
+                const stats = getWeeklyStats();
+                if (byId("weekLabelText")) {
+                    byId("weekLabelText").textContent = "📦 Wochen-Bilanz (" + stats.weekKey + ")";
+                }
+
+                const shieldPill = byId("shieldStatusPill");
+                const headerShield = byId("headerShieldBadge");
+                if (gameData.shieldAvailable) {
+                    if (shieldPill) {
+                        shieldPill.className = "px-2.5 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-200 text-[11px] font-bold";
+                        shieldPill.textContent = "🛡️ Streak-Schild aktiv (1/1)";
+                    }
+                    if (headerShield) {
+                        headerShield.className = "px-2 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs";
+                        headerShield.textContent = "🛡️ 1/1";
+                    }
+                } else {
+                    if (shieldPill) {
+                        shieldPill.className = "px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 text-[11px] font-bold";
+                        shieldPill.textContent = "🛡️ Schild genutzt (Mo neu)";
+                    }
+                    if (headerShield) {
+                        headerShield.className = "px-2 py-1 rounded-xl bg-slate-800 border border-slate-700 text-slate-500 font-extrabold text-xs";
+                        headerShield.textContent = "🛡️ 0/1";
+                    }
+                }
+
+                const grid = byId("weekDaysGrid");
+                if (grid) {
+                    grid.innerHTML = "";
+                    stats.dayStates.forEach(function (d) {
+                        const cell = document.createElement("div");
+                        let cls = "rounded-xl p-2 flex flex-col items-center justify-center text-center border ";
+                        let icon = "·";
+                        if (d.isDone) {
+                            cls += "bg-emerald-500/20 border-emerald-500/50 text-emerald-200";
+                            icon = "✅";
+                        } else if (d.isShielded) {
+                            cls += "bg-cyan-500/20 border-cyan-500/50 text-cyan-200";
+                            icon = "🛡️";
+                        } else if (d.isToday) {
+                            cls += "bg-slate-950 border-amber-400/70 text-white";
+                            icon = "⏳";
+                        } else {
+                            cls += "bg-slate-950/70 border-slate-800 text-slate-500";
+                        }
+                        cell.className = cls;
+                        cell.innerHTML =
+                            '<span class="text-[10px] font-bold">' + d.label + "</span>" +
+                            '<span class="text-xs my-0.5">' + icon + "</span>" +
+                            '<span class="text-[9px] font-mono opacity-80">' + d.dayNum + ".</span>";
+                        grid.appendChild(cell);
+                    });
+                }
+
+                const isClaimed = Boolean(gameData.claimedWeeklyChests && gameData.claimedWeeklyChests[stats.weekKey]);
+                const pct = Math.min(100, Math.round((stats.activeDays / 5) * 100));
+
+                if (byId("weeklyChestStatusText")) {
+                    byId("weeklyChestStatusText").textContent = isClaimed
+                        ? "✅ Wochen-Ziel-Kiste bereits abgeholt!"
+                        : (Math.min(5, stats.activeDays) + " / 5 aktive Tage für die Wochen-Kiste");
+                }
+                if (byId("weeklyStepsSummaryText")) {
+                    byId("weeklyStepsSummaryText").textContent = "Wochenschritte: " + formatNumberDe(stats.weekSteps) + " / 56.000";
+                }
+                if (byId("weeklyChestBar")) {
+                    byId("weeklyChestBar").style.width = pct + "%";
+                }
+
+                const btn = byId("claimWeeklyChestBtn");
+                if (btn) {
+                    if (isClaimed) {
+                        btn.disabled = true;
+                        btn.className = "px-3.5 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs";
+                        btn.textContent = "✅ Geöffnet";
+                    } else if (stats.activeDays >= 5) {
+                        btn.disabled = false;
+                        btn.className = "px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow animate-pulse cursor-pointer";
+                        btn.textContent = "🎁 Kiste öffnen (+150 XP)";
+                    } else {
+                        btn.disabled = true;
+                        btn.className = "px-3.5 py-2 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-xs";
+                        btn.textContent = "🔒 Kiste (+150 XP)";
+                    }
+                }
+            }
+
+            // ==================== ZUFALLS-ERINNERUNG („DAMALS AM...“) ====================
+            function getAllCombinedMemories() {
+                const items = [];
+                (gameData.daughterMemories || []).forEach(function (m) {
+                    const txt = m.text || m.content || m.quote || m.note || m.title || "";
+                    if (txt) {
+                        items.push({ type: "👧 Tochter-Moment", date: m.date, text: txt });
+                    }
+                });
+                (gameData.journalEntries || []).forEach(function (j) {
+                    const txt = j.text || j.content || j.note || j.message || "";
+                    if (txt) {
+                        items.push({ type: "🙏 Dankbarkeit", date: j.date, text: txt });
+                    }
+                });
+                return items;
+            }
+
+            function renderRandomMemoryCard() {
+                const card = byId("randomMemoryCard");
+                if (!card) return;
+                const pool = getAllCombinedMemories();
+                if (pool.length === 0) {
+                    card.classList.add("hidden");
+                    return;
+                }
+                card.classList.remove("hidden");
+                const pick = pool[randomMemoryPointer % pool.length];
+                if (byId("randomMemoryBadge")) {
+                    byId("randomMemoryBadge").textContent = "🕰️ Damals am " + formatDeDate(pick.date) + " • " + pick.type;
+                }
+                if (byId("randomMemoryText")) {
+                    byId("randomMemoryText").textContent = "„" + pick.text + "“";
+                }
+            }
+
+            // ==================== SCHRITTE & KILOMETER LOGIK + 1-KLICK ====================
+            function autoCompleteStepQuestsIfEligible(todaySteps, triggerWalkingPad) {
+                if (todaySteps >= 8000) {
+                    const stepQuest = gameData.quests.find(function (q) {
+                        return q.id === "q_steps" || (q.category === "movement" && q.title.toLowerCase().indexOf("schritte") >= 0);
+                    });
+                    if (stepQuest && !stepQuest.completed) {
+                        toggleTask(stepQuest.id, true);
+                    }
+                }
+                if (triggerWalkingPad) {
+                    const walkQuest = gameData.quests.find(function (q) {
+                        return q.id === "q_walk" || (q.category === "movement" && q.title.toLowerCase().indexOf("walking") >= 0);
+                    });
+                    if (walkQuest && !walkQuest.completed) {
+                        toggleTask(walkQuest.id, true);
+                    }
+                }
+            }
+
+            function addQuickStepsToday(deltaSteps, triggerWalkingPad) {
+                const today = getTodayIso();
+                const existingIdx = gameData.stepLogs.findIndex(function (item) { return item.date === today; });
+                const oldSteps = existingIdx >= 0 ? (Number(gameData.stepLogs[existingIdx].steps) || 0) : 0;
+                const newSteps = oldSteps + deltaSteps;
+                const newKm = Math.round((newSteps * 0.00075) * 100) / 100;
+
+                const oldXp = calcStepXp(oldSteps);
+                const newXp = calcStepXp(newSteps);
+                const xpDiff = Math.max(0, newXp - oldXp);
+
+                if (existingIdx >= 0) {
+                    gameData.stepLogs[existingIdx] = { date: today, steps: newSteps, km: newKm };
+                } else {
+                    gameData.stepLogs.push({ date: today, steps: newSteps, km: newKm });
+                }
+
+                gameData.stepLogs.sort(function (a, b) { return b.date.localeCompare(a.date); });
+                gameData.xp = Math.max(0, (gameData.xp || 0) + xpDiff);
+                if (gameData.streak === 0) gameData.streak = 1;
+                gameData.bestStreak = Math.max(gameData.bestStreak, gameData.streak);
+                markTodayActiveInHistory();
+
+                // Geheim-Badge 41: Nach 22:00 Uhr Schritte eingetragen
+                if (new Date().getHours() >= 22) {
+                    if (!gameData.secretFlags) gameData.secretFlags = {};
+                    gameData.secretFlags.nightOwl = true;
+                }
+
+                autoCompleteStepQuestsIfEligible(newSteps, triggerWalkingPad);
+                checkAndUnlockBadges();
+                renderAll();
+                scheduleCloudSave();
+                showToast("👟 Heute: " + formatNumberDe(newSteps) + " Schritte (+" + xpDiff + " XP)", "success");
             }
 
             function handleSaveStepLog(e) {
@@ -1175,6 +1593,17 @@
                     gameData.stepLogs.push({ date: dateVal, steps: stepsVal, km: kmVal });
                     gameData.xp = Math.max(0, (gameData.xp || 0) + newXp);
                     showToast("👟 +" + formatNumberDe(stepsVal) + " Schritte • +" + newXp + " XP", "success");
+                }
+
+                if (dateVal === getTodayIso()) {
+                    if (gameData.streak === 0) gameData.streak = 1;
+                    gameData.bestStreak = Math.max(gameData.bestStreak, gameData.streak);
+                    markTodayActiveInHistory();
+                    if (new Date().getHours() >= 22) {
+                        if (!gameData.secretFlags) gameData.secretFlags = {};
+                        gameData.secretFlags.nightOwl = true;
+                    }
+                    autoCompleteStepQuestsIfEligible(stepsVal, false);
                 }
 
                 gameData.stepLogs.sort(function (a, b) {
@@ -1286,12 +1715,14 @@
                     logs.slice(0, 30).forEach(function (entry) {
                         const row = document.createElement("div");
                         row.className = "flex items-center justify-between gap-2 bg-slate-950/90 border border-slate-800/90 rounded-xl px-3.5 py-2.5";
-                        const goalHit = entry.steps >= 11000;
+                        const goalHit = entry.steps >= 8000;
+                        const dayXp = calcStepXp(entry.steps);
                         row.innerHTML =
-                            '<div class="flex items-center gap-2.5 min-w-0">' +
+                            '<div class="flex items-center gap-2 min-w-0 flex-wrap">' +
                                 '<span class="text-xs font-mono text-slate-400 shrink-0">' + formatDeDate(entry.date) + "</span>" +
                                 '<span class="text-xs font-extrabold ' + (goalHit ? "text-emerald-400" : "text-white") + '">' + formatNumberDe(entry.steps) + " Schritte</span>" +
                                 '<span class="text-xs font-semibold text-cyan-400">• ' + formatNumberDe(entry.km, 2) + " km</span>" +
+                                '<span class="text-[11px] font-bold text-amber-300">• +' + dayXp + " XP</span>" +
                             "</div>";
                         const delBtn = document.createElement("button");
                         delBtn.type = "button";
@@ -1316,7 +1747,11 @@
                     text: text
                 });
                 gameData.xp += 30;
+                if (gameData.streak === 0) gameData.streak = 1;
+                gameData.bestStreak = Math.max(gameData.bestStreak, gameData.streak);
+                markTodayActiveInHistory();
                 byId("journalTextInput").value = "";
+                checkTripleRingCompletion();
                 checkAndUnlockBadges();
                 renderAll();
                 scheduleCloudSave();
@@ -1361,12 +1796,13 @@
                 });
                 gameData.xp += 25;
                 byId("memoryTextInput").value = "";
+                checkAndUnlockBadges();
                 renderAll();
                 scheduleCloudSave();
                 showToast("👧 Erinnerung gespeichert! +25 XP", "success");
             }
 
-            // ==================== BADGE MODAL & ALBUM (40 BADGES + HOHER KONTRAST) ====================
+            // ==================== BADGE MODAL & ALBUM (45 BADGES INKL. GEHEIM-BADGES 41-45) ====================
             function getBadgeImageSource(badge) {
                 if (gameData.customBadgeImages && gameData.customBadgeImages[badge.id]) {
                     return gameData.customBadgeImages[badge.id];
@@ -1379,6 +1815,14 @@
                 wrapper.className = sizeClass + " rounded-2xl overflow-hidden bg-slate-950 border " +
                     (isUnlocked ? "border-slate-700" : "border-slate-700/80") +
                     " flex items-center justify-center relative shrink-0";
+
+                if (badge.secret && !isUnlocked) {
+                    const mystery = document.createElement("div");
+                    mystery.className = "flex flex-col items-center justify-center text-indigo-300";
+                    mystery.innerHTML = '<span class="text-3xl font-black">❓</span><span class="text-[9px] font-bold uppercase tracking-widest mt-1 text-indigo-400">Geheim</span>';
+                    wrapper.appendChild(mystery);
+                    return wrapper;
+                }
 
                 const imgSrc = getBadgeImageSource(badge);
                 const img = document.createElement("img");
@@ -1407,11 +1851,13 @@
 
                 const cur = badge.current(gameData);
                 const isUnlocked = cur >= badge.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[badge.id]);
+                const isHiddenSecret = Boolean(badge.secret && !isUnlocked);
                 const rStyle = RARITY_STYLES[badge.rarity] || RARITY_STYLES.bronze;
 
                 if (byId("modalRarityBadge")) {
-                    byId("modalRarityBadge").className = "px-2.5 py-1 rounded-full text-[11px] font-extrabold " + rStyle.badgeBg;
-                    byId("modalRarityBadge").textContent = rStyle.label + " • #" + badge.num;
+                    byId("modalRarityBadge").className = "px-2.5 py-1 rounded-full text-[11px] font-extrabold " +
+                        (isHiddenSecret ? "bg-indigo-950 text-indigo-200 border border-indigo-500/50" : rStyle.badgeBg);
+                    byId("modalRarityBadge").textContent = (isHiddenSecret ? "🕵️ Geheim-Erfolg" : rStyle.label) + " • #" + badge.num;
                 }
 
                 const artContainer = byId("modalArtworkContainer");
@@ -1422,13 +1868,19 @@
                     artContainer.appendChild(artEl);
                 }
 
-                if (byId("modalBadgeTitle")) byId("modalBadgeTitle").textContent = badge.title;
-                if (byId("modalBadgeDesc")) byId("modalBadgeDesc").textContent = badge.desc;
+                if (byId("modalBadgeTitle")) {
+                    byId("modalBadgeTitle").textContent = isHiddenSecret ? "Geheimer Erfolg #" + badge.num : badge.title;
+                }
+                if (byId("modalBadgeDesc")) {
+                    byId("modalBadgeDesc").textContent = isHiddenSecret
+                        ? "Entdecke diesen versteckten Erfolg durch besondere Aktivitäten im Alltag!"
+                        : badge.desc;
+                }
                 if (byId("modalBadgeProgress")) {
                     const unlDate = gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[badge.id];
                     byId("modalBadgeProgress").textContent = isUnlocked
                         ? ("✨ Freigeschaltet" + (unlDate ? " am " + formatDeDate(unlDate) : ""))
-                        : ("Fortschritt: " + Math.min(cur, badge.target) + " / " + badge.target);
+                        : (isHiddenSecret ? "Status: Noch unentdeckt (???)" : ("Fortschritt: " + Math.min(cur, badge.target) + " / " + badge.target));
                 }
                 if (byId("modalDefaultPathHint")) byId("modalDefaultPathHint").textContent = badge.defaultImg;
                 if (byId("modalCustomImageInput")) {
@@ -1476,36 +1928,40 @@
                     const isUnl = badge.current(gameData) >= badge.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[badge.id]);
                     if (albumFilter === "all") return true;
                     if (albumFilter === "unlocked") return isUnl;
+                    if (albumFilter === "secret") return Boolean(badge.secret);
                     return badge.rarity === albumFilter;
                 });
 
                 visibleBadges.forEach(function (badge) {
                     const cur = badge.current(gameData);
                     const isUnl = cur >= badge.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[badge.id]);
-                    const pct = Math.min(100, Math.round((Math.min(cur, badge.target) / badge.target) * 100));
-                    const visualPct = (!isUnl && cur > 0 && pct < 8) ? 8 : pct;
+                    const isHiddenSecret = Boolean(badge.secret && !isUnl);
+                    const pct = isHiddenSecret ? 0 : Math.min(100, Math.round((Math.min(cur, badge.target) / badge.target) * 100));
+                    const visualPct = (!isUnl && !isHiddenSecret && cur > 0 && pct < 8) ? 8 : pct;
                     const rStyle = RARITY_STYLES[badge.rarity] || RARITY_STYLES.bronze;
 
                     const card = document.createElement("button");
                     card.type = "button";
                     card.className = isUnl
                         ? "bg-gradient-to-b " + rStyle.glow + " border-2 " + rStyle.border + " rounded-2xl p-3 flex flex-col items-center text-center gap-2 shadow-lg transition cursor-pointer"
-                        : "bg-slate-900 border border-slate-700/90 hover:border-slate-500 rounded-2xl p-3 flex flex-col items-center text-center gap-2 transition cursor-pointer";
+                        : isHiddenSecret
+                            ? "bg-indigo-950/25 border border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-3 flex flex-col items-center text-center gap-2 transition cursor-pointer"
+                            : "bg-slate-900 border border-slate-700/90 hover:border-slate-500 rounded-2xl p-3 flex flex-col items-center text-center gap-2 transition cursor-pointer";
 
                     const art = createBadgeArtworkElement(badge, isUnl, "w-24 h-24");
                     card.appendChild(art);
 
                     const titleEl = document.createElement("p");
-                    titleEl.className = "text-xs font-extrabold leading-tight line-clamp-2 " + (isUnl ? "text-white" : "text-slate-100");
-                    titleEl.textContent = badge.title;
+                    titleEl.className = "text-xs font-extrabold leading-tight line-clamp-2 " + (isHiddenSecret ? "text-indigo-200" : "text-white");
+                    titleEl.textContent = isHiddenSecret ? "??? Geheim-Erfolg" : badge.title;
                     card.appendChild(titleEl);
 
                     const progWrap = document.createElement("div");
                     progWrap.className = "w-full space-y-1.5 mt-auto pt-1";
                     progWrap.innerHTML =
-                        '<div class="flex justify-between text-[11px] font-bold ' + (isUnl ? "text-amber-300" : "text-slate-200") + '">' +
+                        '<div class="flex justify-between text-[11px] font-bold ' + (isUnl ? "text-amber-300" : (isHiddenSecret ? "text-indigo-300" : "text-slate-200")) + '">' +
                             "<span>#" + badge.num + "</span>" +
-                            "<span>" + (isUnl ? "Frei" : Math.min(cur, badge.target) + "/" + badge.target) + "</span>" +
+                            "<span>" + (isUnl ? "Frei" : (isHiddenSecret ? "???" : (Math.min(cur, badge.target) + "/" + badge.target))) + "</span>" +
                         "</div>" +
                         '<div class="w-full h-2.5 bg-slate-800 border border-slate-600 rounded-full overflow-hidden">' +
                             '<div class="h-full ' + (isUnl ? "bg-amber-400" : "bg-emerald-400") + ' rounded-full transition-all duration-300" style="width: ' + visualPct + '%;"></div>' +
@@ -1746,6 +2202,8 @@
                 renderTabs();
                 renderHeaderAndStats();
                 renderTasksAndRings();
+                renderWeeklySection();
+                renderRandomMemoryCard();
                 renderStepsPanel();
                 renderJournal();
                 renderVault();
@@ -1774,6 +2232,31 @@
                     renderAlbum();
                 });
             });
+
+            if (byId("claimWeeklyChestBtn")) byId("claimWeeklyChestBtn").addEventListener("click", claimWeeklyChest);
+            if (byId("shuffleMemoryBtn")) {
+                byId("shuffleMemoryBtn").addEventListener("click", function () {
+                    randomMemoryPointer += 1;
+                    renderRandomMemoryCard();
+                });
+            }
+
+            // 1-Klick Schnell-Buttons unter Schritte
+            if (byId("quickStepsGoalBtn")) {
+                byId("quickStepsGoalBtn").addEventListener("click", function () {
+                    addQuickStepsToday(8000, false);
+                });
+            }
+            if (byId("quickStepsPlus1kBtn")) {
+                byId("quickStepsPlus1kBtn").addEventListener("click", function () {
+                    addQuickStepsToday(1000, false);
+                });
+            }
+            if (byId("quickWalkingPadBtn")) {
+                byId("quickWalkingPadBtn").addEventListener("click", function () {
+                    addQuickStepsToday(3500, true);
+                });
+            }
 
             if (byId("loginForm")) {
                 byId("loginForm").addEventListener("submit", async function (e) {
