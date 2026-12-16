@@ -1051,6 +1051,7 @@
             }
 
             function computeRingMetrics() {
+                const today = getTodayIso();
                 const cats = { movement: { done: 0, total: 0 }, focus: { done: 0, total: 0 }, gratitude: { done: 0, total: 0 } };
                 gameData.quests.forEach(function (q) {
                     if (cats[q.category]) {
@@ -1058,9 +1059,21 @@
                         if (q.completed) cats[q.category].done += 1;
                     }
                 });
+
+                // Journal-Einträge von heute zählen automatisch für den Dankbarkeits-Ring mit
+                const hasJournalToday = (gameData.journalEntries || []).some(function (e) {
+                    return e.date === today;
+                });
+                if (cats.gratitude.total === 0) {
+                    cats.gratitude.total = 1;
+                    cats.gratitude.done = hasJournalToday ? 1 : 0;
+                } else if (hasJournalToday && cats.gratitude.done === 0) {
+                    cats.gratitude.done = 1;
+                }
+
                 ["movement", "focus", "gratitude"].forEach(function (k) {
                     const c = cats[k];
-                    c.pct = c.total === 0 ? 100 : Math.min(100, Math.round((c.done / c.total) * 100));
+                    c.pct = c.total === 0 ? 0 : Math.min(100, Math.round((c.done / c.total) * 100));
                 });
                 return cats;
             }
