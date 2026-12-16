@@ -1140,6 +1140,10 @@
             }
 
             // ==================== SCHRITTE & KILOMETER LOGIK ====================
+            function calcStepXp(steps) {
+                return Math.floor((Math.max(0, Number(steps) || 0)) / 500);
+            }
+
             function handleSaveStepLog(e) {
                 e.preventDefault();
                 const dateVal = (byId("stepsDateInput").value || "").trim() || getTodayIso();
@@ -1154,14 +1158,23 @@
                     ? Math.round(Number(rawKm) * 100) / 100
                     : Math.round((stepsVal * 0.00075) * 100) / 100;
 
+                const newXp = calcStepXp(stepsVal);
                 const existingIdx = gameData.stepLogs.findIndex(function (item) { return item.date === dateVal; });
+
                 if (existingIdx >= 0) {
+                    const oldSteps = Number(gameData.stepLogs[existingIdx].steps) || 0;
+                    const oldXp = calcStepXp(oldSteps);
+                    const xpDiff = newXp - oldXp;
+
                     gameData.stepLogs[existingIdx] = { date: dateVal, steps: stepsVal, km: kmVal };
-                    showToast("👟 Eintrag für " + formatDeDate(dateVal) + " aktualisiert!", "success");
+                    gameData.xp = Math.max(0, (gameData.xp || 0) + xpDiff);
+
+                    const xpText = xpDiff >= 0 ? ("+" + xpDiff + " XP") : (xpDiff + " XP");
+                    showToast("👟 " + formatDeDate(dateVal) + " aktualisiert (" + xpText + ")", "success");
                 } else {
                     gameData.stepLogs.push({ date: dateVal, steps: stepsVal, km: kmVal });
-                    gameData.xp += 15;
-                    showToast("👟 +" + formatNumberDe(stepsVal) + " Schritte (" + formatNumberDe(kmVal, 2) + " km) gespeichert! +15 XP", "success");
+                    gameData.xp = Math.max(0, (gameData.xp || 0) + newXp);
+                    showToast("👟 +" + formatNumberDe(stepsVal) + " Schritte • +" + newXp + " XP", "success");
                 }
 
                 gameData.stepLogs.sort(function (a, b) {
@@ -1176,6 +1189,11 @@
             }
 
             function deleteStepLog(dateStr) {
+                const target = gameData.stepLogs.find(function (item) { return item.date === dateStr; });
+                if (target) {
+                    const lostXp = calcStepXp(target.steps);
+                    gameData.xp = Math.max(0, (gameData.xp || 0) - lostXp);
+                }
                 gameData.stepLogs = gameData.stepLogs.filter(function (item) { return item.date !== dateStr; });
                 renderAll();
                 scheduleCloudSave();
