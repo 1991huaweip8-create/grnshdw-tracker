@@ -92,8 +92,8 @@
                 </div>
             </div>
 
-            <!-- NAVIGATION (7 TABS) -->
-            <nav aria-label="Hauptmenü" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 pt-0.5">
+            <!-- NAVIGATION (8 TABS) -->
+            <nav aria-label="Hauptmenü" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 pt-0.5">
                 <button type="button" data-tab="tasks"
                     class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
                     <span class="text-sm leading-none">✅</span>
@@ -124,8 +124,13 @@
                     <span class="text-sm leading-none">🏆</span>
                     <span class="truncate max-w-full">Erfolge</span>
                 </button>
+                <button type="button" data-tab="pokedex"
+                    class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                    <span class="text-sm leading-none">📖</span>
+                    <span class="truncate max-w-full">Pokédex</span>
+                </button>
                 <button type="button" data-tab="syncBackup"
-                    class="tab-btn col-span-2 sm:col-span-1 min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                    class="tab-btn col-span-1 min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
                     <span class="text-sm leading-none">☁️</span>
                     <span class="truncate max-w-full">Sync</span>
                 </button>
@@ -342,6 +347,58 @@
                 </div>
             </div>
 
+            <!-- TAGES-ZONEN, WOCHEN-BOSS, 25K-EI & GEISTER-MODUS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- 3-Zonen-Leiste & Geist -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5 shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">🎯 Heute: 3-Zonen-Leiste</h3>
+                        <span id="todayStepsZoneBadge" class="text-xs font-extrabold text-white">0 Schritte</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800 flex">
+                        <div id="zoneBar1" class="h-full bg-amber-600 transition-all duration-500" style="width: 0%"></div>
+                        <div id="zoneBar2" class="h-full bg-slate-300 transition-all duration-500" style="width: 0%"></div>
+                        <div id="zoneBar3" class="h-full bg-yellow-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-400 font-semibold">
+                        <span>🥉 8k: Basis-Poké</span>
+                        <span>🥈 11k: Ziel-Poké</span>
+                        <span>🥇 15k+: Bonus</span>
+                    </div>
+                    <p id="ghostCompareText" class="text-[11px] text-indigo-300 pt-1 border-t border-slate-800/80">👻 vs. 30d-Schnitt: 0 Schritte</p>
+                </div>
+
+                <!-- Wochen-Boss & 25k-Ei -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="space-y-1 flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-1">
+                                <span id="weeklyBossName" class="text-xs font-extrabold text-amber-300 truncate">⚔️ Wochen-Boss (77.000)</span>
+                                <span id="weeklyBossHpText" class="text-[11px] font-mono text-slate-300 shrink-0">77.000 HP</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                                <div id="weeklyBossBar" class="h-full bg-gradient-to-r from-red-500 to-amber-400 transition-all duration-500" style="width: 100%"></div>
+                            </div>
+                            <p id="weeklyBossSubText" class="text-[10px] text-slate-400 truncate">Gen 1–3 Legendär als Belohnung</p>
+                        </div>
+                        <div id="weeklyBossSlot" class="w-12 h-12 rounded-xl bg-slate-950 border border-dashed border-slate-700 flex items-center justify-center shrink-0 relative">
+                            <img id="weeklyBossSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png" alt="Boss" class="w-11 h-11 object-contain brightness-0 invert opacity-25" style="image-rendering: pixelated;">
+                            <span id="weeklyBossShinyStar" class="hidden absolute -top-1 -right-1 text-xs">✨</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1 pt-2 border-t border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-cyan-300">🥚 25.000-Schritte-Ei</span>
+                            <span id="eggProgressText" class="text-[11px] font-mono text-slate-300">0 / 25.000</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div id="eggProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
                     <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Schritte</p>
@@ -367,9 +424,14 @@
                         <h3 class="text-sm font-bold text-white">🎯 Jahresziel: 4.000.000 Schritte</h3>
                         <p id="stepsYearGoalSub" class="text-xs text-slate-400">0 / 4.000.000 Schritte</p>
                     </div>
-                    <span id="stepsYearGoalPct" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">
-                        0,0 %
-                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <span id="stepsYearProjDate" class="px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-200 text-[11px] font-bold">
+                            Prognose: --.--.2026
+                        </span>
+                        <span id="stepsYearGoalPct" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">
+                            0,0 %
+                        </span>
+                    </div>
                 </div>
                 <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                     <div id="stepsYearGoalBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -569,7 +631,30 @@
             <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
         </section>
 
-        <!-- ==================== TAB 7: CLOUD-SYNC & BACKUP ==================== -->
+        <!-- ==================== TAB 7: POKÉMON SAMMELALBUM (GEN 1-3) ==================== -->
+        <section id="panel-pokedex" class="tab-panel hidden space-y-5">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white">📖 Pokémon-Sammelalbum (Gen 1–3)</h2>
+                        <p class="text-xs text-slate-400">Freischaltung über Schritt-Zonen, Wochen-Bosse (77k) &amp; 25k-Eier • Shiny-Rate 1:64</p>
+                    </div>
+                    <span id="pokedexCounter" class="px-3.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold">
+                        0 / 386 gefangen • ✨ 0
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-poke-filter="all" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">Alle</button>
+                    <button type="button" data-poke-filter="shiny" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">✨ Nur Shinys</button>
+                    <button type="button" data-poke-filter="boss" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">⚔️ Legendäre / Bosse</button>
+                </div>
+            </div>
+
+            <div id="pokedexGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
+        </section>
+
+        <!-- ==================== TAB 8: CLOUD-SYNC & BACKUP ==================== -->
         <section id="panel-syncBackup" class="tab-panel hidden space-y-5">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
@@ -740,7 +825,7 @@
 
             function getCurrentWeekDays() {
                 const now = new Date();
-                const dayIdx = (now.getDay() + 6) % 7; // 0 = Mo, 6 = So
+                const dayIdx = (now.getDay() + 6) % 7;
                 const monday = new Date(now);
                 monday.setDate(now.getDate() - dayIdx);
                 const labels = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -976,6 +1061,10 @@
                     lastJournalDate: null,
                     unlockedBadgeDates: {},
                     customBadgeImages: {},
+                    pokemonTrophies: [],
+                    eggStepsProgress: 0,
+                    claimedStepMilestones: {},
+                    weeklyBosses: {},
                     stepLogs: [],
                     quests: [
                         { id: "q_brush_morning", title: "Zähne putzen (Morgen)", category: "hygiene", timeOfDay: "morning", intervalDays: 1, lastCompletedDate: null, xp: 20, completed: false },
@@ -1054,6 +1143,10 @@
                     lastJournalDate: raw.lastJournalDate || null,
                     unlockedBadgeDates: (raw.unlockedBadgeDates && typeof raw.unlockedBadgeDates === "object") ? raw.unlockedBadgeDates : {},
                     customBadgeImages: (raw.customBadgeImages && typeof raw.customBadgeImages === "object") ? raw.customBadgeImages : {},
+                    pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
+                    eggStepsProgress: Number(raw.eggStepsProgress) || 0,
+                    claimedStepMilestones: (raw.claimedStepMilestones && typeof raw.claimedStepMilestones === "object") ? raw.claimedStepMilestones : {},
+                    weeklyBosses: (raw.weeklyBosses && typeof raw.weeklyBosses === "object") ? raw.weeklyBosses : {},
                     stepLogs: migratedStepLogs,
                     quests: migratedQuests,
                     journalEntries: Array.isArray(raw.journalEntries) ? raw.journalEntries : [],
@@ -1084,7 +1177,6 @@
                 const today = getTodayIso();
                 const currentWk = getIsoWeekKey(today);
 
-                // Wöchentliches Streak-Schild erneuern
                 if (gameData.shieldWeekKey !== currentWk) {
                     gameData.shieldWeekKey = currentWk;
                     gameData.shieldAvailable = true;
@@ -1094,7 +1186,6 @@
                 if (last !== today) {
                     const diff = daysBetweenIso(last, today);
                     if (diff === 2 && gameData.streak > 0 && gameData.shieldAvailable) {
-                        // 1 Tag verpasst -> Streak-Schild schützt die Serie automatisch!
                         gameData.shieldAvailable = false;
                         const missedDate = new Date(today + "T12:00:00");
                         missedDate.setDate(missedDate.getDate() - 1);
@@ -1280,7 +1371,6 @@
                     gameData.bestStreak = Math.max(gameData.bestStreak, gameData.streak);
                     markTodayActiveInHistory();
 
-                    // Geheim-Badge 43: Frühaufsteher vor 06:30 Uhr
                     const now = new Date();
                     if (now.getHours() < 6 || (now.getHours() === 6 && now.getMinutes() < 30)) {
                         if (!gameData.secretFlags) gameData.secretFlags = {};
@@ -1446,7 +1536,7 @@
                         : (Math.min(5, stats.activeDays) + " / 5 aktive Tage für die Wochen-Kiste");
                 }
                 if (byId("weeklyStepsSummaryText")) {
-                    byId("weeklyStepsSummaryText").textContent = "Wochenschritte: " + formatNumberDe(stats.weekSteps) + " / 56.000";
+                    byId("weeklyStepsSummaryText").textContent = "Wochenschritte: " + formatNumberDe(stats.weekSteps) + " / 77.000";
                 }
                 if (byId("weeklyChestBar")) {
                     byId("weeklyChestBar").style.width = pct + "%";
@@ -1549,12 +1639,12 @@
                 gameData.bestStreak = Math.max(gameData.bestStreak, gameData.streak);
                 markTodayActiveInHistory();
 
-                // Geheim-Badge 41: Nach 22:00 Uhr Schritte eingetragen
                 if (new Date().getHours() >= 22) {
                     if (!gameData.secretFlags) gameData.secretFlags = {};
                     gameData.secretFlags.nightOwl = true;
                 }
 
+                processStepRewards(today, oldSteps, newSteps);
                 autoCompleteStepQuestsIfEligible(newSteps, triggerWalkingPad);
                 checkAndUnlockBadges();
                 renderAll();
@@ -1579,9 +1669,10 @@
                 const newXp = calcStepXp(stepsVal);
                 const existingIdx = gameData.stepLogs.findIndex(function (item) { return item.date === dateVal; });
 
+                let prevStepsForDate = 0;
                 if (existingIdx >= 0) {
-                    const oldSteps = Number(gameData.stepLogs[existingIdx].steps) || 0;
-                    const oldXp = calcStepXp(oldSteps);
+                    prevStepsForDate = Number(gameData.stepLogs[existingIdx].steps) || 0;
+                    const oldXp = calcStepXp(prevStepsForDate);
                     const xpDiff = newXp - oldXp;
 
                     gameData.stepLogs[existingIdx] = { date: dateVal, steps: stepsVal, km: kmVal };
@@ -1594,6 +1685,8 @@
                     gameData.xp = Math.max(0, (gameData.xp || 0) + newXp);
                     showToast("👟 +" + formatNumberDe(stepsVal) + " Schritte • +" + newXp + " XP", "success");
                 }
+
+                processStepRewards(dateVal, prevStepsForDate, stepsVal);
 
                 if (dateVal === getTodayIso()) {
                     if (gameData.streak === 0) gameData.streak = 1;
@@ -1651,6 +1744,76 @@
                 if (byId("stepsYearGoalSub")) byId("stepsYearGoalSub").textContent = formatNumberDe(totalSteps) + " / 4.000.000 Schritte";
                 if (byId("stepsYearGoalPct")) byId("stepsYearGoalPct").textContent = formatNumberDe(yearPct, 1) + " %";
                 if (byId("stepsYearGoalBar")) byId("stepsYearGoalBar").style.width = yearPct + "%";
+
+                // 4M Prognose-Datum
+                if (byId("stepsYearProjDate")) {
+                    const remYear = Math.max(0, yearTarget - totalSteps);
+                    if (remYear === 0) {
+                        byId("stepsYearProjDate").textContent = "🎉 4M erreicht!";
+                    } else if (avgSteps > 0) {
+                        const daysLeft = Math.ceil(remYear / avgSteps);
+                        const projDt = new Date();
+                        projDt.setDate(projDt.getDate() + daysLeft);
+                        byId("stepsYearProjDate").textContent = "Prognose: " + projDt.toLocaleDateString("de-DE");
+                    } else {
+                        byId("stepsYearProjDate").textContent = "Prognose: --.--.2026";
+                    }
+                }
+
+                // Heute 3-Zonen-Leiste & 30-Tage-Geist
+                const todayIso = getTodayIso();
+                const todayEntry = logs.find(function (l) { return l.date === todayIso; });
+                const todaySteps = todayEntry ? (Number(todayEntry.steps) || 0) : 0;
+                if (byId("todayStepsZoneBadge")) byId("todayStepsZoneBadge").textContent = formatNumberDe(todaySteps) + " Schritte";
+                if (byId("zoneBar1")) byId("zoneBar1").style.width = Math.min(53.3, (todaySteps / 15000) * 100) + "%";
+                if (byId("zoneBar2")) byId("zoneBar2").style.width = todaySteps > 8000 ? Math.min(20, ((todaySteps - 8000) / 15000) * 100) + "%" : "0%";
+                if (byId("zoneBar3")) byId("zoneBar3").style.width = todaySteps > 11000 ? Math.min(26.7, ((todaySteps - 11000) / 15000) * 100) + "%" : "0%";
+
+                const last30Logs = logs.slice(0, 30);
+                const avg30 = last30Logs.length > 0
+                    ? Math.round(last30Logs.reduce(function (acc, item) { return acc + (Number(item.steps) || 0); }, 0) / last30Logs.length)
+                    : 0;
+                const diffGhost = todaySteps - avg30;
+                if (byId("ghostCompareText")) {
+                    byId("ghostCompareText").textContent = "👻 vs. 30d-Schnitt (" + formatNumberDe(avg30) + "): " + (diffGhost >= 0 ? "+" : "") + formatNumberDe(diffGhost) + " Schritte";
+                }
+
+                // Wochen-Boss (77.000 Schritte) & Sprite-Vorschau
+                const wkKey = getIsoWeekKey(todayIso);
+                const bossInfo = ensureWeeklyBoss(wkKey);
+                const wStats = getWeeklyStats();
+                const bossMax = 77000;
+                const bossRem = Math.max(0, bossMax - wStats.weekSteps);
+                const bossDefeated = bossRem === 0 || bossInfo.claimed;
+
+                if (byId("weeklyBossHpText")) {
+                    byId("weeklyBossHpText").textContent = bossDefeated ? "BESIEGT! 🎉" : (formatNumberDe(bossRem) + " / 77.000 HP");
+                }
+                if (byId("weeklyBossBar")) {
+                    byId("weeklyBossBar").style.width = Math.round((bossRem / bossMax) * 100) + "%";
+                }
+                const bossImg = byId("weeklyBossSprite");
+                const bossSlot = byId("weeklyBossSlot");
+                const bossStar = byId("weeklyBossShinyStar");
+                if (bossImg && bossSlot) {
+                    bossImg.src = getPokemonSpriteUrl(bossInfo.id, bossInfo.shiny);
+                    if (bossDefeated) {
+                        bossImg.className = "w-11 h-11 object-contain";
+                        bossSlot.className = "w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400 flex items-center justify-center shrink-0 relative";
+                        if (bossStar && bossInfo.shiny) bossStar.classList.remove("hidden");
+                        if (byId("weeklyBossSubText")) byId("weeklyBossSubText").textContent = "Freigeschaltet: #" + String(bossInfo.id).padStart(3, "0") + (bossInfo.shiny ? " ✨ Shiny!" : "");
+                    } else {
+                        bossImg.className = "w-11 h-11 object-contain brightness-0 invert opacity-25";
+                        bossSlot.className = "w-12 h-12 rounded-xl bg-slate-950 border border-dashed border-slate-700 flex items-center justify-center shrink-0 relative";
+                        if (bossStar) bossStar.classList.add("hidden");
+                        if (byId("weeklyBossSubText")) byId("weeklyBossSubText").textContent = "Besiege den Boss bis Sonntag für Gen 1–3 Legendär";
+                    }
+                }
+
+                // 25.000-Schritte-Ei
+                const eggCur = gameData.eggStepsProgress || 0;
+                if (byId("eggProgressText")) byId("eggProgressText").textContent = formatNumberDe(eggCur) + " / 25.000";
+                if (byId("eggProgressBar")) byId("eggProgressBar").style.width = Math.min(100, (eggCur / 25000) * 100) + "%";
 
                 let completedMilestones = 0;
                 let nextMilestone = null;
@@ -1973,6 +2136,130 @@
                 });
             }
 
+            // ==================== POKÉMON SAMMELALBUM (GEN 1-3) ====================
+            let pokeFilter = "all";
+            const WEEKLY_BOSSES_GEN1_3 = [
+                144, 145, 146, 150, 151,
+                243, 244, 245, 249, 250, 251,
+                377, 378, 379, 380, 381, 382, 383, 384, 385, 386
+            ];
+
+            function getPokemonSpriteUrl(id, isShiny) {
+                const base = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
+                return isShiny ? (base + "/shiny/" + id + ".png") : (base + "/" + id + ".png");
+            }
+
+            function rollGen1To3Pokemon(forceBossPool) {
+                let pokeId;
+                if (forceBossPool) {
+                    pokeId = WEEKLY_BOSSES_GEN1_3[Math.floor(Math.random() * WEEKLY_BOSSES_GEN1_3.length)];
+                } else {
+                    do {
+                        pokeId = Math.floor(Math.random() * 386) + 1;
+                    } while (WEEKLY_BOSSES_GEN1_3.indexOf(pokeId) >= 0);
+                }
+                const isShiny = Math.floor(Math.random() * 64) === 0;
+                return { id: pokeId, shiny: isShiny };
+            }
+
+            function ensureWeeklyBoss(wkKey) {
+                if (!gameData.weeklyBosses || typeof gameData.weeklyBosses !== "object") {
+                    gameData.weeklyBosses = {};
+                }
+                if (!gameData.weeklyBosses[wkKey]) {
+                    const rolled = rollGen1To3Pokemon(true);
+                    gameData.weeklyBosses[wkKey] = { id: rolled.id, shiny: rolled.shiny, claimed: false };
+                }
+                return gameData.weeklyBosses[wkKey];
+            }
+
+            function awardRandomPokemon(sourceType, milestoneKey, forceBossPool, presetDrop) {
+                if (!gameData.claimedStepMilestones) gameData.claimedStepMilestones = {};
+                if (milestoneKey && gameData.claimedStepMilestones[milestoneKey]) return;
+                if (milestoneKey) gameData.claimedStepMilestones[milestoneKey] = true;
+
+                const drop = presetDrop || rollGen1To3Pokemon(forceBossPool);
+                if (!Array.isArray(gameData.pokemonTrophies)) gameData.pokemonTrophies = [];
+                gameData.pokemonTrophies.unshift({
+                    id: drop.id,
+                    shiny: drop.shiny,
+                    source: sourceType,
+                    date: getTodayIso()
+                });
+
+                showToast((drop.shiny ? "✨ SHINY " : "🎉 ") + "Pokémon #" + String(drop.id).padStart(3, "0") + " gefangen (" + sourceType + ")!", "success");
+            }
+
+            function processStepRewards(dateStr, oldSteps, newSteps) {
+                const delta = Math.max(0, newSteps - oldSteps);
+                if (delta > 0) {
+                    gameData.eggStepsProgress = (gameData.eggStepsProgress || 0) + delta;
+                    while (gameData.eggStepsProgress >= 25000) {
+                        gameData.eggStepsProgress -= 25000;
+                        awardRandomPokemon("25k-Ei", null, false);
+                    }
+                }
+
+                if (newSteps >= 8000) awardRandomPokemon("8k-Basis", dateStr + "_8k", false);
+                if (newSteps >= 11000) awardRandomPokemon("11k-Ziel", dateStr + "_11k", false);
+                if (newSteps >= 15000) awardRandomPokemon("15k-Overdrive", dateStr + "_15k", false);
+
+                const wk = getIsoWeekKey(dateStr);
+                const bossInfo = ensureWeeklyBoss(wk);
+                const wStats = getWeeklyStats();
+                if (wStats.weekSteps >= 77000 && !bossInfo.claimed) {
+                    bossInfo.claimed = true;
+                    awardRandomPokemon("Wochen-Boss", wk + "_boss", true, { id: bossInfo.id, shiny: bossInfo.shiny });
+                }
+            }
+
+            function renderPokedex() {
+                const trophies = Array.isArray(gameData.pokemonTrophies) ? gameData.pokemonTrophies : [];
+                const uniqueCaught = {};
+                let shinyCount = 0;
+                trophies.forEach(function (t) {
+                    uniqueCaught[t.id] = true;
+                    if (t.shiny) shinyCount += 1;
+                });
+
+                if (byId("pokedexCounter")) {
+                    byId("pokedexCounter").textContent = Object.keys(uniqueCaught).length + " / 386 gefangen • ✨ " + shinyCount;
+                }
+
+                const grid = byId("pokedexGrid");
+                if (!grid) return;
+                grid.innerHTML = "";
+
+                const filtered = trophies.filter(function (t) {
+                    if (pokeFilter === "shiny") return Boolean(t.shiny);
+                    if (pokeFilter === "boss") return WEEKLY_BOSSES_GEN1_3.indexOf(t.id) >= 0;
+                    return true;
+                });
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-6">Noch keine Pokémon in dieser Kategorie gefangen. Laufe 8.000+ Schritte für deinen ersten Fang!</p>';
+                    return;
+                }
+
+                filtered.forEach(function (t) {
+                    const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(t.id) >= 0;
+                    const spriteUrl = getPokemonSpriteUrl(t.id, t.shiny);
+                    const card = document.createElement("div");
+                    card.className = t.shiny
+                        ? "bg-gradient-to-b from-amber-500/20 to-slate-900 border border-amber-400/70 rounded-2xl p-2.5 flex flex-col items-center text-center shadow"
+                        : isBoss
+                            ? "bg-gradient-to-b from-purple-950/50 to-slate-900 border border-purple-500/50 rounded-2xl p-2.5 flex flex-col items-center text-center"
+                            : "bg-slate-900 border border-slate-800 rounded-2xl p-2.5 flex flex-col items-center text-center";
+
+                    card.innerHTML =
+                        '<span class="text-[10px] font-mono text-slate-400 self-start">#' + String(t.id).padStart(3, "0") + (t.shiny ? " ✨" : "") + "</span>" +
+                        '<img src="' + spriteUrl + '" alt="Pokémon #' + t.id + '" class="w-16 h-16 object-contain" style="image-rendering: pixelated;" loading="lazy">' +
+                        '<span class="text-[10px] font-bold text-slate-200 truncate w-full">' + t.source + "</span>" +
+                        '<span class="text-[9px] text-slate-500">' + formatDeDate(t.date) + "</span>";
+                    grid.appendChild(card);
+                });
+            }
+
             // ==================== RENDER ALL VIEWS ====================
             function renderTabs() {
                 document.querySelectorAll(".tab-btn").forEach(function (btn) {
@@ -2209,6 +2496,7 @@
                 renderVault();
                 renderMemories();
                 renderAlbum();
+                renderPokedex();
             }
 
             // ==================== EVENT LISTENERS ====================
@@ -2233,6 +2521,18 @@
                 });
             });
 
+            document.querySelectorAll(".poke-filter-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    pokeFilter = btn.getAttribute("data-poke-filter") || "all";
+                    document.querySelectorAll(".poke-filter-btn").forEach(function (b) {
+                        b.className = b.getAttribute("data-poke-filter") === pokeFilter
+                            ? "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer"
+                            : "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
+                    });
+                    renderPokedex();
+                });
+            });
+
             if (byId("claimWeeklyChestBtn")) byId("claimWeeklyChestBtn").addEventListener("click", claimWeeklyChest);
             if (byId("shuffleMemoryBtn")) {
                 byId("shuffleMemoryBtn").addEventListener("click", function () {
@@ -2241,7 +2541,6 @@
                 });
             }
 
-            // 1-Klick Schnell-Buttons unter Schritte
             if (byId("quickStepsGoalBtn")) {
                 byId("quickStepsGoalBtn").addEventListener("click", function () {
                     addQuickStepsToday(8000, false);
