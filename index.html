@@ -361,9 +361,9 @@
                         <div id="zoneBar3" class="h-full bg-yellow-400 transition-all duration-500" style="width: 0%"></div>
                     </div>
                     <div class="flex justify-between text-[10px] text-slate-400 font-semibold">
-                        <span>🥉 8k: Basis-Poké</span>
-                        <span>🥈 11k: Ziel-Poké</span>
-                        <span>🥇 15k+: Bonus</span>
+                        <span>🥉 5k: Basis-Poké</span>
+                        <span>🥈 8k: Ziel-Poké</span>
+                        <span>🥇 11k+: Bonus</span>
                     </div>
                     <p id="ghostCompareText" class="text-[11px] text-indigo-300 pt-1 border-t border-slate-800/80">👻 vs. 30d-Schnitt: 0 Schritte</p>
                 </div>
@@ -373,8 +373,8 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="space-y-1 flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-1">
-                                <span id="weeklyBossName" class="text-xs font-extrabold text-amber-300 truncate">⚔️ Wochen-Boss (77.000)</span>
-                                <span id="weeklyBossHpText" class="text-[11px] font-mono text-slate-300 shrink-0">77.000 HP</span>
+                                <span id="weeklyBossName" class="text-xs font-extrabold text-amber-300 truncate">⚔️ Wochen-Boss (56.000)</span>
+                                <span id="weeklyBossHpText" class="text-[11px] font-mono text-slate-300 shrink-0">56.000 HP</span>
                             </div>
                             <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                                 <div id="weeklyBossBar" class="h-full bg-gradient-to-r from-red-500 to-amber-400 transition-all duration-500" style="width: 100%"></div>
@@ -389,8 +389,8 @@
 
                     <div class="space-y-1 pt-2 border-t border-slate-800">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-cyan-300">🥚 25.000-Schritte-Ei</span>
-                            <span id="eggProgressText" class="text-[11px] font-mono text-slate-300">0 / 25.000</span>
+                            <span class="text-xs font-extrabold text-cyan-300">🥚 15.000-Schritte-Ei</span>
+                            <span id="eggProgressText" class="text-[11px] font-mono text-slate-300">0 / 15.000</span>
                         </div>
                         <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                             <div id="eggProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
@@ -637,7 +637,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-white">📖 Pokémon-Sammelalbum (Gen 1–3)</h2>
-                        <p class="text-xs text-slate-400">Freischaltung über Schritt-Zonen, Wochen-Bosse (77k) &amp; 25k-Eier • Shiny-Rate 1:64</p>
+                        <p class="text-xs text-slate-400">Freischaltung über Schritt-Zonen, Wochen-Bosse (56k) &amp; 15k-Eier • Shiny-Rate 1:64</p>
                     </div>
                     <span id="pokedexCounter" class="px-3.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold">
                         0 / 386 gefangen • ✨ 0
@@ -1536,7 +1536,7 @@
                         : (Math.min(5, stats.activeDays) + " / 5 aktive Tage für die Wochen-Kiste");
                 }
                 if (byId("weeklyStepsSummaryText")) {
-                    byId("weeklyStepsSummaryText").textContent = "Wochenschritte: " + formatNumberDe(stats.weekSteps) + " / 77.000";
+                    byId("weeklyStepsSummaryText").textContent = "Wochenschritte: " + formatNumberDe(stats.weekSteps) + " / 56.000";
                 }
                 if (byId("weeklyChestBar")) {
                     byId("weeklyChestBar").style.width = pct + "%";
@@ -1765,9 +1765,9 @@
                 const todayEntry = logs.find(function (l) { return l.date === todayIso; });
                 const todaySteps = todayEntry ? (Number(todayEntry.steps) || 0) : 0;
                 if (byId("todayStepsZoneBadge")) byId("todayStepsZoneBadge").textContent = formatNumberDe(todaySteps) + " Schritte";
-                if (byId("zoneBar1")) byId("zoneBar1").style.width = Math.min(53.3, (todaySteps / 15000) * 100) + "%";
-                if (byId("zoneBar2")) byId("zoneBar2").style.width = todaySteps > 8000 ? Math.min(20, ((todaySteps - 8000) / 15000) * 100) + "%" : "0%";
-                if (byId("zoneBar3")) byId("zoneBar3").style.width = todaySteps > 11000 ? Math.min(26.7, ((todaySteps - 11000) / 15000) * 100) + "%" : "0%";
+                if (byId("zoneBar1")) byId("zoneBar1").style.width = Math.min(45.5, (todaySteps / 11000) * 100) + "%";
+                if (byId("zoneBar2")) byId("zoneBar2").style.width = todaySteps > 5000 ? Math.min(27.3, ((todaySteps - 5000) / 11000) * 100) + "%" : "0%";
+                if (byId("zoneBar3")) byId("zoneBar3").style.width = todaySteps > 8000 ? Math.min(27.2, ((todaySteps - 8000) / 11000) * 100) + "%" : "0%";
 
                 const last30Logs = logs.slice(0, 30);
                 const avg30 = last30Logs.length > 0
@@ -1782,12 +1782,12 @@
                 const wkKey = getIsoWeekKey(todayIso);
                 const bossInfo = ensureWeeklyBoss(wkKey);
                 const wStats = getWeeklyStats();
-                const bossMax = 77000;
+                const bossMax = 56000;
                 const bossRem = Math.max(0, bossMax - wStats.weekSteps);
                 const bossDefeated = bossRem === 0 || bossInfo.claimed;
 
                 if (byId("weeklyBossHpText")) {
-                    byId("weeklyBossHpText").textContent = bossDefeated ? "BESIEGT! 🎉" : (formatNumberDe(bossRem) + " / 77.000 HP");
+                    byId("weeklyBossHpText").textContent = bossDefeated ? "BESIEGT! 🎉" : (formatNumberDe(bossRem) + " / 56.000 HP");
                 }
                 if (byId("weeklyBossBar")) {
                     byId("weeklyBossBar").style.width = Math.round((bossRem / bossMax) * 100) + "%";
@@ -1810,10 +1810,10 @@
                     }
                 }
 
-                // 25.000-Schritte-Ei
+                // 15.000-Schritte-Ei
                 const eggCur = gameData.eggStepsProgress || 0;
-                if (byId("eggProgressText")) byId("eggProgressText").textContent = formatNumberDe(eggCur) + " / 25.000";
-                if (byId("eggProgressBar")) byId("eggProgressBar").style.width = Math.min(100, (eggCur / 25000) * 100) + "%";
+                if (byId("eggProgressText")) byId("eggProgressText").textContent = formatNumberDe(eggCur) + " / 15.000";
+                if (byId("eggProgressBar")) byId("eggProgressBar").style.width = Math.min(100, (eggCur / 15000) * 100) + "%";
 
                 let completedMilestones = 0;
                 let nextMilestone = null;
@@ -2179,8 +2179,44 @@
                 if (milestoneKey && gameData.claimedStepMilestones[milestoneKey]) return;
                 if (milestoneKey) gameData.claimedStepMilestones[milestoneKey] = true;
 
-                const drop = presetDrop || rollGen1To3Pokemon(forceBossPool);
                 if (!Array.isArray(gameData.pokemonTrophies)) gameData.pokemonTrophies = [];
+
+                // Smart-Roll: Bis zu 5 Versuche, ein noch nicht vorhandenes Pokémon (oder fehlendes Shiny) zu ziehen
+                let drop = presetDrop || rollGen1To3Pokemon(forceBossPool);
+                if (!presetDrop) {
+                    for (let attempt = 0; attempt < 5; attempt++) {
+                        const alreadyOwned = gameData.pokemonTrophies.some(function (t) {
+                            return t.id === drop.id && (Boolean(t.shiny) || !Boolean(drop.shiny));
+                        });
+                        if (!alreadyOwned) break;
+                        drop = rollGen1To3Pokemon(forceBossPool);
+                    }
+                }
+
+                const existingIdx = gameData.pokemonTrophies.findIndex(function (t) {
+                    return t.id === drop.id;
+                });
+
+                if (existingIdx >= 0) {
+                    const existing = gameData.pokemonTrophies[existingIdx];
+                    if (drop.shiny && !existing.shiny) {
+                        // Shiny überschreibt den normalen Eintrag im Pokédex
+                        gameData.pokemonTrophies[existingIdx] = {
+                            id: drop.id,
+                            shiny: true,
+                            source: sourceType,
+                            date: getTodayIso()
+                        };
+                        showToast("✨ SHINY-UPGRADE! Pokémon #" + String(drop.id).padStart(3, "0") + " ersetzt die normale Form (" + sourceType + ")!", "success");
+                        return;
+                    } else {
+                        // Echtes Duplikat (entweder schon als Shiny vorhanden oder beide normal): +50 XP
+                        gameData.xp = (Number(gameData.xp) || 0) + 50;
+                        showToast("♻️ Duplikat! Pokémon #" + String(drop.id).padStart(3, "0") + " (" + sourceType + ") • +50 XP!", "info");
+                        return;
+                    }
+                }
+
                 gameData.pokemonTrophies.unshift({
                     id: drop.id,
                     shiny: drop.shiny,
@@ -2195,20 +2231,20 @@
                 const delta = Math.max(0, newSteps - oldSteps);
                 if (delta > 0) {
                     gameData.eggStepsProgress = (gameData.eggStepsProgress || 0) + delta;
-                    while (gameData.eggStepsProgress >= 25000) {
-                        gameData.eggStepsProgress -= 25000;
-                        awardRandomPokemon("25k-Ei", null, false);
+                    while (gameData.eggStepsProgress >= 15000) {
+                        gameData.eggStepsProgress -= 15000;
+                        awardRandomPokemon("15k-Ei", null, false);
                     }
                 }
 
-                if (newSteps >= 8000) awardRandomPokemon("8k-Basis", dateStr + "_8k", false);
-                if (newSteps >= 11000) awardRandomPokemon("11k-Ziel", dateStr + "_11k", false);
-                if (newSteps >= 15000) awardRandomPokemon("15k-Overdrive", dateStr + "_15k", false);
+                if (newSteps >= 5000) awardRandomPokemon("5k-Basis", dateStr + "_5k", false);
+                if (newSteps >= 8000) awardRandomPokemon("8k-Ziel", dateStr + "_8k", false);
+                if (newSteps >= 11000) awardRandomPokemon("11k-Gold", dateStr + "_11k", false);
 
                 const wk = getIsoWeekKey(dateStr);
                 const bossInfo = ensureWeeklyBoss(wk);
                 const wStats = getWeeklyStats();
-                if (wStats.weekSteps >= 77000 && !bossInfo.claimed) {
+                if (wStats.weekSteps >= 56000 && !bossInfo.claimed) {
                     bossInfo.claimed = true;
                     awardRandomPokemon("Wochen-Boss", wk + "_boss", true, { id: bossInfo.id, shiny: bossInfo.shiny });
                 }
