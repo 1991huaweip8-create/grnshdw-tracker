@@ -2169,6 +2169,7 @@
                 if (!gameData.weeklyBosses[wkKey]) {
                     const rolled = rollGen1To3Pokemon(true);
                     gameData.weeklyBosses[wkKey] = { id: rolled.id, shiny: rolled.shiny, claimed: false };
+		scheduleCloudSave();
                 }
                 return gameData.weeklyBosses[wkKey];
             }
