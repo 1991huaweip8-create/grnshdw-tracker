@@ -274,7 +274,8 @@
             </div>
 
             <form id="newTaskForm" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-                <h3 class="text-sm font-bold text-white">Neue Aufgabe anlegen</h3>
+                <input type="hidden" id="editTaskId" value="">
+                <h3 id="taskFormTitle" class="text-sm font-bold text-white">Neue Aufgabe anlegen</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                     <div class="sm:col-span-6">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Bezeichnung</label>
@@ -312,7 +313,7 @@
                     </div>
                     <div class="col-span-12 sm:col-span-6 flex justify-end gap-2">
                         <button type="button" id="cancelNewTaskBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer">Abbrechen</button>
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold cursor-pointer">Speichern</button>
+                        <button type="submit" id="taskFormSubmitBtn" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold cursor-pointer">Speichern</button>
                     </div>
                 </div>
             </form>
@@ -1438,25 +1439,82 @@
                 scheduleCloudSave();
             }
 
+            const CATEGORY_META = {
+                movement: { label: "👟 Bewegung", badge: "bg-emerald-500/15 border border-emerald-500/40 text-emerald-300" },
+                focus: { label: "🎧 Fokus", badge: "bg-blue-500/15 border border-blue-500/40 text-blue-300" },
+                gratitude: { label: "🙏 Dankbarkeit", badge: "bg-purple-500/15 border border-purple-500/40 text-purple-300" },
+                hygiene: { label: "🪥 Pflege", badge: "bg-amber-500/15 border border-amber-500/40 text-amber-300" }
+            };
+
+            function resetTaskForm() {
+                const form = byId("newTaskForm");
+                if (form) {
+                    form.reset();
+                    form.classList.add("hidden");
+                }
+                if (byId("editTaskId")) byId("editTaskId").value = "";
+                if (byId("taskFormTitle")) byId("taskFormTitle").textContent = "Neue Aufgabe anlegen";
+                if (byId("taskFormSubmitBtn")) byId("taskFormSubmitBtn").textContent = "Speichern";
+            }
+
+            function openEditTaskForm(id) {
+                const q = gameData.quests.find(function (item) { return item.id === id; });
+                if (!q) return;
+                if (byId("editTaskId")) byId("editTaskId").value = q.id;
+                if (byId("newTaskTitle")) byId("newTaskTitle").value = q.title || "";
+                if (byId("newTaskCategory")) byId("newTaskCategory").value = q.category || "movement";
+                if (byId("newTaskTimeOfDay")) byId("newTaskTimeOfDay").value = q.timeOfDay || "day";
+                if (byId("newTaskInterval")) byId("newTaskInterval").value = q.intervalDays || 1;
+                if (byId("newTaskXp")) byId("newTaskXp").value = q.xp || 30;
+                if (byId("taskFormTitle")) byId("taskFormTitle").textContent = "Aufgabe bearbeiten";
+                if (byId("taskFormSubmitBtn")) byId("taskFormSubmitBtn").textContent = "Änderungen speichern";
+                const form = byId("newTaskForm");
+                if (form) {
+                    form.classList.remove("hidden");
+                    form.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+            }
+
             function addCustomTask(e) {
                 e.preventDefault();
                 const title = (byId("newTaskTitle").value || "").trim();
                 if (!title) return;
-                gameData.quests.push({
-                    id: "q_" + Date.now(),
+                const editId = byId("editTaskId") ? (byId("editTaskId").value || "").trim() : "";
+                const payload = {
                     title: title,
                     category: byId("newTaskCategory").value || "movement",
                     timeOfDay: byId("newTaskTimeOfDay").value || "day",
                     intervalDays: Math.max(1, Number(byId("newTaskInterval").value) || 1),
-                    lastCompletedDate: null,
-                    xp: Math.max(5, Number(byId("newTaskXp").value) || 30),
-                    completed: false
-                });
-                byId("newTaskForm").reset();
-                byId("newTaskForm").classList.add("hidden");
+                    xp: Math.max(5, Number(byId("newTaskXp").value) || 30)
+                };
+
+                if (editId) {
+                    const existing = gameData.quests.find(function (item) { return item.id === editId; });
+                    if (existing) {
+                        existing.title = payload.title;
+                        existing.category = payload.category;
+                        existing.timeOfDay = payload.timeOfDay;
+                        existing.intervalDays = payload.intervalDays;
+                        existing.xp = payload.xp;
+                        showToast("Aufgabe aktualisiert!", "success");
+                    }
+                } else {
+                    gameData.quests.push({
+                        id: "q_" + Date.now(),
+                        title: payload.title,
+                        category: payload.category,
+                        timeOfDay: payload.timeOfDay,
+                        intervalDays: payload.intervalDays,
+                        lastCompletedDate: null,
+                        xp: payload.xp,
+                        completed: false
+                    });
+                    showToast("Neue Aufgabe gespeichert!", "success");
+                }
+
+                resetTaskForm();
                 renderAll();
                 scheduleCloudSave();
-                showToast("Neue Aufgabe gespeichert!", "success");
             }
 
             // ==================== WOCHEN-ZIEL-KISTE & STREAK-SCHILD ====================
@@ -2480,23 +2538,41 @@
                         const left = document.createElement("button");
                         left.type = "button";
                         left.className = "flex items-center gap-3 text-left flex-1 min-w-0 cursor-pointer";
+                        const catMeta = CATEGORY_META[q.category] || { label: q.category || "Allgemein", badge: "bg-slate-800 border border-slate-700 text-slate-300" };
                         left.innerHTML =
                             '<span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ' +
                             (q.completed ? "bg-emerald-500 text-slate-950" : "bg-slate-950 border border-slate-700 text-transparent") + '">✓</span>' +
-                            '<div class="min-w-0">' +
+                            '<div class="min-w-0 flex-1">' +
                                 '<p class="text-sm font-bold truncate ' + (q.completed ? "line-through text-slate-400" : "text-white") + '">' + q.title + "</p>" +
-                                '<p class="text-[11px] text-slate-400">+' + q.xp + " XP" + (q.intervalDays > 1 ? " • Alle " + q.intervalDays + " Tage" : "") + "</p>" +
+                                '<div class="flex flex-wrap items-center gap-1.5 mt-0.5">' +
+                                    '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ' + catMeta.badge + '">' + catMeta.label + "</span>" +
+                                    '<span class="text-[11px] text-slate-400">+' + q.xp + " XP" + (q.intervalDays > 1 ? " • Alle " + q.intervalDays + " Tage" : "") + "</span>" +
+                                "</div>" +
                             "</div>";
                         left.addEventListener("click", function () { toggleTask(q.id); });
 
+                        const actions = document.createElement("div");
+                        actions.className = "flex items-center gap-1 shrink-0";
+
+                        const editBtn = document.createElement("button");
+                        editBtn.type = "button";
+                        editBtn.title = "Aufgabe bearbeiten";
+                        editBtn.className = "text-xs text-slate-400 hover:text-emerald-300 p-1.5 cursor-pointer";
+                        editBtn.textContent = "✏️";
+                        editBtn.addEventListener("click", function () { openEditTaskForm(q.id); });
+
                         const del = document.createElement("button");
                         del.type = "button";
+                        del.title = "Aufgabe löschen";
                         del.className = "text-xs text-slate-600 hover:text-red-400 p-1.5 cursor-pointer";
                         del.textContent = "✕";
                         del.addEventListener("click", function () { deleteTask(q.id); });
 
+                        actions.appendChild(editBtn);
+                        actions.appendChild(del);
+
                         row.appendChild(left);
-                        row.appendChild(del);
+                        row.appendChild(actions);
                         secDiv.appendChild(row);
                     });
 
@@ -2713,8 +2789,16 @@
                 });
             }
 
-            if (byId("toggleNewTaskFormBtn")) byId("toggleNewTaskFormBtn").addEventListener("click", function () { byId("newTaskForm").classList.toggle("hidden"); });
-            if (byId("cancelNewTaskBtn")) byId("cancelNewTaskBtn").addEventListener("click", function () { byId("newTaskForm").classList.add("hidden"); });
+            if (byId("toggleNewTaskFormBtn")) byId("toggleNewTaskFormBtn").addEventListener("click", function () {
+                const form = byId("newTaskForm");
+                if (form.classList.contains("hidden")) {
+                    resetTaskForm();
+                    form.classList.remove("hidden");
+                } else {
+                    resetTaskForm();
+                }
+            });
+            if (byId("cancelNewTaskBtn")) byId("cancelNewTaskBtn").addEventListener("click", resetTaskForm);
             if (byId("newTaskForm")) byId("newTaskForm").addEventListener("submit", addCustomTask);
 
             if (byId("stepsLogForm")) byId("stepsLogForm").addEventListener("submit", handleSaveStepLog);
