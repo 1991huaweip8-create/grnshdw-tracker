@@ -1173,6 +1173,48 @@
                 gameData.dailyHistory[today] = (Number(gameData.dailyHistory[today]) || 0) + 1;
             }
 
+            function computeCurrentStreak() {
+                const activeSet = new Set();
+                (gameData.stepLogs || []).forEach(function (s) {
+                    if (s && s.date && (Number(s.steps) || 0) > 0) activeSet.add(String(s.date));
+                });
+                if (gameData.dailyHistory && typeof gameData.dailyHistory === "object") {
+                    Object.keys(gameData.dailyHistory).forEach(function (dt) {
+                        if ((Number(gameData.dailyHistory[dt]) || 0) > 0) activeSet.add(String(dt));
+                    });
+                }
+                (gameData.journalEntries || []).forEach(function (j) {
+                    if (j && j.date) activeSet.add(String(j.date));
+                });
+                const shieldedSet = new Set(Array.isArray(gameData.shieldUsedDates) ? gameData.shieldUsedDates : []);
+
+                const today = getTodayIso();
+                const cursor = new Date(today + "T12:00:00");
+                let count = 0;
+
+                // If today is not yet active, allow streak to continue from yesterday
+                if (!activeSet.has(today)) {
+                    cursor.setDate(cursor.getDate() - 1);
+                }
+
+                for (let i = 0; i < 400; i++) {
+                    const iso = dateToIso(cursor);
+                    if (activeSet.has(iso) || shieldedSet.has(iso)) {
+                        if (activeSet.has(iso)) count += 1;
+                        cursor.setDate(cursor.getDate() - 1);
+                    } else {
+                        break;
+                    }
+                }
+                return count;
+            }
+
+            function syncStreakFromData() {
+                const calc = computeCurrentStreak();
+                gameData.streak = calc;
+                gameData.bestStreak = Math.max(Number(gameData.bestStreak) || 0, calc);
+            }
+
             function performDailyRollover() {
                 const today = getTodayIso();
                 const currentWk = getIsoWeekKey(today);
@@ -1215,6 +1257,7 @@
                         }
                     });
                 }
+                syncStreakFromData();
                 checkAndUnlockBadges();
             }
 
@@ -2525,6 +2568,7 @@
             }
 
             function renderAll() {
+                syncStreakFromData();
                 renderTabs();
                 renderHeaderAndStats();
                 renderTasksAndRings();
