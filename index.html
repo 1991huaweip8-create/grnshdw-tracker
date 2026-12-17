@@ -12,6 +12,17 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        .tcg-card-holo {
+            background: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(255,215,0,0.28) 45%, rgba(0,255,255,0.28) 55%, rgba(255,255,255,0) 80%);
+            background-size: 250% 250%;
+            animation: holoShift 3.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes holoShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
     </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -78,6 +89,10 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="openBoosterBtn" title="Pokémon Booster-Pack öffnen"
+                        class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-extrabold text-xs transition cursor-pointer">
+                        🎴 <span id="headerBoosterCount">0</span>
+                    </button>
                     <span id="headerShieldBadge" title="Streak-Schild (1x pro Woche verfügbar)"
                         class="px-2 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs">
                         🛡️ 1/1
@@ -632,8 +647,18 @@
             <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
         </section>
 
-        <!-- ==================== TAB 7: POKÉMON SAMMELALBUM (GEN 1-3) ==================== -->
+        <!-- ==================== TAB 7: POKÉMON & KARTEN-ALBUM ==================== -->
         <section id="panel-pokedex" class="tab-panel hidden space-y-5">
+            <div class="flex gap-2">
+                <button type="button" id="subTabDexBtn" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer">
+                    📖 Pokédex (Gen 1–3)
+                </button>
+                <button type="button" id="subTabCardsBtn" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
+                    🎴 Karten-Album (IR &amp; SIR)
+                </button>
+            </div>
+
+            <div id="pokedexSubSection" class="space-y-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -653,6 +678,32 @@
             </div>
 
             <div id="pokedexGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
+            </div>
+
+            <div id="cardsSubSection" class="hidden space-y-5">
+                <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-white">🎴 Pokémon TCG Album (IR &amp; SIR)</h2>
+                            <p class="text-xs text-slate-400">Alle Illustration Rares &amp; Special Illustration Rares via pokemontcg.io • Booster durch Level-Up, Überlauf-XP, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
+                        </div>
+                        <span id="cardsCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
+                            0 Karten
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-card-filter="all" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer">Alle</button>
+                            <button type="button" data-card-filter="Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Illustration Rare</button>
+                            <button type="button" data-card-filter="Special Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Special Illustration Rare</button>
+                        </div>
+                        <button type="button" id="openBoosterFromAlbumBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                            🎁 Booster öffnen (<span id="albumBoosterCount">0</span>)
+                        </button>
+                    </div>
+                </div>
+                <div id="cardsAlbumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            </div>
         </section>
 
         <!-- ==================== TAB 8: CLOUD-SYNC & BACKUP ==================== -->
@@ -725,6 +776,26 @@
                 </div>
             </div>
         </section>
+    </div>
+
+    <!-- BOOSTER PACK OPENING MODAL -->
+    <div id="boosterModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-lg font-extrabold text-amber-300">🎴 Booster-Pack öffnen</h3>
+                    <p id="boosterModalStatus" class="text-xs text-slate-300">Zieht 3 Karten (Illustration Rare &amp; Special Illustration Rare)</p>
+                </div>
+                <button type="button" id="closeBoosterModalBtn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="boosterCardsStage" class="grid grid-cols-3 gap-2.5 sm:gap-4 min-h-[200px] items-center justify-center"></div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                <span id="boosterRemainingText" class="text-xs font-bold text-slate-400">Verbleibend: 0 Packs</span>
+                <button type="button" id="drawBoosterPackBtn" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                    ✨ Jetzt 1 Pack öffnen
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- BADGE DETAIL MODAL -->
@@ -915,11 +986,14 @@
                 const level = Math.min(maxLevel, rawLevel);
                 const currentLevelXp = level >= maxLevel ? xpPerLevel : (xp % xpPerLevel);
                 const progressPercent = level >= maxLevel ? 100 : Math.min(100, Math.round((currentLevelXp / xpPerLevel) * 100));
+                const overflowCount = level >= maxLevel ? Math.floor(Math.max(0, xp - (maxLevel - 1) * xpPerLevel) / xpPerLevel) : 0;
+                const overflowXp = level >= maxLevel ? (xp % xpPerLevel) : currentLevelXp;
                 return {
                     level: level,
-                    currentLevelXp: currentLevelXp,
+                    currentLevelXp: level >= maxLevel ? overflowXp : currentLevelXp,
                     nextLevelXp: xpPerLevel,
-                    progressPercent: progressPercent
+                    progressPercent: level >= maxLevel ? Math.min(100, Math.round((overflowXp / xpPerLevel) * 100)) : progressPercent,
+                    overflowCount: overflowCount
                 };
             }
 
@@ -1062,6 +1136,11 @@
                     lastJournalDate: null,
                     unlockedBadgeDates: {},
                     customBadgeImages: {},
+                    unopenedBoosters: 1,
+                    lastTrackedLevel: 1,
+                    lastOverflowCount: 0,
+                    tcgCards: [],
+                    boosterStepMilestoneTracker: 0,
                     pokemonTrophies: [],
                     eggStepsProgress: 0,
                     claimedStepMilestones: {},
@@ -1144,6 +1223,11 @@
                     lastJournalDate: raw.lastJournalDate || null,
                     unlockedBadgeDates: (raw.unlockedBadgeDates && typeof raw.unlockedBadgeDates === "object") ? raw.unlockedBadgeDates : {},
                     customBadgeImages: (raw.customBadgeImages && typeof raw.customBadgeImages === "object") ? raw.customBadgeImages : {},
+                    unopenedBoosters: raw.unopenedBoosters !== undefined ? Math.max(0, Number(raw.unopenedBoosters) || 0) : 1,
+                    lastTrackedLevel: Math.max(1, Number(raw.lastTrackedLevel) || getLevelFromXp(raw.xp || 0).level),
+                    lastOverflowCount: Math.max(0, Number(raw.lastOverflowCount) || 0),
+                    tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
+                    boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
                     claimedStepMilestones: (raw.claimedStepMilestones && typeof raw.claimedStepMilestones === "object") ? raw.claimedStepMilestones : {},
@@ -1392,7 +1476,8 @@
                     gameData.tripleRingClaimedToday = true;
                     gameData.tripleRingsCount += 1;
                     gameData.xp += 75;
-                    showToast("⭕ Triple-Ring geschlossen! +75 XP", "success");
+                    grantBooster(1, "Triple-Ring");
+                    showToast("⭕ Triple-Ring geschlossen! +75 XP & +1 Booster", "success");
                 }
             }
 
@@ -1566,6 +1651,7 @@
                 gameData.claimedWeeklyChests[stats.weekKey] = true;
                 gameData.weeklyChestsOpened = (gameData.weeklyChestsOpened || 0) + 1;
                 gameData.xp += 150;
+                grantBooster(1, "Wochen-Ziel-Kiste");
                 checkAndUnlockBadges();
                 renderAll();
                 scheduleCloudSave();
@@ -2338,6 +2424,11 @@
                         gameData.eggStepsProgress -= 15000;
                         awardRandomPokemon("15k-Ei", null, false);
                     }
+                    gameData.boosterStepMilestoneTracker = (gameData.boosterStepMilestoneTracker || 0) + delta;
+                    while (gameData.boosterStepMilestoneTracker >= 50000) {
+                        gameData.boosterStepMilestoneTracker -= 50000;
+                        grantBooster(1, "50.000-Schritte-Meilenstein");
+                    }
                 }
 
                 if (newSteps >= 5000) awardRandomPokemon("5k-Basis", dateStr + "_5k", false);
@@ -2459,7 +2550,184 @@
                 });
             }
 
+            let tcgCardPoolCache = null;
+            let cardRarityFilter = "all";
+            let activeDexSubTab = "dex";
+
+            function grantBooster(amount, reason) {
+                const add = Math.max(1, Number(amount) || 1);
+                gameData.unopenedBoosters = (Number(gameData.unopenedBoosters) || 0) + add;
+                updateBoosterCountersUI();
+                if (reason) {
+                    showToast("🎴 +" + add + " Booster-Pack (" + reason + ")!", "success");
+                }
+            }
+
+            function checkLevelUpBoosters() {
+                const info = getLevelFromXp(gameData.xp || 0);
+                const prevLvl = Math.max(1, Number(gameData.lastTrackedLevel) || 1);
+                const prevOver = Math.max(0, Number(gameData.lastOverflowCount) || 0);
+                if (info.level > prevLvl) {
+                    const diff = info.level - prevLvl;
+                    gameData.lastTrackedLevel = info.level;
+                    grantBooster(diff, "Level " + info.level);
+                }
+                if (info.overflowCount > prevOver) {
+                    const diffO = info.overflowCount - prevOver;
+                    gameData.lastOverflowCount = info.overflowCount;
+                    grantBooster(diffO, "Überlauf-XP");
+                }
+            }
+
+            function updateBoosterCountersUI() {
+                const count = Number(gameData.unopenedBoosters) || 0;
+                if (byId("headerBoosterCount")) byId("headerBoosterCount").textContent = String(count);
+                if (byId("albumBoosterCount")) byId("albumBoosterCount").textContent = String(count);
+                if (byId("boosterRemainingText")) byId("boosterRemainingText").textContent = "Verbleibend: " + count + " Packs";
+                const btn = byId("drawBoosterPackBtn");
+                if (btn) {
+                    btn.disabled = count <= 0;
+                    btn.className = count > 0
+                        ? "px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+                        : "px-4 py-2.5 rounded-xl bg-slate-800 text-slate-500 font-extrabold text-xs cursor-not-allowed";
+                }
+            }
+
+            async function loadTcgPoolIfNeeded() {
+                if (tcgCardPoolCache && tcgCardPoolCache.length > 0) return tcgCardPoolCache;
+                const statusEl = byId("boosterModalStatus");
+                if (statusEl) statusEl.textContent = "Lade Illustration Rares & Special Illustration Rares...";
+                const q = encodeURIComponent('rarity:"Illustration Rare" OR rarity:"Special Illustration Rare"');
+                const url = "https://api.pokemontcg.io/v2/cards?q=" + q + "&pageSize=250";
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("TCG API Fehler");
+                const json = await res.json();
+                tcgCardPoolCache = (json && Array.isArray(json.data)) ? json.data : [];
+                return tcgCardPoolCache;
+            }
+
+            async function openAndDrawBoosterPack() {
+                if ((Number(gameData.unopenedBoosters) || 0) <= 0) {
+                    showToast("Kein Booster-Pack verfügbar.", "info");
+                    return;
+                }
+                const stage = byId("boosterCardsStage");
+                const statusEl = byId("boosterModalStatus");
+                const drawBtn = byId("drawBoosterPackBtn");
+                if (drawBtn) drawBtn.disabled = true;
+
+                try {
+                    const pool = await loadTcgPoolIfNeeded();
+                    if (!pool || pool.length === 0) throw new Error("Keine Karten geladen");
+
+                    const irPool = pool.filter(function (c) { return c.rarity === "Illustration Rare"; });
+                    const sirPool = pool.filter(function (c) { return c.rarity === "Special Illustration Rare"; });
+
+                    const drawn = [];
+                    for (let i = 0; i < 3; i++) {
+                        // 25% Chance auf Special Illustration Rare, sonst Illustration Rare
+                        const useSir = (Math.random() < 0.25 && sirPool.length > 0);
+                        const sourcePool = useSir ? sirPool : (irPool.length > 0 ? irPool : pool);
+                        const pick = sourcePool[Math.floor(Math.random() * sourcePool.length)];
+                        drawn.push(pick);
+                    }
+
+                    gameData.unopenedBoosters = Math.max(0, (Number(gameData.unopenedBoosters) || 0) - 1);
+                    if (!Array.isArray(gameData.tcgCards)) gameData.tcgCards = [];
+
+                    let dupXp = 0;
+                    drawn.forEach(function (card) {
+                        const existing = gameData.tcgCards.find(function (c) { return c.id === card.id; });
+                        if (existing) {
+                            existing.count = (existing.count || 1) + 1;
+                            dupXp += 25;
+                        } else {
+                            gameData.tcgCards.unshift({
+                                id: card.id,
+                                name: card.name,
+                                setName: (card.set && card.set.name) ? card.set.name : "TCG",
+                                rarity: card.rarity || "Illustration Rare",
+                                image: (card.images && (card.images.small || card.images.large)) ? (card.images.small || card.images.large) : "",
+                                count: 1,
+                                date: getTodayIso()
+                            });
+                        }
+                    });
+                    if (dupXp > 0) gameData.xp = (Number(gameData.xp) || 0) + dupXp;
+
+                    if (stage) {
+                        stage.innerHTML = "";
+                        drawn.forEach(function (card) {
+                            const isSir = card.rarity === "Special Illustration Rare";
+                            const imgUrl = (card.images && (card.images.small || card.images.large)) ? (card.images.small || card.images.large) : "";
+                            const el = document.createElement("div");
+                            el.className = "rounded-2xl overflow-hidden bg-slate-950 border-2 " + (isSir ? "border-amber-400 shadow-lg shadow-amber-500/30" : "border-cyan-400/70") + " p-1.5 flex flex-col gap-1.5 relative";
+                            el.innerHTML =
+                                '<div class="relative rounded-xl overflow-hidden aspect-[2.5/3.5] bg-slate-900">' +
+                                    '<img src="' + imgUrl + '" alt="' + card.name + '" class="w-full h-full object-cover">' +
+                                    (isSir ? '<div class="absolute inset-0 tcg-card-holo"></div>' : "") +
+                                "</div>" +
+                                '<p class="text-[11px] font-bold text-white truncate text-center">' + card.name + "</p>" +
+                                '<p class="text-[9px] font-extrabold text-center ' + (isSir ? "text-amber-300" : "text-cyan-300") + '">' + card.rarity + "</p>";
+                            stage.appendChild(el);
+                        });
+                    }
+                    if (statusEl) {
+                        statusEl.textContent = dupXp > 0
+                            ? ("3 Karten gezogen! Duplikat-Bonus: +" + dupXp + " XP")
+                            : "3 neue Karten zu deinem Album hinzugefügt!";
+                    }
+
+                    renderAll();
+                    scheduleCloudSave();
+                } catch (err) {
+                    if (statusEl) statusEl.textContent = "Fehler beim Laden der Pokémon TCG API. Bitte später erneut versuchen.";
+                    showToast("API konnte nicht geladen werden.", "error");
+                } finally {
+                    updateBoosterCountersUI();
+                }
+            }
+
+            function renderCardsAlbum() {
+                const cards = Array.isArray(gameData.tcgCards) ? gameData.tcgCards : [];
+                if (byId("cardsCounterBadge")) {
+                    byId("cardsCounterBadge").textContent = cards.length + " Karten";
+                }
+                const grid = byId("cardsAlbumGrid");
+                if (!grid) return;
+                grid.innerHTML = "";
+
+                const visible = cards.filter(function (c) {
+                    return cardRarityFilter === "all" || c.rarity === cardRarityFilter;
+                });
+
+                if (visible.length === 0) {
+                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie. Öffne ein Booster-Pack!</p>';
+                    return;
+                }
+
+                visible.forEach(function (c) {
+                    const isSir = c.rarity === "Special Illustration Rare";
+                    const el = document.createElement("div");
+                    el.className = "rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15" : "border-slate-700") + " p-2 flex flex-col gap-1.5 relative";
+                    el.innerHTML =
+                        '<div class="relative rounded-xl overflow-hidden aspect-[2.5/3.5] bg-slate-950">' +
+                            '<img src="' + c.image + '" alt="' + c.name + '" class="w-full h-full object-cover" loading="lazy">' +
+                            (isSir ? '<div class="absolute inset-0 tcg-card-holo"></div>' : "") +
+                            ((c.count || 1) > 1 ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-amber-300">x' + c.count + "</span>" : "") +
+                        "</div>" +
+                        '<p class="text-xs font-bold text-white truncate">' + c.name + "</p>" +
+                        '<div class="flex items-center justify-between text-[10px]">' +
+                            '<span class="font-bold ' + (isSir ? "text-amber-300" : "text-cyan-300") + '">' + (isSir ? "SIR" : "IR") + "</span>" +
+                            '<span class="text-slate-400 truncate max-w-[70%]">' + (c.setName || "") + "</span>" +
+                        "</div>";
+                    grid.appendChild(el);
+                });
+            }
+
             function renderHeaderAndStats() {
+                checkLevelUpBoosters();
+                updateBoosterCountersUI();
                 const lvlInfo = getLevelFromXp(gameData.xp);
                 if (byId("headerLevel")) byId("headerLevel").textContent = String(lvlInfo.level);
                 if (byId("headerXpText")) byId("headerXpText").textContent = lvlInfo.currentLevelXp + " / " + lvlInfo.nextLevelXp + " XP";
@@ -2695,6 +2963,7 @@
                 renderMemories();
                 renderAlbum();
                 renderPokedex();
+                renderCardsAlbum();
             }
 
             // ==================== EVENT LISTENERS ====================
@@ -2732,6 +3001,55 @@
             });
 
             if (byId("claimWeeklyChestBtn")) byId("claimWeeklyChestBtn").addEventListener("click", claimWeeklyChest);
+
+            function openBoosterModal() {
+                updateBoosterCountersUI();
+                const m = byId("boosterModal");
+                if (m) m.classList.remove("hidden");
+            }
+            if (byId("openBoosterBtn")) byId("openBoosterBtn").addEventListener("click", openBoosterModal);
+            if (byId("openBoosterFromAlbumBtn")) byId("openBoosterFromAlbumBtn").addEventListener("click", openBoosterModal);
+            if (byId("closeBoosterModalBtn")) {
+                byId("closeBoosterModalBtn").addEventListener("click", function () {
+                    byId("boosterModal").classList.add("hidden");
+                });
+            }
+            if (byId("boosterModal")) {
+                byId("boosterModal").addEventListener("click", function (e) {
+                    if (e.target === byId("boosterModal")) byId("boosterModal").classList.add("hidden");
+                });
+            }
+            if (byId("drawBoosterPackBtn")) byId("drawBoosterPackBtn").addEventListener("click", openAndDrawBoosterPack);
+
+            if (byId("subTabDexBtn") && byId("subTabCardsBtn")) {
+                byId("subTabDexBtn").addEventListener("click", function () {
+                    activeDexSubTab = "dex";
+                    byId("pokedexSubSection").classList.remove("hidden");
+                    byId("cardsSubSection").classList.add("hidden");
+                    byId("subTabDexBtn").className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer";
+                    byId("subTabCardsBtn").className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer";
+                });
+                byId("subTabCardsBtn").addEventListener("click", function () {
+                    activeDexSubTab = "cards";
+                    byId("pokedexSubSection").classList.add("hidden");
+                    byId("cardsSubSection").classList.remove("hidden");
+                    byId("subTabCardsBtn").className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer";
+                    byId("subTabDexBtn").className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer";
+                    renderCardsAlbum();
+                });
+            }
+
+            document.querySelectorAll(".card-filter-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    cardRarityFilter = btn.getAttribute("data-card-filter") || "all";
+                    document.querySelectorAll(".card-filter-btn").forEach(function (b) {
+                        b.className = b.getAttribute("data-card-filter") === cardRarityFilter
+                            ? "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer"
+                            : "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
+                    });
+                    renderCardsAlbum();
+                });
+            });
             if (byId("shuffleMemoryBtn")) {
                 byId("shuffleMemoryBtn").addEventListener("click", function () {
                     randomMemoryPointer += 1;
