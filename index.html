@@ -2295,51 +2295,127 @@
                 }
             }
 
+            const POKEDEX_NAMES_CACHE_KEY = "dq_tracker_poke_names_de_v1";
+            let pokemonNamesDe = {};
+            let pokemonNamesLoading = false;
+
+            try {
+                const cachedNames = localStorage.getItem(POKEDEX_NAMES_CACHE_KEY);
+                if (cachedNames) pokemonNamesDe = JSON.parse(cachedNames) || {};
+            } catch (e) {}
+
+            function getPokemonNameDe(id) {
+                return pokemonNamesDe[id] || ("Pokémon #" + String(id).padStart(3, "0"));
+            }
+
+            async function loadPokemonNamesIfNeeded() {
+                if (pokemonNamesLoading || Object.keys(pokemonNamesDe).length >= 386) return;
+                pokemonNamesLoading = true;
+                try {
+                    // PokeAPI GraphQL endpoint loads all 386 German names in a single fast request
+                    const res = await fetch("https://beta.pokeapi.co/graphql/v1beta", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            query: "query { pokemon_v2_pokemonspeciesname(where: {pokemon_species_id: {_lte: 386}, language_id: {_eq: 6}}) { pokemon_species_id name } }"
+                        })
+                    });
+                    if (res.ok) {
+                        const json = await res.json();
+                        const rows = json && json.data && json.data.pokemon_v2_pokemonspeciesname;
+                        if (Array.isArray(rows) && rows.length > 0) {
+                            rows.forEach(function (r) {
+                                pokemonNamesDe[r.pokemon_species_id] = r.name;
+                            });
+                            localStorage.setItem(POKEDEX_NAMES_CACHE_KEY, JSON.stringify(pokemonNamesDe));
+                            // Update rendered name labels in-place without resetting scroll/images
+                            rows.forEach(function (r) {
+                                const el = document.getElementById("pokeName_" + r.pokemon_species_id);
+                                if (el) el.textContent = r.name;
+                            });
+                        }
+                    }
+                } catch (err) {
+                } finally {
+                    pokemonNamesLoading = false;
+                }
+            }
+
             function renderPokedex() {
                 const trophies = Array.isArray(gameData.pokemonTrophies) ? gameData.pokemonTrophies : [];
-                const uniqueCaught = {};
+                const caughtMap = {};
                 let shinyCount = 0;
                 trophies.forEach(function (t) {
-                    uniqueCaught[t.id] = true;
+                    if (!caughtMap[t.id] || (t.shiny && !caughtMap[t.id].shiny)) {
+                        caughtMap[t.id] = t;
+                    }
                     if (t.shiny) shinyCount += 1;
                 });
 
                 if (byId("pokedexCounter")) {
-                    byId("pokedexCounter").textContent = Object.keys(uniqueCaught).length + " / 386 gefangen • ✨ " + shinyCount;
+                    byId("pokedexCounter").textContent = Object.keys(caughtMap).length + " / 386 gefangen • ✨ " + shinyCount;
                 }
 
                 const grid = byId("pokedexGrid");
                 if (!grid) return;
                 grid.innerHTML = "";
 
-                const filtered = trophies.filter(function (t) {
-                    if (pokeFilter === "shiny") return Boolean(t.shiny);
-                    if (pokeFilter === "boss") return WEEKLY_BOSSES_GEN1_3.indexOf(t.id) >= 0;
-                    return true;
-                });
+                const allIds = [];
+                for (let id = 1; id <= 386; id++) {
+                    const caught = caughtMap[id] || null;
+                    const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
+                    if (pokeFilter === "shiny" && (!caught || !caught.shiny)) continue;
+                    if (pokeFilter === "boss" && !isBoss) continue;
+                    allIds.push(id);
+                }
 
-                if (filtered.length === 0) {
-                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-6">Noch keine Pokémon in dieser Kategorie gefangen. Laufe 8.000+ Schritte für deinen ersten Fang!</p>';
+                if (allIds.length === 0) {
+                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-6">Keine Pokémon in dieser Kategorie vorhanden.</p>';
                     return;
                 }
 
-                filtered.forEach(function (t) {
-                    const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(t.id) >= 0;
-                    const spriteUrl = getPokemonSpriteUrl(t.id, t.shiny);
+                allIds.forEach(function (id) {
+                    const caught = caughtMap[id] || null;
+                    const isShiny = Boolean(caught && caught.shiny);
+                    const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
+                    const spriteUrl = getPokemonSpriteUrl(id, isShiny);
+                    const numStr = "#" + String(id).padStart(3, "0");
+                    const nameStr = getPokemonNameDe(id);
+
                     const card = document.createElement("div");
-                    card.className = t.shiny
-                        ? "bg-gradient-to-b from-amber-500/20 to-slate-900 border border-amber-400/70 rounded-2xl p-2.5 flex flex-col items-center text-center shadow"
-                        : isBoss
-                            ? "bg-gradient-to-b from-purple-950/50 to-slate-900 border border-purple-500/50 rounded-2xl p-2.5 flex flex-col items-center text-center"
-                            : "bg-slate-900 border border-slate-800 rounded-2xl p-2.5 flex flex-col items-center text-center";
+                    if (caught) {
+                        card.className = isShiny
+                            ? "bg-gradient-to-b from-amber-500/20 to-slate-900 border border-amber-400/70 rounded-2xl p-2.5 flex flex-col items-center text-center shadow"
+                            : isBoss
+                                ? "bg-gradient-to-b from-purple-950/50 to-slate-900 border border-purple-500/50 rounded-2xl p-2.5 flex flex-col items-center text-center"
+                                : "bg-slate-900 border border-emerald-500/40 rounded-2xl p-2.5 flex flex-col items-center text-center";
+                    } else {
+                        card.className = isBoss
+                            ? "bg-slate-950/90 border border-dashed border-purple-500/35 rounded-2xl p-2.5 flex flex-col items-center text-center"
+                            : "bg-slate-950/80 border border-slate-800/80 rounded-2xl p-2.5 flex flex-col items-center text-center";
+                    }
+
+                    const imgClass = caught
+                        ? "w-16 h-16 object-contain"
+                        : "w-16 h-16 object-contain brightness-0 invert opacity-20";
+
+                    const nameClass = caught
+                        ? "text-[11px] font-bold text-slate-100 truncate w-full"
+                        : "text-[11px] font-semibold text-slate-500 truncate w-full";
+
+                    const subLine = caught
+                        ? ('<span class="text-[9px] text-emerald-400 truncate w-full">' + caught.source + "</span>")
+                        : ('<span class="text-[9px] text-slate-600">Nicht gefangen</span>');
 
                     card.innerHTML =
-                        '<span class="text-[10px] font-mono text-slate-400 self-start">#' + String(t.id).padStart(3, "0") + (t.shiny ? " ✨" : "") + "</span>" +
-                        '<img src="' + spriteUrl + '" alt="Pokémon #' + t.id + '" class="w-16 h-16 object-contain" style="image-rendering: pixelated;" loading="lazy">' +
-                        '<span class="text-[10px] font-bold text-slate-200 truncate w-full">' + t.source + "</span>" +
-                        '<span class="text-[9px] text-slate-500">' + formatDeDate(t.date) + "</span>";
+                        '<span class="text-[10px] font-mono ' + (caught ? "text-slate-300" : "text-slate-600") + ' self-start">' + numStr + (isShiny ? " ✨" : (isBoss ? " ⚔️" : "")) + "</span>" +
+                        '<img src="' + spriteUrl + '" alt="' + nameStr + '" class="' + imgClass + '" style="image-rendering: pixelated;" loading="lazy">' +
+                        '<span id="pokeName_' + id + '" class="' + nameClass + '">' + nameStr + "</span>" +
+                        subLine;
                     grid.appendChild(card);
                 });
+
+                loadPokemonNamesIfNeeded();
             }
 
             // ==================== RENDER ALL VIEWS ====================
