@@ -18,10 +18,70 @@
             animation: holoShift 3.5s ease-in-out infinite;
             pointer-events: none;
         }
+        .zoom-card-stage {
+            position: relative;
+            display: inline-flex;
+            max-width: 100%;
+            max-height: 76vh;
+            border-radius: 1rem;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+            will-change: transform;
+        }
+        .tcg-card-holo-zoom {
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            pointer-events: none;
+            mix-blend-mode: color-dodge;
+            opacity: 0.72;
+            background-image:
+                radial-gradient(
+                    farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+                    rgba(255, 255, 255, 0.75) 0%,
+                    rgba(255, 255, 255, 0.2) 22%,
+                    rgba(0, 0, 0, 0) 60%
+                ),
+                linear-gradient(
+                    115deg,
+                    transparent 18%,
+                    rgba(0, 231, 255, 0.45) 36%,
+                    rgba(255, 0, 231, 0.45) 50%,
+                    rgba(255, 215, 0, 0.45) 64%,
+                    transparent 82%
+                );
+            background-size: 100% 100%, 240% 240%;
+            background-position: center, var(--bgx, 50%) var(--bgy, 50%);
+            animation: holoShiftZoom 4.5s ease-in-out infinite;
+        }
+        .tcg-card-holo-zoom::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            opacity: 0.45;
+            background-image: repeating-linear-gradient(
+                135deg,
+                rgba(255,255,255,0.18) 0px,
+                rgba(255,255,255,0.18) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+        }
+        .tcg-card-holo-zoom.is-active {
+            animation: none;
+        }
         @keyframes holoShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
+        }
+        @keyframes holoShiftZoom {
+            0% { background-position: center, 0% 50%; }
+            50% { background-position: center, 100% 50%; }
+            100% { background-position: center, 0% 50%; }
         }
     </style>
 </head>
@@ -806,56 +866,23 @@
 
     <!-- TCG CARD ZOOM / LIGHTBOX MODAL -->
     <div id="tcgCardZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-        <div class="relative w-full max-w-md sm:max-w-xl max-h-[96vh] flex flex-col bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-3 sm:p-4 shadow-2xl space-y-2.5">
-            <div class="relative z-20 flex items-center justify-between gap-2 shrink-0">
+        <div class="relative w-full max-w-lg sm:max-w-xl max-h-[96vh] flex flex-col bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-3 sm:p-4 shadow-2xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
                     <h3 id="zoomCardName" class="text-base sm:text-lg font-extrabold text-white truncate">Karte</h3>
                     <p id="zoomCardMeta" class="text-xs text-slate-400 truncate">Set • Seltenheit</p>
                 </div>
-                <button type="button" id="closeZoomCardBtn" class="relative z-30 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
+                <button type="button" id="closeZoomCardBtn" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
             </div>
-            <div id="zoomCardImageWrap" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full flex-1 min-h-0 p-2">
-                <button type="button" id="prevZoomCardBtn" aria-label="Vorherige Karte" class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">‹</button>
-                <img id="zoomCardImg" src="" alt="Karte groß" class="w-full h-auto max-h-[76vh] object-contain pointer-events-none">
-                <div id="zoomCardHolo" class="hidden absolute inset-0 tcg-card-holo pointer-events-none"></div>
-                <button type="button" id="nextZoomCardBtn" aria-label="Nächste Karte" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
+            <div id="zoomCardImageWrap" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center flex-1 min-h-0 p-2" style="perspective: 1000px;">
+                <div id="zoomCardStage" class="zoom-card-stage">
+                    <img id="zoomCardImg" src="" alt="Karte groß" class="w-auto h-auto max-w-full max-h-[76vh] object-contain pointer-events-none block rounded-2xl">
+                    <div id="zoomCardHolo" class="hidden tcg-card-holo-zoom"></div>
+                </div>
             </div>
-            <div class="relative z-20 flex items-center justify-between text-xs pt-0.5 shrink-0">
+            <div class="flex items-center justify-between text-xs pt-0.5 shrink-0">
                 <span id="zoomCardCount" class="font-bold text-amber-300">Anzahl: 1</span>
                 <span id="zoomCardDate" class="text-slate-400"></span>
-            </div>
-        </div>
-    </div>
-
-    <!-- POKÉMON SPRITE / ARTWORK ZOOM MODAL -->
-    <div id="pokeZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-        <div class="relative w-full max-w-md sm:max-w-lg max-h-[94vh] flex flex-col bg-slate-900 border-2 border-cyan-500/60 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3">
-            <div class="relative z-20 flex items-center justify-between gap-2 shrink-0">
-                <div class="min-w-0">
-                    <h3 id="pokeZoomName" class="text-base sm:text-lg font-extrabold text-white truncate">#001 Bisasam</h3>
-                    <p id="pokeZoomMeta" class="text-xs text-cyan-300 truncate">Quelle • Normal</p>
-                </div>
-                <button type="button" id="closePokeZoomBtn" class="relative z-30 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
-            </div>
-
-            <div class="relative z-20 flex items-center justify-center gap-2 shrink-0">
-                <button type="button" id="pokeViewArtBtn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer">
-                    🎨 HD-Artwork
-                </button>
-                <button type="button" id="pokeViewPixelBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer">
-                    👾 Pixel-Sprite
-                </button>
-            </div>
-
-            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-64 sm:h-80 p-4">
-                <button type="button" id="prevPokeZoomBtn" aria-label="Vorheriges Pokémon" class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">‹</button>
-                <img id="pokeZoomImg" src="" alt="Pokémon groß" class="w-48 h-48 sm:w-64 sm:h-64 object-contain pointer-events-none">
-                <button type="button" id="nextPokeZoomBtn" aria-label="Nächstes Pokémon" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
-            </div>
-
-            <div class="relative z-20 flex items-center justify-between text-xs pt-0.5 shrink-0">
-                <span id="pokeZoomPos" class="font-bold text-emerald-300">1 / 1</span>
-                <span id="pokeZoomDate" class="text-slate-400"></span>
             </div>
         </div>
     </div>
@@ -2598,12 +2625,6 @@
                         '<img src="' + spriteUrl + '" alt="' + nameStr + '" class="' + imgClass + '" style="image-rendering: pixelated;" loading="lazy">' +
                         '<span id="pokeName_' + id + '" class="' + nameClass + '">' + nameStr + "</span>" +
                         subLine;
-                    if (caught) {
-                        card.className += " cursor-pointer hover:scale-[1.03] transition";
-                        card.addEventListener("click", function () {
-                            openPokeZoom(id);
-                        });
-                    }
                     grid.appendChild(card);
                 });
 
@@ -3116,271 +3137,33 @@
 
             if (byId("claimWeeklyChestBtn")) byId("claimWeeklyChestBtn").addEventListener("click", claimWeeklyChest);
 
-            let zoomCardList = [];
-            let zoomCardIndex = 0;
-
-            function getVisibleTcgCardsList() {
-                const cards = Array.isArray(gameData.tcgCards) ? gameData.tcgCards : [];
-                const list = cards.filter(function (c) {
-                    return cardRarityFilter === "all" || c.rarity === cardRarityFilter;
-                }).slice();
-                if (cardSortByDex) {
-                    list.sort(function (a, b) {
-                        const dexA = (a.dexNum && a.dexNum < 9999) ? Number(a.dexNum) : 9999;
-                        const dexB = (b.dexNum && b.dexNum < 9999) ? Number(b.dexNum) : 9999;
-                        if (dexA !== dexB) return dexA - dexB;
-                        return String(a.name || "").localeCompare(String(b.name || ""));
-                    });
-                }
-                return list;
-            }
-
-            function renderZoomCardAt(index) {
-                if (!zoomCardList.length) return;
-                zoomCardIndex = (index + zoomCardList.length) % zoomCardList.length;
-                const cardObj = zoomCardList[zoomCardIndex];
+            function openTcgCardZoom(cardObj) {
+                const modal = byId("tcgCardZoomModal");
+                if (!modal || !cardObj) return;
                 const isSir = cardObj.rarity === "Special Illustration Rare";
-
                 if (byId("zoomCardName")) byId("zoomCardName").textContent = cardObj.name || "Karte";
                 if (byId("zoomCardMeta")) byId("zoomCardMeta").textContent = (cardObj.setName ? cardObj.setName + " • " : "") + (cardObj.rarity || "");
-
-                let imgSrc = cardObj.imageLarge || cardObj.image || "";
-                if (imgSrc && imgSrc.includes("images.pokemontcg.io") && !imgSrc.includes("_hires")) {
-                    imgSrc = imgSrc.replace(/\.png(\?.*)?$/i, "_hires.png$1");
-                }
-
-                const imgEl = byId("zoomCardImg");
-                if (imgEl) {
-                    imgEl.onerror = function () {
-                        imgEl.onerror = null;
-                        imgEl.src = cardObj.image || cardObj.imageLarge || "";
-                    };
-                    imgEl.src = imgSrc;
-                }
-
+                if (byId("zoomCardImg")) byId("zoomCardImg").src = cardObj.imageLarge || cardObj.image || "";
                 const holo = byId("zoomCardHolo");
                 if (holo) {
                     if (isSir) holo.classList.remove("hidden");
                     else holo.classList.add("hidden");
                 }
-                if (byId("zoomCardCount")) byId("zoomCardCount").textContent = "Anzahl: " + (cardObj.count || 1) + (zoomCardList.length > 1 ? (" • " + (zoomCardIndex + 1) + "/" + zoomCardList.length) : "");
+                if (byId("zoomCardCount")) byId("zoomCardCount").textContent = "Anzahl: " + (cardObj.count || 1);
                 if (byId("zoomCardDate")) byId("zoomCardDate").textContent = cardObj.date ? ("Gezogen: " + formatDeDate(cardObj.date)) : "";
-
-                const prevBtn = byId("prevZoomCardBtn");
-                const nextBtn = byId("nextZoomCardBtn");
-                if (prevBtn && nextBtn) {
-                    if (zoomCardList.length > 1) {
-                        prevBtn.classList.remove("hidden");
-                        nextBtn.classList.remove("hidden");
-                    } else {
-                        prevBtn.classList.add("hidden");
-                        nextBtn.classList.add("hidden");
-                    }
-                }
-            }
-
-            function closeTcgCardZoom() {
-                const modal = byId("tcgCardZoomModal");
-                if (modal) modal.classList.add("hidden");
-            }
-
-            function openTcgCardZoom(cardObj) {
-                const modal = byId("tcgCardZoomModal");
-                if (!modal || !cardObj) return;
-
-                zoomCardList = getVisibleTcgCardsList();
-                const foundIdx = zoomCardList.findIndex(function (c) {
-                    return c.name === cardObj.name && (c.setName || "") === (cardObj.setName || "");
-                });
-                if (foundIdx >= 0) {
-                    zoomCardIndex = foundIdx;
-                } else {
-                    zoomCardList = [cardObj];
-                    zoomCardIndex = 0;
-                }
-
-                renderZoomCardAt(zoomCardIndex);
                 modal.classList.remove("hidden");
             }
 
             if (byId("closeZoomCardBtn")) {
-                byId("closeZoomCardBtn").addEventListener("click", closeTcgCardZoom);
-            }
-            if (byId("prevZoomCardBtn")) {
-                byId("prevZoomCardBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderZoomCardAt(zoomCardIndex - 1);
-                });
-            }
-            if (byId("nextZoomCardBtn")) {
-                byId("nextZoomCardBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderZoomCardAt(zoomCardIndex + 1);
+                byId("closeZoomCardBtn").addEventListener("click", function () {
+                    byId("tcgCardZoomModal").classList.add("hidden");
                 });
             }
             if (byId("tcgCardZoomModal")) {
                 byId("tcgCardZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("tcgCardZoomModal")) closeTcgCardZoom();
+                    if (e.target === byId("tcgCardZoomModal")) byId("tcgCardZoomModal").classList.add("hidden");
                 });
             }
-            document.addEventListener("keydown", function (e) {
-                const modal = byId("tcgCardZoomModal");
-                if (!modal || modal.classList.contains("hidden")) return;
-                if (e.key === "Escape") closeTcgCardZoom();
-                else if (e.key === "ArrowLeft" && zoomCardList.length > 1) renderZoomCardAt(zoomCardIndex - 1);
-                else if (e.key === "ArrowRight" && zoomCardList.length > 1) renderZoomCardAt(zoomCardIndex + 1);
-            });
-
-            // ==================== POKÉMON SPRITE / ARTWORK ZOOM ====================
-            let pokeZoomList = [];
-            let pokeZoomIndex = 0;
-            let pokeZoomMode = "art"; // "art" | "pixel"
-
-            function getPokemonArtworkUrl(id, isShiny) {
-                const base = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
-                return isShiny ? (base + "/shiny/" + id + ".png") : (base + "/" + id + ".png");
-            }
-
-            function getCaughtFilteredPokemonList() {
-                const trophies = Array.isArray(gameData.pokemonTrophies) ? gameData.pokemonTrophies : [];
-                const caughtMap = {};
-                trophies.forEach(function (t) {
-                    if (!caughtMap[t.id] || (t.shiny && !caughtMap[t.id].shiny)) {
-                        caughtMap[t.id] = t;
-                    }
-                });
-                const todayIso = getTodayIso();
-                const list = [];
-                for (let id = 1; id <= 386; id++) {
-                    const caught = caughtMap[id];
-                    if (!caught) continue;
-                    const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
-                    const isNew = caught.date === todayIso;
-                    if (pokeFilter === "new" && !isNew) continue;
-                    if (pokeFilter === "shiny" && !caught.shiny) continue;
-                    if (pokeFilter === "boss" && !isBoss) continue;
-                    list.push(caught);
-                }
-                return list;
-            }
-
-            function renderPokeZoomAt(index) {
-                if (!pokeZoomList.length) return;
-                pokeZoomIndex = (index + pokeZoomList.length) % pokeZoomList.length;
-                const entry = pokeZoomList[pokeZoomIndex];
-                const isShiny = Boolean(entry.shiny);
-                const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(entry.id) >= 0;
-                const numStr = "#" + String(entry.id).padStart(3, "0");
-                const nameStr = getPokemonNameDe(entry.id);
-
-                if (byId("pokeZoomName")) {
-                    byId("pokeZoomName").textContent = numStr + " " + nameStr + (isShiny ? " ✨" : "");
-                }
-                if (byId("pokeZoomMeta")) {
-                    byId("pokeZoomMeta").textContent = (entry.source || "Gefangen") + " • " + (isShiny ? "Shiny" : "Normal") + (isBoss ? " • Legendär/Boss" : "");
-                }
-
-                const imgEl = byId("pokeZoomImg");
-                if (imgEl) {
-                    const spriteUrl = getPokemonSpriteUrl(entry.id, isShiny);
-                    if (pokeZoomMode === "art") {
-                        imgEl.style.imageRendering = "auto";
-                        imgEl.onerror = function () {
-                            imgEl.onerror = null;
-                            imgEl.style.imageRendering = "pixelated";
-                            imgEl.src = spriteUrl;
-                        };
-                        imgEl.src = getPokemonArtworkUrl(entry.id, isShiny);
-                    } else {
-                        imgEl.style.imageRendering = "pixelated";
-                        imgEl.onerror = null;
-                        imgEl.src = spriteUrl;
-                    }
-                }
-
-                if (byId("pokeViewArtBtn") && byId("pokeViewPixelBtn")) {
-                    if (pokeZoomMode === "art") {
-                        byId("pokeViewArtBtn").className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
-                        byId("pokeViewPixelBtn").className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
-                    } else {
-                        byId("pokeViewPixelBtn").className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
-                        byId("pokeViewArtBtn").className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
-                    }
-                }
-
-                if (byId("pokeZoomPos")) {
-                    byId("pokeZoomPos").textContent = (pokeZoomIndex + 1) + " / " + pokeZoomList.length;
-                }
-                if (byId("pokeZoomDate")) {
-                    byId("pokeZoomDate").textContent = entry.date ? ("Gefangen: " + formatDeDate(entry.date)) : "";
-                }
-
-                const prevBtn = byId("prevPokeZoomBtn");
-                const nextBtn = byId("nextPokeZoomBtn");
-                if (prevBtn && nextBtn) {
-                    if (pokeZoomList.length > 1) {
-                        prevBtn.classList.remove("hidden");
-                        nextBtn.classList.remove("hidden");
-                    } else {
-                        prevBtn.classList.add("hidden");
-                        nextBtn.classList.add("hidden");
-                    }
-                }
-            }
-
-            function closePokeZoom() {
-                const modal = byId("pokeZoomModal");
-                if (modal) modal.classList.add("hidden");
-            }
-
-            function openPokeZoom(pokeId) {
-                const modal = byId("pokeZoomModal");
-                if (!modal) return;
-                pokeZoomList = getCaughtFilteredPokemonList();
-                const idx = pokeZoomList.findIndex(function (p) { return p.id === pokeId; });
-                pokeZoomIndex = idx >= 0 ? idx : 0;
-                if (!pokeZoomList.length) return;
-                renderPokeZoomAt(pokeZoomIndex);
-                modal.classList.remove("hidden");
-            }
-
-            if (byId("closePokeZoomBtn")) byId("closePokeZoomBtn").addEventListener("click", closePokeZoom);
-            if (byId("pokeZoomModal")) {
-                byId("pokeZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("pokeZoomModal")) closePokeZoom();
-                });
-            }
-            if (byId("prevPokeZoomBtn")) {
-                byId("prevPokeZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderPokeZoomAt(pokeZoomIndex - 1);
-                });
-            }
-            if (byId("nextPokeZoomBtn")) {
-                byId("nextPokeZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderPokeZoomAt(pokeZoomIndex + 1);
-                });
-            }
-            if (byId("pokeViewArtBtn")) {
-                byId("pokeViewArtBtn").addEventListener("click", function () {
-                    pokeZoomMode = "art";
-                    renderPokeZoomAt(pokeZoomIndex);
-                });
-            }
-            if (byId("pokeViewPixelBtn")) {
-                byId("pokeViewPixelBtn").addEventListener("click", function () {
-                    pokeZoomMode = "pixel";
-                    renderPokeZoomAt(pokeZoomIndex);
-                });
-            }
-            document.addEventListener("keydown", function (e) {
-                const modal = byId("pokeZoomModal");
-                if (!modal || modal.classList.contains("hidden")) return;
-                if (e.key === "Escape") closePokeZoom();
-                else if (e.key === "ArrowLeft" && pokeZoomList.length > 1) renderPokeZoomAt(pokeZoomIndex - 1);
-                else if (e.key === "ArrowRight" && pokeZoomList.length > 1) renderPokeZoomAt(pokeZoomIndex + 1);
-            });
 
             function openBoosterModal() {
                 updateBoosterCountersUI();
@@ -3635,6 +3418,44 @@
                 bootstrapApp();
             }
         })();
+
+            // Interaktiver 3D-Tilt & dynamischer Holo-Glanz im Zoom-Modal
+            const zoomStage = byId("zoomCardStage");
+            const zoomHoloEl = byId("zoomCardHolo");
+            if (zoomStage && zoomHoloEl) {
+                function updateHoloTilt(clientX, clientY) {
+                    const rect = zoomStage.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                    const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+                    const rotY = (px - 0.5) * 16;
+                    const rotX = (0.5 - py) * 16;
+
+                    zoomStage.style.transform = "rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg)";
+                    zoomHoloEl.classList.add("is-active");
+                    zoomHoloEl.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+                    zoomHoloEl.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+                    zoomHoloEl.style.setProperty("--bgx", (px * 100).toFixed(1) + "%");
+                    zoomHoloEl.style.setProperty("--bgy", (py * 100).toFixed(1) + "%");
+                }
+
+                function resetHoloTilt() {
+                    zoomStage.style.transform = "rotateX(0deg) rotateY(0deg)";
+                    zoomHoloEl.classList.remove("is-active");
+                    zoomHoloEl.style.setProperty("--mx", "50%");
+                    zoomHoloEl.style.setProperty("--my", "50%");
+                    zoomHoloEl.style.setProperty("--bgx", "50%");
+                    zoomHoloEl.style.setProperty("--bgy", "50%");
+                }
+
+                zoomStage.addEventListener("pointermove", function (e) {
+                    if (zoomHoloEl.classList.contains("hidden")) return;
+                    updateHoloTilt(e.clientX, e.clientY);
+                });
+                zoomStage.addEventListener("pointerleave", resetHoloTilt);
+                zoomStage.addEventListener("pointerup", resetHoloTilt);
+                zoomStage.addEventListener("pointercancel", resetHoloTilt);
+            }
     </script>
 </body>
 </html>
