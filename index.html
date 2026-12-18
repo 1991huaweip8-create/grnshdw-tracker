@@ -3081,7 +3081,22 @@
                 const isSir = cardObj.rarity === "Special Illustration Rare";
                 if (byId("zoomCardName")) byId("zoomCardName").textContent = cardObj.name || "Karte";
                 if (byId("zoomCardMeta")) byId("zoomCardMeta").textContent = (cardObj.setName ? cardObj.setName + " • " : "") + (cardObj.rarity || "");
-                if (byId("zoomCardImg")) byId("zoomCardImg").src = cardObj.imageLarge || cardObj.image || "";
+
+                let imgSrc = cardObj.imageLarge || cardObj.image || "";
+                // Erzwingt die hochauflösende Variante der pokemontcg.io-API (auch für ältere Karten im Speicher)
+                if (imgSrc && imgSrc.includes("images.pokemontcg.io") && !imgSrc.includes("_hires")) {
+                    imgSrc = imgSrc.replace(/\.png(\?.*)?$/i, "_hires.png$1");
+                }
+
+                const imgEl = byId("zoomCardImg");
+                if (imgEl) {
+                    imgEl.onerror = function () {
+                        imgEl.onerror = null;
+                        imgEl.src = cardObj.image || cardObj.imageLarge || "";
+                    };
+                    imgEl.src = imgSrc;
+                }
+
                 const holo = byId("zoomCardHolo");
                 if (holo) {
                     if (isSir) holo.classList.remove("hidden");
@@ -3090,17 +3105,6 @@
                 if (byId("zoomCardCount")) byId("zoomCardCount").textContent = "Anzahl: " + (cardObj.count || 1);
                 if (byId("zoomCardDate")) byId("zoomCardDate").textContent = cardObj.date ? ("Gezogen: " + formatDeDate(cardObj.date)) : "";
                 modal.classList.remove("hidden");
-            }
-
-            if (byId("closeZoomCardBtn")) {
-                byId("closeZoomCardBtn").addEventListener("click", function () {
-                    byId("tcgCardZoomModal").classList.add("hidden");
-                });
-            }
-            if (byId("tcgCardZoomModal")) {
-                byId("tcgCardZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("tcgCardZoomModal")) byId("tcgCardZoomModal").classList.add("hidden");
-                });
             }
 
             function openBoosterModal() {
