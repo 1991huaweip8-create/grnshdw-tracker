@@ -2676,14 +2676,55 @@
             async function loadTcgPoolIfNeeded() {
                 if (tcgCardPoolCache && tcgCardPoolCache.length > 0) return tcgCardPoolCache;
                 const statusEl = byId("boosterModalStatus");
-                if (statusEl) statusEl.textContent = "Lade Illustration Rares & Special Illustration Rares...";
-                const q = encodeURIComponent('rarity:"Illustration Rare" OR rarity:"Special Illustration Rare"');
-                const url = "https://api.pokemontcg.io/v2/cards?q=" + q + "&pageSize=250";
-                const res = await fetch(url);
-                if (!res.ok) throw new Error("TCG API Fehler");
-                const json = await res.json();
-                tcgCardPoolCache = (json && Array.isArray(json.data)) ? json.data : [];
+                if (statusEl) statusEl.textContent = "Lade Illustration Rares & Special Illustration Rares (TCGdex)...";
+
+                const baseUrl = "https://api.tcgdex.net/v2/en/cards"; // Für Deutsch: /v2/de/cards
+                const [resIr, resSir] = await Promise.all([
+                    fetch(baseUrl + "?rarity=" + encodeURIComponent("Illustration Rare")),
+                    fetch(baseUrl + "?rarity=" + encodeURIComponent("Special Illustration Rare"))
+                ]);
+
+                if (!resIr.ok || !resSir.ok) throw new Error("TCGdex API Fehler");
+
+                const [irData, sirData] = await Promise.all([resIr.json(), resSir.json()]);
+
+                const normalize = function (list, rarityLabel) {
+                    return (Array.isArray(list) ? list : [])
+                        .filter(function (c) { return c && c.id && c.image; })
+                        .map(function (c) {
+                            return {
+                                id: c.id,
+                                name: c.name,
+                                rarity: rarityLabel,
+                                set: { name: String(c.id).split("-")[0].toUpperCase() },
+                                images: {
+                                    small: c.image + "/low.webp",
+                                    large: c.image + "/high.webp"
+                                },
+                                nationalPokedexNumbers: []
+                            };
+                        });
+                };
+
+                tcgCardPoolCache = normalize(irData, "Illustration Rare")
+                    .concat(normalize(sirData, "Special Illustration Rare"));
                 return tcgCardPoolCache;
+            }
+
+            async function enrichCardDetails(card) {
+                if (!card || !card.id) return card;
+                try {
+                    const res = await fetch("https://api.tcgdex.net/v2/en/cards/" + encodeURIComponent(card.id));
+                    if (!res.ok) return card;
+                    const detail = await res.json();
+                    if (detail && detail.set && detail.set.name) {
+                        card.set = { name: detail.set.name };
+                    }
+                    if (detail && Array.isArray(detail.dexId) && detail.dexId.length > 0) {
+                        card.nationalPokedexNumbers = detail.dexId;
+                    }
+                } catch (e) {}
+                return card;
             }
 
             async function openAndDrawBoosterPack() {
@@ -2703,14 +2744,15 @@
                     const irPool = pool.filter(function (c) { return c.rarity === "Illustration Rare"; });
                     const sirPool = pool.filter(function (c) { return c.rarity === "Special Illustration Rare"; });
 
-                    const drawn = [];
+                    const rawDrawn = [];
                     for (let i = 0; i < 3; i++) {
                         // 25% Chance auf Special Illustration Rare, sonst Illustration Rare
                         const useSir = (Math.random() < 0.25 && sirPool.length > 0);
                         const sourcePool = useSir ? sirPool : (irPool.length > 0 ? irPool : pool);
-                        const pick = sourcePool[Math.floor(Math.random() * sourcePool.length)];
-                        drawn.push(pick);
+                        const pick = Object.assign({}, sourcePool[Math.floor(Math.random() * sourcePool.length)]);
+                        rawDrawn.push(pick);
                     }
+                    const drawn = await Promise.all(rawDrawn.map(enrichCardDetails));
 
                     gameData.unopenedBoosters = Math.max(0, (Number(gameData.unopenedBoosters) || 0) - 1);
                     if (!Array.isArray(gameData.tcgCards)) gameData.tcgCards = [];
