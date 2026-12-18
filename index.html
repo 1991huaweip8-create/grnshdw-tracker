@@ -827,6 +827,39 @@
         </div>
     </div>
 
+    <!-- POKÉMON SPRITE / ARTWORK ZOOM MODAL -->
+    <div id="pokeZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+        <div class="relative w-full max-w-md sm:max-w-lg max-h-[94vh] flex flex-col bg-slate-900 border-2 border-cyan-500/60 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3">
+            <div class="relative z-20 flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <h3 id="pokeZoomName" class="text-base sm:text-lg font-extrabold text-white truncate">#001 Bisasam</h3>
+                    <p id="pokeZoomMeta" class="text-xs text-cyan-300 truncate">Quelle • Normal</p>
+                </div>
+                <button type="button" id="closePokeZoomBtn" class="relative z-30 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
+            </div>
+
+            <div class="relative z-20 flex items-center justify-center gap-2 shrink-0">
+                <button type="button" id="pokeViewArtBtn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer">
+                    🎨 HD-Artwork
+                </button>
+                <button type="button" id="pokeViewPixelBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer">
+                    👾 Pixel-Sprite
+                </button>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-64 sm:h-80 p-4">
+                <button type="button" id="prevPokeZoomBtn" aria-label="Vorheriges Pokémon" class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">‹</button>
+                <img id="pokeZoomImg" src="" alt="Pokémon groß" class="w-48 h-48 sm:w-64 sm:h-64 object-contain pointer-events-none">
+                <button type="button" id="nextPokeZoomBtn" aria-label="Nächstes Pokémon" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
+            </div>
+
+            <div class="relative z-20 flex items-center justify-between text-xs pt-0.5 shrink-0">
+                <span id="pokeZoomPos" class="font-bold text-emerald-300">1 / 1</span>
+                <span id="pokeZoomDate" class="text-slate-400"></span>
+            </div>
+        </div>
+    </div>
+
     <!-- BADGE DETAIL MODAL -->
     <div id="badgeDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div id="badgeModalCard" class="w-full max-w-md bg-slate-900 border-2 border-amber-500/50 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 relative">
@@ -2565,6 +2598,12 @@
                         '<img src="' + spriteUrl + '" alt="' + nameStr + '" class="' + imgClass + '" style="image-rendering: pixelated;" loading="lazy">' +
                         '<span id="pokeName_' + id + '" class="' + nameClass + '">' + nameStr + "</span>" +
                         subLine;
+                    if (caught) {
+                        card.className += " cursor-pointer hover:scale-[1.03] transition";
+                        card.addEventListener("click", function () {
+                            openPokeZoom(id);
+                        });
+                    }
                     grid.appendChild(card);
                 });
 
@@ -3190,6 +3229,157 @@
                 if (e.key === "Escape") closeTcgCardZoom();
                 else if (e.key === "ArrowLeft" && zoomCardList.length > 1) renderZoomCardAt(zoomCardIndex - 1);
                 else if (e.key === "ArrowRight" && zoomCardList.length > 1) renderZoomCardAt(zoomCardIndex + 1);
+            });
+
+            // ==================== POKÉMON SPRITE / ARTWORK ZOOM ====================
+            let pokeZoomList = [];
+            let pokeZoomIndex = 0;
+            let pokeZoomMode = "art"; // "art" | "pixel"
+
+            function getPokemonArtworkUrl(id, isShiny) {
+                const base = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
+                return isShiny ? (base + "/shiny/" + id + ".png") : (base + "/" + id + ".png");
+            }
+
+            function getCaughtFilteredPokemonList() {
+                const trophies = Array.isArray(gameData.pokemonTrophies) ? gameData.pokemonTrophies : [];
+                const caughtMap = {};
+                trophies.forEach(function (t) {
+                    if (!caughtMap[t.id] || (t.shiny && !caughtMap[t.id].shiny)) {
+                        caughtMap[t.id] = t;
+                    }
+                });
+                const todayIso = getTodayIso();
+                const list = [];
+                for (let id = 1; id <= 386; id++) {
+                    const caught = caughtMap[id];
+                    if (!caught) continue;
+                    const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
+                    const isNew = caught.date === todayIso;
+                    if (pokeFilter === "new" && !isNew) continue;
+                    if (pokeFilter === "shiny" && !caught.shiny) continue;
+                    if (pokeFilter === "boss" && !isBoss) continue;
+                    list.push(caught);
+                }
+                return list;
+            }
+
+            function renderPokeZoomAt(index) {
+                if (!pokeZoomList.length) return;
+                pokeZoomIndex = (index + pokeZoomList.length) % pokeZoomList.length;
+                const entry = pokeZoomList[pokeZoomIndex];
+                const isShiny = Boolean(entry.shiny);
+                const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(entry.id) >= 0;
+                const numStr = "#" + String(entry.id).padStart(3, "0");
+                const nameStr = getPokemonNameDe(entry.id);
+
+                if (byId("pokeZoomName")) {
+                    byId("pokeZoomName").textContent = numStr + " " + nameStr + (isShiny ? " ✨" : "");
+                }
+                if (byId("pokeZoomMeta")) {
+                    byId("pokeZoomMeta").textContent = (entry.source || "Gefangen") + " • " + (isShiny ? "Shiny" : "Normal") + (isBoss ? " • Legendär/Boss" : "");
+                }
+
+                const imgEl = byId("pokeZoomImg");
+                if (imgEl) {
+                    const spriteUrl = getPokemonSpriteUrl(entry.id, isShiny);
+                    if (pokeZoomMode === "art") {
+                        imgEl.style.imageRendering = "auto";
+                        imgEl.onerror = function () {
+                            imgEl.onerror = null;
+                            imgEl.style.imageRendering = "pixelated";
+                            imgEl.src = spriteUrl;
+                        };
+                        imgEl.src = getPokemonArtworkUrl(entry.id, isShiny);
+                    } else {
+                        imgEl.style.imageRendering = "pixelated";
+                        imgEl.onerror = null;
+                        imgEl.src = spriteUrl;
+                    }
+                }
+
+                if (byId("pokeViewArtBtn") && byId("pokeViewPixelBtn")) {
+                    if (pokeZoomMode === "art") {
+                        byId("pokeViewArtBtn").className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
+                        byId("pokeViewPixelBtn").className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
+                    } else {
+                        byId("pokeViewPixelBtn").className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
+                        byId("pokeViewArtBtn").className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
+                    }
+                }
+
+                if (byId("pokeZoomPos")) {
+                    byId("pokeZoomPos").textContent = (pokeZoomIndex + 1) + " / " + pokeZoomList.length;
+                }
+                if (byId("pokeZoomDate")) {
+                    byId("pokeZoomDate").textContent = entry.date ? ("Gefangen: " + formatDeDate(entry.date)) : "";
+                }
+
+                const prevBtn = byId("prevPokeZoomBtn");
+                const nextBtn = byId("nextPokeZoomBtn");
+                if (prevBtn && nextBtn) {
+                    if (pokeZoomList.length > 1) {
+                        prevBtn.classList.remove("hidden");
+                        nextBtn.classList.remove("hidden");
+                    } else {
+                        prevBtn.classList.add("hidden");
+                        nextBtn.classList.add("hidden");
+                    }
+                }
+            }
+
+            function closePokeZoom() {
+                const modal = byId("pokeZoomModal");
+                if (modal) modal.classList.add("hidden");
+            }
+
+            function openPokeZoom(pokeId) {
+                const modal = byId("pokeZoomModal");
+                if (!modal) return;
+                pokeZoomList = getCaughtFilteredPokemonList();
+                const idx = pokeZoomList.findIndex(function (p) { return p.id === pokeId; });
+                pokeZoomIndex = idx >= 0 ? idx : 0;
+                if (!pokeZoomList.length) return;
+                renderPokeZoomAt(pokeZoomIndex);
+                modal.classList.remove("hidden");
+            }
+
+            if (byId("closePokeZoomBtn")) byId("closePokeZoomBtn").addEventListener("click", closePokeZoom);
+            if (byId("pokeZoomModal")) {
+                byId("pokeZoomModal").addEventListener("click", function (e) {
+                    if (e.target === byId("pokeZoomModal")) closePokeZoom();
+                });
+            }
+            if (byId("prevPokeZoomBtn")) {
+                byId("prevPokeZoomBtn").addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    renderPokeZoomAt(pokeZoomIndex - 1);
+                });
+            }
+            if (byId("nextPokeZoomBtn")) {
+                byId("nextPokeZoomBtn").addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    renderPokeZoomAt(pokeZoomIndex + 1);
+                });
+            }
+            if (byId("pokeViewArtBtn")) {
+                byId("pokeViewArtBtn").addEventListener("click", function () {
+                    pokeZoomMode = "art";
+                    renderPokeZoomAt(pokeZoomIndex);
+                });
+            }
+            if (byId("pokeViewPixelBtn")) {
+                byId("pokeViewPixelBtn").addEventListener("click", function () {
+                    pokeZoomMode = "pixel";
+                    renderPokeZoomAt(pokeZoomIndex);
+                });
+            }
+            document.addEventListener("keydown", function (e) {
+                const modal = byId("pokeZoomModal");
+                if (!modal || modal.classList.contains("hidden")) return;
+                if (e.key === "Escape") closePokeZoom();
+                else if (e.key === "ArrowLeft" && pokeZoomList.length > 1) renderPokeZoomAt(pokeZoomIndex - 1);
+                else if (e.key === "ArrowRight" && pokeZoomList.length > 1) renderPokeZoomAt(pokeZoomIndex + 1);
             });
 
             function openBoosterModal() {
