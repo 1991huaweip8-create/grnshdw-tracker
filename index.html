@@ -698,9 +698,14 @@
                             <button type="button" data-card-filter="Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Illustration Rare</button>
                             <button type="button" data-card-filter="Special Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Special Illustration Rare</button>
                         </div>
-                        <button type="button" id="openBoosterFromAlbumBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                            🎁 Booster öffnen (<span id="albumBoosterCount">0</span>)
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="sortCardsDexBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer">
+                                #️⃣ Nach Dex-Nr.
+                            </button>
+                            <button type="button" id="openBoosterFromAlbumBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                                🎁 Booster öffnen (<span id="albumBoosterCount">0</span>)
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div id="cardsAlbumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
@@ -800,20 +805,20 @@
     </div>
 
     <!-- TCG CARD ZOOM / LIGHTBOX MODAL -->
-    <div id="tcgCardZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="relative w-full max-w-sm bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-4 shadow-2xl space-y-3">
-            <div class="flex items-center justify-between gap-2">
+    <div id="tcgCardZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+        <div class="relative w-full max-w-lg sm:max-w-xl max-h-[96vh] flex flex-col bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-3 sm:p-4 shadow-2xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
-                    <h3 id="zoomCardName" class="text-base font-extrabold text-white truncate">Karte</h3>
+                    <h3 id="zoomCardName" class="text-base sm:text-lg font-extrabold text-white truncate">Karte</h3>
                     <p id="zoomCardMeta" class="text-xs text-slate-400 truncate">Set • Seltenheit</p>
                 </div>
-                <button type="button" id="closeZoomCardBtn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-sm font-bold shrink-0 cursor-pointer">✕</button>
+                <button type="button" id="closeZoomCardBtn" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
             </div>
-            <div id="zoomCardImageWrap" class="relative rounded-2xl overflow-hidden aspect-[2.5/3.5] bg-slate-950 border border-slate-800 flex items-center justify-center">
-                <img id="zoomCardImg" src="" alt="Karte groß" class="w-full h-full object-contain">
+            <div id="zoomCardImageWrap" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center flex-1 min-h-0">
+                <img id="zoomCardImg" src="" alt="Karte groß" class="max-h-[78vh] w-auto max-w-full object-contain">
                 <div id="zoomCardHolo" class="hidden absolute inset-0 tcg-card-holo"></div>
             </div>
-            <div class="flex items-center justify-between text-xs pt-1">
+            <div class="flex items-center justify-between text-xs pt-0.5 shrink-0">
                 <span id="zoomCardCount" class="font-bold text-amber-300">Anzahl: 1</span>
                 <span id="zoomCardDate" class="text-slate-400"></span>
             </div>
@@ -2585,6 +2590,7 @@
 
             let tcgCardPoolCache = null;
             let cardRarityFilter = "all";
+            let cardSortByDex = false;
             let activeDexSubTab = "dex";
 
             function grantBooster(amount, reason) {
@@ -2682,6 +2688,7 @@
                                 rarity: card.rarity || "Illustration Rare",
                                 image: (card.images && (card.images.small || card.images.large)) ? (card.images.small || card.images.large) : "",
                                 imageLarge: (card.images && (card.images.large || card.images.small)) ? (card.images.large || card.images.small) : "",
+                                dexNum: (Array.isArray(card.nationalPokedexNumbers) && card.nationalPokedexNumbers.length > 0) ? Number(card.nationalPokedexNumbers[0]) : 9999,
                                 count: 1,
                                 date: getTodayIso()
                             });
@@ -2745,7 +2752,16 @@
 
                 const visible = cards.filter(function (c) {
                     return cardRarityFilter === "all" || c.rarity === cardRarityFilter;
-                });
+                }).slice();
+
+                if (cardSortByDex) {
+                    visible.sort(function (a, b) {
+                        const dexA = (a.dexNum && a.dexNum < 9999) ? Number(a.dexNum) : 9999;
+                        const dexB = (b.dexNum && b.dexNum < 9999) ? Number(b.dexNum) : 9999;
+                        if (dexA !== dexB) return dexA - dexB;
+                        return String(a.name || "").localeCompare(String(b.name || ""));
+                    });
+                }
 
                 if (visible.length === 0) {
                     grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie. Öffne ein Booster-Pack!</p>';
@@ -3120,6 +3136,17 @@
                     byId("cardsSubSection").classList.remove("hidden");
                     byId("subTabCardsBtn").className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer";
                     byId("subTabDexBtn").className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer";
+                    renderCardsAlbum();
+                });
+            }
+
+            if (byId("sortCardsDexBtn")) {
+                byId("sortCardsDexBtn").addEventListener("click", function () {
+                    cardSortByDex = !cardSortByDex;
+                    byId("sortCardsDexBtn").className = cardSortByDex
+                        ? "px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+                        : "px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer";
+                    byId("sortCardsDexBtn").textContent = cardSortByDex ? "#️⃣ Sortiert: Dex-Nr." : "#️⃣ Nach Dex-Nr.";
                     renderCardsAlbum();
                 });
             }
