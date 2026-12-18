@@ -806,7 +806,7 @@
 
     <!-- TCG CARD ZOOM / LIGHTBOX MODAL -->
     <div id="tcgCardZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-        <div class="relative w-full max-w-lg sm:max-w-xl max-h-[96vh] flex flex-col bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-3 sm:p-4 shadow-2xl space-y-2.5">
+        <div class="relative w-full max-w-md sm:max-w-xl max-h-[96vh] flex flex-col bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-3 sm:p-4 shadow-2xl space-y-2.5">
             <div class="flex items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
                     <h3 id="zoomCardName" class="text-base sm:text-lg font-extrabold text-white truncate">Karte</h3>
@@ -814,8 +814,8 @@
                 </div>
                 <button type="button" id="closeZoomCardBtn" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
             </div>
-            <div id="zoomCardImageWrap" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center flex-1 min-h-0">
-                <img id="zoomCardImg" src="" alt="Karte groß" class="max-h-[78vh] w-auto max-w-full object-contain">
+            <div id="zoomCardImageWrap" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full flex-1 min-h-0 p-2">
+                <img id="zoomCardImg" src="" alt="Karte groß" class="w-full h-auto max-h-[76vh] object-contain">
                 <div id="zoomCardHolo" class="hidden absolute inset-0 tcg-card-holo"></div>
             </div>
             <div class="flex items-center justify-between text-xs pt-0.5 shrink-0">
