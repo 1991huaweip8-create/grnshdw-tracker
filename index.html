@@ -672,6 +672,7 @@
 
                 <div class="flex flex-wrap gap-1.5">
                     <button type="button" data-poke-filter="all" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">Alle</button>
+                    <button type="button" data-poke-filter="new" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">🆕 Neu (Heute)</button>
                     <button type="button" data-poke-filter="shiny" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">✨ Nur Shinys</button>
                     <button type="button" data-poke-filter="boss" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">⚔️ Legendäre / Bosse</button>
                 </div>
@@ -794,6 +795,27 @@
                 <button type="button" id="drawBoosterPackBtn" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
                     ✨ Jetzt 1 Pack öffnen
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TCG CARD ZOOM / LIGHTBOX MODAL -->
+    <div id="tcgCardZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative w-full max-w-sm bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-4 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 id="zoomCardName" class="text-base font-extrabold text-white truncate">Karte</h3>
+                    <p id="zoomCardMeta" class="text-xs text-slate-400 truncate">Set • Seltenheit</p>
+                </div>
+                <button type="button" id="closeZoomCardBtn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-sm font-bold shrink-0 cursor-pointer">✕</button>
+            </div>
+            <div id="zoomCardImageWrap" class="relative rounded-2xl overflow-hidden aspect-[2.5/3.5] bg-slate-950 border border-slate-800 flex items-center justify-center">
+                <img id="zoomCardImg" src="" alt="Karte groß" class="w-full h-full object-contain">
+                <div id="zoomCardHolo" class="hidden absolute inset-0 tcg-card-holo"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1">
+                <span id="zoomCardCount" class="font-bold text-amber-300">Anzahl: 1</span>
+                <span id="zoomCardDate" class="text-slate-400"></span>
             </div>
         </div>
     </div>
@@ -2473,10 +2495,13 @@
                 if (!grid) return;
                 grid.innerHTML = "";
 
+                const todayIso = getTodayIso();
                 const allIds = [];
                 for (let id = 1; id <= 386; id++) {
                     const caught = caughtMap[id] || null;
                     const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
+                    const isNew = Boolean(caught && caught.date === todayIso);
+                    if (pokeFilter === "new" && !isNew) continue;
                     if (pokeFilter === "shiny" && (!caught || !caught.shiny)) continue;
                     if (pokeFilter === "boss" && !isBoss) continue;
                     allIds.push(id);
@@ -2491,21 +2516,24 @@
                     const caught = caughtMap[id] || null;
                     const isShiny = Boolean(caught && caught.shiny);
                     const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
+                    const isNew = Boolean(caught && caught.date === todayIso);
                     const spriteUrl = getPokemonSpriteUrl(id, isShiny);
                     const numStr = "#" + String(id).padStart(3, "0");
                     const nameStr = getPokemonNameDe(id);
 
                     const card = document.createElement("div");
                     if (caught) {
-                        card.className = isShiny
+                        card.className = "relative " + (isShiny
                             ? "bg-gradient-to-b from-amber-500/20 to-slate-900 border border-amber-400/70 rounded-2xl p-2.5 flex flex-col items-center text-center shadow"
                             : isBoss
                                 ? "bg-gradient-to-b from-purple-950/50 to-slate-900 border border-purple-500/50 rounded-2xl p-2.5 flex flex-col items-center text-center"
-                                : "bg-slate-900 border border-emerald-500/40 rounded-2xl p-2.5 flex flex-col items-center text-center";
+                                : isNew
+                                    ? "bg-slate-900 border-2 border-cyan-400/80 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-lg shadow-cyan-500/15"
+                                    : "bg-slate-900 border border-emerald-500/40 rounded-2xl p-2.5 flex flex-col items-center text-center");
                     } else {
-                        card.className = isBoss
+                        card.className = "relative " + (isBoss
                             ? "bg-slate-950/90 border border-dashed border-purple-500/35 rounded-2xl p-2.5 flex flex-col items-center text-center"
-                            : "bg-slate-950/80 border border-slate-800/80 rounded-2xl p-2.5 flex flex-col items-center text-center";
+                            : "bg-slate-950/80 border border-slate-800/80 rounded-2xl p-2.5 flex flex-col items-center text-center");
                     }
 
                     const imgClass = caught
@@ -2520,7 +2548,12 @@
                         ? ('<span class="text-[9px] text-emerald-400 truncate w-full">' + caught.source + "</span>")
                         : ('<span class="text-[9px] text-slate-600">Nicht gefangen</span>');
 
+                    const newBadge = isNew
+                        ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-cyan-400 text-slate-950 text-[9px] font-extrabold uppercase tracking-wider shadow">NEU</span>'
+                        : "";
+
                     card.innerHTML =
+                        newBadge +
                         '<span class="text-[10px] font-mono ' + (caught ? "text-slate-300" : "text-slate-600") + ' self-start">' + numStr + (isShiny ? " ✨" : (isBoss ? " ⚔️" : "")) + "</span>" +
                         '<img src="' + spriteUrl + '" alt="' + nameStr + '" class="' + imgClass + '" style="image-rendering: pixelated;" loading="lazy">' +
                         '<span id="pokeName_' + id + '" class="' + nameClass + '">' + nameStr + "</span>" +
@@ -2648,6 +2681,7 @@
                                 setName: (card.set && card.set.name) ? card.set.name : "TCG",
                                 rarity: card.rarity || "Illustration Rare",
                                 image: (card.images && (card.images.small || card.images.large)) ? (card.images.small || card.images.large) : "",
+                                imageLarge: (card.images && (card.images.large || card.images.small)) ? (card.images.large || card.images.small) : "",
                                 count: 1,
                                 date: getTodayIso()
                             });
@@ -2660,8 +2694,20 @@
                         drawn.forEach(function (card) {
                             const isSir = card.rarity === "Special Illustration Rare";
                             const imgUrl = (card.images && (card.images.small || card.images.large)) ? (card.images.small || card.images.large) : "";
-                            const el = document.createElement("div");
-                            el.className = "rounded-2xl overflow-hidden bg-slate-950 border-2 " + (isSir ? "border-amber-400 shadow-lg shadow-amber-500/30" : "border-cyan-400/70") + " p-1.5 flex flex-col gap-1.5 relative";
+                            const largeUrl = (card.images && (card.images.large || card.images.small)) ? (card.images.large || card.images.small) : imgUrl;
+                            const el = document.createElement("button");
+                            el.type = "button";
+                            el.className = "text-left rounded-2xl overflow-hidden bg-slate-950 border-2 " + (isSir ? "border-amber-400 shadow-lg shadow-amber-500/30" : "border-cyan-400/70") + " p-1.5 flex flex-col gap-1.5 relative cursor-pointer transition transform hover:scale-[1.03]";
+                            el.addEventListener("click", function () {
+                                openTcgCardZoom({
+                                    name: card.name,
+                                    setName: (card.set && card.set.name) ? card.set.name : "TCG",
+                                    rarity: card.rarity || "Illustration Rare",
+                                    imageLarge: largeUrl,
+                                    count: 1,
+                                    date: getTodayIso()
+                                });
+                            });
                             el.innerHTML =
                                 '<div class="relative rounded-xl overflow-hidden aspect-[2.5/3.5] bg-slate-900">' +
                                     '<img src="' + imgUrl + '" alt="' + card.name + '" class="w-full h-full object-cover">' +
@@ -2708,19 +2754,30 @@
 
                 visible.forEach(function (c) {
                     const isSir = c.rarity === "Special Illustration Rare";
-                    const el = document.createElement("div");
-                    el.className = "rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15" : "border-slate-700") + " p-2 flex flex-col gap-1.5 relative";
+                    const el = document.createElement("button");
+                    el.type = "button";
+                    el.className = "text-left rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15 hover:border-amber-300" : "border-slate-700 hover:border-cyan-400/70") + " p-2 flex flex-col gap-1.5 relative transition transform hover:scale-[1.02] cursor-pointer";
                     el.innerHTML =
-                        '<div class="relative rounded-xl overflow-hidden aspect-[2.5/3.5] bg-slate-950">' +
+                        '<div class="relative rounded-xl overflow-hidden aspect-[2.5/3.5] bg-slate-950 w-full">' +
                             '<img src="' + c.image + '" alt="' + c.name + '" class="w-full h-full object-cover" loading="lazy">' +
                             (isSir ? '<div class="absolute inset-0 tcg-card-holo"></div>' : "") +
                             ((c.count || 1) > 1 ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-amber-300">x' + c.count + "</span>" : "") +
                         "</div>" +
-                        '<p class="text-xs font-bold text-white truncate">' + c.name + "</p>" +
-                        '<div class="flex items-center justify-between text-[10px]">' +
+                        '<p class="text-xs font-bold text-white truncate w-full">' + c.name + "</p>" +
+                        '<div class="flex items-center justify-between text-[10px] w-full">' +
                             '<span class="font-bold ' + (isSir ? "text-amber-300" : "text-cyan-300") + '">' + (isSir ? "SIR" : "IR") + "</span>" +
                             '<span class="text-slate-400 truncate max-w-[70%]">' + (c.setName || "") + "</span>" +
                         "</div>";
+                    el.addEventListener("click", function () {
+                        openTcgCardZoom({
+                            name: c.name,
+                            setName: c.setName || "",
+                            rarity: c.rarity || "Illustration Rare",
+                            imageLarge: c.imageLarge || c.image,
+                            count: c.count || 1,
+                            date: c.date || ""
+                        });
+                    });
                     grid.appendChild(el);
                 });
             }
@@ -3001,6 +3058,34 @@
             });
 
             if (byId("claimWeeklyChestBtn")) byId("claimWeeklyChestBtn").addEventListener("click", claimWeeklyChest);
+
+            function openTcgCardZoom(cardObj) {
+                const modal = byId("tcgCardZoomModal");
+                if (!modal || !cardObj) return;
+                const isSir = cardObj.rarity === "Special Illustration Rare";
+                if (byId("zoomCardName")) byId("zoomCardName").textContent = cardObj.name || "Karte";
+                if (byId("zoomCardMeta")) byId("zoomCardMeta").textContent = (cardObj.setName ? cardObj.setName + " • " : "") + (cardObj.rarity || "");
+                if (byId("zoomCardImg")) byId("zoomCardImg").src = cardObj.imageLarge || cardObj.image || "";
+                const holo = byId("zoomCardHolo");
+                if (holo) {
+                    if (isSir) holo.classList.remove("hidden");
+                    else holo.classList.add("hidden");
+                }
+                if (byId("zoomCardCount")) byId("zoomCardCount").textContent = "Anzahl: " + (cardObj.count || 1);
+                if (byId("zoomCardDate")) byId("zoomCardDate").textContent = cardObj.date ? ("Gezogen: " + formatDeDate(cardObj.date)) : "";
+                modal.classList.remove("hidden");
+            }
+
+            if (byId("closeZoomCardBtn")) {
+                byId("closeZoomCardBtn").addEventListener("click", function () {
+                    byId("tcgCardZoomModal").classList.add("hidden");
+                });
+            }
+            if (byId("tcgCardZoomModal")) {
+                byId("tcgCardZoomModal").addEventListener("click", function (e) {
+                    if (e.target === byId("tcgCardZoomModal")) byId("tcgCardZoomModal").classList.add("hidden");
+                });
+            }
 
             function openBoosterModal() {
                 updateBoosterCountersUI();
