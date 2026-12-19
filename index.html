@@ -3158,7 +3158,7 @@
             async function loadAmiiboPoolIfNeeded() {
                 if (amiiboPoolCache && amiiboPoolCache.length > 0) return amiiboPoolCache;
                 const res = await fetch("https://www.amiiboapi.com/api/amiibo/?type=figure");
-                if (!res.ok) throw new Error("Amiibo API Fehler");
+                if (!res.ok) throw new Error("HTTP " + res.status);
                 const json = await res.json();
                 amiiboPoolCache = (json && Array.isArray(json.amiibo)) ? json.amiibo : [];
                 return amiiboPoolCache;
@@ -3178,11 +3178,14 @@
                     return;
                 }
                 const btn = byId("drawAmiiboBtn");
-                if (btn) btn.disabled = true;
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = "⏳ Lade Amiibo...";
+                }
 
                 try {
                     const pool = await loadAmiiboPoolIfNeeded();
-                    if (!pool.length) throw new Error("Keine Figuren gefunden");
+                    if (!pool.length) throw new Error("Leere API-Antwort");
 
                     gameData.unopenedAmiiboPacks = Math.max(0, packs - 1);
                     if (!Array.isArray(gameData.amiiboCollection)) gameData.amiiboCollection = [];
@@ -3212,9 +3215,9 @@
                     renderHeaderAndStats();
                     scheduleCloudSave();
                 } catch (err) {
-                    showToast("Amiibo API nicht erreichbar.", "error");
-                } finally {
-                    if (btn) btn.disabled = (Number(gameData.unopenedAmiiboPacks) || 0) <= 0;
+                    console.error("Amiibo Fehler:", err);
+                    showToast("Amiibo-Fehler: " + (err.message || "API nicht erreichbar"), "error");
+                    renderAmiiboCollection();
                 }
             }
 
