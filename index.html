@@ -1527,7 +1527,7 @@
 
                 ["movement", "focus", "gratitude"].forEach(function (k) {
                     const c = cats[k];
-                    c.pct = c.total === 0 ? 0 : Math.min(100, Math.round((c.done / c.total) * 100));
+                    c.pct = c.done >= 1 ? 100 : 0;
                 });
                 return cats;
             }
@@ -1554,8 +1554,16 @@
                 q.completed = nextState;
 
                 if (q.completed) {
+                    const isRingCat = (q.category === "movement" || q.category === "focus" || q.category === "gratitude");
+                    const alreadyDoneInCat = isRingCat
+                        ? gameData.quests.some(function (other) {
+                            return other.id !== q.id && other.category === q.category && other.completed;
+                        })
+                        : false;
+
                     q.lastCompletedDate = today;
-                    gameData.xp += q.xp;
+                    const bonusXp = alreadyDoneInCat ? 15 : 0;
+                    gameData.xp += q.xp + bonusXp;
                     gameData.totalQuestsCompleted += 1;
                     if (q.category === "movement") gameData.totalMovementCompleted += 1;
                     if (gameData.streak === 0) gameData.streak = 1;
@@ -1568,7 +1576,12 @@
                         gameData.secretFlags.earlyBird = true;
                     }
 
-                    showToast("✅ +" + q.xp + " XP", "success");
+                    showToast(
+                        bonusXp > 0
+                            ? ("✅ +" + q.xp + " XP (+" + bonusXp + " Bonus-XP)")
+                            : ("✅ +" + q.xp + " XP"),
+                        "success"
+                    );
                     checkTripleRingCompletion();
                 } else {
                     q.lastCompletedDate = null;
@@ -2914,15 +2927,15 @@
                 const circ = 251.33;
                 if (byId("ringCircleMovement")) byId("ringCircleMovement").style.strokeDashoffset = String(circ - (circ * metrics.movement.pct) / 100);
                 if (byId("ringPctMovement")) byId("ringPctMovement").textContent = metrics.movement.pct + "%";
-                if (byId("ringSubMovement")) byId("ringSubMovement").textContent = metrics.movement.done + "/" + metrics.movement.total + " Aufgaben";
+                if (byId("ringSubMovement")) byId("ringSubMovement").textContent = metrics.movement.done >= 1 ? "Ring geschlossen" : "0/1 Aufgabe";
 
                 if (byId("ringCircleFocus")) byId("ringCircleFocus").style.strokeDashoffset = String(circ - (circ * metrics.focus.pct) / 100);
                 if (byId("ringPctFocus")) byId("ringPctFocus").textContent = metrics.focus.pct + "%";
-                if (byId("ringSubFocus")) byId("ringSubFocus").textContent = metrics.focus.done + "/" + metrics.focus.total + " Aufgaben";
+                if (byId("ringSubFocus")) byId("ringSubFocus").textContent = metrics.focus.done >= 1 ? "Ring geschlossen" : "0/1 Aufgabe";
 
                 if (byId("ringCircleGratitude")) byId("ringCircleGratitude").style.strokeDashoffset = String(circ - (circ * metrics.gratitude.pct) / 100);
                 if (byId("ringPctGratitude")) byId("ringPctGratitude").textContent = metrics.gratitude.pct + "%";
-                if (byId("ringSubGratitude")) byId("ringSubGratitude").textContent = metrics.gratitude.done + "/" + metrics.gratitude.total + " Aufgaben";
+                if (byId("ringSubGratitude")) byId("ringSubGratitude").textContent = metrics.gratitude.done >= 1 ? "Ring geschlossen" : "0/1 Aufgabe";
 
                 document.querySelectorAll(".filter-btn").forEach(function (btn) {
                     const f = btn.getAttribute("data-filter");
