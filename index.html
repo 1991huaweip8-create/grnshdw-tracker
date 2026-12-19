@@ -700,6 +700,8 @@
                             <button type="button" data-card-filter="all" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer">Alle</button>
                             <button type="button" data-card-filter="Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Illustration Rare</button>
                             <button type="button" data-card-filter="Special Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Special Illustration Rare</button>
+                            <button type="button" data-card-filter="Trainer Gallery" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Trainer Gallery</button>
+                            <button type="button" data-card-filter="Galarian Gallery" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Galarian Gallery</button>
                         </div>
                         <div class="flex items-center gap-2">
                             <button type="button" id="sortCardsDexBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer">
@@ -1552,6 +1554,17 @@
                     gameData.testAmiiboPackV6Granted = true;
                     gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
                     scheduleCloudSave();
+                }
+                // Einmaliges Cleanup: Entfernt versehentlich gezogene Amiibo-Karten (nur Figuren behalten)
+                if (Array.isArray(gameData.amiiboCollection)) {
+                    const beforeLen = gameData.amiiboCollection.length;
+                    gameData.amiiboCollection = gameData.amiiboCollection.filter(function (a) {
+                        const u = String(a && a.uid || "");
+                        return u.length < 12 || u.slice(10, 12) === "00";
+                    });
+                    if (gameData.amiiboCollection.length !== beforeLen) {
+                        scheduleCloudSave();
+                    }
                 }
                 performDailyRollover();
                 if (byId("stepsDateInput") && !byId("stepsDateInput").value) {
@@ -2758,17 +2771,28 @@
             async function loadTcgPoolIfNeeded() {
                 if (tcgCardPoolCache && tcgCardPoolCache.length > 0) return tcgCardPoolCache;
                 const statusEl = byId("boosterModalStatus");
-                if (statusEl) statusEl.textContent = "Lade Illustration Rares & Special Illustration Rares (TCGdex)...";
+                if (statusEl) statusEl.textContent = "Lade IR, SIR, Trainer Gallery & Galarian Gallery (TCGdex)...";
 
                 const baseUrl = "https://api.tcgdex.net/v2/en/cards"; // Für Deutsch: /v2/de/cards
-                const [resIr, resSir] = await Promise.all([
-                    fetch(baseUrl + "?rarity=" + encodeURIComponent("Illustration Rare")),
-                    fetch(baseUrl + "?rarity=" + encodeURIComponent("Special Illustration Rare"))
+                const fetchRarity = async function (rarityName) {
+                    try {
+                        const r = await fetch(baseUrl + "?rarity=" + encodeURIComponent(rarityName));
+                        if (!r.ok) return [];
+                        const d = await r.json();
+                        return Array.isArray(d) ? d : [];
+                    } catch (e) {
+                        return [];
+                    }
+                };
+
+                const [irData, sirData, tgData, ggData] = await Promise.all([
+                    fetchRarity("Illustration Rare"),
+                    fetchRarity("Special Illustration Rare"),
+                    fetchRarity("Trainer Gallery Rare Holo"),
+                    fetchRarity("Galarian Gallery")
                 ]);
 
-                if (!resIr.ok || !resSir.ok) throw new Error("TCGdex API Fehler");
-
-                const [irData, sirData] = await Promise.all([resIr.json(), resSir.json()]);
+                if (!irData.length && !sirData.length) throw new Error("TCGdex API Fehler");
 
                 const normalize = function (list, rarityLabel) {
                     return (Array.isArray(list) ? list : [])
@@ -2789,7 +2813,9 @@
                 };
 
                 tcgCardPoolCache = normalize(irData, "Illustration Rare")
-                    .concat(normalize(sirData, "Special Illustration Rare"));
+                    .concat(normalize(sirData, "Special Illustration Rare"))
+                    .concat(normalize(tgData, "Trainer Gallery"))
+                    .concat(normalize(ggData, "Galarian Gallery"));
                 return tcgCardPoolCache;
             }
 
@@ -2825,12 +2851,17 @@
 
                     const irPool = pool.filter(function (c) { return c.rarity === "Illustration Rare"; });
                     const sirPool = pool.filter(function (c) { return c.rarity === "Special Illustration Rare"; });
+                    const galleryPool = pool.filter(function (c) { return c.rarity === "Trainer Gallery" || c.rarity === "Galarian Gallery"; });
 
                     const rawDrawn = [];
                     for (let i = 0; i < 3; i++) {
-                        // 25% Chance auf Special Illustration Rare, sonst Illustration Rare
-                        const useSir = (Math.random() < 0.25 && sirPool.length > 0);
-                        const sourcePool = useSir ? sirPool : (irPool.length > 0 ? irPool : pool);
+                        const r = Math.random();
+                        let sourcePool = irPool.length > 0 ? irPool : pool;
+                        if (r < 0.25 && sirPool.length > 0) {
+                            sourcePool = sirPool;
+                        } else if (r < 0.50 && galleryPool.length > 0) {
+                            sourcePool = galleryPool;
+                        }
                         const pick = Object.assign({}, sourcePool[Math.floor(Math.random() * sourcePool.length)]);
                         rawDrawn.push(pick);
                     }
