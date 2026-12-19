@@ -719,7 +719,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">🎮 Amiibo-Figuren (Blind-Box)</h2>
-                            <p class="text-xs text-slate-400">Nur echte Figuren via amiiboapi.com • 1 Figur pro Pack • Duplikat = +20 XP</p>
+                            <p class="text-xs text-slate-400">Nur echte Figuren (GitHub N3evin/AmiiboAPI) • 1 Figur pro Pack • Duplikat = +20 XP</p>
                         </div>
                         <span id="amiiboCounterBadge" class="px-3 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold">
                             0 Figuren
@@ -3157,10 +3157,25 @@
 
             async function loadAmiiboPoolIfNeeded() {
                 if (amiiboPoolCache && amiiboPoolCache.length > 0) return amiiboPoolCache;
-                const res = await fetch("https://www.amiiboapi.com/api/amiibo/?type=figure");
+                const res = await fetch("https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/database/amiibo.json");
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 const json = await res.json();
-                amiiboPoolCache = (json && Array.isArray(json.amiibo)) ? json.amiibo : [];
+                const all = (json && json.amiibo && typeof json.amiibo === "object")
+                    ? Object.entries(json.amiibo).map(function ([key, val]) {
+                        const head = key.slice(0, 8);
+                        const tail = key.slice(8, 16);
+                        return {
+                            head: head,
+                            tail: tail,
+                            name: val.name || "Amiibo",
+                            gameSeries: val.gameSeries || "Nintendo",
+                            amiiboSeries: val.amiiboSeries || "",
+                            type: val.type || "",
+                            image: "https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_" + head + "-" + tail + ".png"
+                        };
+                    })
+                    : [];
+                amiiboPoolCache = all.filter(function (a) { return a.type === "Figure"; });
                 return amiiboPoolCache;
             }
 
