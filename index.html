@@ -3160,22 +3160,37 @@
                 const res = await fetch("https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/database/amiibo.json");
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 const json = await res.json();
-                const all = (json && json.amiibo && typeof json.amiibo === "object")
-                    ? Object.entries(json.amiibo).map(function ([key, val]) {
-                        const head = key.slice(0, 8);
-                        const tail = key.slice(8, 16);
-                        return {
-                            head: head,
-                            tail: tail,
-                            name: val.name || "Amiibo",
-                            gameSeries: val.gameSeries || "Nintendo",
-                            amiiboSeries: val.amiiboSeries || "",
-                            type: val.type || "",
-                            image: "https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_" + head + "-" + tail + ".png"
-                        };
-                    })
-                    : [];
-                amiiboPoolCache = all.filter(function (a) { return a.type === "Figure"; });
+                const rawMap = (json && json.amiibos && typeof json.amiibos === "object")
+                    ? json.amiibos
+                    : ((json && json.amiibo && typeof json.amiibo === "object") ? json.amiibo : {});
+
+                const gameSeriesMap = (json && json.game_series) ? json.game_series : {};
+                const amiiboSeriesMap = (json && json.amiibo_series) ? json.amiibo_series : {};
+                const typesMap = (json && json.types) ? json.types : {};
+
+                const all = Object.entries(rawMap).map(function ([key, val]) {
+                    const cleanKey = String(key).replace(/^0x/i, "").padStart(16, "0");
+                    const head = cleanKey.slice(0, 8);
+                    const tail = cleanKey.slice(8, 16);
+                    const typeKey = "0x" + tail.slice(0, 2);
+                    const rawType = val.type || typesMap[typeKey] || "";
+                    const gameSeriesKey = "0x" + head.slice(0, 3);
+                    const amiiboSeriesKey = "0x" + tail.slice(4, 6);
+                    return {
+                        head: head,
+                        tail: tail,
+                        name: val.name || "Amiibo",
+                        gameSeries: val.gameSeries || gameSeriesMap[gameSeriesKey] || "Nintendo",
+                        amiiboSeries: val.amiiboSeries || amiiboSeriesMap[amiiboSeriesKey] || "",
+                        type: String(rawType),
+                        image: "https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_" + head + "-" + tail + ".png"
+                    };
+                });
+
+                const figuresOnly = all.filter(function (a) {
+                    return a.type.toLowerCase() === "figure" || a.tail.slice(0, 2) === "00";
+                });
+                amiiboPoolCache = figuresOnly.length > 0 ? figuresOnly : all;
                 return amiiboPoolCache;
             }
 
