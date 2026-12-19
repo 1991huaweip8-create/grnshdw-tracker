@@ -1319,6 +1319,7 @@
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
                     amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
                     unopenedAmiiboPacks: raw.unopenedAmiiboPacks !== undefined ? Math.max(0, Number(raw.unopenedAmiiboPacks) || 0) : 1,
+                    testAmiiboPackV5Granted: Boolean(raw.testAmiiboPackV5Granted),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1516,6 +1517,11 @@
                     } catch (err) {}
                 }
 
+                if (!gameData.testAmiiboPackV5Granted) {
+                    gameData.testAmiiboPackV5Granted = true;
+                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
+                    scheduleCloudSave();
+                }
                 performDailyRollover();
                 if (byId("stepsDateInput") && !byId("stepsDateInput").value) {
                     byId("stepsDateInput").value = getTodayIso();
@@ -3188,7 +3194,9 @@
                 });
 
                 const figuresOnly = all.filter(function (a) {
-                    return a.type.toLowerCase() === "figure" || a.tail.slice(0, 2) === "00";
+                    const t = a.type.toLowerCase();
+                    if (t) return t === "figure";
+                    return a.tail.slice(2, 4) === "00";
                 });
                 amiiboPoolCache = figuresOnly.length > 0 ? figuresOnly : all;
                 return amiiboPoolCache;
