@@ -886,6 +886,31 @@
         </div>
     </div>
 
+
+    <!-- AMIIBO ZOOM / LIGHTBOX MODAL -->
+    <div id="amiiboZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+        <div class="relative w-full max-w-md sm:max-w-lg max-h-[94vh] flex flex-col bg-slate-900 border-2 border-indigo-400/70 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3">
+            <div class="relative z-20 flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <h3 id="amiiboZoomName" class="text-base sm:text-lg font-extrabold text-white truncate">Amiibo</h3>
+                    <p id="amiiboZoomMeta" class="text-xs text-indigo-300 truncate">Spielreihe</p>
+                </div>
+                <button type="button" id="closeAmiiboZoomBtn" class="relative z-30 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-72 sm:h-96 p-4">
+                <button type="button" id="prevAmiiboZoomBtn" aria-label="Vorherige Amiibo-Figur" class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">‹</button>
+                <img id="amiiboZoomImg" src="" alt="Amiibo groß" class="max-h-full max-w-full object-contain pointer-events-none">
+                <button type="button" id="nextAmiiboZoomBtn" aria-label="Nächste Amiibo-Figur" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
+            </div>
+
+            <div class="relative z-20 flex items-center justify-between text-xs pt-0.5 shrink-0">
+                <span id="amiiboZoomCount" class="font-bold text-amber-300">Anzahl: 1</span>
+                <span id="amiiboZoomDate" class="text-slate-400"></span>
+            </div>
+        </div>
+    </div>
+
     <!-- BADGE DETAIL MODAL -->
     <div id="badgeDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div id="badgeModalCard" class="w-full max-w-md bg-slate-900 border-2 border-amber-500/50 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 relative">
@@ -1320,6 +1345,7 @@
                     amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
                     unopenedAmiiboPacks: raw.unopenedAmiiboPacks !== undefined ? Math.max(0, Number(raw.unopenedAmiiboPacks) || 0) : 1,
                     testAmiiboPackV5Granted: Boolean(raw.testAmiiboPackV5Granted),
+                    testAmiiboPackV6Granted: Boolean(raw.testAmiiboPackV6Granted),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1519,6 +1545,11 @@
 
                 if (!gameData.testAmiiboPackV5Granted) {
                     gameData.testAmiiboPackV5Granted = true;
+                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
+                    scheduleCloudSave();
+                }
+                if (!gameData.testAmiiboPackV6Granted) {
+                    gameData.testAmiiboPackV6Granted = true;
                     gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
                     scheduleCloudSave();
                 }
@@ -3178,7 +3209,7 @@
                     const cleanKey = String(key).replace(/^0x/i, "").padStart(16, "0");
                     const head = cleanKey.slice(0, 8);
                     const tail = cleanKey.slice(8, 16);
-                    const typeKey = "0x" + tail.slice(0, 2);
+                    const typeKey = "0x" + tail.slice(2, 4);
                     const rawType = val.type || typesMap[typeKey] || "";
                     const gameSeriesKey = "0x" + head.slice(0, 3);
                     const amiiboSeriesKey = "0x" + tail.slice(4, 6);
@@ -3307,8 +3338,12 @@
                 }
 
                 visible.forEach(function (a) {
-                    const el = document.createElement("div");
-                    el.className = "bg-slate-900 border border-indigo-500/35 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative";
+                    const el = document.createElement("button");
+                    el.type = "button";
+                    el.className = "bg-slate-900 border border-indigo-500/35 hover:border-indigo-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
+                    el.addEventListener("click", function () {
+                        openAmiiboZoom(a.uid);
+                    });
                     el.innerHTML =
                         ((a.count || 1) > 1
                             ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-amber-300">x' + a.count + "</span>"
@@ -3321,6 +3356,92 @@
                     grid.appendChild(el);
                 });
             }
+
+
+            // ==================== AMIIBO ZOOM / LIGHTBOX ====================
+            let amiiboZoomList = [];
+            let amiiboZoomIndex = 0;
+
+            function getVisibleAmiiboList() {
+                const list = Array.isArray(gameData.amiiboCollection) ? gameData.amiiboCollection : [];
+                return list.filter(function (a) {
+                    return amiiboSeriesFilterVal === "all" || a.gameSeries === amiiboSeriesFilterVal;
+                });
+            }
+
+            function renderAmiiboZoomAt(index) {
+                if (!amiiboZoomList.length) return;
+                amiiboZoomIndex = (index + amiiboZoomList.length) % amiiboZoomList.length;
+                const item = amiiboZoomList[amiiboZoomIndex];
+
+                if (byId("amiiboZoomName")) byId("amiiboZoomName").textContent = item.name || "Amiibo";
+                if (byId("amiiboZoomMeta")) {
+                    byId("amiiboZoomMeta").textContent = (item.gameSeries || "Nintendo") + (item.amiiboSeries ? (" • " + item.amiiboSeries) : "");
+                }
+                const imgEl = byId("amiiboZoomImg");
+                if (imgEl) imgEl.src = item.image || "";
+
+                if (byId("amiiboZoomCount")) {
+                    byId("amiiboZoomCount").textContent = "Anzahl: " + (item.count || 1) + (amiiboZoomList.length > 1 ? (" • " + (amiiboZoomIndex + 1) + "/" + amiiboZoomList.length) : "");
+                }
+                if (byId("amiiboZoomDate")) {
+                    byId("amiiboZoomDate").textContent = item.date ? ("Erhalten: " + formatDeDate(item.date)) : "";
+                }
+
+                const prevBtn = byId("prevAmiiboZoomBtn");
+                const nextBtn = byId("nextAmiiboZoomBtn");
+                if (prevBtn && nextBtn) {
+                    if (amiiboZoomList.length > 1) {
+                        prevBtn.classList.remove("hidden");
+                        nextBtn.classList.remove("hidden");
+                    } else {
+                        prevBtn.classList.add("hidden");
+                        nextBtn.classList.add("hidden");
+                    }
+                }
+            }
+
+            function closeAmiiboZoom() {
+                const modal = byId("amiiboZoomModal");
+                if (modal) modal.classList.add("hidden");
+            }
+
+            function openAmiiboZoom(uid) {
+                const modal = byId("amiiboZoomModal");
+                if (!modal) return;
+                amiiboZoomList = getVisibleAmiiboList();
+                const idx = amiiboZoomList.findIndex(function (a) { return a.uid === uid; });
+                amiiboZoomIndex = idx >= 0 ? idx : 0;
+                if (!amiiboZoomList.length) return;
+                renderAmiiboZoomAt(amiiboZoomIndex);
+                modal.classList.remove("hidden");
+            }
+
+            if (byId("closeAmiiboZoomBtn")) byId("closeAmiiboZoomBtn").addEventListener("click", closeAmiiboZoom);
+            if (byId("amiiboZoomModal")) {
+                byId("amiiboZoomModal").addEventListener("click", function (e) {
+                    if (e.target === byId("amiiboZoomModal")) closeAmiiboZoom();
+                });
+            }
+            if (byId("prevAmiiboZoomBtn")) {
+                byId("prevAmiiboZoomBtn").addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    renderAmiiboZoomAt(amiiboZoomIndex - 1);
+                });
+            }
+            if (byId("nextAmiiboZoomBtn")) {
+                byId("nextAmiiboZoomBtn").addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    renderAmiiboZoomAt(amiiboZoomIndex + 1);
+                });
+            }
+            document.addEventListener("keydown", function (e) {
+                const modal = byId("amiiboZoomModal");
+                if (!modal || modal.classList.contains("hidden")) return;
+                if (e.key === "Escape") closeAmiiboZoom();
+                else if (e.key === "ArrowLeft" && amiiboZoomList.length > 1) renderAmiiboZoomAt(amiiboZoomIndex - 1);
+                else if (e.key === "ArrowRight" && amiiboZoomList.length > 1) renderAmiiboZoomAt(amiiboZoomIndex + 1);
+            });
 
             function renderAll() {
                 syncStreakFromData();
