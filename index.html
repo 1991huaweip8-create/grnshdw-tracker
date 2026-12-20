@@ -3995,8 +3995,7 @@
                             series: seriesMap[seriesKey] || gameMap[gameKey] || "Sonstige",
                             gameSeries: gameMap[gameKey] || "",
                             type: typesMap[typeKey] || "Figure",
-                            image: "./images/" + filename,
-                            fallbackImage: "https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/" + filename
+                            image: "./images/" + filename
                         });
                     });
                 } else {
@@ -4012,8 +4011,7 @@
                             series: a.amiiboSeries || a.gameSeries || "Sonstige",
                             gameSeries: a.gameSeries || "",
                             type: a.type || "Figure",
-                            image: filename ? ("./images/" + filename) : rawImg,
-                            fallbackImage: rawImg
+                            image: filename ? ("./images/" + filename) : rawImg
                         });
                     });
                 }
@@ -4066,7 +4064,6 @@
                             gameSeries: pick.gameSeries,
                             type: pick.type,
                             image: pick.image,
-                            fallbackImage: pick.fallbackImage,
                             count: 1,
                             date: getTodayIso()
                         });
@@ -4141,7 +4138,7 @@
                     el.className = "bg-slate-900 border border-rose-500/35 hover:border-rose-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
                     el.addEventListener("click", function () { openAmiiboZoom(a.id); });
 
-                    const imgHtml = '<img src="' + a.image + '" alt="' + a.name + '" class="max-h-full max-w-full object-contain" loading="lazy" onerror="this.onerror=null;this.src=\'' + (a.fallbackImage || "") + '\'">';
+                    const imgHtml = '<img src="' + a.image + '" alt="' + a.name + '" class="max-h-full max-w-full object-contain" loading="lazy">';
                     el.innerHTML =
                         ((a.count || 1) > 1
                             ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-rose-300">x' + a.count + "</span>"
@@ -4167,11 +4164,8 @@
                 }
                 const imgEl = byId("amiiboZoomImg");
                 if (imgEl) {
-                    imgEl.onerror = function () {
-                        imgEl.onerror = null;
-                        imgEl.src = item.fallbackImage || "";
-                    };
-                    imgEl.src = item.image || item.fallbackImage || "";
+                    imgEl.onerror = null;
+                    imgEl.src = item.image || "";
                 }
                 if (byId("amiiboZoomCount")) {
                     byId("amiiboZoomCount").textContent = "Anzahl: " + (item.count || 1) + (amiiboZoomList.length > 1 ? (" • " + (amiiboZoomIndex + 1) + "/" + amiiboZoomList.length) : "");
