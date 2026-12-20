@@ -3301,7 +3301,7 @@
                     return metObjectIdsCache[catKey];
                 }
                 const cat = MET_CATEGORIES[catKey];
-                const url = MET_API_BASE + "/search?hasImages=true&departmentId=" + cat.departmentId + "&q=" + encodeURIComponent(cat.query);
+                const url = MET_API_BASE + "/objects?departmentIds=" + cat.departmentId;
                 const res = await fetch(url);
                 if (!res.ok) throw new Error("Met API HTTP " + res.status);
                 const data = await res.json();
