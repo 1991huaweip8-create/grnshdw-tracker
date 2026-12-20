@@ -1309,6 +1309,7 @@
                     tcgCards: [],
                     amiiboCollection: [],
                     unopenedAmiiboPacks: 1,
+                    testAmiiboPackV10Granted: false,
                     boosterStepMilestoneTracker: 0,
                     pokemonTrophies: [],
                     eggStepsProgress: 0,
@@ -1403,6 +1404,7 @@
                     testAmiiboPackV7Granted: Boolean(raw.testAmiiboPackV7Granted),
                     testAmiiboPackV8Granted: Boolean(raw.testAmiiboPackV8Granted),
                     testAmiiboPackV9Granted: Boolean(raw.testAmiiboPackV9Granted),
+                    testAmiiboPackV10Granted: Boolean(raw.testAmiiboPackV10Granted),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1623,6 +1625,31 @@
                 if (!gameData.testAmiiboPackV9Granted) {
                     gameData.testAmiiboPackV9Granted = true;
                     gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
+                    scheduleCloudSave();
+                }
+                if (!gameData.testAmiiboPackV10Granted) {
+                    gameData.testAmiiboPackV10Granted = true;
+                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
+
+                    let marioCopiesToRemove = 2;
+                    if (Array.isArray(gameData.amiiboCollection)) {
+                        gameData.amiiboCollection = gameData.amiiboCollection.filter(function (amiibo) {
+                            if (marioCopiesToRemove <= 0) return true;
+
+                            const name = String(amiibo && amiibo.name || "").trim().toLowerCase();
+                            if (!/(^|\s)mario(?:\s|$)/.test(name)) return true;
+
+                            const copies = Math.max(1, Number(amiibo.count) || 1);
+                            const removed = Math.min(copies, marioCopiesToRemove);
+                            const remaining = copies - removed;
+                            marioCopiesToRemove -= removed;
+
+                            if (remaining <= 0) return false;
+                            amiibo.count = remaining;
+                            return true;
+                        });
+                    }
+
                     scheduleCloudSave();
                 }
                 // Einmaliges Cleanup: Entfernt Sandy-Karte und versehentlich gezogene Amiibo-Karten (nur Figuren behalten)
