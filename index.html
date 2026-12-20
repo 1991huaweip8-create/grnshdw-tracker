@@ -93,6 +93,10 @@
                         class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-extrabold text-xs transition cursor-pointer">
                         🎴 <span id="headerBoosterCount">0</span>
                     </button>
+                    <button type="button" id="headerAmiiboPacksBtn" title="Amiibo-Packs anzeigen"
+                        class="px-2.5 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/60 text-rose-200 font-extrabold text-xs transition cursor-pointer">
+                        🎮 <span id="headerAmiiboCount">0</span>
+                    </button>
                     <span id="headerShieldBadge" title="Streak-Schild (1x pro Woche verfügbar)"
                         class="px-2 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs">
                         🛡️ 1/1
@@ -757,18 +761,23 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">🎮 Amiibo-Regal</h2>
-                            <p class="text-xs text-slate-400">Lokale Sammlung aus amiibo.json &amp; /images • 1 Figur pro Pack • Duplikat = +25 XP</p>
+                            <p class="text-xs text-slate-400">Lokale Sammlung aus amiibo.json &amp; /images • Packs durch Wochen-Kiste, Triple-Ring (25%), Walking Pad 60 Min. &amp; 50k Schritte • Duplikat = +25 XP</p>
                         </div>
-                        <span id="amiiboCounterBadge" class="px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-extrabold">
-                            0 Figuren
-                        </span>
+                        <div class="flex items-center gap-2">
+                            <span id="amiiboPacksBadge" class="px-3 py-1.5 rounded-full bg-slate-950 border border-rose-400/40 text-rose-200 text-xs font-extrabold">
+                                🎁 0 Packs
+                            </span>
+                            <span id="amiiboCounterBadge" class="px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-extrabold">
+                                0 Figuren
+                            </span>
+                        </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <select id="amiiboSeriesFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[240px]">
                             <option value="all">Alle Serien</option>
                         </select>
-                        <button type="button" id="drawAmiiboBtn" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                            🎁 Amiibo-Pack öffnen (0)
+                        <button type="button" id="drawAmiiboBtn" disabled class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                            🔒 Amiibo-Packs (0)
                         </button>
                     </div>
                 </div>
@@ -1368,6 +1377,7 @@
                     unopenedMetPacks: 1,
                     amiiboCollection: [],
                     unopenedAmiiboPacks: 1,
+                    amiiboResetV2Done: true,
                     boosterStepMilestoneTracker: 0,
                     pokemonTrophies: [],
                     eggStepsProgress: 0,
@@ -1457,8 +1467,9 @@
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
                     metCollection: Array.isArray(raw.metCollection) ? raw.metCollection : [],
                     unopenedMetPacks: raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1,
-                    amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection.filter(function (a) { return a && !String(a.id || "").toLowerCase().includes("0183020103a80502") && !String(a.name || "").toLowerCase().includes("nook"); }) : [],
-                    unopenedAmiiboPacks: Math.max(1, Number(raw.unopenedAmiiboPacks) || 0),
+                    amiiboCollection: raw.amiiboResetV2Done ? (Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : []) : [],
+                    unopenedAmiiboPacks: raw.amiiboResetV2Done ? Math.max(0, Number(raw.unopenedAmiiboPacks) || 0) : 1,
+                    amiiboResetV2Done: true,
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1640,6 +1651,7 @@
                     }
                 } catch (e) {}
 
+                let needResetSync = false;
                 if (supabaseClient && currentUser) {
                     try {
                         const res = await supabaseClient
@@ -1649,7 +1661,9 @@
                             .maybeSingle();
 
                         if (res.data && res.data.game_data) {
-                            gameData = migrateGameData(res.data.game_data);
+                            const rawData = res.data.game_data;
+                            if (!rawData.amiiboResetV2Done) needResetSync = true;
+                            gameData = migrateGameData(rawData);
                         } else {
                             await persistToSupabaseNow();
                         }
@@ -1657,6 +1671,9 @@
                 }
 
                 performDailyRollover();
+                if (needResetSync) {
+                    await persistToSupabaseNow();
+                }
                 if (byId("stepsDateInput") && !byId("stepsDateInput").value) {
                     byId("stepsDateInput").value = getTodayIso();
                 }
@@ -2101,7 +2118,7 @@
                         awardRandomPokemon("WP-60", wp60Key, false, drop);
                         grantBooster(1, "Walking Pad 60 Min.");
                         grantMetPack(1, "Walking Pad 60 Min.");
-                    grantAmiiboPack(1, "Walking Pad 60 Min.");
+                        grantAmiiboPack(1, "Walking Pad 60 Min.");
                     }
                 }
                 autoCompleteStepQuestsIfEligible(newSteps, Boolean(triggerWalkingPad));
@@ -2237,7 +2254,7 @@
                     byId("ghostCompareText").textContent = "👻 vs. 30d-Schnitt (" + formatNumberDe(avg30) + "): " + (diffGhost >= 0 ? "+" : "") + formatNumberDe(diffGhost) + " Schritte";
                 }
 
-                // Wochen-Boss (77.000 Schritte) & Sprite-Vorschau
+                // Wochen-Boss (56.000 Schritte) & Sprite-Vorschau
                 const wkKey = getIsoWeekKey(todayIso);
                 const bossInfo = ensureWeeklyBoss(wkKey);
                 const wStats = getWeeklyStats();
@@ -2637,7 +2654,7 @@
                 if (!gameData.weeklyBosses[wkKey]) {
                     const rolled = rollGen1To3Pokemon(true);
                     gameData.weeklyBosses[wkKey] = { id: rolled.id, shiny: rolled.shiny, claimed: false };
-		scheduleCloudSave();
+                    scheduleCloudSave();
                 }
                 return gameData.weeklyBosses[wkKey];
             }
@@ -2707,6 +2724,7 @@
                     while (gameData.boosterStepMilestoneTracker >= 50000) {
                         gameData.boosterStepMilestoneTracker -= 50000;
                         grantBooster(1, "50.000-Schritte-Meilenstein");
+                        grantAmiiboPack(1, "50.000-Schritte-Meilenstein");
                     }
                 }
 
@@ -3124,6 +3142,7 @@
                 if (byId("headerXpText")) byId("headerXpText").textContent = lvlInfo.currentLevelXp + " / " + lvlInfo.nextLevelXp + " XP";
                 if (byId("headerXpBar")) byId("headerXpBar").style.width = lvlInfo.progressPercent + "%";
                 if (byId("headerStreak")) byId("headerStreak").textContent = String(gameData.streak);
+                if (byId("headerAmiiboCount")) byId("headerAmiiboCount").textContent = String(Number(gameData.unopenedAmiiboPacks) || 0);
 
                 if (byId("statTotalXp")) byId("statTotalXp").textContent = gameData.xp + " XP • LVL " + lvlInfo.level;
                 if (byId("statBestStreak")) byId("statBestStreak").textContent = (gameData.bestStreak || 0) + " Tage";
@@ -3414,7 +3433,6 @@
                 gameData.unopenedMetPacks = (Number(gameData.unopenedMetPacks) || 0) + add;
                 showToast("🏛️ +" + add + " Artefakt-Pack (" + reason + ")!", "success");
                 renderMetCollection();
-                renderAmiiboCollection();
             }
 
             async function openMetPack() {
@@ -3509,124 +3527,215 @@
                     });
                     el.innerHTML =
                         ((a.count || 1) > 1
-                            ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-amber-300">x' + a.count + "</span>"
+                            ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/90 border border-slate-700 text-[10px] font-extrabold text-amber-300 z-10">x' + a.count + "</span>"
                             : "") +
-                        '<div class="w-full h-36 flex items-center justify-center bg-slate-950 rounded-xl overflow-hidden">' +
-                            '<img src="' + a.image + '" alt="' + a.title + '" class="w-full h-full object-cover" loading="lazy">' +
+                        '<div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-950 border border-slate-800/80 flex items-center justify-center">' +
+                            '<img src="' + (a.image || a.imageLarge || "") + '" alt="' + String(a.title || "Artefakt").replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy">' +
                         "</div>" +
-                        '<p class="text-xs font-bold text-white truncate w-full">' + a.title + "</p>" +
-                        '<p class="text-[10px] font-semibold text-amber-300 truncate w-full">' + (a.categoryLabel || "") + "</p>";
+                        '<p class="text-[11px] font-bold text-white truncate w-full">' + (a.title || "Unbenanntes Werk") + "</p>" +
+                        '<p class="text-[10px] text-amber-300/90 truncate w-full">' + (a.artistDisplayName || a.categoryLabel || "Met Collection") + "</p>";
                     grid.appendChild(el);
                 });
             }
 
-            // ==================== MET COLLECTION ZOOM / LIGHTBOX ====================
-            let metZoomList = [];
-            let metZoomIndex = 0;
+            // ==================== AMIIBO-REGAL (LOKALE amiibo.json & /images) ====================
+            let amiiboCatalogCache = null;
+            let amiiboSeriesFilterVal = "all";
+            let currentAmiiboZoomList = [];
+            let currentAmiiboZoomIndex = -1;
 
-            function getVisibleMetList() {
-                const list = Array.isArray(gameData.metCollection) ? gameData.metCollection : [];
-                return list.filter(function (a) {
-                    return metCategoryFilterVal === "all" || a.categoryKey === metCategoryFilterVal;
-                });
+            function getAmiiboKey(item) {
+                if (!item) return "";
+                return String((item.head || "") + (item.tail || "") || item.image || item.name || "");
             }
 
-            function renderMetZoomAt(index) {
-                if (!metZoomList.length) return;
-                metZoomIndex = (index + metZoomList.length) % metZoomList.length;
-                const item = metZoomList[metZoomIndex];
+            async function loadAmiiboCatalog() {
+                if (Array.isArray(amiiboCatalogCache) && amiiboCatalogCache.length > 0) {
+                    return amiiboCatalogCache;
+                }
+                const res = await fetch("./amiibo.json");
+                if (!res.ok) throw new Error("amiibo.json konnte nicht geladen werden (HTTP " + res.status + ")");
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : (Array.isArray(data && data.amiibo) ? data.amiibo : []);
+                if (!list.length) throw new Error("amiibo.json enthält keine Einträge");
+                amiiboCatalogCache = list.filter(function (a) { return a && a.name && a.image; });
+                return amiiboCatalogCache;
+            }
 
-                if (byId("metZoomName")) byId("metZoomName").textContent = item.title || "Artefakt";
-                if (byId("metZoomMeta")) {
-                    const parts = [item.categoryLabel, item.artistDisplayName, item.objectDate].filter(Boolean);
-                    byId("metZoomMeta").textContent = parts.join(" • ");
+            function grantAmiiboPack(amount, reason) {
+                const add = Math.max(1, Number(amount) || 1);
+                gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + add;
+                showToast("🎮 +" + add + " Amiibo-Pack (" + reason + ")!", "success");
+                renderAmiiboCollection();
+                renderHeaderAndStats();
+            }
+
+            async function openAmiiboPack() {
+                const packs = Number(gameData.unopenedAmiiboPacks) || 0;
+                if (packs <= 0) {
+                    showToast("Kein Amiibo-Pack verfügbar – schließe erst Ziele ab!", "info");
+                    return;
                 }
-                const imgEl = byId("metZoomImg");
-                if (imgEl) {
-                    imgEl.onerror = function () {
-                        imgEl.onerror = null;
-                        imgEl.src = item.image || "";
-                    };
-                    imgEl.src = item.imageLarge || item.image || "";
+                const btn = byId("drawAmiiboBtn");
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = "⏳ Ziehe Figur...";
                 }
-                const linkEl = byId("metZoomLink");
-                if (linkEl) {
-                    if (item.objectURL) {
-                        linkEl.href = item.objectURL;
-                        linkEl.classList.remove("hidden");
+                try {
+                    const catalog = await loadAmiiboCatalog();
+                    const pool = (amiiboSeriesFilterVal && amiiboSeriesFilterVal !== "all")
+                        ? catalog.filter(function (a) { return a.amiiboSeries === amiiboSeriesFilterVal; })
+                        : catalog;
+                    const activePool = pool.length > 0 ? pool : catalog;
+                    const pick = activePool[Math.floor(Math.random() * activePool.length)];
+                    const key = getAmiiboKey(pick);
+
+                    gameData.unopenedAmiiboPacks = Math.max(0, packs - 1);
+                    if (!Array.isArray(gameData.amiiboCollection)) gameData.amiiboCollection = [];
+                    const existing = gameData.amiiboCollection.find(function (a) { return getAmiiboKey(a) === key; });
+
+                    if (existing) {
+                        existing.count = (existing.count || 1) + 1;
+                        gameData.xp = (Number(gameData.xp) || 0) + 25;
+                        showToast("🎮 Duplikat: " + pick.name + " (+25 XP)", "info");
                     } else {
-                        linkEl.classList.add("hidden");
+                        gameData.amiiboCollection.unshift({
+                            id: key,
+                            head: pick.head || "",
+                            tail: pick.tail || "",
+                            name: pick.name,
+                            character: pick.character || pick.name,
+                            amiiboSeries: pick.amiiboSeries || "Amiibo",
+                            gameSeries: pick.gameSeries || "",
+                            type: pick.type || "Figure",
+                            image: pick.image,
+                            count: 1,
+                            date: getTodayIso()
+                        });
+                        showToast("🎮 Neue Amiibo-Figur: " + pick.name + "!", "success");
                     }
+                    renderAmiiboCollection();
+                    renderHeaderAndStats();
+                    scheduleCloudSave();
+                } catch (err) {
+                    showToast("Amiibo-Fehler: " + (err.message || "amiibo.json nicht erreichbar"), "error");
+                    renderAmiiboCollection();
                 }
-                if (byId("metZoomCount")) {
-                    byId("metZoomCount").textContent = "Anzahl: " + (item.count || 1) + (metZoomList.length > 1 ? (" • " + (metZoomIndex + 1) + "/" + metZoomList.length) : "");
+            }
+
+            function renderAmiiboCollection() {
+                const list = Array.isArray(gameData.amiiboCollection) ? gameData.amiiboCollection : [];
+                const packs = Number(gameData.unopenedAmiiboPacks) || 0;
+
+                if (byId("amiiboCounterBadge")) {
+                    byId("amiiboCounterBadge").textContent = list.length + " Figuren";
                 }
-                if (byId("metZoomDate")) {
-                    byId("metZoomDate").textContent = item.date ? ("Entdeckt: " + formatDeDate(item.date)) : "";
+                if (byId("amiiboPacksBadge")) {
+                    byId("amiiboPacksBadge").textContent = "🎁 " + packs + (packs === 1 ? " Pack" : " Packs");
+                }
+                if (byId("headerAmiiboCount")) {
+                    byId("headerAmiiboCount").textContent = String(packs);
                 }
 
-                const prevBtn = byId("prevMetZoomBtn");
-                const nextBtn = byId("nextMetZoomBtn");
-                if (prevBtn && nextBtn) {
-                    if (metZoomList.length > 1) {
-                        prevBtn.classList.remove("hidden");
-                        nextBtn.classList.remove("hidden");
-                    } else {
-                        prevBtn.classList.add("hidden");
-                        nextBtn.classList.add("hidden");
+                const btn = byId("drawAmiiboBtn");
+                if (btn) {
+                    btn.disabled = packs <= 0;
+                    btn.textContent = packs > 0
+                        ? ("🎁 Amiibo-Pack öffnen (" + packs + ")")
+                        : "🔒 Amiibo-Packs (0)";
+                }
+
+                const sel = byId("amiiboSeriesFilter");
+                if (sel) {
+                    const currentVal = sel.value || amiiboSeriesFilterVal || "all";
+                    const seriesSet = {};
+                    list.forEach(function (a) { if (a.amiiboSeries) seriesSet[a.amiiboSeries] = true; });
+                    if (Array.isArray(amiiboCatalogCache)) {
+                        amiiboCatalogCache.forEach(function (a) { if (a.amiiboSeries) seriesSet[a.amiiboSeries] = true; });
                     }
+                    const seriesNames = Object.keys(seriesSet).sort();
+                    if (sel.options.length !== seriesNames.length + 1) {
+                        sel.innerHTML = '<option value="all">Alle Serien</option>';
+                        seriesNames.forEach(function (sName) {
+                            const opt = document.createElement("option");
+                            opt.value = sName;
+                            opt.textContent = sName;
+                            sel.appendChild(opt);
+                        });
+                    }
+                    sel.value = seriesNames.indexOf(currentVal) >= 0 ? currentVal : "all";
+                    amiiboSeriesFilterVal = sel.value;
                 }
-            }
 
-            function closeMetZoom() {
-                const modal = byId("metZoomModal");
-                if (modal) modal.classList.add("hidden");
-            }
+                const grid = byId("amiiboGrid");
+                if (!grid) return;
+                grid.innerHTML = "";
 
-            function openMetZoom(objectID) {
-                const modal = byId("metZoomModal");
-                if (!modal) return;
-                metZoomList = getVisibleMetList();
-                const idx = metZoomList.findIndex(function (a) { return Number(a.objectID) === Number(objectID); });
-                metZoomIndex = idx >= 0 ? idx : 0;
-                if (!metZoomList.length) return;
-                renderMetZoomAt(metZoomIndex);
-                modal.classList.remove("hidden");
-            }
+                const visible = list.filter(function (a) {
+                    return amiiboSeriesFilterVal === "all" || a.amiiboSeries === amiiboSeriesFilterVal;
+                });
 
-            if (byId("closeMetZoomBtn")) byId("closeMetZoomBtn").addEventListener("click", closeMetZoom);
-            if (byId("metZoomModal")) {
-                byId("metZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("metZoomModal")) closeMetZoom();
+                if (visible.length === 0) {
+                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Amiibo-Figuren in dieser Ansicht. Öffne oben ein Amiibo-Pack!</p>';
+                    return;
+                }
+
+                visible.forEach(function (a) {
+                    const el = document.createElement("button");
+                    el.type = "button";
+                    el.className = "bg-slate-900 border border-rose-500/35 hover:border-rose-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
+                    el.addEventListener("click", function () {
+                        openAmiiboZoom(getAmiiboKey(a));
+                    });
+                    el.innerHTML =
+                        ((a.count || 1) > 1
+                            ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/90 border border-slate-700 text-[10px] font-extrabold text-rose-300 z-10">x' + a.count + "</span>"
+                            : "") +
+                        '<div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-950 border border-slate-800/80 flex items-center justify-center p-2">' +
+                            '<img src="' + (a.image || "") + '" alt="' + String(a.name || "Amiibo").replace(/"/g, "&quot;") + '" class="max-w-full max-h-full object-contain" loading="lazy">' +
+                        "</div>" +
+                        '<p class="text-[11px] font-bold text-white truncate w-full">' + (a.name || "Amiibo") + "</p>" +
+                        '<p class="text-[10px] text-rose-300/90 truncate w-full">' + (a.amiiboSeries || a.gameSeries || "") + "</p>";
+                    grid.appendChild(el);
                 });
             }
-            if (byId("prevMetZoomBtn")) {
-                byId("prevMetZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderMetZoomAt(metZoomIndex - 1);
-                });
+
+            function renderAmiiboZoomAtIndex(idx) {
+                if (!currentAmiiboZoomList.length) return;
+                const safeIdx = ((idx % currentAmiiboZoomList.length) + currentAmiiboZoomList.length) % currentAmiiboZoomList.length;
+                currentAmiiboZoomIndex = safeIdx;
+                const a = currentAmiiboZoomList[safeIdx];
+                if (byId("amiiboZoomName")) byId("amiiboZoomName").textContent = a.name || "Amiibo";
+                if (byId("amiiboZoomMeta")) byId("amiiboZoomMeta").textContent = [a.amiiboSeries, a.type].filter(Boolean).join(" • ");
+                if (byId("amiiboZoomImg")) byId("amiiboZoomImg").src = a.image || "";
+                if (byId("amiiboZoomCount")) byId("amiiboZoomCount").textContent = "Anzahl: " + (a.count || 1);
+                if (byId("amiiboZoomDate")) byId("amiiboZoomDate").textContent = a.date ? ("Erhalten: " + formatDeDate(a.date)) : "";
+                const showArrows = currentAmiiboZoomList.length > 1;
+                if (byId("prevAmiiboZoomBtn")) byId("prevAmiiboZoomBtn").classList.toggle("hidden", !showArrows);
+                if (byId("nextAmiiboZoomBtn")) byId("nextAmiiboZoomBtn").classList.toggle("hidden", !showArrows);
             }
-            if (byId("nextMetZoomBtn")) {
-                byId("nextMetZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderMetZoomAt(metZoomIndex + 1);
+
+            function openAmiiboZoom(key) {
+                const list = Array.isArray(gameData.amiiboCollection) ? gameData.amiiboCollection : [];
+                currentAmiiboZoomList = list.filter(function (a) {
+                    return amiiboSeriesFilterVal === "all" || a.amiiboSeries === amiiboSeriesFilterVal;
                 });
+                const idx = currentAmiiboZoomList.findIndex(function (a) { return getAmiiboKey(a) === key; });
+                if (idx < 0) return;
+                renderAmiiboZoomAtIndex(idx);
+                if (byId("amiiboZoomModal")) byId("amiiboZoomModal").classList.remove("hidden");
             }
-            document.addEventListener("keydown", function (e) {
-                const modal = byId("metZoomModal");
-                if (!modal || modal.classList.contains("hidden")) return;
-                if (e.key === "Escape") closeMetZoom();
-                else if (e.key === "ArrowLeft" && metZoomList.length > 1) renderMetZoomAt(metZoomIndex - 1);
-                else if (e.key === "ArrowRight" && metZoomList.length > 1) renderMetZoomAt(metZoomIndex + 1);
-            });
+
+            function closeAmiiboZoom() {
+                if (byId("amiiboZoomModal")) byId("amiiboZoomModal").classList.add("hidden");
+            }
 
             function renderAll() {
-                syncStreakFromData();
                 renderTabs();
                 renderHeaderAndStats();
-                renderTasksAndRings();
                 renderWeeklySection();
                 renderRandomMemoryCard();
+                renderTasksAndRings();
                 renderStepsPanel();
                 renderJournal();
                 renderVault();
@@ -3635,98 +3744,85 @@
                 renderPokedex();
                 renderCardsAlbum();
                 renderMetCollection();
+                renderAmiiboCollection();
             }
 
-            // ==================== EVENT LISTENERS ====================
-            document.querySelectorAll(".tab-btn").forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    activeTab = btn.getAttribute("data-tab") || "tasks";
-                    renderTabs();
-                });
-            });
+            function downloadBackupJson() {
+                const dataStr = JSON.stringify(gameData, null, 2);
+                const blob = new Blob([dataStr], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "tages-tracker-backup-" + getTodayIso() + ".json";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("Backup heruntergeladen.", "success");
+            }
 
-            document.querySelectorAll(".filter-btn").forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    taskCategoryFilter = btn.getAttribute("data-filter") || "all";
-                    renderTasksAndRings();
-                });
-            });
+            function handleUploadBackup(e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    try {
+                        const parsed = JSON.parse(String(ev.target.result));
+                        gameData = migrateGameData(parsed);
+                        performDailyRollover();
+                        renderAll();
+                        persistToSupabaseNow();
+                        showToast("Backup erfolgreich wiederhergestellt!", "success");
+                    } catch (err) {
+                        showToast("Ungültige Backup-Datei.", "error");
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = "";
+            }
 
-            document.querySelectorAll(".album-filter-btn").forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    albumFilter = btn.getAttribute("data-album-filter") || "all";
-                    renderAlbum();
-                });
-            });
+            let currentZoomCardList = [];
+            let currentZoomCardIndex = -1;
 
-            document.querySelectorAll(".poke-filter-btn").forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    pokeFilter = btn.getAttribute("data-poke-filter") || "all";
-                    document.querySelectorAll(".poke-filter-btn").forEach(function (b) {
-                        b.className = b.getAttribute("data-poke-filter") === pokeFilter
-                            ? "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer"
-                            : "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
-                    });
-                    renderPokedex();
-                });
-            });
-
-            if (byId("claimWeeklyChestBtn")) byId("claimWeeklyChestBtn").addEventListener("click", claimWeeklyChest);
-
-            let zoomCardList = [];
-            let zoomCardIndex = 0;
-
-            function getVisibleTcgCardsList() {
+            function getVisibleTcgCards() {
                 const cards = Array.isArray(gameData.tcgCards) ? gameData.tcgCards : [];
-                const list = cards.filter(function (c) {
+                const visible = cards.filter(function (c) {
                     return cardRarityFilter === "all" || c.rarity === cardRarityFilter;
                 }).slice();
                 if (cardSortByDex) {
-                    list.sort(function (a, b) {
+                    visible.sort(function (a, b) {
                         const dexA = (a.dexNum && a.dexNum < 9999) ? Number(a.dexNum) : 9999;
                         const dexB = (b.dexNum && b.dexNum < 9999) ? Number(b.dexNum) : 9999;
                         if (dexA !== dexB) return dexA - dexB;
                         return String(a.name || "").localeCompare(String(b.name || ""));
                     });
                 }
-                return list;
+                return visible;
             }
 
-            function renderZoomCardAt(index) {
-                if (!zoomCardList.length) return;
-                zoomCardIndex = (index + zoomCardList.length) % zoomCardList.length;
-                const cardObj = zoomCardList[zoomCardIndex];
-                const isSir = cardObj.rarity === "Special Illustration Rare";
+            function renderZoomCardAtIndex(idx) {
+                const list = currentZoomCardList;
+                if (!list || list.length === 0) return;
+                if (idx < 0) idx = list.length - 1;
+                if (idx >= list.length) idx = 0;
+                currentZoomCardIndex = idx;
 
-                if (byId("zoomCardName")) byId("zoomCardName").textContent = cardObj.name || "Karte";
-                if (byId("zoomCardMeta")) byId("zoomCardMeta").textContent = (cardObj.setName ? cardObj.setName + " • " : "") + (cardObj.rarity || "");
-
-                let imgSrc = cardObj.imageLarge || cardObj.image || "";
-                if (imgSrc && imgSrc.includes("images.pokemontcg.io") && !imgSrc.includes("_hires")) {
-                    imgSrc = imgSrc.replace(/\.png(\?.*)?$/i, "_hires.png$1");
+                const card = list[idx];
+                const isSir = card.rarity === "Special Illustration Rare";
+                if (byId("zoomCardName")) byId("zoomCardName").textContent = card.name || "Karte";
+                if (byId("zoomCardMeta")) byId("zoomCardMeta").textContent = (card.setName || "TCG") + " • " + (card.rarity || "Illustration Rare");
+                if (byId("zoomCardImg")) byId("zoomCardImg").src = card.imageLarge || card.image || "";
+                if (byId("zoomCardHolo")) {
+                    if (isSir) byId("zoomCardHolo").classList.remove("hidden");
+                    else byId("zoomCardHolo").classList.add("hidden");
                 }
-
-                const imgEl = byId("zoomCardImg");
-                if (imgEl) {
-                    imgEl.onerror = function () {
-                        imgEl.onerror = null;
-                        imgEl.src = cardObj.image || cardObj.imageLarge || "";
-                    };
-                    imgEl.src = imgSrc;
-                }
-
-                const holo = byId("zoomCardHolo");
-                if (holo) {
-                    if (isSir) holo.classList.remove("hidden");
-                    else holo.classList.add("hidden");
-                }
-                if (byId("zoomCardCount")) byId("zoomCardCount").textContent = "Anzahl: " + (cardObj.count || 1) + (zoomCardList.length > 1 ? (" • " + (zoomCardIndex + 1) + "/" + zoomCardList.length) : "");
-                if (byId("zoomCardDate")) byId("zoomCardDate").textContent = cardObj.date ? ("Gezogen: " + formatDeDate(cardObj.date)) : "";
+                if (byId("zoomCardCount")) byId("zoomCardCount").textContent = "Anzahl: " + (card.count || 1) + (list.length > 1 ? "  •  " + (idx + 1) + " / " + list.length : "");
+                if (byId("zoomCardDate")) byId("zoomCardDate").textContent = card.date ? ("Gezogen: " + formatDeDate(card.date)) : "";
 
                 const prevBtn = byId("prevZoomCardBtn");
                 const nextBtn = byId("nextZoomCardBtn");
                 if (prevBtn && nextBtn) {
-                    if (zoomCardList.length > 1) {
+                    if (list.length > 1) {
                         prevBtn.classList.remove("hidden");
                         nextBtn.classList.remove("hidden");
                     } else {
@@ -3736,69 +3832,39 @@
                 }
             }
 
+            function openTcgCardZoom(card) {
+                const modal = byId("tcgCardZoomModal");
+                if (!modal || !card) return;
+                const visible = getVisibleTcgCards();
+                const foundIdx = visible.findIndex(function (c) {
+                    return (c.id && card.id && c.id === card.id) || (c.name === card.name && (c.imageLarge || c.image) === (card.imageLarge || card.image));
+                });
+                if (foundIdx >= 0) {
+                    currentZoomCardList = visible;
+                    renderZoomCardAtIndex(foundIdx);
+                } else {
+                    currentZoomCardList = [card];
+                    renderZoomCardAtIndex(0);
+                }
+                modal.classList.remove("hidden");
+            }
+
             function closeTcgCardZoom() {
                 const modal = byId("tcgCardZoomModal");
                 if (modal) modal.classList.add("hidden");
             }
 
-            function openTcgCardZoom(cardObj) {
-                const modal = byId("tcgCardZoomModal");
-                if (!modal || !cardObj) return;
-
-                zoomCardList = getVisibleTcgCardsList();
-                const foundIdx = zoomCardList.findIndex(function (c) {
-                    return c.name === cardObj.name && (c.setName || "") === (cardObj.setName || "");
-                });
-                if (foundIdx >= 0) {
-                    zoomCardIndex = foundIdx;
-                } else {
-                    zoomCardList = [cardObj];
-                    zoomCardIndex = 0;
-                }
-
-                renderZoomCardAt(zoomCardIndex);
-                modal.classList.remove("hidden");
-            }
-
-            if (byId("closeZoomCardBtn")) {
-                byId("closeZoomCardBtn").addEventListener("click", closeTcgCardZoom);
-            }
-            if (byId("prevZoomCardBtn")) {
-                byId("prevZoomCardBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderZoomCardAt(zoomCardIndex - 1);
-                });
-            }
-            if (byId("nextZoomCardBtn")) {
-                byId("nextZoomCardBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderZoomCardAt(zoomCardIndex + 1);
-                });
-            }
-            if (byId("tcgCardZoomModal")) {
-                byId("tcgCardZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("tcgCardZoomModal")) closeTcgCardZoom();
-                });
-            }
-            document.addEventListener("keydown", function (e) {
-                const modal = byId("tcgCardZoomModal");
-                if (!modal || modal.classList.contains("hidden")) return;
-                if (e.key === "Escape") closeTcgCardZoom();
-                else if (e.key === "ArrowLeft" && zoomCardList.length > 1) renderZoomCardAt(zoomCardIndex - 1);
-                else if (e.key === "ArrowRight" && zoomCardList.length > 1) renderZoomCardAt(zoomCardIndex + 1);
-            });
-
-            // ==================== POKÉMON SPRITE / ARTWORK ZOOM ====================
-            let pokeZoomList = [];
-            let pokeZoomIndex = 0;
-            let pokeZoomMode = "art"; // "art" | "pixel"
+            // ==================== POKÉMON ZOOM / LIGHTBOX ====================
+            let currentPokeZoomList = [];
+            let currentPokeZoomIndex = -1;
+            let pokeZoomMode = "art";
 
             function getPokemonArtworkUrl(id, isShiny) {
                 const base = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
                 return isShiny ? (base + "/shiny/" + id + ".png") : (base + "/" + id + ".png");
             }
 
-            function getCaughtFilteredPokemonList() {
+            function getCaughtPokemonMap() {
                 const trophies = Array.isArray(gameData.pokemonTrophies) ? gameData.pokemonTrophies : [];
                 const caughtMap = {};
                 trophies.forEach(function (t) {
@@ -3806,6 +3872,11 @@
                         caughtMap[t.id] = t;
                     }
                 });
+                return caughtMap;
+            }
+
+            function getVisibleCaughtPokemonList() {
+                const caughtMap = getCaughtPokemonMap();
                 const todayIso = getTodayIso();
                 const list = [];
                 for (let id = 1; id <= 386; id++) {
@@ -3821,12 +3892,29 @@
                 return list;
             }
 
-            function renderPokeZoomAt(index) {
-                if (!pokeZoomList.length) return;
-                pokeZoomIndex = (index + pokeZoomList.length) % pokeZoomList.length;
-                const entry = pokeZoomList[pokeZoomIndex];
+            function updatePokeZoomToggleButtons() {
+                const artBtn = byId("pokeViewArtBtn");
+                const pixBtn = byId("pokeViewPixelBtn");
+                if (artBtn && pixBtn) {
+                    if (pokeZoomMode === "art") {
+                        artBtn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
+                        pixBtn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
+                    } else {
+                        artBtn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
+                        pixBtn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
+                    }
+                }
+            }
+
+            function renderPokeZoomAtIndex(idx) {
+                const list = currentPokeZoomList;
+                if (!list || list.length === 0) return;
+                if (idx < 0) idx = list.length - 1;
+                if (idx >= list.length) idx = 0;
+                currentPokeZoomIndex = idx;
+
+                const entry = list[idx];
                 const isShiny = Boolean(entry.shiny);
-                const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(entry.id) >= 0;
                 const numStr = "#" + String(entry.id).padStart(3, "0");
                 const nameStr = getPokemonNameDe(entry.id);
 
@@ -3834,48 +3922,27 @@
                     byId("pokeZoomName").textContent = numStr + " " + nameStr + (isShiny ? " ✨" : "");
                 }
                 if (byId("pokeZoomMeta")) {
-                    byId("pokeZoomMeta").textContent = (entry.source || "Gefangen") + " • " + (isShiny ? "Shiny" : "Normal") + (isBoss ? " • Legendär/Boss" : "");
+                    byId("pokeZoomMeta").textContent = (entry.source || "Gefangen") + " • " + (isShiny ? "Shiny" : "Normal");
                 }
-
-                const imgEl = byId("pokeZoomImg");
-                if (imgEl) {
-                    const spriteUrl = getPokemonSpriteUrl(entry.id, isShiny);
-                    if (pokeZoomMode === "art") {
-                        imgEl.style.imageRendering = "auto";
-                        imgEl.onerror = function () {
-                            imgEl.onerror = null;
-                            imgEl.style.imageRendering = "pixelated";
-                            imgEl.src = spriteUrl;
-                        };
-                        imgEl.src = getPokemonArtworkUrl(entry.id, isShiny);
-                    } else {
-                        imgEl.style.imageRendering = "pixelated";
-                        imgEl.onerror = null;
-                        imgEl.src = spriteUrl;
-                    }
+                if (byId("pokeZoomImg")) {
+                    const img = byId("pokeZoomImg");
+                    img.src = pokeZoomMode === "art"
+                        ? getPokemonArtworkUrl(entry.id, isShiny)
+                        : getPokemonSpriteUrl(entry.id, isShiny);
+                    img.style.imageRendering = pokeZoomMode === "pixel" ? "pixelated" : "auto";
                 }
-
-                if (byId("pokeViewArtBtn") && byId("pokeViewPixelBtn")) {
-                    if (pokeZoomMode === "art") {
-                        byId("pokeViewArtBtn").className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
-                        byId("pokeViewPixelBtn").className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
-                    } else {
-                        byId("pokeViewPixelBtn").className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
-                        byId("pokeViewArtBtn").className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer";
-                    }
-                }
-
                 if (byId("pokeZoomPos")) {
-                    byId("pokeZoomPos").textContent = (pokeZoomIndex + 1) + " / " + pokeZoomList.length;
+                    byId("pokeZoomPos").textContent = (idx + 1) + " / " + list.length;
                 }
                 if (byId("pokeZoomDate")) {
                     byId("pokeZoomDate").textContent = entry.date ? ("Gefangen: " + formatDeDate(entry.date)) : "";
                 }
+                updatePokeZoomToggleButtons();
 
                 const prevBtn = byId("prevPokeZoomBtn");
                 const nextBtn = byId("nextPokeZoomBtn");
                 if (prevBtn && nextBtn) {
-                    if (pokeZoomList.length > 1) {
+                    if (list.length > 1) {
                         prevBtn.classList.remove("hidden");
                         nextBtn.classList.remove("hidden");
                     } else {
@@ -3885,591 +3952,387 @@
                 }
             }
 
+            function openPokeZoom(pokeId) {
+                const modal = byId("pokeZoomModal");
+                if (!modal) return;
+                const list = getVisibleCaughtPokemonList();
+                if (!list.length) return;
+                const idx = list.findIndex(function (t) { return Number(t.id) === Number(pokeId); });
+                currentPokeZoomList = list;
+                renderPokeZoomAtIndex(idx >= 0 ? idx : 0);
+                modal.classList.remove("hidden");
+            }
+
             function closePokeZoom() {
                 const modal = byId("pokeZoomModal");
                 if (modal) modal.classList.add("hidden");
             }
 
-            function openPokeZoom(pokeId) {
-                const modal = byId("pokeZoomModal");
+
+            // ==================== MET COLLECTION ZOOM / LIGHTBOX ====================
+            let currentMetZoomList = [];
+            let currentMetZoomIndex = -1;
+
+            function getVisibleMetList() {
+                const list = Array.isArray(gameData.metCollection) ? gameData.metCollection : [];
+                return list.filter(function (a) {
+                    return metCategoryFilterVal === "all" || a.categoryKey === metCategoryFilterVal;
+                });
+            }
+
+            function renderMetZoomAtIndex(idx) {
+                const list = currentMetZoomList;
+                if (!list || list.length === 0) return;
+                if (idx < 0) idx = list.length - 1;
+                if (idx >= list.length) idx = 0;
+                currentMetZoomIndex = idx;
+
+                const a = list[idx];
+                if (byId("metZoomName")) byId("metZoomName").textContent = a.title || "Artefakt";
+                if (byId("metZoomMeta")) {
+                    const parts = [a.categoryLabel || "Met Collection", a.artistDisplayName || "Unbekannter Künstler"];
+                    if (a.objectDate) parts.push(a.objectDate);
+                    byId("metZoomMeta").textContent = parts.join(" • ");
+                }
+                if (byId("metZoomImg")) byId("metZoomImg").src = a.imageLarge || a.image || "";
+                if (byId("metZoomCount")) byId("metZoomCount").textContent = "Anzahl: " + (a.count || 1) + (list.length > 1 ? "  •  " + (idx + 1) + " / " + list.length : "");
+                if (byId("metZoomDate")) byId("metZoomDate").textContent = a.date ? ("Entdeckt: " + formatDeDate(a.date)) : "";
+                const link = byId("metZoomLink");
+                if (link) {
+                    if (a.objectURL) {
+                        link.href = a.objectURL;
+                        link.classList.remove("hidden");
+                    } else {
+                        link.classList.add("hidden");
+                    }
+                }
+
+                const prevBtn = byId("prevMetZoomBtn");
+                const nextBtn = byId("nextMetZoomBtn");
+                if (prevBtn && nextBtn) {
+                    if (list.length > 1) {
+                        prevBtn.classList.remove("hidden");
+                        nextBtn.classList.remove("hidden");
+                    } else {
+                        prevBtn.classList.add("hidden");
+                        nextBtn.classList.add("hidden");
+                    }
+                }
+            }
+
+            function openMetZoom(objectID) {
+                const modal = byId("metZoomModal");
                 if (!modal) return;
-                pokeZoomList = getCaughtFilteredPokemonList();
-                const idx = pokeZoomList.findIndex(function (p) { return p.id === pokeId; });
-                pokeZoomIndex = idx >= 0 ? idx : 0;
-                if (!pokeZoomList.length) return;
-                renderPokeZoomAt(pokeZoomIndex);
+                const list = getVisibleMetList();
+                if (!list.length) return;
+                const idx = list.findIndex(function (a) { return Number(a.objectID) === Number(objectID); });
+                currentMetZoomList = list;
+                renderMetZoomAtIndex(idx >= 0 ? idx : 0);
                 modal.classList.remove("hidden");
             }
 
-            if (byId("closePokeZoomBtn")) byId("closePokeZoomBtn").addEventListener("click", closePokeZoom);
-            if (byId("pokeZoomModal")) {
-                byId("pokeZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("pokeZoomModal")) closePokeZoom();
-                });
-            }
-            if (byId("prevPokeZoomBtn")) {
-                byId("prevPokeZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderPokeZoomAt(pokeZoomIndex - 1);
-                });
-            }
-            if (byId("nextPokeZoomBtn")) {
-                byId("nextPokeZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderPokeZoomAt(pokeZoomIndex + 1);
-                });
-            }
-            if (byId("pokeViewArtBtn")) {
-                byId("pokeViewArtBtn").addEventListener("click", function () {
-                    pokeZoomMode = "art";
-                    renderPokeZoomAt(pokeZoomIndex);
-                });
-            }
-            if (byId("pokeViewPixelBtn")) {
-                byId("pokeViewPixelBtn").addEventListener("click", function () {
-                    pokeZoomMode = "pixel";
-                    renderPokeZoomAt(pokeZoomIndex);
-                });
-            }
-            document.addEventListener("keydown", function (e) {
-                const modal = byId("pokeZoomModal");
-                if (!modal || modal.classList.contains("hidden")) return;
-                if (e.key === "Escape") closePokeZoom();
-                else if (e.key === "ArrowLeft" && pokeZoomList.length > 1) renderPokeZoomAt(pokeZoomIndex - 1);
-                else if (e.key === "ArrowRight" && pokeZoomList.length > 1) renderPokeZoomAt(pokeZoomIndex + 1);
-            });
-
-            function openBoosterModal() {
-                updateBoosterCountersUI();
-                const m = byId("boosterModal");
-                if (m) m.classList.remove("hidden");
-            }
-            if (byId("openBoosterBtn")) byId("openBoosterBtn").addEventListener("click", openBoosterModal);
-            if (byId("openBoosterFromAlbumBtn")) byId("openBoosterFromAlbumBtn").addEventListener("click", openBoosterModal);
-            if (byId("closeBoosterModalBtn")) {
-                byId("closeBoosterModalBtn").addEventListener("click", function () {
-                    byId("boosterModal").classList.add("hidden");
-                });
-            }
-            if (byId("boosterModal")) {
-                byId("boosterModal").addEventListener("click", function (e) {
-                    if (e.target === byId("boosterModal")) byId("boosterModal").classList.add("hidden");
-                });
-            }
-            if (byId("drawBoosterPackBtn")) byId("drawBoosterPackBtn").addEventListener("click", openAndDrawBoosterPack);
-
-            
-            // ==================== AMIIBO-REGAL (LOKALE JSON + /images) ====================
-            let amiiboPoolCache = null;
-            let amiiboSeriesFilterVal = "all";
-            let amiiboZoomList = [];
-            let amiiboZoomIndex = 0;
-
-            async function loadAmiiboPoolIfNeeded() {
-                if (Array.isArray(amiiboPoolCache) && amiiboPoolCache.length > 0) {
-                    return amiiboPoolCache;
-                }
-                const res = await fetch("./amiibo.json");
-                if (!res.ok) throw new Error("amiibo.json konnte nicht geladen werden (HTTP " + res.status + ")");
-                const data = await res.json();
-                const parsed = [];
-
-                if (data && data.amiibos && typeof data.amiibos === "object") {
-                    // AmiiboAPI Datenbank-Format: { amiibos: { "0x...": { name, release } }, amiibo_series, game_series, types }
-                    const seriesMap = data.amiibo_series || {};
-                    const gameMap = data.game_series || {};
-                    const typesMap = data.types || {};
-                    Object.keys(data.amiibos).forEach(function (hexKey) {
-                        const entry = data.amiibos[hexKey];
-                        if (!entry || !entry.name) return;
-                        if (String(hexKey).toLowerCase().includes("0183020103a80502") || String(entry.name).toLowerCase().includes("tom nook")) return;
-                        const cleanHex = String(hexKey).replace(/^0x/i, "").padStart(16, "0");
-                        const head = cleanHex.slice(0, 8);
-                        const tail = cleanHex.slice(8, 16);
-                        const gameKey = "0x" + head.slice(0, 3).toLowerCase();
-                        const typeKey = "0x" + head.slice(6, 8).toLowerCase();
-                        const seriesKey = "0x" + tail.slice(4, 6).toLowerCase();
-                        const filename = "icon_" + head.toLowerCase() + "-" + tail.toLowerCase() + ".png";
-                        parsed.push({
-                            id: cleanHex.toLowerCase(),
-                            name: entry.name,
-                            series: seriesMap[seriesKey] || gameMap[gameKey] || "Sonstige",
-                            gameSeries: gameMap[gameKey] || "",
-                            type: typesMap[typeKey] || "Figure",
-                            image: "./images/" + filename
-                        });
-                    });
-                } else {
-                    const rawList = Array.isArray(data) ? data : (Array.isArray(data.amiibo) ? data.amiibo : []);
-                    rawList.forEach(function (a, idx) {
-                        if (!a || !(a.name || a.character)) return;
-                        const id = (a.head && a.tail) ? (String(a.head) + String(a.tail)) : (a.id || ("amiibo_" + idx));
-                        const rawImg = a.image ? String(a.image) : "";
-                        const filename = rawImg ? rawImg.split("/").pop() : "";
-                        parsed.push({
-                            id: String(id),
-                            name: a.name || a.character || "Amiibo",
-                            series: a.amiiboSeries || a.gameSeries || "Sonstige",
-                            gameSeries: a.gameSeries || "",
-                            type: a.type || "Figure",
-                            image: filename ? ("./images/" + filename) : rawImg
-                        });
-                    });
-                }
-
-                if (!parsed.length) throw new Error("amiibo.json enthält keine Einträge.");
-                amiiboPoolCache = parsed;
-                return amiiboPoolCache;
-            }
-
-            function grantAmiiboPack(amount, reason) {
-                const add = Math.max(1, Number(amount) || 1);
-                gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + add;
-                showToast("🎮 +" + add + " Amiibo-Pack (" + reason + ")!", "success");
-                renderAmiiboCollection();
-            }
-
-            async function openAmiiboPack() {
-                const packs = Number(gameData.unopenedAmiiboPacks) || 0;
-                if (packs <= 0) {
-                    showToast("Kein Amiibo-Pack verfügbar – schließe erst Ziele ab!", "info");
-                    return;
-                }
-                const btn = byId("drawAmiiboBtn");
-                if (btn) {
-                    btn.disabled = true;
-                    btn.textContent = "⏳ Ziehe Figur...";
-                }
-
-                try {
-                    const pool = await loadAmiiboPoolIfNeeded();
-                    const filteredPool = (amiiboSeriesFilterVal && amiiboSeriesFilterVal !== "all")
-                        ? pool.filter(function (a) { return a.series === amiiboSeriesFilterVal; })
-                        : pool;
-                    const sourcePool = filteredPool.length > 0 ? filteredPool : pool;
-                    const pick = sourcePool[Math.floor(Math.random() * sourcePool.length)];
-
-                    gameData.unopenedAmiiboPacks = Math.max(0, packs - 1);
-                    if (!Array.isArray(gameData.amiiboCollection)) gameData.amiiboCollection = [];
-
-                    const existing = gameData.amiiboCollection.find(function (a) { return a.id === pick.id; });
-                    if (existing) {
-                        existing.count = (existing.count || 1) + 1;
-                        gameData.xp = (Number(gameData.xp) || 0) + 25;
-                        showToast("🎮 Duplikat: " + pick.name + " (+25 XP)", "info");
-                    } else {
-                        gameData.amiiboCollection.unshift({
-                            id: pick.id,
-                            name: pick.name,
-                            series: pick.series,
-                            gameSeries: pick.gameSeries,
-                            type: pick.type,
-                            image: pick.image,
-                            count: 1,
-                            date: getTodayIso()
-                        });
-                        showToast("🎮 Neue Figur: " + pick.name + "!", "success");
-                    }
-
-                    renderAmiiboCollection();
-                    renderHeaderAndStats();
-                    scheduleCloudSave();
-                } catch (err) {
-                    console.error("Amiibo Fehler:", err);
-                    showToast("Amiibo-Fehler: " + (err.message || "Laden fehlgeschlagen"), "error");
-                    renderAmiiboCollection();
-                }
-            }
-
-            function getVisibleAmiiboList() {
-                const list = Array.isArray(gameData.amiiboCollection) ? gameData.amiiboCollection : [];
-                return list.filter(function (a) {
-                    return amiiboSeriesFilterVal === "all" || a.series === amiiboSeriesFilterVal;
-                });
-            }
-
-            function renderAmiiboCollection() {
-                const list = Array.isArray(gameData.amiiboCollection) ? gameData.amiiboCollection : [];
-                const packs = Number(gameData.unopenedAmiiboPacks) || 0;
-
-                if (byId("amiiboCounterBadge")) {
-                    byId("amiiboCounterBadge").textContent = list.length + " Figuren";
-                }
-
-                const btn = byId("drawAmiiboBtn");
-                if (btn) {
-                    btn.disabled = packs <= 0;
-                    btn.textContent = packs > 0
-                        ? ("🎁 Amiibo-Pack öffnen (" + packs + ")")
-                        : "🔒 Amiibo-Packs (0)";
-                }
-
-                const sel = byId("amiiboSeriesFilter");
-                if (sel) {
-                    const seriesSet = {};
-                    list.forEach(function (a) { if (a.series) seriesSet[a.series] = true; });
-                    if (Array.isArray(amiiboPoolCache)) {
-                        amiiboPoolCache.forEach(function (a) { if (a.series) seriesSet[a.series] = true; });
-                    }
-                    const seriesList = Object.keys(seriesSet).sort();
-                    const currentVal = amiiboSeriesFilterVal;
-                    sel.innerHTML = '<option value="all">Alle Serien</option>';
-                    seriesList.forEach(function (s) {
-                        const opt = document.createElement("option");
-                        opt.value = s;
-                        opt.textContent = s;
-                        if (s === currentVal) opt.selected = true;
-                        sel.appendChild(opt);
-                    });
-                }
-
-                const grid = byId("amiiboGrid");
-                if (!grid) return;
-                grid.innerHTML = "";
-
-                const visible = getVisibleAmiiboList();
-                if (visible.length === 0) {
-                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Amiibo in dieser Ansicht. Öffne oben ein Amiibo-Pack!</p>';
-                    return;
-                }
-
-                visible.forEach(function (a) {
-                    const el = document.createElement("button");
-                    el.type = "button";
-                    el.className = "bg-slate-900 border border-rose-500/35 hover:border-rose-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
-                    el.addEventListener("click", function () { openAmiiboZoom(a.id); });
-
-                    const imgHtml = '<img src="' + a.image + '" alt="' + a.name + '" class="max-h-full max-w-full object-contain" loading="lazy">';
-                    el.innerHTML =
-                        ((a.count || 1) > 1
-                            ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-rose-300">x' + a.count + "</span>"
-                            : "") +
-                        '<div class="w-full h-36 flex items-center justify-center bg-slate-950 rounded-xl p-2 overflow-hidden">' +
-                            imgHtml +
-                        "</div>" +
-                        '<p class="text-xs font-bold text-white truncate w-full">' + a.name + "</p>" +
-                        '<p class="text-[10px] font-semibold text-rose-300 truncate w-full">' + (a.series || "") + "</p>";
-                    grid.appendChild(el);
-                });
-            }
-
-            function renderAmiiboZoomAt(index) {
-                if (!amiiboZoomList.length) return;
-                amiiboZoomIndex = (index + amiiboZoomList.length) % amiiboZoomList.length;
-                const item = amiiboZoomList[amiiboZoomIndex];
-
-                if (byId("amiiboZoomName")) byId("amiiboZoomName").textContent = item.name || "Amiibo";
-                if (byId("amiiboZoomMeta")) {
-                    const parts = [item.series, item.type].filter(Boolean);
-                    byId("amiiboZoomMeta").textContent = parts.join(" • ");
-                }
-                const imgEl = byId("amiiboZoomImg");
-                if (imgEl) {
-                    imgEl.onerror = null;
-                    imgEl.src = item.image || "";
-                }
-                if (byId("amiiboZoomCount")) {
-                    byId("amiiboZoomCount").textContent = "Anzahl: " + (item.count || 1) + (amiiboZoomList.length > 1 ? (" • " + (amiiboZoomIndex + 1) + "/" + amiiboZoomList.length) : "");
-                }
-                if (byId("amiiboZoomDate")) {
-                    byId("amiiboZoomDate").textContent = item.date ? ("Erhalten: " + formatDeDate(item.date)) : "";
-                }
-
-                const prevBtn = byId("prevAmiiboZoomBtn");
-                const nextBtn = byId("nextAmiiboZoomBtn");
-                if (prevBtn && nextBtn) {
-                    const showNav = amiiboZoomList.length > 1;
-                    prevBtn.classList.toggle("hidden", !showNav);
-                    nextBtn.classList.toggle("hidden", !showNav);
-                }
-            }
-
-            function closeAmiiboZoom() {
-                const modal = byId("amiiboZoomModal");
+            function closeMetZoom() {
+                const modal = byId("metZoomModal");
                 if (modal) modal.classList.add("hidden");
             }
 
-            function openAmiiboZoom(amiiboId) {
-                const modal = byId("amiiboZoomModal");
-                if (!modal) return;
-                amiiboZoomList = getVisibleAmiiboList();
-                const idx = amiiboZoomList.findIndex(function (a) { return a.id === amiiboId; });
-                amiiboZoomIndex = idx >= 0 ? idx : 0;
-                if (!amiiboZoomList.length) return;
-                renderAmiiboZoomAt(amiiboZoomIndex);
-                modal.classList.remove("hidden");
-            }
-
-            if (byId("drawAmiiboBtn")) byId("drawAmiiboBtn").addEventListener("click", openAmiiboPack);
-            if (byId("amiiboSeriesFilter")) {
-                byId("amiiboSeriesFilter").addEventListener("change", function () {
-                    amiiboSeriesFilterVal = byId("amiiboSeriesFilter").value || "all";
-                    renderAmiiboCollection();
-                });
-            }
-            if (byId("closeAmiiboZoomBtn")) byId("closeAmiiboZoomBtn").addEventListener("click", closeAmiiboZoom);
-            if (byId("amiiboZoomModal")) {
-                byId("amiiboZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("amiiboZoomModal")) closeAmiiboZoom();
-                });
-            }
-            if (byId("prevAmiiboZoomBtn")) {
-                byId("prevAmiiboZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderAmiiboZoomAt(amiiboZoomIndex - 1);
-                });
-            }
-            if (byId("nextAmiiboZoomBtn")) {
-                byId("nextAmiiboZoomBtn").addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    renderAmiiboZoomAt(amiiboZoomIndex + 1);
-                });
-            }
-            document.addEventListener("keydown", function (e) {
-                const modal = byId("amiiboZoomModal");
-                if (!modal || modal.classList.contains("hidden")) return;
-                if (e.key === "Escape") closeAmiiboZoom();
-                else if (e.key === "ArrowLeft" && amiiboZoomList.length > 1) renderAmiiboZoomAt(amiiboZoomIndex - 1);
-                else if (e.key === "ArrowRight" && amiiboZoomList.length > 1) renderAmiiboZoomAt(amiiboZoomIndex + 1);
-            });
-
-            function switchDexSubTab(mode) {
-                activeDexSubTab = mode;
-                const map = {
-                    dex: { sec: "pokedexSubSection", btn: "subTabDexBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer" },
-                    cards: { sec: "cardsSubSection", btn: "subTabCardsBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" },
-                    met: { sec: "metSubSection", btn: "subTabMetBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" },
-                    amiibo: { sec: "amiiboSubSection", btn: "subTabAmiiboBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-rose-500 text-slate-950 transition cursor-pointer" }
-                };
+            function setDexSubTab(tab) {
+                activeDexSubTab = tab;
                 const inactiveCls = "py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer";
-                Object.keys(map).forEach(function (k) {
-                    const sec = byId(map[k].sec);
-                    const btn = byId(map[k].btn);
-                    if (sec) sec.classList.toggle("hidden", k !== mode);
-                    if (btn) btn.className = (k === mode) ? map[k].activeCls : inactiveCls;
-                });
-                if (mode === "cards") renderCardsAlbum();
-                if (mode === "met") renderMetCollection();
-                if (mode === "amiibo") renderAmiiboCollection();
+                if (byId("subTabDexBtn")) byId("subTabDexBtn").className = tab === "dex" ? "py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer" : inactiveCls;
+                if (byId("subTabCardsBtn")) byId("subTabCardsBtn").className = tab === "cards" ? "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" : inactiveCls;
+                if (byId("subTabMetBtn")) byId("subTabMetBtn").className = tab === "met" ? "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" : inactiveCls;
+                if (byId("subTabAmiiboBtn")) byId("subTabAmiiboBtn").className = tab === "amiibo" ? "py-2.5 rounded-xl text-xs font-extrabold bg-rose-500 text-slate-950 transition cursor-pointer" : inactiveCls;
+
+                if (byId("pokedexSubSection")) byId("pokedexSubSection").classList.toggle("hidden", tab !== "dex");
+                if (byId("cardsSubSection")) byId("cardsSubSection").classList.toggle("hidden", tab !== "cards");
+                if (byId("metSubSection")) byId("metSubSection").classList.toggle("hidden", tab !== "met");
+                if (byId("amiiboSubSection")) byId("amiiboSubSection").classList.toggle("hidden", tab !== "amiibo");
+
+                if (tab === "met") renderMetCollection();
+                if (tab === "amiibo") {
+                    renderAmiiboCollection();
+                    loadAmiiboCatalog().then(function () { renderAmiiboCollection(); }).catch(function () {});
+                }
             }
 
-            if (byId("subTabDexBtn")) byId("subTabDexBtn").addEventListener("click", function () { switchDexSubTab("dex"); });
-            if (byId("subTabCardsBtn")) byId("subTabCardsBtn").addEventListener("click", function () { switchDexSubTab("cards"); });
-            if (byId("subTabMetBtn")) byId("subTabMetBtn").addEventListener("click", function () { switchDexSubTab("met"); });
-            if (byId("subTabAmiiboBtn")) byId("subTabAmiiboBtn").addEventListener("click", function () { switchDexSubTab("amiibo"); });
-
-            if (byId("drawMetBtn")) byId("drawMetBtn").addEventListener("click", openMetPack);
-            if (byId("metCategoryFilter")) {
-                byId("metCategoryFilter").addEventListener("change", function () {
-                    metCategoryFilterVal = byId("metCategoryFilter").value || "all";
+            function bindEvents() {
+                if (byId("subTabDexBtn")) byId("subTabDexBtn").addEventListener("click", function () { setDexSubTab("dex"); });
+                if (byId("subTabCardsBtn")) byId("subTabCardsBtn").addEventListener("click", function () { setDexSubTab("cards"); });
+                if (byId("subTabMetBtn")) byId("subTabMetBtn").addEventListener("click", function () { setDexSubTab("met"); });
+                if (byId("subTabAmiiboBtn")) byId("subTabAmiiboBtn").addEventListener("click", function () { setDexSubTab("amiibo"); });
+                if (byId("headerAmiiboPacksBtn")) byId("headerAmiiboPacksBtn").addEventListener("click", function () {
+                    activeTab = "pokedex";
+                    renderTabs();
+                    setDexSubTab("amiibo");
+                });
+                if (byId("drawMetBtn")) byId("drawMetBtn").addEventListener("click", openMetPack);
+                if (byId("metCategoryFilter")) byId("metCategoryFilter").addEventListener("change", function () {
+                    metCategoryFilterVal = this.value || "all";
                     renderMetCollection();
                 });
-            }
-
-            if (byId("sortCardsDexBtn")) {
-                byId("sortCardsDexBtn").addEventListener("click", function () {
-                    cardSortByDex = !cardSortByDex;
-                    byId("sortCardsDexBtn").className = cardSortByDex
-                        ? "px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs transition cursor-pointer"
-                        : "px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer";
-                    byId("sortCardsDexBtn").textContent = cardSortByDex ? "#️⃣ Sortiert: Dex-Nr." : "#️⃣ Nach Dex-Nr.";
-                    renderCardsAlbum();
+                if (byId("drawAmiiboBtn")) byId("drawAmiiboBtn").addEventListener("click", openAmiiboPack);
+                if (byId("amiiboSeriesFilter")) byId("amiiboSeriesFilter").addEventListener("change", function () {
+                    amiiboSeriesFilterVal = this.value || "all";
+                    renderAmiiboCollection();
                 });
-            }
+                if (byId("closeAmiiboZoomBtn")) byId("closeAmiiboZoomBtn").addEventListener("click", closeAmiiboZoom);
+                if (byId("prevAmiiboZoomBtn")) byId("prevAmiiboZoomBtn").addEventListener("click", function () { renderAmiiboZoomAtIndex(currentAmiiboZoomIndex - 1); });
+                if (byId("nextAmiiboZoomBtn")) byId("nextAmiiboZoomBtn").addEventListener("click", function () { renderAmiiboZoomAtIndex(currentAmiiboZoomIndex + 1); });
+                if (byId("amiiboZoomModal")) byId("amiiboZoomModal").addEventListener("click", function (e) { if (e.target === byId("amiiboZoomModal")) closeAmiiboZoom(); });
+                if (byId("closeMetZoomBtn")) byId("closeMetZoomBtn").addEventListener("click", closeMetZoom);
+                if (byId("prevMetZoomBtn")) byId("prevMetZoomBtn").addEventListener("click", function () { renderMetZoomAtIndex(currentMetZoomIndex - 1); });
+                if (byId("nextMetZoomBtn")) byId("nextMetZoomBtn").addEventListener("click", function () { renderMetZoomAtIndex(currentMetZoomIndex + 1); });
+                if (byId("metZoomModal")) byId("metZoomModal").addEventListener("click", function (e) { if (e.target === byId("metZoomModal")) closeMetZoom(); });
+                if (byId("closePokeZoomBtn")) byId("closePokeZoomBtn").addEventListener("click", closePokeZoom);
+                if (byId("prevPokeZoomBtn")) byId("prevPokeZoomBtn").addEventListener("click", function () { renderPokeZoomAtIndex(currentPokeZoomIndex - 1); });
+                if (byId("nextPokeZoomBtn")) byId("nextPokeZoomBtn").addEventListener("click", function () { renderPokeZoomAtIndex(currentPokeZoomIndex + 1); });
+                if (byId("pokeViewArtBtn")) byId("pokeViewArtBtn").addEventListener("click", function () {
+                    pokeZoomMode = "art";
+                    renderPokeZoomAtIndex(currentPokeZoomIndex);
+                });
+                if (byId("pokeViewPixelBtn")) byId("pokeViewPixelBtn").addEventListener("click", function () {
+                    pokeZoomMode = "pixel";
+                    renderPokeZoomAtIndex(currentPokeZoomIndex);
+                });
+                if (byId("pokeZoomModal")) byId("pokeZoomModal").addEventListener("click", function (e) { if (e.target === byId("pokeZoomModal")) closePokeZoom(); });
 
-            document.querySelectorAll(".card-filter-btn").forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    cardRarityFilter = btn.getAttribute("data-card-filter") || "all";
-                    document.querySelectorAll(".card-filter-btn").forEach(function (b) {
-                        b.className = b.getAttribute("data-card-filter") === cardRarityFilter
-                            ? "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer"
-                            : "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
+                const openBoosterModalFn = function () {
+                    updateBoosterCountersUI();
+                    if (byId("boosterModal")) byId("boosterModal").classList.remove("hidden");
+                };
+                if (byId("openBoosterBtn")) byId("openBoosterBtn").addEventListener("click", openBoosterModalFn);
+                if (byId("openBoosterFromAlbumBtn")) byId("openBoosterFromAlbumBtn").addEventListener("click", openBoosterModalFn);
+                if (byId("closeBoosterModalBtn")) byId("closeBoosterModalBtn").addEventListener("click", function () { byId("boosterModal").classList.add("hidden"); });
+                if (byId("closeZoomCardBtn")) byId("closeZoomCardBtn").addEventListener("click", closeTcgCardZoom);
+                if (byId("prevZoomCardBtn")) byId("prevZoomCardBtn").addEventListener("click", function () { renderZoomCardAtIndex(currentZoomCardIndex - 1); });
+                if (byId("nextZoomCardBtn")) byId("nextZoomCardBtn").addEventListener("click", function () { renderZoomCardAtIndex(currentZoomCardIndex + 1); });
+                if (byId("tcgCardZoomModal")) byId("tcgCardZoomModal").addEventListener("click", function (e) { if (e.target === byId("tcgCardZoomModal")) closeTcgCardZoom(); });
+                if (byId("boosterModal")) byId("boosterModal").addEventListener("click", function (e) { if (e.target === byId("boosterModal")) byId("boosterModal").classList.add("hidden"); });
+                if (byId("drawBoosterPackBtn")) byId("drawBoosterPackBtn").addEventListener("click", openAndDrawBoosterPack);
+
+                document.addEventListener("keydown", function (e) {
+                    const cardModal = byId("tcgCardZoomModal");
+                    if (cardModal && !cardModal.classList.contains("hidden")) {
+                        if (e.key === "ArrowLeft") renderZoomCardAtIndex(currentZoomCardIndex - 1);
+                        else if (e.key === "ArrowRight") renderZoomCardAtIndex(currentZoomCardIndex + 1);
+                        else if (e.key === "Escape") closeTcgCardZoom();
+                        return;
+                    }
+                    const pokeModal = byId("pokeZoomModal");
+                    if (pokeModal && !pokeModal.classList.contains("hidden")) {
+                        if (e.key === "ArrowLeft") renderPokeZoomAtIndex(currentPokeZoomIndex - 1);
+                        else if (e.key === "ArrowRight") renderPokeZoomAtIndex(currentPokeZoomIndex + 1);
+                        else if (e.key === "Escape") closePokeZoom();
+                        return;
+                    }
+                    const metModal = byId("metZoomModal");
+                    if (metModal && !metModal.classList.contains("hidden")) {
+                        if (e.key === "ArrowLeft") renderMetZoomAtIndex(currentMetZoomIndex - 1);
+                        else if (e.key === "ArrowRight") renderMetZoomAtIndex(currentMetZoomIndex + 1);
+                        else if (e.key === "Escape") closeMetZoom();
+                        return;
+                    }
+                    const amiiboModal = byId("amiiboZoomModal");
+                    if (amiiboModal && !amiiboModal.classList.contains("hidden")) {
+                        if (e.key === "ArrowLeft") renderAmiiboZoomAtIndex(currentAmiiboZoomIndex - 1);
+                        else if (e.key === "ArrowRight") renderAmiiboZoomAtIndex(currentAmiiboZoomIndex + 1);
+                        else if (e.key === "Escape") closeAmiiboZoom();
+                    }
+                });
+
+                document.querySelectorAll(".card-filter-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        cardRarityFilter = btn.getAttribute("data-card-filter") || "all";
+                        document.querySelectorAll(".card-filter-btn").forEach(function (b) {
+                            const f = b.getAttribute("data-card-filter");
+                            b.className = f === cardRarityFilter
+                                ? "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer"
+                                : "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
+                        });
+                        renderCardsAlbum();
                     });
-                    renderCardsAlbum();
                 });
-            });
-            if (byId("shuffleMemoryBtn")) {
-                byId("shuffleMemoryBtn").addEventListener("click", function () {
-                    randomMemoryPointer += 1;
-                    renderRandomMemoryCard();
-                });
-            }
 
-            if (byId("quickStepsGoalBtn")) {
-                byId("quickStepsGoalBtn").addEventListener("click", function () {
-                    addQuickStepsToday(8000, false);
-                });
-            }
-            if (byId("quickStepsPlus1kBtn")) {
-                byId("quickStepsPlus1kBtn").addEventListener("click", function () {
-                    addQuickStepsToday(1000, false);
-                });
-            }
-            if (byId("quickWalkingPadBtn")) {
-                byId("quickWalkingPadBtn").addEventListener("click", function () {
-                    addQuickStepsToday(3500, 30);
-                });
-            }
-            if (byId("quickWalkingPad60Btn")) {
-                byId("quickWalkingPad60Btn").addEventListener("click", function () {
-                    addQuickStepsToday(7000, 60);
-                });
-            }
+                if (byId("sortCardsDexBtn")) {
+                    byId("sortCardsDexBtn").addEventListener("click", function () {
+                        cardSortByDex = !cardSortByDex;
+                        const btn = byId("sortCardsDexBtn");
+                        if (btn) {
+                            btn.className = cardSortByDex
+                                ? "px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+                                : "px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer";
+                            btn.textContent = cardSortByDex ? "#️⃣ Dex-Nr. aktiv" : "#️⃣ Nach Dex-Nr.";
+                        }
+                        renderCardsAlbum();
+                    });
+                }
 
-            if (byId("loginForm")) {
                 byId("loginForm").addEventListener("submit", async function (e) {
                     e.preventDefault();
                     showAuthMessages("", "");
                     if (!supabaseClient && !initSupabaseClient()) {
-                        showAuthMessages("Supabase nicht geladen.", "");
+                        showAuthMessages("Supabase SDK nicht verfügbar.", "");
                         return;
                     }
                     const email = (byId("loginEmail").value || "").trim();
                     const password = byId("loginPassword").value || "";
-                    const res = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
-                    if (res.error) {
-                        showAuthMessages(res.error.message, "");
-                    } else if (res.data && res.data.user) {
-                        await startAuthenticatedSession(res.data.user);
+                    const btn = byId("loginSubmitBtn");
+                    btn.disabled = true;
+                    btn.textContent = "Anmelden...";
+                    try {
+                        const res = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+                        if (res.error) showAuthMessages(res.error.message, "");
+                        else if (res.data && res.data.user) await startAuthenticatedSession(res.data.user);
+                    } catch (err) {
+                        showAuthMessages("Verbindungsfehler.", "");
+                    } finally {
+                        btn.disabled = false;
+                        btn.textContent = "Anmelden";
                     }
                 });
-            }
 
-            if (byId("registerBtn")) {
                 byId("registerBtn").addEventListener("click", async function () {
                     showAuthMessages("", "");
                     if (!supabaseClient && !initSupabaseClient()) return;
                     const email = (byId("loginEmail").value || "").trim();
                     const password = byId("loginPassword").value || "";
-                    const res = await supabaseClient.auth.signUp({ email: email, password: password });
-                    if (res.error) {
-                        showAuthMessages(res.error.message, "");
-                    } else {
-                        showAuthMessages("", "Konto erstellt! Du kannst dich jetzt anmelden.");
+                    if (!email || password.length < 6) {
+                        showAuthMessages("E-Mail eingeben & Passwort mindestens 6 Zeichen.", "");
+                        return;
                     }
+                    const res = await supabaseClient.auth.signUp({ email: email, password: password });
+                    if (res.error) showAuthMessages(res.error.message, "");
+                    else if (res.data && res.data.session && res.data.user) await startAuthenticatedSession(res.data.user);
+                    else showAuthMessages("", "Konto erstellt! Bitte E-Mail bestätigen.");
                 });
-            }
 
-            if (byId("toggleNewTaskFormBtn")) byId("toggleNewTaskFormBtn").addEventListener("click", function () {
-                const form = byId("newTaskForm");
-                if (form.classList.contains("hidden")) {
-                    resetTaskForm();
-                    form.classList.remove("hidden");
-                } else {
-                    resetTaskForm();
-                }
-            });
-            if (byId("cancelNewTaskBtn")) byId("cancelNewTaskBtn").addEventListener("click", resetTaskForm);
-            if (byId("newTaskForm")) byId("newTaskForm").addEventListener("submit", addCustomTask);
+                byId("logoutBtn").addEventListener("click", handleLogout);
+                byId("syncTabLogoutBtn").addEventListener("click", handleLogout);
 
-            if (byId("stepsLogForm")) byId("stepsLogForm").addEventListener("submit", handleSaveStepLog);
+                document.querySelectorAll(".tab-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        activeTab = btn.getAttribute("data-tab") || "tasks";
+                        renderTabs();
+                        if (activeTab === "steps") renderStepsPanel();
+                        if (activeTab === "album") renderAlbum();
+                        if (activeTab === "pokedex") renderPokedex();
+                    });
+                });
 
-            if (byId("journalForm")) byId("journalForm").addEventListener("submit", handleSaveJournalEntry);
-            if (byId("shuffleAnchorBtn")) byId("shuffleAnchorBtn").addEventListener("click", function () { currentAnchorIndex += 1; renderJournal(); });
-            if (byId("toggleAnchorFormBtn")) byId("toggleAnchorFormBtn").addEventListener("click", function () { byId("newAnchorForm").classList.toggle("hidden"); });
-            if (byId("newAnchorForm")) byId("newAnchorForm").addEventListener("submit", handleAddPerspectiveAnchor);
+                document.querySelectorAll(".poke-filter-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        pokeFilter = btn.getAttribute("data-poke-filter") || "all";
+                        document.querySelectorAll(".poke-filter-btn").forEach(function (b) {
+                            const f = b.getAttribute("data-poke-filter");
+                            b.className = f === pokeFilter
+                                ? "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer"
+                                : "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
+                        });
+                        renderPokedex();
+                    });
+                });
 
-            if (byId("vaultForm")) byId("vaultForm").addEventListener("submit", handleSaveVault);
-            if (byId("toggleVaultArchiveBtn")) byId("toggleVaultArchiveBtn").addEventListener("click", function () { isVaultOpen = !isVaultOpen; renderVault(); });
+                document.querySelectorAll(".filter-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        taskCategoryFilter = btn.getAttribute("data-filter") || "all";
+                        renderTasksAndRings();
+                    });
+                });
 
-            if (byId("memoryForm")) byId("memoryForm").addEventListener("submit", handleSaveMemory);
+                document.querySelectorAll(".album-filter-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        albumFilter = btn.getAttribute("data-album-filter") || "all";
+                        renderAlbum();
+                    });
+                });
 
-            if (byId("closeBadgeModalBtn")) byId("closeBadgeModalBtn").addEventListener("click", closeBadgeModal);
-            if (byId("badgeDetailModal")) {
+                byId("closeBadgeModalBtn").addEventListener("click", closeBadgeModal);
                 byId("badgeDetailModal").addEventListener("click", function (e) {
                     if (e.target === byId("badgeDetailModal")) closeBadgeModal();
                 });
-            }
 
+                byId("claimWeeklyChestBtn").addEventListener("click", claimWeeklyChest);
+                byId("shuffleMemoryBtn").addEventListener("click", function () {
+                    randomMemoryPointer += 1;
+                    renderRandomMemoryCard();
+                });
 
-            if (byId("manualSyncBtn")) {
+                byId("quickStepsGoalBtn").addEventListener("click", function () { addQuickStepsToday(8000, false); });
+                byId("quickStepsPlus1kBtn").addEventListener("click", function () { addQuickStepsToday(1000, false); });
+                byId("quickWalkingPadBtn").addEventListener("click", function () { addQuickStepsToday(3500, 30); });
+                byId("quickWalkingPad60Btn").addEventListener("click", function () { addQuickStepsToday(7000, 60); });
+
+                byId("toggleNewTaskFormBtn").addEventListener("click", function () {
+                    const form = byId("newTaskForm");
+                    const isHidden = form.classList.contains("hidden");
+                    resetTaskForm();
+                    if (isHidden) form.classList.remove("hidden");
+                });
+                byId("cancelNewTaskBtn").addEventListener("click", function () {
+                    resetTaskForm();
+                });
+                byId("newTaskForm").addEventListener("submit", addCustomTask);
+                byId("stepsLogForm").addEventListener("submit", handleSaveStepLog);
+
+                byId("shuffleAnchorBtn").addEventListener("click", function () {
+                    currentAnchorIndex += 1;
+                    renderJournal();
+                });
+                byId("toggleAnchorFormBtn").addEventListener("click", function () {
+                    byId("newAnchorForm").classList.toggle("hidden");
+                });
+                byId("newAnchorForm").addEventListener("submit", handleAddPerspectiveAnchor);
+                byId("journalForm").addEventListener("submit", handleSaveJournalEntry);
+
+                byId("vaultForm").addEventListener("submit", handleSaveVault);
+                byId("toggleVaultArchiveBtn").addEventListener("click", function () {
+                    isVaultOpen = !isVaultOpen;
+                    renderVault();
+                });
+                byId("memoryForm").addEventListener("submit", handleSaveMemory);
+
                 byId("manualSyncBtn").addEventListener("click", async function () {
                     await persistToSupabaseNow();
-                    showToast("☁️ Synchronisiert!", "success");
+                    showToast("Mit Supabase synchronisiert!", "success");
                 });
-            }
-
-            if (byId("downloadBackupBtn")) {
-                byId("downloadBackupBtn").addEventListener("click", function () {
-                    const blob = new Blob([JSON.stringify(gameData, null, 2)], { type: "application/json" });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement("a");
-                    a.href = url;
-                    a.download = "tages-tracker-backup-" + getTodayIso() + ".json";
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                    showToast("⬇️ Backup heruntergeladen!", "success");
+                byId("downloadBackupBtn").addEventListener("click", downloadBackupJson);
+                byId("uploadBackupInput").addEventListener("change", handleUploadBackup);
+                byId("toggleSupabaseConfigBtn").addEventListener("click", function () {
+                    byId("supabaseConfigForm").classList.toggle("hidden");
                 });
-            }
-
-            if (byId("uploadBackupInput")) {
-                byId("uploadBackupInput").addEventListener("change", function (e) {
-                    const file = e.target.files && e.target.files[0];
-                    if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = async function (ev) {
-                        try {
-                            const parsed = JSON.parse(String(ev.target.result || "{}"));
-                            gameData = migrateGameData(parsed);
-                            performDailyRollover();
-                            renderAll();
-                            await persistToSupabaseNow();
-                            showToast("⬆️ Backup wiederhergestellt!", "success");
-                        } catch (err) {
-                            showToast("Ungültige Backup-Datei.", "error");
-                        }
-                    };
-                    reader.readAsText(file);
-                    e.target.value = "";
-                });
-            }
-
-            if (byId("toggleSupabaseConfigBtn")) byId("toggleSupabaseConfigBtn").addEventListener("click", function () { byId("supabaseConfigForm").classList.toggle("hidden"); });
-            if (byId("supabaseConfigForm")) {
                 byId("supabaseConfigForm").addEventListener("submit", function (e) {
                     e.preventDefault();
                     const url = (byId("cfgSupabaseUrl").value || "").trim();
                     const key = (byId("cfgSupabaseKey").value || "").trim();
-                    if (!url || !key) return;
-                    localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify({ url: url, key: key }));
-                    initSupabaseClient();
-                    showToast("🔧 Neue Supabase-Verbindung gespeichert.", "success");
+                    if (url && key) {
+                        localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify({ url: url, key: key }));
+                        initSupabaseClient();
+                        showToast("Konfiguration gespeichert.", "success");
+                    }
                 });
-            }
-            if (byId("resetSupabaseConfigBtn")) {
                 byId("resetSupabaseConfigBtn").addEventListener("click", function () {
                     localStorage.removeItem(CFG_STORAGE_KEY);
                     initSupabaseClient();
-                    showToast("Standard-Verbindung wiederhergestellt.", "info");
+                    showToast("Standard-Konfiguration geladen.", "info");
                 });
             }
 
-            if (byId("logoutBtn")) byId("logoutBtn").addEventListener("click", handleLogout);
-            if (byId("syncTabLogoutBtn")) byId("syncTabLogoutBtn").addEventListener("click", handleLogout);
-
-            async function bootstrapApp() {
-                let ready = initSupabaseClient();
-                if (!ready) {
-                    await new Promise(function (resolve) { setTimeout(resolve, 600); });
-                    ready = initSupabaseClient();
-                }
-
-                if (ready && supabaseClient) {
-                    try {
-                        const sessionRes = await supabaseClient.auth.getSession();
-                        if (sessionRes.data && sessionRes.data.session && sessionRes.data.session.user) {
-                            await startAuthenticatedSession(sessionRes.data.session.user);
-                        }
-                    } catch (err) {}
-                }
+            async function bootstrap() {
+                bindEvents();
+                if (!initSupabaseClient()) return;
+                try {
+                    const res = await supabaseClient.auth.getSession();
+                    if (res.data && res.data.session && res.data.session.user) {
+                        await startAuthenticatedSession(res.data.session.user);
+                    }
+                } catch (e) {}
             }
 
             if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", bootstrapApp);
+                document.addEventListener("DOMContentLoaded", bootstrap);
             } else {
-                bootstrapApp();
+                bootstrap();
             }
         })();
     </script>
