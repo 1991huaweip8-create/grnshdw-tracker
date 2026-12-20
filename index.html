@@ -1402,6 +1402,7 @@
                     testAmiiboPackV6Granted: Boolean(raw.testAmiiboPackV6Granted),
                     testAmiiboPackV7Granted: Boolean(raw.testAmiiboPackV7Granted),
                     testAmiiboPackV8Granted: Boolean(raw.testAmiiboPackV8Granted),
+                    testAmiiboPackV9Granted: Boolean(raw.testAmiiboPackV9Granted),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1619,10 +1620,17 @@
                     gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
                     scheduleCloudSave();
                 }
-                // Einmaliges Cleanup: Entfernt versehentlich gezogene Amiibo-Karten (nur Figuren behalten)
+                if (!gameData.testAmiiboPackV9Granted) {
+                    gameData.testAmiiboPackV9Granted = true;
+                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
+                    scheduleCloudSave();
+                }
+                // Einmaliges Cleanup: Entfernt Sandy-Karte und versehentlich gezogene Amiibo-Karten (nur Figuren behalten)
                 if (Array.isArray(gameData.amiiboCollection)) {
                     const beforeLen = gameData.amiiboCollection.length;
                     gameData.amiiboCollection = gameData.amiiboCollection.filter(function (a) {
+                        const name = String(a && a.name || "").trim().toLowerCase();
+                        if (name === "sandy") return false;
                         const u = String(a && a.uid || "");
                         return u.length < 12 || u.slice(10, 12) === "00";
                     });
