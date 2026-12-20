@@ -78,11 +78,11 @@
                         LVL <span id="headerLevel">1</span>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1">
-                            <span>Fortschritt</span>
-                            <span id="headerXpText" class="text-emerald-300 font-mono">0 / 300 XP</span>
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400 mb-1">
+                            <span class="hidden sm:inline">Fortschritt</span>
+                            <span id="headerXpText" class="text-emerald-300 font-mono whitespace-nowrap">0 / 300 XP</span>
                         </div>
-                        <div class="w-28 sm:w-52 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                             <div id="headerXpBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                         </div>
                     </div>
@@ -627,7 +627,7 @@
                         <p class="text-xs text-slate-300">50 einheitliche Vektor-Orden für alle App-Funktionen • Tippe auf einen Orden für Details</p>
                     </div>
                     <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs font-extrabold">
-                        0 / 50 freigeschaltet
+                        0 / 55 freigeschaltet
                     </span>
                 </div>
 
@@ -642,13 +642,14 @@
                 </div>
 
                 <div class="flex flex-wrap gap-1.5 pt-1" id="albumFilterBar">
-                    <button type="button" data-album-filter="all" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">Alle (50)</button>
+                    <button type="button" data-album-filter="all" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">Alle (55)</button>
                     <button type="button" data-album-filter="unlocked" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">✨ Frei</button>
                     <button type="button" data-album-filter="streak" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🔥 Ringe & Streak</button>
                     <button type="button" data-album-filter="steps" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">👟 Schritte & Pad</button>
                     <button type="button" data-album-filter="dex" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">📖 Pokédex</button>
                     <button type="button" data-album-filter="tcg" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎴 Karten</button>
                     <button type="button" data-album-filter="met" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏛️ Met-Museum</button>
+                    <button type="button" data-album-filter="amiibo" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎮 Amiibo</button>
                     <button type="button" data-album-filter="mind" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Fokus & Familie</button>
                     <button type="button" data-album-filter="secret" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🕵️ Level & Geheim</button>
                 </div>
@@ -1239,6 +1240,11 @@
                 (d.metCollection || []).forEach(function (a) { if (a && a.categoryKey) seen[a.categoryKey] = true; });
                 return Object.keys(seen).length;
             }
+            function getAmiiboSeriesCount(d) {
+                const seen = {};
+                (d.amiiboCollection || []).forEach(function (a) { if (a && a.amiiboSeries) seen[a.amiiboSeries] = true; });
+                return Object.keys(seen).length;
+            }
 
             const BADGE_CATEGORY_LABELS = {
                 streak: "🔥 Ringe & Streak",
@@ -1246,11 +1252,12 @@
                 dex: "📖 Pokédex",
                 tcg: "🎴 TCG-Karten",
                 met: "🏛️ Met-Museum",
+                amiibo: "🎮 Amiibo",
                 mind: "🧠 Fokus & Familie",
                 secret: "🕵️ Level & Geheim"
             };
 
-            // 50 EINHEITLICHE SVG-ORDEN (ALLE APP-FUNKTIONEN)
+            // 55 EINHEITLICHE SVG-ORDEN (ALLE APP-FUNKTIONEN)
             const BADGE_CATALOG = [
                 // 1. Kontinuität & Ringe (8)
                 { id: "m_streak_7", num: "01", cat: "streak", rarity: "bronze", svg: "flame", title: "Wochen-Funke", desc: "Halte eine Tages-Serie von 7 Tagen am Stück.", target: 7, current: function (d) { return Math.max(d.bestStreak || 0, d.streak || 0); } },
@@ -1314,7 +1321,14 @@
                 { id: "m_lvl_50", num: "47", cat: "secret", rarity: "gold", svg: "star", title: "Level 50", desc: "Erreiche Level 50 (14.700 XP).", target: 50, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "m_lvl_100", num: "48", cat: "secret", rarity: "diamond", svg: "crown", title: "Level 100", desc: "Erreiche das maximale Level 100 (29.700 XP).", target: 100, current: function (d) { return getLevelFromXp(d.xp || 0).level; } },
                 { id: "m_sec_owl", num: "49", cat: "secret", secret: true, rarity: "silver", svg: "moon", title: "Nacht-Wanderer", desc: "Geheim-Erfolg: Trage nach 22:00 Uhr noch Schritte ein.", target: 1, current: function (d) { return (d.secretFlags && d.secretFlags.nightOwl) ? 1 : 0; } },
-                { id: "m_sec_20k", num: "50", cat: "secret", secret: true, rarity: "gold", svg: "mountain", title: "20k-Endurance-Tag", desc: "Geheim-Erfolg: Erreiche 20.000+ Schritte an einem einzigen Tag.", target: 20000, current: getMaxDailySteps }
+                { id: "m_sec_20k", num: "50", cat: "secret", secret: true, rarity: "gold", svg: "mountain", title: "20k-Endurance-Tag", desc: "Geheim-Erfolg: Erreiche 20.000+ Schritte an einem einzigen Tag.", target: 20000, current: getMaxDailySteps },
+
+                // 8. Amiibo-Regal (5)
+                { id: "m_amiibo_1", num: "51", cat: "amiibo", rarity: "bronze", svg: "cube", title: "Erste Figur", desc: "Ziehe deine erste Amiibo-Figur ins Regal.", target: 1, current: function (d) { return (d.amiiboCollection || []).length; } },
+                { id: "m_amiibo_5", num: "52", cat: "amiibo", rarity: "bronze", svg: "cube", title: "Regal-Starter", desc: "Sammle 5 verschiedene Amiibo-Figuren.", target: 5, current: function (d) { return (d.amiiboCollection || []).length; } },
+                { id: "m_amiibo_15", num: "53", cat: "amiibo", rarity: "silver", svg: "cube", title: "Vitrine-Sammler", desc: "Sammle 15 verschiedene Amiibo-Figuren.", target: 15, current: function (d) { return (d.amiiboCollection || []).length; } },
+                { id: "m_amiibo_35", num: "54", cat: "amiibo", rarity: "gold", svg: "trophy", title: "Regal-Meister", desc: "Sammle 35 verschiedene Amiibo-Figuren.", target: 35, current: function (d) { return (d.amiiboCollection || []).length; } },
+                { id: "m_amiibo_ser_3", num: "55", cat: "amiibo", rarity: "silver", svg: "star", title: "Serien-Kenner", desc: "Sammle Amiibo-Figuren aus 3 verschiedenen Serien.", target: 3, current: getAmiiboSeriesCount }
             ];
 
             const RARITY_STYLES = {
@@ -2884,8 +2898,19 @@
                 const prevOver = Math.max(0, Number(gameData.lastOverflowCount) || 0);
                 if (info.level > prevLvl) {
                     const diff = info.level - prevLvl;
+                    let milestoneBonuses = 0;
+                    for (let lvl = prevLvl + 1; lvl <= info.level; lvl++) {
+                        if (lvl % 5 === 0) {
+                            milestoneBonuses += 1;
+                        }
+                    }
                     gameData.lastTrackedLevel = info.level;
                     grantBooster(diff, "Level " + info.level);
+                    if (milestoneBonuses > 0) {
+                        grantMetPack(milestoneBonuses, "Level-Meilenstein");
+                        grantAmiiboPack(milestoneBonuses, "Level-Meilenstein");
+                        showToast("🎉 Level-Meilenstein! +" + milestoneBonuses + " Met-Pack & +" + milestoneBonuses + " Amiibo-Pack!", "success");
+                    }
                 }
                 if (info.overflowCount > prevOver) {
                     const diffO = info.overflowCount - prevOver;
@@ -2997,9 +3022,9 @@
                     for (let i = 0; i < 3; i++) {
                         const r = Math.random();
                         let sourcePool = irPool.length > 0 ? irPool : pool;
-                        if (r < 0.25 && sirPool.length > 0) {
+                        if (r < 0.10 && sirPool.length > 0) {
                             sourcePool = sirPool;
-                        } else if (r < 0.50 && galleryPool.length > 0) {
+                        } else if (r < 0.30 && galleryPool.length > 0) {
                             sourcePool = galleryPool;
                         }
                         const pick = Object.assign({}, sourcePool[Math.floor(Math.random() * sourcePool.length)]);
@@ -3444,38 +3469,62 @@
                 const btn = byId("drawMetBtn");
                 if (btn) {
                     btn.disabled = true;
-                    btn.textContent = "⏳ Suche Werk...";
+                    btn.textContent = "⏳ Suche 3 Werke...";
                 }
 
                 try {
-                    const pick = await fetchValidMetArtwork(metCategoryFilterVal);
+                    const picks = [];
+                    for (let i = 0; i < 3; i++) {
+                        const pick = await fetchValidMetArtwork(metCategoryFilterVal);
+                        picks.push(pick);
+                    }
+
                     gameData.unopenedMetPacks = Math.max(0, packs - 1);
                     if (!Array.isArray(gameData.metCollection)) gameData.metCollection = [];
 
-                    const existing = gameData.metCollection.find(function (a) { return Number(a.objectID) === Number(pick.objectID); });
-                    if (existing) {
-                        existing.count = (existing.count || 1) + 1;
-                        gameData.xp = (Number(gameData.xp) || 0) + 20;
-                        showToast("🏛️ Duplikat: " + pick.title + " (+20 XP)", "info");
-                    } else {
-                        gameData.metCollection.unshift({
-                            objectID: pick.objectID,
-                            title: pick.title,
-                            artistDisplayName: pick.artistDisplayName,
-                            objectDate: pick.objectDate,
-                            categoryKey: pick.categoryKey,
-                            categoryLabel: pick.categoryLabel,
-                            image: pick.image,
-                            imageLarge: pick.imageLarge,
-                            objectURL: pick.objectURL,
-                            count: 1,
-                            date: getTodayIso()
-                        });
-                        showToast("🏛️ Neues Werk: " + pick.title + "!", "success");
+                    let newCount = 0;
+                    let dupCount = 0;
+                    let dupXp = 0;
+                    const titles = [];
+
+                    picks.forEach(function (pick) {
+                        titles.push(pick.title);
+                        const existing = gameData.metCollection.find(function (a) { return Number(a.objectID) === Number(pick.objectID); });
+                        if (existing) {
+                            existing.count = (existing.count || 1) + 1;
+                            dupCount += 1;
+                            dupXp += 20;
+                        } else {
+                            gameData.metCollection.unshift({
+                                objectID: pick.objectID,
+                                title: pick.title,
+                                artistDisplayName: pick.artistDisplayName,
+                                objectDate: pick.objectDate,
+                                categoryKey: pick.categoryKey,
+                                categoryLabel: pick.categoryLabel,
+                                image: pick.image,
+                                imageLarge: pick.imageLarge,
+                                objectURL: pick.objectURL,
+                                count: 1,
+                                date: getTodayIso()
+                            });
+                            newCount += 1;
+                        }
+                    });
+
+                    if (dupXp > 0) {
+                        gameData.xp = (Number(gameData.xp) || 0) + dupXp;
                     }
 
+                    const summaryMsg = dupCount > 0
+                        ? ("🏛️ 3 Artefakte: " + newCount + " neu, " + dupCount + " Duplikat(e) (+" + dupXp + " XP)")
+                        : ("🏛️ 3 neue Werke: " + titles.slice(0, 2).join(", ") + (titles.length > 2 ? " …" : ""));
+                    showToast(summaryMsg, "success");
+
+                    checkAndUnlockBadges();
                     renderMetCollection();
                     renderHeaderAndStats();
+                    renderAlbum();
                     scheduleCloudSave();
                 } catch (err) {
                     console.error("Met API Fehler:", err);
