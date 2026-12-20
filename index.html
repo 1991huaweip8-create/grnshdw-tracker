@@ -644,7 +644,7 @@
                     <button type="button" data-album-filter="steps" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">👟 Schritte & Pad</button>
                     <button type="button" data-album-filter="dex" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">📖 Pokédex</button>
                     <button type="button" data-album-filter="tcg" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎴 Karten</button>
-                    <button type="button" data-album-filter="amiibo" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎮 Amiibo</button>
+                    <button type="button" data-album-filter="met" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏛️ Met-Museum</button>
                     <button type="button" data-album-filter="mind" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Fokus & Familie</button>
                     <button type="button" data-album-filter="secret" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🕵️ Level & Geheim</button>
                 </div>
@@ -662,8 +662,8 @@
                 <button type="button" id="subTabCardsBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
                     🎴 Karten-Album (IR &amp; SIR)
                 </button>
-                <button type="button" id="subTabAmiiboBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
-                    🎮 Amiibos
+                <button type="button" id="subTabMetBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
+                    🏛️ Schatzkammer
                 </button>
             </div>
 
@@ -722,27 +722,31 @@
                 <div id="cardsAlbumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
             </div>
 
-            <div id="amiiboSubSection" class="hidden space-y-5">
-                <div class="bg-slate-900 border border-indigo-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+            <div id="metSubSection" class="hidden space-y-5">
+                <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-white">🎮 Amiibo-Figuren (Blind-Box)</h2>
-                            <p class="text-xs text-slate-400">Nur echte Figuren (GitHub N3evin/AmiiboAPI) • 1 Figur pro Pack • Duplikat = +20 XP</p>
+                            <h2 class="text-base sm:text-lg font-bold text-white">🏛️ Met Collection (Schatzkammer)</h2>
+                            <p class="text-xs text-slate-400">Metropolitan Museum of Art API • Gemeinfreie HD-Werke • 1 Artefakt pro Pack • Duplikat = +20 XP</p>
                         </div>
-                        <span id="amiiboCounterBadge" class="px-3 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold">
-                            0 Figuren
+                        <span id="metCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
+                            0 Artefakte
                         </span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <select id="amiiboSeriesFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none">
-                            <option value="all">Alle Spielreihen</option>
+                        <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none">
+                            <option value="all">Alle Kategorien</option>
+                            <option value="landscape">🌄 Landschaft &amp; Romantik</option>
+                            <option value="armor">⚔️ Rüstungen &amp; Waffen</option>
+                            <option value="antiquity">🪙 Antike &amp; Münzen</option>
+                            <option value="nature">🪶 Natur &amp; Vögel</option>
                         </select>
-                        <button type="button" id="drawAmiiboBtn" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                            🎁 Amiibo-Pack öffnen (0)
+                        <button type="button" id="drawMetBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                            🎁 Artefakt-Pack öffnen (0)
                         </button>
                     </div>
                 </div>
-                <div id="amiiboGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                <div id="metGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
             </div>
         </section>
 
@@ -895,26 +899,29 @@
     </div>
 
 
-    <!-- AMIIBO ZOOM / LIGHTBOX MODAL -->
-    <div id="amiiboZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-        <div class="relative w-full max-w-md sm:max-w-lg max-h-[94vh] flex flex-col bg-slate-900 border-2 border-indigo-400/70 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3">
+    <!-- MET COLLECTION ZOOM / LIGHTBOX MODAL -->
+    <div id="metZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+        <div class="relative w-full max-w-md sm:max-w-xl max-h-[94vh] flex flex-col bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3">
             <div class="relative z-20 flex items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
-                    <h3 id="amiiboZoomName" class="text-base sm:text-lg font-extrabold text-white truncate">Amiibo</h3>
-                    <p id="amiiboZoomMeta" class="text-xs text-indigo-300 truncate">Spielreihe</p>
+                    <h3 id="metZoomName" class="text-base sm:text-lg font-extrabold text-white truncate">Artefakt</h3>
+                    <p id="metZoomMeta" class="text-xs text-amber-300 truncate">Kategorie • Künstler • Datum</p>
                 </div>
-                <button type="button" id="closeAmiiboZoomBtn" class="relative z-30 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
+                <button type="button" id="closeMetZoomBtn" class="relative z-30 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-base font-bold shrink-0 cursor-pointer">✕</button>
             </div>
 
-            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-72 sm:h-96 p-4">
-                <button type="button" id="prevAmiiboZoomBtn" aria-label="Vorherige Amiibo-Figur" class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">‹</button>
-                <img id="amiiboZoomImg" src="" alt="Amiibo groß" class="max-h-full max-w-full object-contain pointer-events-none">
-                <button type="button" id="nextAmiiboZoomBtn" aria-label="Nächste Amiibo-Figur" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
+            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-72 sm:h-[26rem] p-3">
+                <button type="button" id="prevMetZoomBtn" aria-label="Vorheriges Artefakt" class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">‹</button>
+                <img id="metZoomImg" src="" alt="Artefakt groß" class="max-h-full max-w-full object-contain pointer-events-none">
+                <button type="button" id="nextMetZoomBtn" aria-label="Nächstes Artefakt" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
             </div>
 
-            <div class="relative z-20 flex items-center justify-between text-xs pt-0.5 shrink-0">
-                <span id="amiiboZoomCount" class="font-bold text-amber-300">Anzahl: 1</span>
-                <span id="amiiboZoomDate" class="text-slate-400"></span>
+            <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 text-xs pt-0.5 shrink-0">
+                <span id="metZoomCount" class="font-bold text-amber-300">Anzahl: 1</span>
+                <div class="flex items-center gap-3">
+                    <span id="metZoomDate" class="text-slate-400"></span>
+                    <a id="metZoomLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-cyan-300 hover:text-cyan-200 font-bold underline">Met Museum ↗</a>
+                </div>
             </div>
         </div>
     </div>
@@ -1168,9 +1175,9 @@
             function getTcgCountByRarity(d, rarities) {
                 return (d.tcgCards || []).filter(function (c) { return c && rarities.indexOf(c.rarity) >= 0; }).length;
             }
-            function getAmiiboSeriesCount(d) {
+            function getMetCategoryCount(d) {
                 const seen = {};
-                (d.amiiboCollection || []).forEach(function (a) { if (a && a.gameSeries) seen[a.gameSeries] = true; });
+                (d.metCollection || []).forEach(function (a) { if (a && a.categoryKey) seen[a.categoryKey] = true; });
                 return Object.keys(seen).length;
             }
 
@@ -1179,7 +1186,7 @@
                 steps: "👟 Schritte & Pad",
                 dex: "📖 Pokédex",
                 tcg: "🎴 TCG-Karten",
-                amiibo: "🎮 Amiibo",
+                met: "🏛️ Met-Museum",
                 mind: "🧠 Fokus & Familie",
                 secret: "🕵️ Level & Geheim"
             };
@@ -1228,12 +1235,12 @@
                 { id: "m_tcg_sir_5", num: "33", cat: "tcg", rarity: "silver", svg: "star", title: "SIR-Jäger", desc: "Ziehe 5 Special Illustration Rares.", target: 5, current: function (d) { return getTcgCountByRarity(d, ["Special Illustration Rare"]); } },
                 { id: "m_tcg_gal_10", num: "34", cat: "tcg", rarity: "gold", svg: "gem", title: "Galerie-Kurator", desc: "Sammle 10 Trainer- oder Galarian-Gallery-Karten.", target: 10, current: function (d) { return getTcgCountByRarity(d, ["Trainer Gallery", "Galarian Gallery"]); } },
 
-                // 5. Amiibo-Figuren (5)
-                { id: "m_ami_1", num: "35", cat: "amiibo", rarity: "bronze", svg: "cube", title: "Erste Figur", desc: "Stelle deine erste Amiibo-Figur in die Vitrine.", target: 1, current: function (d) { return (d.amiiboCollection || []).length; } },
-                { id: "m_ami_5", num: "36", cat: "amiibo", rarity: "bronze", svg: "cube", title: "Amiibo-Regal", desc: "Sammle 5 verschiedene Amiibo-Figuren.", target: 5, current: function (d) { return (d.amiiboCollection || []).length; } },
-                { id: "m_ami_15", num: "37", cat: "amiibo", rarity: "silver", svg: "cube", title: "Amiibo-Vitrine", desc: "Sammle 15 verschiedene Amiibo-Figuren.", target: 15, current: function (d) { return (d.amiiboCollection || []).length; } },
-                { id: "m_ami_40", num: "38", cat: "amiibo", rarity: "gold", svg: "trophy", title: "Nintendo-Museum", desc: "Sammle 40 verschiedene Amiibo-Figuren.", target: 40, current: function (d) { return (d.amiiboCollection || []).length; } },
-                { id: "m_ami_ser_5", num: "39", cat: "amiibo", rarity: "silver", svg: "globe", title: "Weltenbummler", desc: "Sammle Amiibos aus 5 verschiedenen Spielreihen.", target: 5, current: getAmiiboSeriesCount },
+                // 5. Met-Museum Schatzkammer (5)
+                { id: "m_met_1", num: "35", cat: "met", rarity: "bronze", svg: "compass", title: "Erstes Artefakt", desc: "Entdecke dein erstes Werk aus der Met Collection.", target: 1, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_5", num: "36", cat: "met", rarity: "bronze", svg: "compass", title: "Galerie-Ecke", desc: "Sammle 5 verschiedene Werke in der Schatzkammer.", target: 5, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_15", num: "37", cat: "met", rarity: "silver", svg: "gem", title: "Museums-Flügel", desc: "Sammle 15 verschiedene Werke aus dem Met Museum.", target: 15, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_40", num: "38", cat: "met", rarity: "gold", svg: "trophy", title: "Meister-Kurator", desc: "Sammle 40 verschiedene Werke in deiner Schatzkammer.", target: 40, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_cat_4", num: "39", cat: "met", rarity: "silver", svg: "globe", title: "Universal-Sammler", desc: "Sammle Werke aus allen 4 Met-Kategorien.", target: 4, current: getMetCategoryCount },
 
                 // 6. Fokus, Journal & Tochter (6)
                 { id: "m_jrn_30", num: "40", cat: "mind", rarity: "bronze", svg: "sun", title: "Dankbarkeits-Keim", desc: "Speichere 30 Einträge im Dankbarkeits-Journal.", target: 30, current: function (d) { return (d.journalEntries || []).length; } },
@@ -1307,9 +1314,8 @@
                     lastTrackedLevel: 1,
                     lastOverflowCount: 0,
                     tcgCards: [],
-                    amiiboCollection: [],
-                    unopenedAmiiboPacks: 1,
-                    testAmiiboPackV10Granted: false,
+                    metCollection: [],
+                    unopenedMetPacks: 1,
                     boosterStepMilestoneTracker: 0,
                     pokemonTrophies: [],
                     eggStepsProgress: 0,
@@ -1397,14 +1403,8 @@
                     lastTrackedLevel: Math.max(1, Number(raw.lastTrackedLevel) || getLevelFromXp(raw.xp || 0).level),
                     lastOverflowCount: Math.max(0, Number(raw.lastOverflowCount) || 0),
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
-                    amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
-                    unopenedAmiiboPacks: raw.unopenedAmiiboPacks !== undefined ? Math.max(0, Number(raw.unopenedAmiiboPacks) || 0) : 1,
-                    testAmiiboPackV5Granted: Boolean(raw.testAmiiboPackV5Granted),
-                    testAmiiboPackV6Granted: Boolean(raw.testAmiiboPackV6Granted),
-                    testAmiiboPackV7Granted: Boolean(raw.testAmiiboPackV7Granted),
-                    testAmiiboPackV8Granted: Boolean(raw.testAmiiboPackV8Granted),
-                    testAmiiboPackV9Granted: Boolean(raw.testAmiiboPackV9Granted),
-                    testAmiiboPackV10Granted: Boolean(raw.testAmiiboPackV10Granted),
+                    metCollection: Array.isArray(raw.metCollection) ? raw.metCollection : [],
+                    unopenedMetPacks: raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1,
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1602,69 +1602,6 @@
                     } catch (err) {}
                 }
 
-                if (!gameData.testAmiiboPackV5Granted) {
-                    gameData.testAmiiboPackV5Granted = true;
-                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
-                    scheduleCloudSave();
-                }
-                if (!gameData.testAmiiboPackV6Granted) {
-                    gameData.testAmiiboPackV6Granted = true;
-                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
-                    scheduleCloudSave();
-                }
-                if (!gameData.testAmiiboPackV7Granted) {
-                    gameData.testAmiiboPackV7Granted = true;
-                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
-                    scheduleCloudSave();
-                }
-                if (!gameData.testAmiiboPackV8Granted) {
-                    gameData.testAmiiboPackV8Granted = true;
-                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
-                    scheduleCloudSave();
-                }
-                if (!gameData.testAmiiboPackV9Granted) {
-                    gameData.testAmiiboPackV9Granted = true;
-                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
-                    scheduleCloudSave();
-                }
-                if (!gameData.testAmiiboPackV10Granted) {
-                    gameData.testAmiiboPackV10Granted = true;
-                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
-
-                    let marioCopiesToRemove = 2;
-                    if (Array.isArray(gameData.amiiboCollection)) {
-                        gameData.amiiboCollection = gameData.amiiboCollection.filter(function (amiibo) {
-                            if (marioCopiesToRemove <= 0) return true;
-
-                            const name = String(amiibo && amiibo.name || "").trim().toLowerCase();
-                            if (!/(^|\s)mario(?:\s|$)/.test(name)) return true;
-
-                            const copies = Math.max(1, Number(amiibo.count) || 1);
-                            const removed = Math.min(copies, marioCopiesToRemove);
-                            const remaining = copies - removed;
-                            marioCopiesToRemove -= removed;
-
-                            if (remaining <= 0) return false;
-                            amiibo.count = remaining;
-                            return true;
-                        });
-                    }
-
-                    scheduleCloudSave();
-                }
-                // Einmaliges Cleanup: Entfernt Sandy-Karte und versehentlich gezogene Amiibo-Karten (nur Figuren behalten)
-                if (Array.isArray(gameData.amiiboCollection)) {
-                    const beforeLen = gameData.amiiboCollection.length;
-                    gameData.amiiboCollection = gameData.amiiboCollection.filter(function (a) {
-                        const name = String(a && a.name || "").trim().toLowerCase();
-                        if (name === "sandy") return false;
-                        const u = String(a && a.uid || "");
-                        return u.length < 12 || u.slice(10, 12) === "00";
-                    });
-                    if (gameData.amiiboCollection.length !== beforeLen) {
-                        scheduleCloudSave();
-                    }
-                }
                 performDailyRollover();
                 if (byId("stepsDateInput") && !byId("stepsDateInput").value) {
                     byId("stepsDateInput").value = getTodayIso();
@@ -1718,7 +1655,7 @@
                     gameData.tripleRingsCount += 1;
                     gameData.xp += 75;
                     grantBooster(1, "Triple-Ring");
-                    if (Math.random() < 0.25) grantAmiiboPack(1, "Triple-Ring-Bonus");
+                    if (Math.random() < 0.25) grantMetPack(1, "Triple-Ring-Bonus");
                     showToast("⭕ Triple-Ring geschlossen! +75 XP & +1 Booster", "success");
                 }
             }
@@ -1907,7 +1844,7 @@
                 gameData.weeklyChestsOpened = (gameData.weeklyChestsOpened || 0) + 1;
                 gameData.xp += 150;
                 grantBooster(1, "Wochen-Ziel-Kiste");
-                grantAmiiboPack(1, "Wochen-Ziel-Kiste");
+                grantMetPack(1, "Wochen-Ziel-Kiste");
                 checkAndUnlockBadges();
                 renderAll();
                 scheduleCloudSave();
@@ -2107,7 +2044,7 @@
                         }
                         awardRandomPokemon("WP-60", wp60Key, false, drop);
                         grantBooster(1, "Walking Pad 60 Min.");
-                        grantAmiiboPack(1, "Walking Pad 60 Min.");
+                        grantMetPack(1, "Walking Pad 60 Min.");
                     }
                 }
                 autoCompleteStepQuestsIfEligible(newSteps, Boolean(triggerWalkingPad));
@@ -3347,210 +3284,221 @@
                 });
             }
 
-            // ==================== AMIIBO-FIGUREN (1 FIGUR PRO PACK) ====================
-            let amiiboPoolCache = null;
-            let amiiboSeriesFilterVal = "all";
+            // ==================== MET COLLECTION API (SCHATZKAMMER) ====================
+            const MET_API_BASE = "https://collectionapi.metmuseum.org/public/collection/v1";
+            const MET_CATEGORIES = {
+                landscape: { label: "🌄 Landschaft & Romantik", departmentId: 11, query: "landscape" },
+                armor: { label: "⚔️ Rüstungen & Waffen", departmentId: 4, query: "armor" },
+                antiquity: { label: "🪙 Antike & Münzen", departmentId: 13, query: "coin" },
+                nature: { label: "🪶 Natur & Vögel", departmentId: 9, query: "bird" }
+            };
+            const MET_CATEGORY_KEYS = Object.keys(MET_CATEGORIES);
+            const metObjectIdsCache = {};
+            let metCategoryFilterVal = "all";
 
-            async function loadAmiiboPoolIfNeeded() {
-                if (amiiboPoolCache && amiiboPoolCache.length > 0) return amiiboPoolCache;
-                const res = await fetch("https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/database/amiibo.json");
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                const json = await res.json();
-                const rawMap = (json && json.amiibos && typeof json.amiibos === "object")
-                    ? json.amiibos
-                    : ((json && json.amiibo && typeof json.amiibo === "object") ? json.amiibo : {});
-
-                const gameSeriesMap = (json && json.game_series) ? json.game_series : {};
-                const amiiboSeriesMap = (json && json.amiibo_series) ? json.amiibo_series : {};
-                const typesMap = (json && json.types) ? json.types : {};
-
-                const all = Object.entries(rawMap).map(function ([key, val]) {
-                    const cleanKey = String(key).replace(/^0x/i, "").padStart(16, "0");
-                    const head = cleanKey.slice(0, 8);
-                    const tail = cleanKey.slice(8, 16);
-                    const typeKey = "0x" + tail.slice(2, 4);
-                    const rawType = val.type || typesMap[typeKey] || "";
-                    const gameSeriesKey = "0x" + head.slice(0, 3);
-                    const amiiboSeriesKey = "0x" + tail.slice(4, 6);
-                    return {
-                        head: head,
-                        tail: tail,
-                        name: val.name || "Amiibo",
-                        gameSeries: val.gameSeries || gameSeriesMap[gameSeriesKey] || "Nintendo",
-                        amiiboSeries: val.amiiboSeries || amiiboSeriesMap[amiiboSeriesKey] || "",
-                        type: String(rawType),
-                        image: "https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_" + head + "-" + tail + ".png"
-                    };
-                });
-
-                const figuresOnly = all.filter(function (a) {
-                    const t = a.type.toLowerCase();
-                    const isFigureByte = a.tail.slice(2, 4) === "00";
-                    return t === "figure" && isFigureByte;
-                });
-                amiiboPoolCache = figuresOnly;
-                return amiiboPoolCache;
+            async function loadMetObjectIdsForCategory(catKey) {
+                if (Array.isArray(metObjectIdsCache[catKey]) && metObjectIdsCache[catKey].length > 0) {
+                    return metObjectIdsCache[catKey];
+                }
+                const cat = MET_CATEGORIES[catKey];
+                const url = MET_API_BASE + "/search?hasImages=true&departmentId=" + cat.departmentId + "&q=" + encodeURIComponent(cat.query);
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Met API HTTP " + res.status);
+                const data = await res.json();
+                const ids = Array.isArray(data && data.objectIDs) ? data.objectIDs : [];
+                metObjectIdsCache[catKey] = ids;
+                return ids;
             }
 
-            function grantAmiiboPack(amount, reason) {
+            async function fetchValidMetArtwork(preferredCatKey) {
+                const catKey = (preferredCatKey && preferredCatKey !== "all" && MET_CATEGORIES[preferredCatKey])
+                    ? preferredCatKey
+                    : MET_CATEGORY_KEYS[Math.floor(Math.random() * MET_CATEGORY_KEYS.length)];
+                const cat = MET_CATEGORIES[catKey];
+                const ids = await loadMetObjectIdsForCategory(catKey);
+                if (!ids.length) throw new Error("Keine Werke in " + cat.label);
+
+                for (let attempt = 0; attempt < 12; attempt++) {
+                    const objId = ids[Math.floor(Math.random() * ids.length)];
+                    const res = await fetch(MET_API_BASE + "/objects/" + objId);
+                    if (!res.ok) continue;
+                    const obj = await res.json();
+                    if (obj && obj.isPublicDomain && obj.primaryImageSmall) {
+                        return {
+                            objectID: obj.objectID,
+                            title: obj.title || "Unbenanntes Werk",
+                            artistDisplayName: obj.artistDisplayName || "Unbekannter Künstler",
+                            objectDate: obj.objectDate || "",
+                            categoryKey: catKey,
+                            categoryLabel: cat.label,
+                            image: obj.primaryImageSmall,
+                            imageLarge: obj.primaryImage || obj.primaryImageSmall,
+                            objectURL: obj.objectURL || ""
+                        };
+                    }
+                }
+                throw new Error("Kein gemeinfreies Bild gefunden – bitte erneut versuchen.");
+            }
+
+            function grantMetPack(amount, reason) {
                 const add = Math.max(1, Number(amount) || 1);
-                gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + add;
-                showToast("🎮 +" + add + " Amiibo-Pack (" + reason + ")!", "success");
-                renderAmiiboCollection();
+                gameData.unopenedMetPacks = (Number(gameData.unopenedMetPacks) || 0) + add;
+                showToast("🏛️ +" + add + " Artefakt-Pack (" + reason + ")!", "success");
+                renderMetCollection();
             }
 
-            async function openAmiiboPack() {
-                const packs = Number(gameData.unopenedAmiiboPacks) || 0;
+            async function openMetPack() {
+                const packs = Number(gameData.unopenedMetPacks) || 0;
                 if (packs <= 0) {
-                    showToast("Kein Amiibo-Pack verfügbar – schließe erst Ziele ab!", "info");
+                    showToast("Kein Artefakt-Pack verfügbar – schließe erst Ziele ab!", "info");
                     return;
                 }
-                const btn = byId("drawAmiiboBtn");
+                const btn = byId("drawMetBtn");
                 if (btn) {
                     btn.disabled = true;
-                    btn.textContent = "⏳ Lade Amiibo...";
+                    btn.textContent = "⏳ Suche Werk...";
                 }
 
                 try {
-                    const pool = await loadAmiiboPoolIfNeeded();
-                    if (!pool.length) throw new Error("Leere API-Antwort");
+                    const pick = await fetchValidMetArtwork(metCategoryFilterVal);
+                    gameData.unopenedMetPacks = Math.max(0, packs - 1);
+                    if (!Array.isArray(gameData.metCollection)) gameData.metCollection = [];
 
-                    gameData.unopenedAmiiboPacks = Math.max(0, packs - 1);
-                    if (!Array.isArray(gameData.amiiboCollection)) gameData.amiiboCollection = [];
-
-                    const pick = pool[Math.floor(Math.random() * pool.length)];
-                    const uid = (pick.head || "") + (pick.tail || "");
-                    const existing = gameData.amiiboCollection.find(function (a) { return a.uid === uid; });
-
+                    const existing = gameData.metCollection.find(function (a) { return Number(a.objectID) === Number(pick.objectID); });
                     if (existing) {
                         existing.count = (existing.count || 1) + 1;
                         gameData.xp = (Number(gameData.xp) || 0) + 20;
-                        showToast("🎮 Duplikat: " + pick.name + " (+20 XP)", "info");
+                        showToast("🏛️ Duplikat: " + pick.title + " (+20 XP)", "info");
                     } else {
-                        gameData.amiiboCollection.unshift({
-                            uid: uid,
-                            name: pick.name || "Amiibo",
-                            gameSeries: pick.gameSeries || "Nintendo",
-                            amiiboSeries: pick.amiiboSeries || "",
-                            image: pick.image || "",
+                        gameData.metCollection.unshift({
+                            objectID: pick.objectID,
+                            title: pick.title,
+                            artistDisplayName: pick.artistDisplayName,
+                            objectDate: pick.objectDate,
+                            categoryKey: pick.categoryKey,
+                            categoryLabel: pick.categoryLabel,
+                            image: pick.image,
+                            imageLarge: pick.imageLarge,
+                            objectURL: pick.objectURL,
                             count: 1,
                             date: getTodayIso()
                         });
-                        showToast("🎮 Neue Figur: " + pick.name + "!", "success");
+                        showToast("🏛️ Neues Werk: " + pick.title + "!", "success");
                     }
 
-                    renderAmiiboCollection();
+                    renderMetCollection();
                     renderHeaderAndStats();
                     scheduleCloudSave();
                 } catch (err) {
-                    console.error("Amiibo Fehler:", err);
-                    showToast("Amiibo-Fehler: " + (err.message || "API nicht erreichbar"), "error");
-                    renderAmiiboCollection();
+                    console.error("Met API Fehler:", err);
+                    showToast("Met-Fehler: " + (err.message || "API nicht erreichbar"), "error");
+                    renderMetCollection();
                 }
             }
 
-            function renderAmiiboCollection() {
-                const list = Array.isArray(gameData.amiiboCollection) ? gameData.amiiboCollection : [];
-                const packs = Number(gameData.unopenedAmiiboPacks) || 0;
+            function renderMetCollection() {
+                const list = Array.isArray(gameData.metCollection) ? gameData.metCollection : [];
+                const packs = Number(gameData.unopenedMetPacks) || 0;
 
-                if (byId("amiiboCounterBadge")) {
-                    byId("amiiboCounterBadge").textContent = list.length + " Figuren";
+                if (byId("metCounterBadge")) {
+                    byId("metCounterBadge").textContent = list.length + " Artefakte";
                 }
 
-                const btn = byId("drawAmiiboBtn");
+                const btn = byId("drawMetBtn");
                 if (btn) {
                     btn.disabled = packs <= 0;
                     btn.textContent = packs > 0
-                        ? ("🎁 Amiibo-Pack öffnen (" + packs + ")")
-                        : "🔒 Amiibo-Packs (0)";
+                        ? ("🎁 Artefakt-Pack öffnen (" + packs + ")")
+                        : "🔒 Artefakt-Packs (0)";
                 }
 
-                const sel = byId("amiiboSeriesFilter");
+                const sel = byId("metCategoryFilter");
                 if (sel) {
-                    const seriesSet = {};
-                    list.forEach(function (a) {
-                        if (a.gameSeries) seriesSet[a.gameSeries] = true;
-                    });
-                    const prev = sel.value || "all";
-                    sel.innerHTML = '<option value="all">Alle Spielreihen</option>';
-                    Object.keys(seriesSet).sort().forEach(function (s) {
-                        const opt = document.createElement("option");
-                        opt.value = s;
-                        opt.textContent = s;
-                        sel.appendChild(opt);
-                    });
-                    if (seriesSet[prev] || prev === "all") sel.value = prev;
-                    amiiboSeriesFilterVal = sel.value;
+                    metCategoryFilterVal = sel.value || "all";
                 }
 
-                const grid = byId("amiiboGrid");
+                const grid = byId("metGrid");
                 if (!grid) return;
                 grid.innerHTML = "";
 
                 const visible = list.filter(function (a) {
-                    return amiiboSeriesFilterVal === "all" || a.gameSeries === amiiboSeriesFilterVal;
+                    return metCategoryFilterVal === "all" || a.categoryKey === metCategoryFilterVal;
                 });
 
                 if (visible.length === 0) {
-                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Figuren in der Sammlung. Öffne oben ein Amiibo-Pack!</p>';
+                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Artefakte in dieser Ansicht. Öffne oben ein Artefakt-Pack!</p>';
                     return;
                 }
 
                 visible.forEach(function (a) {
                     const el = document.createElement("button");
                     el.type = "button";
-                    el.className = "bg-slate-900 border border-indigo-500/35 hover:border-indigo-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
+                    el.className = "bg-slate-900 border border-amber-500/35 hover:border-amber-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
                     el.addEventListener("click", function () {
-                        openAmiiboZoom(a.uid);
+                        openMetZoom(a.objectID);
                     });
                     el.innerHTML =
                         ((a.count || 1) > 1
                             ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-amber-300">x' + a.count + "</span>"
                             : "") +
-                        '<div class="w-full h-32 flex items-center justify-center bg-slate-950 rounded-xl p-2">' +
-                            '<img src="' + a.image + '" alt="' + a.name + '" class="max-h-full max-w-full object-contain" loading="lazy">' +
+                        '<div class="w-full h-36 flex items-center justify-center bg-slate-950 rounded-xl overflow-hidden">' +
+                            '<img src="' + a.image + '" alt="' + a.title + '" class="w-full h-full object-cover" loading="lazy">' +
                         "</div>" +
-                        '<p class="text-xs font-bold text-white truncate w-full">' + a.name + "</p>" +
-                        '<p class="text-[10px] font-semibold text-indigo-300 truncate w-full">' + (a.gameSeries || "") + "</p>";
+                        '<p class="text-xs font-bold text-white truncate w-full">' + a.title + "</p>" +
+                        '<p class="text-[10px] font-semibold text-amber-300 truncate w-full">' + (a.categoryLabel || "") + "</p>";
                     grid.appendChild(el);
                 });
             }
 
+            // ==================== MET COLLECTION ZOOM / LIGHTBOX ====================
+            let metZoomList = [];
+            let metZoomIndex = 0;
 
-            // ==================== AMIIBO ZOOM / LIGHTBOX ====================
-            let amiiboZoomList = [];
-            let amiiboZoomIndex = 0;
-
-            function getVisibleAmiiboList() {
-                const list = Array.isArray(gameData.amiiboCollection) ? gameData.amiiboCollection : [];
+            function getVisibleMetList() {
+                const list = Array.isArray(gameData.metCollection) ? gameData.metCollection : [];
                 return list.filter(function (a) {
-                    return amiiboSeriesFilterVal === "all" || a.gameSeries === amiiboSeriesFilterVal;
+                    return metCategoryFilterVal === "all" || a.categoryKey === metCategoryFilterVal;
                 });
             }
 
-            function renderAmiiboZoomAt(index) {
-                if (!amiiboZoomList.length) return;
-                amiiboZoomIndex = (index + amiiboZoomList.length) % amiiboZoomList.length;
-                const item = amiiboZoomList[amiiboZoomIndex];
+            function renderMetZoomAt(index) {
+                if (!metZoomList.length) return;
+                metZoomIndex = (index + metZoomList.length) % metZoomList.length;
+                const item = metZoomList[metZoomIndex];
 
-                if (byId("amiiboZoomName")) byId("amiiboZoomName").textContent = item.name || "Amiibo";
-                if (byId("amiiboZoomMeta")) {
-                    byId("amiiboZoomMeta").textContent = (item.gameSeries || "Nintendo") + (item.amiiboSeries ? (" • " + item.amiiboSeries) : "");
+                if (byId("metZoomName")) byId("metZoomName").textContent = item.title || "Artefakt";
+                if (byId("metZoomMeta")) {
+                    const parts = [item.categoryLabel, item.artistDisplayName, item.objectDate].filter(Boolean);
+                    byId("metZoomMeta").textContent = parts.join(" • ");
                 }
-                const imgEl = byId("amiiboZoomImg");
-                if (imgEl) imgEl.src = item.image || "";
+                const imgEl = byId("metZoomImg");
+                if (imgEl) {
+                    imgEl.onerror = function () {
+                        imgEl.onerror = null;
+                        imgEl.src = item.image || "";
+                    };
+                    imgEl.src = item.imageLarge || item.image || "";
+                }
+                const linkEl = byId("metZoomLink");
+                if (linkEl) {
+                    if (item.objectURL) {
+                        linkEl.href = item.objectURL;
+                        linkEl.classList.remove("hidden");
+                    } else {
+                        linkEl.classList.add("hidden");
+                    }
+                }
+                if (byId("metZoomCount")) {
+                    byId("metZoomCount").textContent = "Anzahl: " + (item.count || 1) + (metZoomList.length > 1 ? (" • " + (metZoomIndex + 1) + "/" + metZoomList.length) : "");
+                }
+                if (byId("metZoomDate")) {
+                    byId("metZoomDate").textContent = item.date ? ("Entdeckt: " + formatDeDate(item.date)) : "";
+                }
 
-                if (byId("amiiboZoomCount")) {
-                    byId("amiiboZoomCount").textContent = "Anzahl: " + (item.count || 1) + (amiiboZoomList.length > 1 ? (" • " + (amiiboZoomIndex + 1) + "/" + amiiboZoomList.length) : "");
-                }
-                if (byId("amiiboZoomDate")) {
-                    byId("amiiboZoomDate").textContent = item.date ? ("Erhalten: " + formatDeDate(item.date)) : "";
-                }
-
-                const prevBtn = byId("prevAmiiboZoomBtn");
-                const nextBtn = byId("nextAmiiboZoomBtn");
+                const prevBtn = byId("prevMetZoomBtn");
+                const nextBtn = byId("nextMetZoomBtn");
                 if (prevBtn && nextBtn) {
-                    if (amiiboZoomList.length > 1) {
+                    if (metZoomList.length > 1) {
                         prevBtn.classList.remove("hidden");
                         nextBtn.classList.remove("hidden");
                     } else {
@@ -3560,46 +3508,46 @@
                 }
             }
 
-            function closeAmiiboZoom() {
-                const modal = byId("amiiboZoomModal");
+            function closeMetZoom() {
+                const modal = byId("metZoomModal");
                 if (modal) modal.classList.add("hidden");
             }
 
-            function openAmiiboZoom(uid) {
-                const modal = byId("amiiboZoomModal");
+            function openMetZoom(objectID) {
+                const modal = byId("metZoomModal");
                 if (!modal) return;
-                amiiboZoomList = getVisibleAmiiboList();
-                const idx = amiiboZoomList.findIndex(function (a) { return a.uid === uid; });
-                amiiboZoomIndex = idx >= 0 ? idx : 0;
-                if (!amiiboZoomList.length) return;
-                renderAmiiboZoomAt(amiiboZoomIndex);
+                metZoomList = getVisibleMetList();
+                const idx = metZoomList.findIndex(function (a) { return Number(a.objectID) === Number(objectID); });
+                metZoomIndex = idx >= 0 ? idx : 0;
+                if (!metZoomList.length) return;
+                renderMetZoomAt(metZoomIndex);
                 modal.classList.remove("hidden");
             }
 
-            if (byId("closeAmiiboZoomBtn")) byId("closeAmiiboZoomBtn").addEventListener("click", closeAmiiboZoom);
-            if (byId("amiiboZoomModal")) {
-                byId("amiiboZoomModal").addEventListener("click", function (e) {
-                    if (e.target === byId("amiiboZoomModal")) closeAmiiboZoom();
+            if (byId("closeMetZoomBtn")) byId("closeMetZoomBtn").addEventListener("click", closeMetZoom);
+            if (byId("metZoomModal")) {
+                byId("metZoomModal").addEventListener("click", function (e) {
+                    if (e.target === byId("metZoomModal")) closeMetZoom();
                 });
             }
-            if (byId("prevAmiiboZoomBtn")) {
-                byId("prevAmiiboZoomBtn").addEventListener("click", function (e) {
+            if (byId("prevMetZoomBtn")) {
+                byId("prevMetZoomBtn").addEventListener("click", function (e) {
                     e.stopPropagation();
-                    renderAmiiboZoomAt(amiiboZoomIndex - 1);
+                    renderMetZoomAt(metZoomIndex - 1);
                 });
             }
-            if (byId("nextAmiiboZoomBtn")) {
-                byId("nextAmiiboZoomBtn").addEventListener("click", function (e) {
+            if (byId("nextMetZoomBtn")) {
+                byId("nextMetZoomBtn").addEventListener("click", function (e) {
                     e.stopPropagation();
-                    renderAmiiboZoomAt(amiiboZoomIndex + 1);
+                    renderMetZoomAt(metZoomIndex + 1);
                 });
             }
             document.addEventListener("keydown", function (e) {
-                const modal = byId("amiiboZoomModal");
+                const modal = byId("metZoomModal");
                 if (!modal || modal.classList.contains("hidden")) return;
-                if (e.key === "Escape") closeAmiiboZoom();
-                else if (e.key === "ArrowLeft" && amiiboZoomList.length > 1) renderAmiiboZoomAt(amiiboZoomIndex - 1);
-                else if (e.key === "ArrowRight" && amiiboZoomList.length > 1) renderAmiiboZoomAt(amiiboZoomIndex + 1);
+                if (e.key === "Escape") closeMetZoom();
+                else if (e.key === "ArrowLeft" && metZoomList.length > 1) renderMetZoomAt(metZoomIndex - 1);
+                else if (e.key === "ArrowRight" && metZoomList.length > 1) renderMetZoomAt(metZoomIndex + 1);
             });
 
             function renderAll() {
@@ -3616,7 +3564,7 @@
                 renderAlbum();
                 renderPokedex();
                 renderCardsAlbum();
-                renderAmiiboCollection();
+                renderMetCollection();
             }
 
             // ==================== EVENT LISTENERS ====================
@@ -3945,7 +3893,7 @@
                 const map = {
                     dex: { sec: "pokedexSubSection", btn: "subTabDexBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer" },
                     cards: { sec: "cardsSubSection", btn: "subTabCardsBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" },
-                    amiibo: { sec: "amiiboSubSection", btn: "subTabAmiiboBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-indigo-500 text-slate-950 transition cursor-pointer" }
+                    met: { sec: "metSubSection", btn: "subTabMetBtn", activeCls: "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" }
                 };
                 const inactiveCls = "py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer";
                 Object.keys(map).forEach(function (k) {
@@ -3955,18 +3903,18 @@
                     if (btn) btn.className = (k === mode) ? map[k].activeCls : inactiveCls;
                 });
                 if (mode === "cards") renderCardsAlbum();
-                if (mode === "amiibo") renderAmiiboCollection();
+                if (mode === "met") renderMetCollection();
             }
 
             if (byId("subTabDexBtn")) byId("subTabDexBtn").addEventListener("click", function () { switchDexSubTab("dex"); });
             if (byId("subTabCardsBtn")) byId("subTabCardsBtn").addEventListener("click", function () { switchDexSubTab("cards"); });
-            if (byId("subTabAmiiboBtn")) byId("subTabAmiiboBtn").addEventListener("click", function () { switchDexSubTab("amiibo"); });
+            if (byId("subTabMetBtn")) byId("subTabMetBtn").addEventListener("click", function () { switchDexSubTab("met"); });
 
-            if (byId("drawAmiiboBtn")) byId("drawAmiiboBtn").addEventListener("click", openAmiiboPack);
-            if (byId("amiiboSeriesFilter")) {
-                byId("amiiboSeriesFilter").addEventListener("change", function () {
-                    amiiboSeriesFilterVal = byId("amiiboSeriesFilter").value || "all";
-                    renderAmiiboCollection();
+            if (byId("drawMetBtn")) byId("drawMetBtn").addEventListener("click", openMetPack);
+            if (byId("metCategoryFilter")) {
+                byId("metCategoryFilter").addEventListener("change", function () {
+                    metCategoryFilterVal = byId("metCategoryFilter").value || "all";
+                    renderMetCollection();
                 });
             }
 
