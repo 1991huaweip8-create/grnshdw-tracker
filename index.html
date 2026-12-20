@@ -3318,23 +3318,35 @@
                 const ids = await loadMetObjectIdsForCategory(catKey);
                 if (!ids.length) throw new Error("Keine Werke in " + cat.label);
 
-                for (let attempt = 0; attempt < 12; attempt++) {
-                    const objId = ids[Math.floor(Math.random() * ids.length)];
-                    const res = await fetch(MET_API_BASE + "/objects/" + objId);
-                    if (!res.ok) continue;
-                    const obj = await res.json();
-                    if (obj && obj.isPublicDomain && obj.primaryImageSmall) {
-                        return {
-                            objectID: obj.objectID,
-                            title: obj.title || "Unbenanntes Werk",
-                            artistDisplayName: obj.artistDisplayName || "Unbekannter Künstler",
-                            objectDate: obj.objectDate || "",
-                            categoryKey: catKey,
-                            categoryLabel: cat.label,
-                            image: obj.primaryImageSmall,
-                            imageLarge: obj.primaryImage || obj.primaryImageSmall,
-                            objectURL: obj.objectURL || ""
-                        };
+                for (let attempt = 0; attempt < 20; attempt++) {
+                    if (!ids.length) break;
+                    const randIdx = Math.floor(Math.random() * ids.length);
+                    const objId = ids[randIdx];
+
+                    try {
+                        const res = await fetch(MET_API_BASE + "/objects/" + objId);
+                        if (res.status === 404 || res.status === 410 || !res.ok) {
+                            ids.splice(randIdx, 1);
+                            continue;
+                        }
+                        const obj = await res.json();
+                        if (obj && obj.isPublicDomain && obj.primaryImageSmall) {
+                            return {
+                                objectID: obj.objectID,
+                                title: obj.title || "Unbenanntes Werk",
+                                artistDisplayName: obj.artistDisplayName || "Unbekannter Künstler",
+                                objectDate: obj.objectDate || "",
+                                categoryKey: catKey,
+                                categoryLabel: cat.label,
+                                image: obj.primaryImageSmall,
+                                imageLarge: obj.primaryImage || obj.primaryImageSmall,
+                                objectURL: obj.objectURL || ""
+                            };
+                        }
+                        ids.splice(randIdx, 1);
+                    } catch (err) {
+                        ids.splice(randIdx, 1);
+                        continue;
                     }
                 }
                 throw new Error("Kein gemeinfreies Bild gefunden – bitte erneut versuchen.");
