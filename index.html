@@ -347,7 +347,7 @@
                         <p class="text-[11px] text-slate-400">Addiert Schritte für heute & hakt ab 8.000 Schritten das Tagesziel automatisch ab</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button type="button" id="quickStepsGoalBtn"
                         class="py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
                         <span>🎯 +8.000 Schritte (Ziel)</span>
@@ -358,7 +358,11 @@
                     </button>
                     <button type="button" id="quickWalkingPadBtn"
                         class="py-3 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-                        <span>🏃 Walking Pad 30 Min.</span>
+                        <span>🏃 Walking Pad 30 Min. (+3.500 &amp; Bonus)</span>
+                    </button>
+                    <button type="button" id="quickWalkingPad60Btn"
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-orange-500/25 to-amber-500/25 hover:from-orange-500/35 hover:to-amber-500/35 border border-amber-400/50 text-amber-200 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
+                        <span>🔥 Walking Pad 60 Min. (+7.000 &amp; Jackpot)</span>
                     </button>
                 </div>
             </div>
@@ -1991,7 +1995,27 @@
                 }
 
                 processStepRewards(today, oldSteps, newSteps);
-                autoCompleteStepQuestsIfEligible(newSteps, triggerWalkingPad);
+                if (!gameData.claimedStepMilestones) gameData.claimedStepMilestones = {};
+
+                if (triggerWalkingPad === 30) {
+                    const wp30Key = today + "_wp30";
+                    if (!gameData.claimedStepMilestones[wp30Key]) {
+                        awardRandomPokemon("WP-30", wp30Key, false);
+                    }
+                } else if (triggerWalkingPad === 60) {
+                    const wp60Key = today + "_wp60";
+                    if (!gameData.claimedStepMilestones[wp60Key]) {
+                        let drop = rollGen1To3Pokemon(false);
+                        // Erhöhte Shiny-Chance 1:32 für 60 Min. Walking Pad
+                        if (!drop.shiny && Math.floor(Math.random() * 32) === 0) {
+                            drop.shiny = true;
+                        }
+                        awardRandomPokemon("WP-60", wp60Key, false, drop);
+                        grantBooster(1, "Walking Pad 60 Min.");
+                        grantAmiiboPack(1, "Walking Pad 60 Min.");
+                    }
+                }
+                autoCompleteStepQuestsIfEligible(newSteps, Boolean(triggerWalkingPad));
                 checkAndUnlockBadges();
                 renderAll();
                 scheduleCloudSave();
@@ -3883,7 +3907,12 @@
             }
             if (byId("quickWalkingPadBtn")) {
                 byId("quickWalkingPadBtn").addEventListener("click", function () {
-                    addQuickStepsToday(3500, true);
+                    addQuickStepsToday(3500, 30);
+                });
+            }
+            if (byId("quickWalkingPad60Btn")) {
+                byId("quickWalkingPad60Btn").addEventListener("click", function () {
+                    addQuickStepsToday(7000, 60);
                 });
             }
 
