@@ -1457,8 +1457,8 @@
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
                     metCollection: Array.isArray(raw.metCollection) ? raw.metCollection : [],
                     unopenedMetPacks: raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1,
-                    amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
-                    unopenedAmiiboPacks: raw.unopenedAmiiboPacks !== undefined ? Math.max(0, Number(raw.unopenedAmiiboPacks) || 0) : 1,
+                    amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection.filter(function (a) { return a && !String(a.id || "").toLowerCase().includes("0183020103a80502") && !String(a.name || "").toLowerCase().includes("nook"); }) : [],
+                    unopenedAmiiboPacks: Math.max(1, Number(raw.unopenedAmiiboPacks) || 0),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -3982,6 +3982,7 @@
                     Object.keys(data.amiibos).forEach(function (hexKey) {
                         const entry = data.amiibos[hexKey];
                         if (!entry || !entry.name) return;
+                        if (String(hexKey).toLowerCase().includes("0183020103a80502") || String(entry.name).toLowerCase().includes("tom nook")) return;
                         const cleanHex = String(hexKey).replace(/^0x/i, "").padStart(16, "0");
                         const head = cleanHex.slice(0, 8);
                         const tail = cleanHex.slice(8, 16);
