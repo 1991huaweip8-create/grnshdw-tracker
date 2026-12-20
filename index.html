@@ -3556,9 +3556,85 @@
                 const res = await fetch("./amiibo.json");
                 if (!res.ok) throw new Error("amiibo.json konnte nicht geladen werden (HTTP " + res.status + ")");
                 const data = await res.json();
-                const list = Array.isArray(data) ? data : (Array.isArray(data && data.amiibo) ? data.amiibo : []);
-                if (!list.length) throw new Error("amiibo.json enthält keine Einträge");
-                amiiboCatalogCache = list.filter(function (a) { return a && a.name && a.image; });
+                const parsed = [];
+
+                if (data && data.amiibos && typeof data.amiibos === "object" && !Array.isArray(data.amiibos)) {
+                    const seriesMap = data.amiibo_series || {};
+                    const gameMap = data.game_series || {};
+                    const typesMap = data.types || {};
+                    Object.keys(data.amiibos).forEach(function (hexKey) {
+                        const entry = data.amiibos[hexKey];
+                        if (!entry) return;
+                        const rawName = (typeof entry === "string")
+                            ? entry
+                            : (entry.name || entry.character || entry.title || "");
+                        if (!rawName) return;
+
+                        const cleanHex = String(hexKey).replace(/^0x/i, "").padStart(16, "0");
+                        const head = cleanHex.slice(0, 8);
+                        const tail = cleanHex.slice(8, 16);
+                        const gameKey = "0x" + head.slice(0, 3).toLowerCase();
+                        const typeKey = "0x" + head.slice(6, 8).toLowerCase();
+                        const seriesKey = "0x" + tail.slice(4, 6).toLowerCase();
+                        const rawImg = (entry && typeof entry === "object" && entry.image) ? String(entry.image) : "";
+                        const filename = rawImg
+                            ? rawImg.split("/").pop()
+                            : ("icon_" + head.toLowerCase() + "-" + tail.toLowerCase() + ".png");
+
+                        parsed.push({
+                            id: cleanHex.toLowerCase(),
+                            head: head,
+                            tail: tail,
+                            name: rawName,
+                            character: (entry && typeof entry === "object" && entry.character) ? entry.character : rawName,
+                            amiiboSeries: seriesMap[seriesKey] || gameMap[gameKey] || "Sonstige",
+                            gameSeries: gameMap[gameKey] || "",
+                            type: typesMap[typeKey] || "Figure",
+                            image: "./images/" + filename
+                        });
+                    });
+                } else {
+                    const rawList = Array.isArray(data)
+                        ? data
+                        : (data && Array.isArray(data.amiibo) ? data.amiibo
+                            : (data && Array.isArray(data.amiibos) ? data.amiibos
+                                : (data && Array.isArray(data.items) ? data.items
+                                    : (data && Array.isArray(data.figures) ? data.figures
+                                        : (data && Array.isArray(data.data) ? data.data : [])))));
+
+                    rawList.forEach(function (a, idx) {
+                        if (!a) return;
+                        const rawName = (typeof a === "string")
+                            ? a
+                            : (a.name || a.character || a.title || "");
+                        if (!rawName) return;
+
+                        const id = (a.head && a.tail) ? (String(a.head) + String(a.tail)) : (a.id || ("amiibo_" + idx));
+                        const rawImg = (typeof a === "object" && a.image) ? String(a.image) : "";
+                        const filename = rawImg ? rawImg.split("/").pop() : "";
+
+                        parsed.push({
+                            id: String(id),
+                            head: (typeof a === "object" && a.head) ? a.head : "",
+                            tail: (typeof a === "object" && a.tail) ? a.tail : "",
+                            name: rawName,
+                            character: (typeof a === "object" && a.character) ? a.character : rawName,
+                            amiiboSeries: (typeof a === "object" && (a.amiiboSeries || a.gameSeries || a.series)) ? (a.amiiboSeries || a.gameSeries || a.series) : "Sonstige",
+                            gameSeries: (typeof a === "object" && a.gameSeries) ? a.gameSeries : "",
+                            type: (typeof a === "object" && a.type) ? a.type : "Figure",
+                            image: filename ? ("./images/" + filename) : rawImg
+                        });
+                    });
+                }
+
+                if (!parsed.length) {
+                    console.error("Unbekannte oder leere amiibo.json-Struktur:", {
+                        topLevelKeys: data && typeof data === "object" ? Object.keys(data) : typeof data,
+                        sample: data
+                    });
+                    throw new Error("amiibo.json enthält keine Einträge (Struktur in Konsole prüfen).");
+                }
+                amiiboCatalogCache = parsed;
                 return amiiboCatalogCache;
             }
 
