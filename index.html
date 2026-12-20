@@ -1401,6 +1401,7 @@
                     testAmiiboPackV5Granted: Boolean(raw.testAmiiboPackV5Granted),
                     testAmiiboPackV6Granted: Boolean(raw.testAmiiboPackV6Granted),
                     testAmiiboPackV7Granted: Boolean(raw.testAmiiboPackV7Granted),
+                    testAmiiboPackV8Granted: Boolean(raw.testAmiiboPackV8Granted),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1610,6 +1611,11 @@
                 }
                 if (!gameData.testAmiiboPackV7Granted) {
                     gameData.testAmiiboPackV7Granted = true;
+                    gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
+                    scheduleCloudSave();
+                }
+                if (!gameData.testAmiiboPackV8Granted) {
+                    gameData.testAmiiboPackV8Granted = true;
                     gameData.unopenedAmiiboPacks = (Number(gameData.unopenedAmiiboPacks) || 0) + 1;
                     scheduleCloudSave();
                 }
@@ -3344,7 +3350,8 @@
 
                 const figuresOnly = all.filter(function (a) {
                     const t = a.type.toLowerCase();
-                    return t === "figure" && a.amiiboSeries !== "Animal Crossing";
+                    const isFigureByte = a.tail.slice(2, 4) === "00";
+                    return t === "figure" && isFigureByte;
                 });
                 amiiboPoolCache = figuresOnly;
                 return amiiboPoolCache;
