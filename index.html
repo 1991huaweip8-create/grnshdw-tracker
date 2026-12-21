@@ -2120,8 +2120,16 @@
                     const wp30Key = today + "_wp30";
                     if (!gameData.claimedStepMilestones[wp30Key]) {
                         awardRandomPokemon("WP-30", wp30Key, false);
+                        gameData.xp = (Number(gameData.xp) || 0) + 25;
+
+                        if (Math.random() < 0.5) {
+                            grantMetPack(1, "Walking Pad 30 Min.");
+                        } else {
+                            grantAmiiboPack(1, "Walking Pad 30 Min.");
+                        }
                     }
-                } else if (triggerWalkingPad === 60) {
+                }
+			else if (triggerWalkingPad === 60) {
                     const wp60Key = today + "_wp60";
                     if (!gameData.claimedStepMilestones[wp60Key]) {
                         let drop = rollGen1To3Pokemon(false);
