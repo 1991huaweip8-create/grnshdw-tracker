@@ -1497,14 +1497,17 @@
                     lastTrackedLevel: Math.max(1, Number(raw.lastTrackedLevel) || getLevelFromXp(raw.xp || 0).level),
                     lastOverflowCount: Math.max(0, Number(raw.lastOverflowCount) || 0),
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
-                    metCollection: Array.isArray(raw.metCollection)
-                        ? raw.metCollection.filter(function (item) {
-                            if (!item) return false;
-                            const url = String(item.objectURL || item.image || item.imageLarge || "");
-                            return url.indexOf("metmuseum.org") < 0 && !item.objectURL;
-                        })
-                        : [],
-                    unopenedMetPacks: (raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 0) + (!raw.metTestPackGranted_v2 ? 1 : 0),
+                    metCollection: !raw.metReset3_v1
+                        ? []
+                        : (Array.isArray(raw.metCollection)
+                            ? raw.metCollection.filter(function (item) {
+                                if (!item) return false;
+                                const url = String(item.objectURL || item.image || item.imageLarge || "");
+                                return url.indexOf("metmuseum.org") < 0 && !item.objectURL;
+                            })
+                            : []),
+                    metReset3_v1: true,
+                    unopenedMetPacks: (raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 0) + (!raw.metTestPackGranted_v2 ? 1 : 0) + (!raw.metReset3_v1 ? 1 : 0),
                     metTestPackGranted_v2: true,
                     amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
                     unopenedAmiiboPacks: Math.max(0, Number(raw.unopenedAmiiboPacks) || 0),
@@ -1703,8 +1706,9 @@
                                 const url = String(item.objectURL || item.image || item.imageLarge || "");
                                 return url.indexOf("metmuseum.org") >= 0 || Boolean(item.objectURL);
                             });
+                            const needsMetResetSave = !res.data.game_data.metReset3_v1;
                             gameData = migrateGameData(res.data.game_data);
-                            if (hadMetArtifacts) {
+                            if (hadMetArtifacts || needsMetResetSave) {
                                 await persistToSupabaseNow();
                             }
                         } else {
@@ -3613,12 +3617,54 @@
                         ? [COLLECTION_CATEGORIES.find(function (c) { return c.key === metCategoryFilterVal; })].filter(Boolean)
                         : COLLECTION_CATEGORIES;
 
+                    const MET_RARITY_WEIGHTS = {
+                        common: 50,
+                        uncommon: 25,
+                        rare: 15,
+                        epic: 8,
+                        legendary: 2
+                    };
+
+                    function pickWeightedByRarity(pool) {
+                        const grouped = { common: [], uncommon: [], rare: [], epic: [], legendary: [] };
+                        pool.forEach(function (item) {
+                            const r = String(item.rarity || "common").toLowerCase();
+                            if (grouped[r]) grouped[r].push(item);
+                            else grouped.common.push(item);
+                        });
+
+                        const availableTiers = Object.keys(MET_RARITY_WEIGHTS).filter(function (t) {
+                            return grouped[t] && grouped[t].length > 0;
+                        });
+                        if (!availableTiers.length) {
+                            return pool[Math.floor(Math.random() * pool.length)];
+                        }
+
+                        const totalWeight = availableTiers.reduce(function (sum, t) {
+                            return sum + MET_RARITY_WEIGHTS[t];
+                        }, 0);
+
+                        let roll = Math.random() * totalWeight;
+                        let chosenTier = availableTiers[0];
+                        for (let j = 0; j < availableTiers.length; j++) {
+                            const tier = availableTiers[j];
+                            roll -= MET_RARITY_WEIGHTS[tier];
+                            if (roll <= 0) {
+                                chosenTier = tier;
+                                break;
+                            }
+                        }
+
+                        const tierPool = grouped[chosenTier];
+                        return tierPool[Math.floor(Math.random() * tierPool.length)];
+                    }
+
                     const picks = [];
                     for (let i = 0; i < 3; i++) {
                         const cat = targetCats[Math.floor(Math.random() * targetCats.length)];
                         const pool = await loadCategoryCatalog(cat.key);
                         if (!pool.length) continue;
-                        const raw = pool[Math.floor(Math.random() * pool.length)];
+                        const raw = pickWeightedByRarity(pool);
                         picks.push({ raw: raw, cat: cat });
                     }
                     if (!picks.length) throw new Error("Keine lokalen Einträge gefunden.");
@@ -3634,7 +3680,11 @@
                         const item = p.raw;
                         const cat = p.cat;
                         const uid = cat.key + ":" + item.id;
-                        const imgPath = item.image || (cat.folder + "/" + item.id + ".jpg");
+                        const rawImgPath = String(item.image || (cat.folder + "/" + item.id + ".jpg"));
+                        const cleanPath = rawImgPath.replace(/^\.\//, "").replace(/^\/+/, "");
+                        const imgPath = cleanPath.toLowerCase().startsWith("collection/")
+                            ? ("./" + cleanPath)
+                            : ("./collection/" + cleanPath);
                         const existing = gameData.metCollection.find(function (a) {
                             return a.uid === uid || String(a.objectID) === String(item.id);
                         });
