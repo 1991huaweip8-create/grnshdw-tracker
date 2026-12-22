@@ -768,14 +768,9 @@
                         <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[300px]">
                             <option value="all">Alle Kategorien (0 / 897)</option>
                         </select>
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="testMetPackBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-200 font-bold text-xs transition cursor-pointer">
-                                🧪 +1 Test-Pack
-                            </button>
-                            <button type="button" id="drawMetBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                                🎁 Pack öffnen (0)
-                            </button>
-                        </div>
+                        <button type="button" id="drawMetBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                            🎁 Pack öffnen (0)
+                        </button>
                     </div>
                 </div>
                 <div id="metGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
@@ -1502,9 +1497,15 @@
                     lastTrackedLevel: Math.max(1, Number(raw.lastTrackedLevel) || getLevelFromXp(raw.xp || 0).level),
                     lastOverflowCount: Math.max(0, Number(raw.lastOverflowCount) || 0),
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
-                    metCollection: Array.isArray(raw.metCollection) ? raw.metCollection : [],
-                    unopenedMetPacks: (raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1) + (!raw.metTestPackGranted ? 1 : 0),
-                    metTestPackGranted: true,
+                    metCollection: Array.isArray(raw.metCollection)
+                        ? raw.metCollection.filter(function (item) {
+                            if (!item) return false;
+                            const url = String(item.objectURL || item.image || item.imageLarge || "");
+                            return url.indexOf("metmuseum.org") < 0 && !item.objectURL;
+                        })
+                        : [],
+                    unopenedMetPacks: (raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 0) + (!raw.metTestPackGranted_v2 ? 1 : 0),
+                    metTestPackGranted_v2: true,
                     amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
                     unopenedAmiiboPacks: Math.max(0, Number(raw.unopenedAmiiboPacks) || 0),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
@@ -1697,7 +1698,15 @@
                             .maybeSingle();
 
                         if (res.data && res.data.game_data) {
+                            const hadMetArtifacts = Array.isArray(res.data.game_data.metCollection) && res.data.game_data.metCollection.some(function (item) {
+                                if (!item) return false;
+                                const url = String(item.objectURL || item.image || item.imageLarge || "");
+                                return url.indexOf("metmuseum.org") >= 0 || Boolean(item.objectURL);
+                            });
                             gameData = migrateGameData(res.data.game_data);
+                            if (hadMetArtifacts) {
+                                await persistToSupabaseNow();
+                            }
                         } else {
                             await persistToSupabaseNow();
                         }
@@ -3521,17 +3530,17 @@
 
             // ==================== LOKALE SCHATZKAMMER (11 KATEGORIEN STATT MET-API) ====================
             const COLLECTION_CATEGORIES = [
-                { key: "art",         label: "🎨 Kunst",        json: "./art_wiki.json",            folder: "./art" },
-                { key: "beetles",     label: "🪲 Käfer",        json: "./beetles_wiki.json",        folder: "./beetles" },
-                { key: "birds",       label: "🐦 Vögel",        json: "./birds_wiki.json",          folder: "./birds" },
-                { key: "butterflies", label: "🦋 Schmetterlinge", json: "./butterflies_wiki_v2.json", folder: "./butterflies" },
-                { key: "castles",     label: "🏰 Burgen",       json: "./castles_wiki.json",        folder: "./castles" },
-                { key: "landmarks",   label: "🏛️ Wahrzeichen",  json: "./landmarks_wiki.json",      folder: "./landmarks" },
-                { key: "megafauna",   label: "🦣 Megafauna",    json: "./megafauna_wiki.json",      folder: "./megafauna" },
-                { key: "military",    label: "✈️ Militär",      json: "./military_wiki.json",       folder: "./military" },
-                { key: "minerals",    label: "💎 Mineralien",   json: "./minerals_wiki.json",       folder: "./minerals" },
-                { key: "mushrooms",   label: "🍄 Pilze",        json: "./mushrooms_wiki.json",      folder: "./mushrooms" },
-                { key: "reptiles",    label: "🦎 Reptilien",    json: "./reptiles_wiki.json",       folder: "./reptiles" }
+                { key: "art",         label: "🎨 Kunst",        json: "./collection/art_wiki.json",            folder: "./collection/art" },
+                { key: "beetles",     label: "🪲 Käfer",        json: "./collection/beetles_wiki.json",        folder: "./collection/beetles" },
+                { key: "birds",       label: "🐦 Vögel",        json: "./collection/birds_wiki.json",          folder: "./collection/birds" },
+                { key: "butterflies", label: "🦋 Schmetterlinge", json: "./collection/butterflies_wiki_v2.json", folder: "./collection/butterflies" },
+                { key: "castles",     label: "🏰 Burgen",       json: "./collection/castles_wiki.json",        folder: "./collection/castles" },
+                { key: "landmarks",   label: "🏛️ Wahrzeichen",  json: "./collection/landmarks_wiki.json",      folder: "./collection/landmarks" },
+                { key: "megafauna",   label: "🦣 Megafauna",    json: "./collection/megafauna_wiki.json",      folder: "./collection/megafauna" },
+                { key: "military",    label: "✈️ Militär",      json: "./collection/military_wiki.json",       folder: "./collection/military" },
+                { key: "minerals",    label: "💎 Mineralien",   json: "./collection/minerals_wiki.json",       folder: "./collection/minerals" },
+                { key: "mushrooms",   label: "🍄 Pilze",        json: "./collection/mushrooms_wiki.json",      folder: "./collection/mushrooms" },
+                { key: "reptiles",    label: "🦎 Reptilien",    json: "./collection/reptiles_wiki.json",       folder: "./collection/reptiles" }
             ];
 
             const localCatalogCache = {};
@@ -4393,10 +4402,6 @@
                     setDexSubTab("amiibo");
                 });
                 if (byId("drawMetBtn")) byId("drawMetBtn").addEventListener("click", openMetPack);
-                if (byId("testMetPackBtn")) byId("testMetPackBtn").addEventListener("click", function () {
-                    grantMetPack(1, "Test-Pack");
-                    scheduleCloudSave();
-                });
                 if (byId("metCategoryFilter")) byId("metCategoryFilter").addEventListener("change", function () {
                     metCategoryFilterVal = this.value || "all";
                     renderMetCollection();
