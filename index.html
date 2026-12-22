@@ -975,7 +975,7 @@
                 <span id="metZoomCount" class="font-bold text-amber-300">Anzahl: 1</span>
                 <div class="flex items-center gap-3">
                     <span id="metZoomDate" class="text-slate-400"></span>
-                    <a id="metZoomLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-cyan-300 hover:text-cyan-200 font-bold underline">Met Museum ↗</a>
+                    <a id="metZoomLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-cyan-300 hover:text-cyan-200 font-bold underline">Wikipedia ↗</a>
                 </div>
             </div>
         </div>
@@ -1503,7 +1503,7 @@
                             ? raw.metCollection.filter(function (item) {
                                 if (!item) return false;
                                 const url = String(item.objectURL || item.image || item.imageLarge || "");
-                                return url.indexOf("metmuseum.org") < 0 && !item.objectURL;
+                                return url.indexOf("metmuseum.org") < 0;
                             })
                             : []),
                     metReset3_v1: true,
@@ -1704,7 +1704,7 @@
                             const hadMetArtifacts = Array.isArray(res.data.game_data.metCollection) && res.data.game_data.metCollection.some(function (item) {
                                 if (!item) return false;
                                 const url = String(item.objectURL || item.image || item.imageLarge || "");
-                                return url.indexOf("metmuseum.org") >= 0 || Boolean(item.objectURL);
+                                return url.indexOf("metmuseum.org") >= 0;
                             });
                             const needsMetResetSave = !res.data.game_data.metReset3_v1;
                             gameData = migrateGameData(res.data.game_data);
@@ -3714,7 +3714,7 @@
                                 stat3_value: item.stat3_value || "",
                                 image: imgPath,
                                 imageLarge: imgPath,
-                                objectURL: "",
+                                objectURL: item.wiki_url || "",
                                 count: 1,
                                 date: getTodayIso()
                             });
