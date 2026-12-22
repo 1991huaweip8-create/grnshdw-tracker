@@ -2946,10 +2946,10 @@
                 const statusEl = byId("boosterModalStatus");
                 if (statusEl) statusEl.textContent = "Lade IR, SIR, Trainer Gallery & Galarian Gallery (TCGdex)...";
 
-                const baseUrl = "https://api.tcgdex.net/v2/en/cards"; // Für Deutsch: /v2/de/cards
+                const baseUrl = "https://api.tcgdex.net/v2/en";
                 const fetchRarity = async function (rarityName) {
                     try {
-                        const r = await fetch(baseUrl + "?rarity=" + encodeURIComponent(rarityName));
+                        const r = await fetch(baseUrl + "/cards?rarity=" + encodeURIComponent(rarityName));
                         if (!r.ok) return [];
                         const d = await r.json();
                         return Array.isArray(d) ? d : [];
@@ -2958,13 +2958,31 @@
                     }
                 };
 
-                const [irData, sirData, tgData, ggData] = await Promise.all([
+                const fetchSetGallery = async function (setId, prefix) {
+                    try {
+                        const r = await fetch(baseUrl + "/sets/" + encodeURIComponent(setId));
+                        if (!r.ok) return [];
+                        const d = await r.json();
+                        const cards = Array.isArray(d && d.cards) ? d.cards : [];
+                        return cards.filter(function (c) {
+                            return c && c.localId && String(c.localId).toUpperCase().startsWith(prefix);
+                        });
+                    } catch (e) {
+                        return [];
+                    }
+                };
+
+                const [irData, sirData, tg9, tg10, tg11, tg12, ggData] = await Promise.all([
                     fetchRarity("Illustration Rare"),
                     fetchRarity("Special Illustration Rare"),
-                    fetchRarity("Trainer Gallery Rare Holo"),
-                    fetchRarity("Galarian Gallery")
+                    fetchSetGallery("swsh9", "TG"),
+                    fetchSetGallery("swsh10", "TG"),
+                    fetchSetGallery("swsh11", "TG"),
+                    fetchSetGallery("swsh12", "TG"),
+                    fetchSetGallery("swsh12.5", "GG")
                 ]);
 
+                const tgData = tg9.concat(tg10, tg11, tg12);
                 if (!irData.length && !sirData.length) throw new Error("TCGdex API Fehler");
 
                 const normalize = function (list, rarityLabel) {
