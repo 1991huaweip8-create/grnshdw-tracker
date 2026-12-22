@@ -23,6 +23,25 @@
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
+        .col-card {
+            aspect-ratio: 2.5 / 3.5;
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: #0f172a;
+            border: 2px solid #64748b;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+        .col-card.rarity-common    { border-color: #64748b; }
+        .col-card.rarity-uncommon  { border-color: #22c55e; }
+        .col-card.rarity-rare      { border-color: #3b82f6; }
+        .col-card.rarity-epic      { border-color: #f59e0b; }
+        .col-card.rarity-legendary { border-color: #fde047; box-shadow: 0 0 18px rgba(250, 204, 21, 0.28); }
     </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -648,7 +667,7 @@
                     <button type="button" data-album-filter="steps" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">👟 Schritte & Pad</button>
                     <button type="button" data-album-filter="dex" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">📖 Pokédex</button>
                     <button type="button" data-album-filter="tcg" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎴 Karten</button>
-                    <button type="button" data-album-filter="met" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏛️ Met-Museum</button>
+                    <button type="button" data-album-filter="met" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏛️ Schatzkammer</button>
                     <button type="button" data-album-filter="amiibo" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎮 Amiibo</button>
                     <button type="button" data-album-filter="mind" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Fokus & Familie</button>
                     <button type="button" data-album-filter="secret" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🕵️ Level & Geheim</button>
@@ -738,24 +757,25 @@
                 <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-white">🏛️ Met Collection (Schatzkammer)</h2>
-                            <p class="text-xs text-slate-400">Metropolitan Museum of Art API • Gemeinfreie HD-Werke • 1 Artefakt pro Pack • Duplikat = +20 XP</p>
+                            <h2 class="text-base sm:text-lg font-bold text-white">🏛️ Schatzkammer (11 Kategorien)</h2>
+                            <p class="text-xs text-slate-400">Lokale Sammlung (897 Karten) • 3 Karten pro Pack • Duplikat = +20 XP</p>
                         </div>
                         <span id="metCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
-                            0 Artefakte
+                            0 / 897 Karten
                         </span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none">
-                            <option value="all">Alle Kategorien</option>
-                            <option value="landscape">🌄 Landschaft &amp; Romantik</option>
-                            <option value="armor">⚔️ Rüstungen &amp; Waffen</option>
-                            <option value="antiquity">🪙 Antike &amp; Münzen</option>
-                            <option value="nature">🪶 Natur &amp; Vögel</option>
+                        <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[300px]">
+                            <option value="all">Alle Kategorien (0 / 897)</option>
                         </select>
-                        <button type="button" id="drawMetBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                            🎁 Artefakt-Pack öffnen (0)
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="testMetPackBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-200 font-bold text-xs transition cursor-pointer">
+                                🧪 +1 Test-Pack
+                            </button>
+                            <button type="button" id="drawMetBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                                🎁 Pack öffnen (0)
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div id="metGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
@@ -1255,7 +1275,7 @@
                 steps: "👟 Schritte & Pad",
                 dex: "📖 Pokédex",
                 tcg: "🎴 TCG-Karten",
-                met: "🏛️ Met-Museum",
+                met: "🏛️ Schatzkammer",
                 amiibo: "🎮 Amiibo",
                 mind: "🧠 Fokus & Familie",
                 secret: "🕵️ Level & Geheim"
@@ -1305,12 +1325,12 @@
                 { id: "m_tcg_sir_5", num: "33", cat: "tcg", rarity: "silver", svg: "star", title: "SIR-Jäger", desc: "Ziehe 5 Special Illustration Rares.", target: 5, current: function (d) { return getTcgCountByRarity(d, ["Special Illustration Rare"]); } },
                 { id: "m_tcg_gal_10", num: "34", cat: "tcg", rarity: "gold", svg: "gem", title: "Galerie-Kurator", desc: "Sammle 10 Trainer- oder Galarian-Gallery-Karten.", target: 10, current: function (d) { return getTcgCountByRarity(d, ["Trainer Gallery", "Galarian Gallery"]); } },
 
-                // 5. Met-Museum Schatzkammer (5)
-                { id: "m_met_1", num: "35", cat: "met", rarity: "bronze", svg: "compass", title: "Erstes Artefakt", desc: "Entdecke dein erstes Werk aus der Met Collection.", target: 1, current: function (d) { return (d.metCollection || []).length; } },
-                { id: "m_met_5", num: "36", cat: "met", rarity: "bronze", svg: "compass", title: "Galerie-Ecke", desc: "Sammle 5 verschiedene Werke in der Schatzkammer.", target: 5, current: function (d) { return (d.metCollection || []).length; } },
-                { id: "m_met_15", num: "37", cat: "met", rarity: "silver", svg: "gem", title: "Museums-Flügel", desc: "Sammle 15 verschiedene Werke aus dem Met Museum.", target: 15, current: function (d) { return (d.metCollection || []).length; } },
-                { id: "m_met_40", num: "38", cat: "met", rarity: "gold", svg: "trophy", title: "Meister-Kurator", desc: "Sammle 40 verschiedene Werke in deiner Schatzkammer.", target: 40, current: function (d) { return (d.metCollection || []).length; } },
-                { id: "m_met_cat_4", num: "39", cat: "met", rarity: "silver", svg: "globe", title: "Universal-Sammler", desc: "Sammle Werke aus allen 4 Met-Kategorien.", target: 4, current: getMetCategoryCount },
+                // 5. Schatzkammer (11 Ordner) (5)
+                { id: "m_met_1", num: "35", cat: "met", rarity: "bronze", svg: "compass", title: "Erster Fund", desc: "Entdecke deine erste Karte in der Schatzkammer.", target: 1, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_5", num: "36", cat: "met", rarity: "bronze", svg: "compass", title: "Schatz-Einsteiger", desc: "Sammle 10 verschiedene Karten in der Schatzkammer.", target: 10, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_15", num: "37", cat: "met", rarity: "silver", svg: "gem", title: "Sammler-Vitrine", desc: "Sammle 30 verschiedene Karten in der Schatzkammer.", target: 30, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_40", num: "38", cat: "met", rarity: "gold", svg: "trophy", title: "Archiv-Meister", desc: "Sammle 100 verschiedene Karten in deiner Schatzkammer.", target: 100, current: function (d) { return (d.metCollection || []).length; } },
+                { id: "m_met_cat_4", num: "39", cat: "met", rarity: "silver", svg: "globe", title: "Universal-Sammler", desc: "Sammle Karten aus allen 11 Schatzkammer-Ordnern.", target: 11, current: getMetCategoryCount },
 
                 // 6. Fokus, Journal & Tochter (6)
                 { id: "m_jrn_30", num: "40", cat: "mind", rarity: "bronze", svg: "sun", title: "Dankbarkeits-Keim", desc: "Speichere 30 Einträge im Dankbarkeits-Journal.", target: 30, current: function (d) { return (d.journalEntries || []).length; } },
@@ -1483,7 +1503,8 @@
                     lastOverflowCount: Math.max(0, Number(raw.lastOverflowCount) || 0),
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
                     metCollection: Array.isArray(raw.metCollection) ? raw.metCollection : [],
-                    unopenedMetPacks: raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1,
+                    unopenedMetPacks: (raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1) + (!raw.metTestPackGranted ? 1 : 0),
+                    metTestPackGranted: true,
                     amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
                     unopenedAmiiboPacks: Math.max(0, Number(raw.unopenedAmiiboPacks) || 0),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
@@ -1736,7 +1757,7 @@
                     gameData.tripleRingsCount += 1;
                     gameData.xp += 75;
                     grantBooster(1, "Triple-Ring");
-                    if (Math.random() < 0.25) grantMetPack(1, "Triple-Ring-Bonus");
+                    grantMetPack(1, "Triple-Ring");
                     if (Math.random() < 0.25) grantAmiiboPack(1, "Triple-Ring-Bonus");
                     showToast("⭕ Triple-Ring geschlossen! +75 XP & +1 Booster", "success");
                 }
@@ -2118,9 +2139,8 @@
                         awardRandomPokemon("WP-30", wp30Key, false);
                         gameData.xp = (Number(gameData.xp) || 0) + 25;
 
+                        grantMetPack(1, "Walking Pad 30 Min.");
                         if (Math.random() < 0.5) {
-                            grantMetPack(1, "Walking Pad 30 Min.");
-                        } else {
                             grantAmiiboPack(1, "Walking Pad 30 Min.");
                         }
                     }
@@ -2742,6 +2762,7 @@
                     while (gameData.boosterStepMilestoneTracker >= 50000) {
                         gameData.boosterStepMilestoneTracker -= 50000;
                         grantBooster(1, "50.000-Schritte-Meilenstein");
+                        grantMetPack(1, "50.000-Schritte-Meilenstein");
                         grantAmiiboPack(1, "50.000-Schritte-Meilenstein");
                     }
                 }
@@ -3498,99 +3519,100 @@
                 });
             }
 
-            // ==================== MET COLLECTION API (SCHATZKAMMER) ====================
-            const MET_API_BASE = "https://collectionapi.metmuseum.org/public/collection/v1";
-            const MET_CATEGORIES = {
-                landscape: { label: "🌄 Landschaft & Romantik", departmentId: 11, query: "landscape" },
-                armor: { label: "⚔️ Rüstungen & Waffen", departmentId: 4, query: "armor" },
-                antiquity: { label: "🪙 Antike & Münzen", departmentId: 13, query: "coin" },
-                nature: { label: "🪶 Natur & Vögel", departmentId: 9, query: "bird" }
-            };
-            const MET_CATEGORY_KEYS = Object.keys(MET_CATEGORIES);
-            const metObjectIdsCache = {};
+            // ==================== LOKALE SCHATZKAMMER (11 KATEGORIEN STATT MET-API) ====================
+            const COLLECTION_CATEGORIES = [
+                { key: "art",         label: "🎨 Kunst",        json: "./art_wiki.json",            folder: "./art" },
+                { key: "beetles",     label: "🪲 Käfer",        json: "./beetles_wiki.json",        folder: "./beetles" },
+                { key: "birds",       label: "🐦 Vögel",        json: "./birds_wiki.json",          folder: "./birds" },
+                { key: "butterflies", label: "🦋 Schmetterlinge", json: "./butterflies_wiki_v2.json", folder: "./butterflies" },
+                { key: "castles",     label: "🏰 Burgen",       json: "./castles_wiki.json",        folder: "./castles" },
+                { key: "landmarks",   label: "🏛️ Wahrzeichen",  json: "./landmarks_wiki.json",      folder: "./landmarks" },
+                { key: "megafauna",   label: "🦣 Megafauna",    json: "./megafauna_wiki.json",      folder: "./megafauna" },
+                { key: "military",    label: "✈️ Militär",      json: "./military_wiki.json",       folder: "./military" },
+                { key: "minerals",    label: "💎 Mineralien",   json: "./minerals_wiki.json",       folder: "./minerals" },
+                { key: "mushrooms",   label: "🍄 Pilze",        json: "./mushrooms_wiki.json",      folder: "./mushrooms" },
+                { key: "reptiles",    label: "🦎 Reptilien",    json: "./reptiles_wiki.json",       folder: "./reptiles" }
+            ];
+
+            const localCatalogCache = {};
+            let localCatalogsPreloaded = false;
             let metCategoryFilterVal = "all";
 
-            async function loadMetObjectIdsForCategory(catKey) {
-                if (Array.isArray(metObjectIdsCache[catKey]) && metObjectIdsCache[catKey].length > 0) {
-                    return metObjectIdsCache[catKey];
+            async function loadCategoryCatalog(catKey) {
+                if (Array.isArray(localCatalogCache[catKey]) && localCatalogCache[catKey].length > 0) {
+                    return localCatalogCache[catKey];
                 }
-                const cat = MET_CATEGORIES[catKey];
-                const url = MET_API_BASE + "/objects?departmentIds=" + cat.departmentId;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error("Met API HTTP " + res.status);
+                const cat = COLLECTION_CATEGORIES.find(function (c) { return c.key === catKey; });
+                if (!cat) return [];
+                const res = await fetch(cat.json);
+                if (!res.ok) throw new Error(cat.json + " konnte nicht geladen werden (HTTP " + res.status + ")");
                 const data = await res.json();
-                const ids = Array.isArray(data && data.objectIDs) ? data.objectIDs : [];
-                metObjectIdsCache[catKey] = ids;
-                return ids;
+                localCatalogCache[catKey] = Array.isArray(data) ? data : [];
+                return localCatalogCache[catKey];
             }
 
-            async function fetchValidMetArtwork(preferredCatKey) {
-                const catKey = (preferredCatKey && preferredCatKey !== "all" && MET_CATEGORIES[preferredCatKey])
-                    ? preferredCatKey
-                    : MET_CATEGORY_KEYS[Math.floor(Math.random() * MET_CATEGORY_KEYS.length)];
-                const cat = MET_CATEGORIES[catKey];
-                const ids = await loadMetObjectIdsForCategory(catKey);
-                if (!ids.length) throw new Error("Keine Werke in " + cat.label);
+            async function preloadAllCollectionCatalogs() {
+                if (localCatalogsPreloaded) return;
+                localCatalogsPreloaded = true;
+                await Promise.all(
+                    COLLECTION_CATEGORIES.map(function (c) {
+                        return loadCategoryCatalog(c.key).catch(function () { return []; });
+                    })
+                );
+                renderMetCollection();
+            }
 
-                for (let attempt = 0; attempt < 20; attempt++) {
-                    if (!ids.length) break;
-                    const randIdx = Math.floor(Math.random() * ids.length);
-                    const objId = ids[randIdx];
+            function getTotalItemsCount() {
+                let total = 0;
+                COLLECTION_CATEGORIES.forEach(function (c) {
+                    const arr = localCatalogCache[c.key];
+                    if (Array.isArray(arr)) total += arr.length;
+                });
+                return total || 897;
+            }
 
-                    try {
-                        const res = await fetch(MET_API_BASE + "/objects/" + objId);
-                        if (res.status === 404 || res.status === 410 || !res.ok) {
-                            ids.splice(randIdx, 1);
-                            continue;
-                        }
-                        const obj = await res.json();
-                        if (obj && obj.isPublicDomain && obj.primaryImageSmall) {
-                            return {
-                                objectID: obj.objectID,
-                                title: obj.title || "Unbenanntes Werk",
-                                artistDisplayName: obj.artistDisplayName || "Unbekannter Künstler",
-                                objectDate: obj.objectDate || "",
-                                categoryKey: catKey,
-                                categoryLabel: cat.label,
-                                image: obj.primaryImageSmall,
-                                imageLarge: obj.primaryImage || obj.primaryImageSmall,
-                                objectURL: obj.objectURL || ""
-                            };
-                        }
-                        ids.splice(randIdx, 1);
-                    } catch (err) {
-                        ids.splice(randIdx, 1);
-                        continue;
-                    }
-                }
-                throw new Error("Kein gemeinfreies Bild gefunden – bitte erneut versuchen.");
+            function getRarityColorClass(rarity) {
+                const r = String(rarity || "common").toLowerCase();
+                if (r === "legendary") return "text-yellow-300";
+                if (r === "epic") return "text-amber-400";
+                if (r === "rare") return "text-blue-400";
+                if (r === "uncommon") return "text-emerald-400";
+                return "text-slate-300";
             }
 
             function grantMetPack(amount, reason) {
                 const add = Math.max(1, Number(amount) || 1);
                 gameData.unopenedMetPacks = (Number(gameData.unopenedMetPacks) || 0) + add;
-                showToast("🏛️ +" + add + " Artefakt-Pack (" + reason + ")!", "success");
+                showToast("🏛️ +" + add + " Schatzkammer-Pack (" + reason + ")!", "success");
                 renderMetCollection();
             }
 
             async function openMetPack() {
                 const packs = Number(gameData.unopenedMetPacks) || 0;
                 if (packs <= 0) {
-                    showToast("Kein Artefakt-Pack verfügbar – schließe erst Ziele ab!", "info");
+                    showToast("Kein Pack verfügbar – schließe erst Ziele ab!", "info");
                     return;
                 }
                 const btn = byId("drawMetBtn");
                 if (btn) {
                     btn.disabled = true;
-                    btn.textContent = "⏳ Suche 3 Werke...";
+                    btn.textContent = "⏳ Ziehe 3 Karten...";
                 }
 
                 try {
+                    const targetCats = (metCategoryFilterVal && metCategoryFilterVal !== "all")
+                        ? [COLLECTION_CATEGORIES.find(function (c) { return c.key === metCategoryFilterVal; })].filter(Boolean)
+                        : COLLECTION_CATEGORIES;
+
                     const picks = [];
                     for (let i = 0; i < 3; i++) {
-                        const pick = await fetchValidMetArtwork(metCategoryFilterVal);
-                        picks.push(pick);
+                        const cat = targetCats[Math.floor(Math.random() * targetCats.length)];
+                        const pool = await loadCategoryCatalog(cat.key);
+                        if (!pool.length) continue;
+                        const raw = pool[Math.floor(Math.random() * pool.length)];
+                        picks.push({ raw: raw, cat: cat });
                     }
+                    if (!picks.length) throw new Error("Keine lokalen Einträge gefunden.");
 
                     gameData.unopenedMetPacks = Math.max(0, packs - 1);
                     if (!Array.isArray(gameData.metCollection)) gameData.metCollection = [];
@@ -3598,26 +3620,42 @@
                     let newCount = 0;
                     let dupCount = 0;
                     let dupXp = 0;
-                    const titles = [];
 
-                    picks.forEach(function (pick) {
-                        titles.push(pick.title);
-                        const existing = gameData.metCollection.find(function (a) { return Number(a.objectID) === Number(pick.objectID); });
+                    picks.forEach(function (p) {
+                        const item = p.raw;
+                        const cat = p.cat;
+                        const uid = cat.key + ":" + item.id;
+                        const imgPath = item.image || (cat.folder + "/" + item.id + ".jpg");
+                        const existing = gameData.metCollection.find(function (a) {
+                            return a.uid === uid || String(a.objectID) === String(item.id);
+                        });
+
                         if (existing) {
                             existing.count = (existing.count || 1) + 1;
                             dupCount += 1;
                             dupXp += 20;
                         } else {
                             gameData.metCollection.unshift({
-                                objectID: pick.objectID,
-                                title: pick.title,
-                                artistDisplayName: pick.artistDisplayName,
-                                objectDate: pick.objectDate,
-                                categoryKey: pick.categoryKey,
-                                categoryLabel: pick.categoryLabel,
-                                image: pick.image,
-                                imageLarge: pick.imageLarge,
-                                objectURL: pick.objectURL,
+                                uid: uid,
+                                objectID: item.id,
+                                title: item.name || "Unbenannt",
+                                artistDisplayName: item.region || "",
+                                objectDate: item.stat2_value || "",
+                                categoryKey: cat.key,
+                                categoryLabel: cat.label,
+                                rarity: item.rarity || "Common",
+                                subCategory: item.category || "",
+                                generation: item.generation || "",
+                                flag: item.flag || "",
+                                stat1_label: item.stat1_label || "",
+                                stat1_value: item.stat1_value || "",
+                                stat2_label: item.stat2_label || "",
+                                stat2_value: item.stat2_value || "",
+                                stat3_label: item.stat3_label || "",
+                                stat3_value: item.stat3_value || "",
+                                image: imgPath,
+                                imageLarge: imgPath,
+                                objectURL: "",
                                 count: 1,
                                 date: getTodayIso()
                             });
@@ -3625,14 +3663,14 @@
                         }
                     });
 
-                    if (dupXp > 0) {
-                        gameData.xp = (Number(gameData.xp) || 0) + dupXp;
-                    }
+                    if (dupXp > 0) gameData.xp = (Number(gameData.xp) || 0) + dupXp;
 
-                    const summaryMsg = dupCount > 0
-                        ? ("🏛️ 3 Artefakte: " + newCount + " neu, " + dupCount + " Duplikat(e) (+" + dupXp + " XP)")
-                        : ("🏛️ 3 neue Werke: " + titles.slice(0, 2).join(", ") + (titles.length > 2 ? " …" : ""));
-                    showToast(summaryMsg, "success");
+                    showToast(
+                        dupCount > 0
+                            ? ("🏛️ 3 Karten: " + newCount + " neu, " + dupCount + " Duplikat(e) (+" + dupXp + " XP)")
+                            : ("🏛️ 3 neue Karten zur Schatzkammer hinzugefügt!"),
+                        "success"
+                    );
 
                     checkAndUnlockBadges();
                     renderMetCollection();
@@ -3640,8 +3678,8 @@
                     renderAlbum();
                     scheduleCloudSave();
                 } catch (err) {
-                    console.error("Met API Fehler:", err);
-                    showToast("Met-Fehler: " + (err.message || "API nicht erreichbar"), "error");
+                    console.error("Schatzkammer-Fehler:", err);
+                    showToast("Fehler: " + (err.message || "JSON nicht ladbar"), "error");
                     renderMetCollection();
                 }
             }
@@ -3649,22 +3687,49 @@
             function renderMetCollection() {
                 const list = Array.isArray(gameData.metCollection) ? gameData.metCollection : [];
                 const packs = Number(gameData.unopenedMetPacks) || 0;
+                const totalAll = getTotalItemsCount();
+
+                // Zähler pro Kategorie berechnen
+                const ownedByCat = {};
+                list.forEach(function (a) {
+                    if (a && a.categoryKey) {
+                        ownedByCat[a.categoryKey] = (ownedByCat[a.categoryKey] || 0) + 1;
+                    }
+                });
+
+                const activeOwned = metCategoryFilterVal === "all"
+                    ? list.length
+                    : (ownedByCat[metCategoryFilterVal] || 0);
+                const activeTotal = metCategoryFilterVal === "all"
+                    ? totalAll
+                    : (Array.isArray(localCatalogCache[metCategoryFilterVal]) ? localCatalogCache[metCategoryFilterVal].length : 0);
 
                 if (byId("metCounterBadge")) {
-                    byId("metCounterBadge").textContent = list.length + " Artefakte";
+                    byId("metCounterBadge").textContent = activeTotal > 0
+                        ? (activeOwned + " / " + activeTotal + " Karten")
+                        : (activeOwned + " Karten");
                 }
 
                 const btn = byId("drawMetBtn");
                 if (btn) {
                     btn.disabled = packs <= 0;
                     btn.textContent = packs > 0
-                        ? ("🎁 Artefakt-Pack öffnen (" + packs + ")")
-                        : "🔒 Artefakt-Packs (0)";
+                        ? ("🎁 Pack öffnen (" + packs + ")")
+                        : "🔒 Packs (0)";
                 }
 
                 const sel = byId("metCategoryFilter");
                 if (sel) {
-                    metCategoryFilterVal = sel.value || "all";
+                    sel.innerHTML = '<option value="all">Alle Kategorien (' + list.length + ' / ' + totalAll + ')</option>';
+                    COLLECTION_CATEGORIES.forEach(function (c) {
+                        const opt = document.createElement("option");
+                        opt.value = c.key;
+                        const catOwned = ownedByCat[c.key] || 0;
+                        const catTotal = Array.isArray(localCatalogCache[c.key]) ? localCatalogCache[c.key].length : 0;
+                        opt.textContent = c.label + " (" + catOwned + (catTotal > 0 ? " / " + catTotal : "") + ")";
+                        sel.appendChild(opt);
+                    });
+                    sel.value = metCategoryFilterVal || "all";
                 }
 
                 const grid = byId("metGrid");
@@ -3676,26 +3741,49 @@
                 });
 
                 if (visible.length === 0) {
-                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Artefakte in dieser Ansicht. Öffne oben ein Artefakt-Pack!</p>';
+                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie. Öffne oben ein Pack!</p>';
                     return;
                 }
 
                 visible.forEach(function (a) {
+                    const rarity = String(a.rarity || "Common").toLowerCase();
+                    const isHolo = rarity === "legendary";
+                    const topRightBadge = a.generation ? a.generation : (a.rarity || "Common");
+                    const titleWithFlag = (a.flag ? a.flag + " " : "") + (a.title || "Karte");
+
+                    const statParts = [a.stat1_value, a.stat2_value, a.artistDisplayName]
+                        .filter(Boolean)
+                        .slice(0, 3)
+                        .join(" | ");
+
                     const el = document.createElement("button");
                     el.type = "button";
-                    el.className = "bg-slate-900 border border-amber-500/35 hover:border-amber-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
+                    el.className = "col-card rarity-" + rarity + " cursor-pointer transition transform hover:scale-[1.02]";
                     el.addEventListener("click", function () {
                         openMetZoom(a.objectID);
                     });
+
                     el.innerHTML =
-                        ((a.count || 1) > 1
-                            ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/90 border border-slate-700 text-[10px] font-extrabold text-amber-300 z-10">x' + a.count + "</span>"
-                            : "") +
-                        '<div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-950 border border-slate-800/80 flex items-center justify-center">' +
-                            '<img src="' + (a.image || a.imageLarge || "") + '" alt="' + String(a.title || "Artefakt").replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy">' +
-                        "</div>" +
-                        '<p class="text-[11px] font-bold text-white truncate w-full">' + (a.title || "Unbenanntes Werk") + "</p>" +
-                        '<p class="text-[10px] text-amber-300/90 truncate w-full">' + (a.artistDisplayName || a.categoryLabel || "Met Collection") + "</p>";
+                        (isHolo ? '<div class="absolute inset-0 tcg-card-holo z-10"></div>' : "") +
+                        '<div class="flex items-start justify-between gap-1 w-full z-20">' +
+                            '<div class="min-w-0">' +
+                                '<p class="text-[11px] font-extrabold text-white truncate">' + titleWithFlag + '</p>' +
+                                '<p class="text-[9px] text-slate-400 truncate">' + (a.categoryLabel || "") + '</p>' +
+                            '</div>' +
+                            '<span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold uppercase shrink-0 ' + getRarityColorClass(rarity) + '">' +
+                                topRightBadge +
+                            '</span>' +
+                        '</div>' +
+                        '<div class="relative flex-1 min-h-0 w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800">' +
+                            '<img src="' + (a.image || a.imageLarge || "") + '" alt="' + String(a.title || "Karte").replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy">' +
+                            ((a.count || 1) > 1
+                                ? '<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold text-amber-300">x' + a.count + '</span>'
+                                : "") +
+                        '</div>' +
+                        '<div class="bg-slate-950/85 border border-slate-800 rounded-lg px-2 py-1 z-20">' +
+                            '<p class="text-[9px] font-semibold text-slate-200 truncate text-center">' + (statParts || a.subCategory || "Sammlerstück") + '</p>' +
+                        '</div>';
+
                     grid.appendChild(el);
                 });
             }
@@ -4228,7 +4316,7 @@
                 const a = list[idx];
                 if (byId("metZoomName")) byId("metZoomName").textContent = a.title || "Artefakt";
                 if (byId("metZoomMeta")) {
-                    const parts = [a.categoryLabel || "Met Collection", a.artistDisplayName || "Unbekannter Künstler"];
+                    const parts = [a.categoryLabel || "Schatzkammer", a.artistDisplayName || ""].filter(Boolean);
                     if (a.objectDate) parts.push(a.objectDate);
                     byId("metZoomMeta").textContent = parts.join(" • ");
                 }
@@ -4263,7 +4351,7 @@
                 if (!modal) return;
                 const list = getVisibleMetList();
                 if (!list.length) return;
-                const idx = list.findIndex(function (a) { return Number(a.objectID) === Number(objectID); });
+                const idx = list.findIndex(function (a) { return String(a.objectID) === String(objectID); });
                 currentMetZoomList = list;
                 renderMetZoomAtIndex(idx >= 0 ? idx : 0);
                 modal.classList.remove("hidden");
@@ -4287,7 +4375,7 @@
                 if (byId("metSubSection")) byId("metSubSection").classList.toggle("hidden", tab !== "met");
                 if (byId("amiiboSubSection")) byId("amiiboSubSection").classList.toggle("hidden", tab !== "amiibo");
 
-                if (tab === "met") renderMetCollection();
+                if (tab === "met") { renderMetCollection(); preloadAllCollectionCatalogs(); }
                 if (tab === "amiibo") {
                     renderAmiiboCollection();
                     loadAmiiboCatalog().then(function () { renderAmiiboCollection(); }).catch(function () {});
@@ -4305,6 +4393,10 @@
                     setDexSubTab("amiibo");
                 });
                 if (byId("drawMetBtn")) byId("drawMetBtn").addEventListener("click", openMetPack);
+                if (byId("testMetPackBtn")) byId("testMetPackBtn").addEventListener("click", function () {
+                    grantMetPack(1, "Test-Pack");
+                    scheduleCloudSave();
+                });
                 if (byId("metCategoryFilter")) byId("metCategoryFilter").addEventListener("change", function () {
                     metCategoryFilterVal = this.value || "all";
                     renderMetCollection();
