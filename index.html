@@ -665,7 +665,7 @@
                     📖 Pokédex (Gen 1–3)
                 </button>
                 <button type="button" id="subTabCardsBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
-                    🎴 Karten-Album (Full-Art)
+                    🎴 Karten-Album (IR &amp; SIR)
                 </button>
                 <button type="button" id="subTabMetBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
                     🏛️ Schatzkammer
@@ -703,23 +703,20 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">🎴 Pokémon TCG Album (IR &amp; SIR)</h2>
-                            <p class="text-xs text-slate-400">Full-Art Pool via TCGdex (IR, SIR, UR, SEC, HR, Shiny Rare &amp; Shiny Ultra Rare) • Booster durch Level-Up, Überlauf-XP, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
+                            <p class="text-xs text-slate-400">Alle Illustration Rares &amp; Special Illustration Rares via TCGdex • Booster durch Level-Up, Überlauf-XP, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
                         </div>
                         <span id="cardsCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
                             0 Karten
                         </span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <select id="cardRaritySelect" aria-label="Karten-Seltenheit filtern" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none focus:border-amber-400 cursor-pointer">
-                            <option value="all">Alle Seltenheiten</option>
-                            <option value="Illustration Rare">Illustration Rare (IR)</option>
-                            <option value="Special Illustration Rare">Special Illustration Rare (SIR)</option>
-                            <option value="Ultra Rare">Ultra Rare (UR)</option>
-                            <option value="Secret Rare">Secret Rare (SEC)</option>
-                            <option value="Hyper Rare">Hyper Rare (HR • Gold)</option>
-                            <option value="Shiny Rare">Shiny Rare (SR)</option>
-                            <option value="Shiny Ultra Rare">Shiny Ultra Rare (SUR)</option>
-                        </select>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-card-filter="all" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer">Alle</button>
+                            <button type="button" data-card-filter="Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Illustration Rare</button>
+                            <button type="button" data-card-filter="Special Illustration Rare" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Special Illustration Rare</button>
+                            <button type="button" data-card-filter="Trainer Gallery" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Trainer Gallery</button>
+                            <button type="button" data-card-filter="Galarian Gallery" class="card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Galarian Gallery</button>
+                        </div>
                         <div class="flex items-center gap-2">
                             <button type="button" id="sortCardsDexBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer">
                                 #️⃣ Nach Dex-Nr.
@@ -730,7 +727,8 @@
                         </div>
                     </div>
                 </div>
-                <div id="cardsAlbumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                <div id="cardsAlbumGrid" class="grid grid-cols-3 gap-2 sm:gap-3 max-w-3xl mx-auto"></div>
+                <div id="cardsPagination" class="flex items-center justify-center gap-4 mt-4"></div>
             </div>
 
             <div id="metSubSection" class="hidden space-y-5">
@@ -1484,7 +1482,7 @@
                     metCollection: Array.isArray(raw.metCollection) ? raw.metCollection : [],
                     unopenedMetPacks: raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1,
                     amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
-                    unopenedAmiiboPacks: Math.max(0, Number(raw.unopenedAmiiboPacks) || 0),
+                    unopenedAmiiboPacks: raw.unopenedAmiiboPacks !== undefined ? Math.max(0, Number(raw.unopenedAmiiboPacks) || 0) : 0,
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -2884,6 +2882,8 @@
             let tcgCardPoolCache = null;
             let cardRarityFilter = "all";
             let cardSortByDex = false;
+            let cardsCurrentPage = 1;
+            const CARDS_PER_PAGE = 9;
             let activeDexSubTab = "dex";
 
             function grantBooster(amount, reason) {
@@ -2939,7 +2939,7 @@
             async function loadTcgPoolIfNeeded() {
                 if (tcgCardPoolCache && tcgCardPoolCache.length > 0) return tcgCardPoolCache;
                 const statusEl = byId("boosterModalStatus");
-                if (statusEl) statusEl.textContent = "Lade Full-Art-Pool (IR, SIR, UR, SEC, HR, SR, SUR) von TCGdex...";
+                if (statusEl) statusEl.textContent = "Lade IR, SIR, Trainer Gallery & Galarian Gallery (TCGdex)...";
 
                 const baseUrl = "https://api.tcgdex.net/v2/en";
                 const fetchRarity = async function (rarityName) {
@@ -2953,17 +2953,29 @@
                     }
                 };
 
-                const [irData, sirData, urData, secData, hrData, srData, surData] = await Promise.all([
+                const fetchSetCards = async function (setId) {
+                    try {
+                        const r = await fetch(baseUrl + "/sets/" + encodeURIComponent(setId));
+                        if (!r.ok) return [];
+                        const d = await r.json();
+                        return Array.isArray(d && d.cards) ? d.cards : [];
+                    } catch (e) {
+                        return [];
+                    }
+                };
+
+                const [irData, sirData, tg9, tg10, tg11, tg12, ggData] = await Promise.all([
                     fetchRarity("Illustration Rare"),
                     fetchRarity("Special Illustration Rare"),
-                    fetchRarity("Ultra Rare"),
-                    fetchRarity("Secret Rare"),
-                    fetchRarity("Hyper Rare"),
-                    fetchRarity("Shiny Rare"),
-                    fetchRarity("Shiny Ultra Rare")
+                    fetchSetCards("swsh9tg"),
+                    fetchSetCards("swsh10tg"),
+                    fetchSetCards("swsh11tg"),
+                    fetchSetCards("swsh12tg"),
+                    fetchSetCards("swsh12.5gg")
                 ]);
 
-                if (!irData.length && !sirData.length && !urData.length) throw new Error("TCGdex API Fehler");
+                const tgData = tg9.concat(tg10, tg11, tg12);
+                if (!irData.length && !sirData.length) throw new Error("TCGdex API Fehler");
 
                 const normalize = function (list, rarityLabel) {
                     return (Array.isArray(list) ? list : [])
@@ -2985,11 +2997,8 @@
 
                 tcgCardPoolCache = normalize(irData, "Illustration Rare")
                     .concat(normalize(sirData, "Special Illustration Rare"))
-                    .concat(normalize(urData, "Ultra Rare"))
-                    .concat(normalize(secData, "Secret Rare"))
-                    .concat(normalize(hrData, "Hyper Rare"))
-                    .concat(normalize(srData, "Shiny Rare"))
-                    .concat(normalize(surData, "Shiny Ultra Rare"));
+                    .concat(normalize(tgData, "Trainer Gallery"))
+                    .concat(normalize(ggData, "Galarian Gallery"));
                 return tcgCardPoolCache;
             }
 
@@ -3025,28 +3034,16 @@
 
                     const irPool = pool.filter(function (c) { return c.rarity === "Illustration Rare"; });
                     const sirPool = pool.filter(function (c) { return c.rarity === "Special Illustration Rare"; });
-                    const urPool = pool.filter(function (c) { return c.rarity === "Ultra Rare"; });
-                    const secPool = pool.filter(function (c) { return c.rarity === "Secret Rare"; });
-                    const hrPool = pool.filter(function (c) { return c.rarity === "Hyper Rare"; });
-                    const srPool = pool.filter(function (c) { return c.rarity === "Shiny Rare"; });
-                    const surPool = pool.filter(function (c) { return c.rarity === "Shiny Ultra Rare"; });
+                    const galleryPool = pool.filter(function (c) { return c.rarity === "Trainer Gallery" || c.rarity === "Galarian Gallery"; });
 
                     const rawDrawn = [];
                     for (let i = 0; i < 3; i++) {
                         const r = Math.random();
                         let sourcePool = irPool.length > 0 ? irPool : pool;
-                        if (r < 0.03 && surPool.length > 0) {
-                            sourcePool = surPool;
-                        } else if (r < 0.08 && hrPool.length > 0) {
-                            sourcePool = hrPool;
-                        } else if (r < 0.15 && srPool.length > 0) {
-                            sourcePool = srPool;
-                        } else if (r < 0.25 && secPool.length > 0) {
-                            sourcePool = secPool;
-                        } else if (r < 0.30 && sirPool.length > 0) {
+                        if (r < 0.10 && sirPool.length > 0) {
                             sourcePool = sirPool;
-                        } else if (r < 0.55 && urPool.length > 0) {
-                            sourcePool = urPool;
+                        } else if (r < 0.30 && galleryPool.length > 0) {
+                            sourcePool = galleryPool;
                         }
                         const pick = Object.assign({}, sourcePool[Math.floor(Math.random() * sourcePool.length)]);
                         rawDrawn.push(pick);
@@ -3145,25 +3142,34 @@
                     });
                 }
 
+                const paginationEl = byId("cardsPagination");
                 if (visible.length === 0) {
                     grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie. Öffne ein Booster-Pack!</p>';
+                    if (paginationEl) paginationEl.innerHTML = "";
                     return;
                 }
 
-                visible.forEach(function (c) {
+                const totalPages = Math.max(1, Math.ceil(visible.length / CARDS_PER_PAGE));
+                if (cardsCurrentPage > totalPages) cardsCurrentPage = totalPages;
+                if (cardsCurrentPage < 1) cardsCurrentPage = 1;
+
+                const startIdx = (cardsCurrentPage - 1) * CARDS_PER_PAGE;
+                const pageCards = visible.slice(startIdx, startIdx + CARDS_PER_PAGE);
+
+                pageCards.forEach(function (c) {
                     const isSir = c.rarity === "Special Illustration Rare";
                     const el = document.createElement("button");
                     el.type = "button";
-                    el.className = "text-left rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15 hover:border-amber-300" : "border-slate-700 hover:border-cyan-400/70") + " p-2 flex flex-col gap-1.5 relative transition transform hover:scale-[1.02] cursor-pointer";
+                    el.className = "text-left rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15 hover:border-amber-300" : "border-slate-700 hover:border-cyan-400/70") + " p-1.5 sm:p-2 flex flex-col gap-1.5 relative transition transform hover:scale-[1.02] cursor-pointer";
                     el.innerHTML =
                         '<div class="relative rounded-xl overflow-hidden aspect-[2.5/3.5] bg-slate-950 w-full">' +
                             '<img src="' + c.image + '" alt="' + c.name + '" class="w-full h-full object-cover" loading="lazy">' +
                             (isSir ? '<div class="absolute inset-0 tcg-card-holo"></div>' : "") +
                             ((c.count || 1) > 1 ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/85 border border-slate-600 text-[10px] font-extrabold text-amber-300">x' + c.count + "</span>" : "") +
                         "</div>" +
-                        '<p class="text-xs font-bold text-white truncate w-full">' + c.name + "</p>" +
-                        '<div class="flex items-center justify-between text-[10px] w-full">' +
-                            '<span class="font-bold ' + (isSir ? "text-amber-300" : (c.rarity === "Hyper Rare" ? "text-yellow-300" : (c.rarity === "Shiny Ultra Rare" ? "text-fuchsia-300" : (c.rarity === "Shiny Rare" ? "text-pink-300" : "text-cyan-300")))) + '">' + ({ "Illustration Rare": "IR", "Special Illustration Rare": "SIR", "Ultra Rare": "UR", "Secret Rare": "SEC", "Hyper Rare": "HR", "Shiny Rare": "SR", "Shiny Ultra Rare": "SUR" }[c.rarity] || c.rarity) + "</span>" +
+                        '<p class="text-[11px] sm:text-xs font-bold text-white truncate w-full">' + c.name + "</p>" +
+                        '<div class="flex items-center justify-between text-[9px] sm:text-[10px] w-full">' +
+                            '<span class="font-bold ' + (isSir ? "text-amber-300" : "text-cyan-300") + '">' + (isSir ? "SIR" : "IR") + "</span>" +
                             '<span class="text-slate-400 truncate max-w-[70%]">' + (c.setName || "") + "</span>" +
                         "</div>";
                     el.addEventListener("click", function () {
@@ -3178,6 +3184,49 @@
                     });
                     grid.appendChild(el);
                 });
+
+                const emptySlots = CARDS_PER_PAGE - pageCards.length;
+                for (let i = 0; i < emptySlots; i++) {
+                    const emptyEl = document.createElement("div");
+                    emptyEl.className = "rounded-2xl border border-dashed border-slate-700/60 bg-slate-900/30 p-1.5 sm:p-2 flex flex-col gap-1.5";
+                    emptyEl.innerHTML = '<div class="rounded-xl aspect-[2.5/3.5] bg-slate-950/40 w-full flex items-center justify-center text-slate-700 text-xs font-bold">Leer</div>';
+                    grid.appendChild(emptyEl);
+                }
+
+                if (paginationEl) {
+                    paginationEl.innerHTML = "";
+                    const prevBtn = document.createElement("button");
+                    prevBtn.type = "button";
+                    prevBtn.textContent = "◀ Zurück";
+                    prevBtn.disabled = cardsCurrentPage <= 1;
+                    prevBtn.className = "px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 hover:border-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer";
+                    prevBtn.addEventListener("click", function () {
+                        if (cardsCurrentPage > 1) {
+                            cardsCurrentPage--;
+                            renderCardsAlbum();
+                        }
+                    });
+
+                    const pageLabel = document.createElement("span");
+                    pageLabel.className = "text-xs font-bold text-slate-300";
+                    pageLabel.textContent = "Seite " + cardsCurrentPage + " / " + totalPages;
+
+                    const nextBtn = document.createElement("button");
+                    nextBtn.type = "button";
+                    nextBtn.textContent = "Weiter ▶";
+                    nextBtn.disabled = cardsCurrentPage >= totalPages;
+                    nextBtn.className = "px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 hover:border-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer";
+                    nextBtn.addEventListener("click", function () {
+                        if (cardsCurrentPage < totalPages) {
+                            cardsCurrentPage++;
+                            renderCardsAlbum();
+                        }
+                    });
+
+                    paginationEl.appendChild(prevBtn);
+                    paginationEl.appendChild(pageLabel);
+                    paginationEl.appendChild(nextBtn);
+                }
             }
 
             function renderHeaderAndStats() {
@@ -4287,16 +4336,24 @@
                     }
                 });
 
-                if (byId("cardRaritySelect")) {
-                    byId("cardRaritySelect").addEventListener("change", function () {
-                        cardRarityFilter = this.value || "all";
+                document.querySelectorAll(".card-filter-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        cardRarityFilter = btn.getAttribute("data-card-filter") || "all";
+                        cardsCurrentPage = 1;
+                        document.querySelectorAll(".card-filter-btn").forEach(function (b) {
+                            const f = b.getAttribute("data-card-filter");
+                            b.className = f === cardRarityFilter
+                                ? "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer"
+                                : "card-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
+                        });
                         renderCardsAlbum();
                     });
-                }
+                });
 
                 if (byId("sortCardsDexBtn")) {
                     byId("sortCardsDexBtn").addEventListener("click", function () {
                         cardSortByDex = !cardSortByDex;
+                        cardsCurrentPage = 1;
                         const btn = byId("sortCardsDexBtn");
                         if (btn) {
                             btn.className = cardSortByDex
