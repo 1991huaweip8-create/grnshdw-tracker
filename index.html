@@ -1390,8 +1390,7 @@
                     metCollection: [],
                     unopenedMetPacks: 1,
                     amiiboCollection: [],
-                    unopenedAmiiboPacks: 1,
-                    amiiboResetV2Done: true,
+                    unopenedAmiiboPacks: 0,
                     boosterStepMilestoneTracker: 0,
                     pokemonTrophies: [],
                     eggStepsProgress: 0,
@@ -1481,9 +1480,8 @@
                     tcgCards: Array.isArray(raw.tcgCards) ? raw.tcgCards : [],
                     metCollection: Array.isArray(raw.metCollection) ? raw.metCollection : [],
                     unopenedMetPacks: raw.unopenedMetPacks !== undefined ? Math.max(0, Number(raw.unopenedMetPacks) || 0) : 1,
-                    amiiboCollection: raw.amiiboResetV2Done ? (Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : []) : [],
-                    unopenedAmiiboPacks: raw.amiiboResetV2Done ? Math.max(0, Number(raw.unopenedAmiiboPacks) || 0) : 1,
-                    amiiboResetV2Done: true,
+                    amiiboCollection: Array.isArray(raw.amiiboCollection) ? raw.amiiboCollection : [],
+                    unopenedAmiiboPacks: Math.max(0, Number(raw.unopenedAmiiboPacks) || 0),
                     boosterStepMilestoneTracker: Math.max(0, Number(raw.boosterStepMilestoneTracker) || 0),
                     pokemonTrophies: Array.isArray(raw.pokemonTrophies) ? raw.pokemonTrophies : [],
                     eggStepsProgress: Number(raw.eggStepsProgress) || 0,
@@ -1665,7 +1663,6 @@
                     }
                 } catch (e) {}
 
-                let needResetSync = false;
                 if (supabaseClient && currentUser) {
                     try {
                         const res = await supabaseClient
@@ -1675,9 +1672,7 @@
                             .maybeSingle();
 
                         if (res.data && res.data.game_data) {
-                            const rawData = res.data.game_data;
-                            if (!rawData.amiiboResetV2Done) needResetSync = true;
-                            gameData = migrateGameData(rawData);
+                            gameData = migrateGameData(res.data.game_data);
                         } else {
                             await persistToSupabaseNow();
                         }
@@ -1685,9 +1680,6 @@
                 }
 
                 performDailyRollover();
-                if (needResetSync) {
-                    await persistToSupabaseNow();
-                }
                 if (byId("stepsDateInput") && !byId("stepsDateInput").value) {
                     byId("stepsDateInput").value = getTodayIso();
                 }
@@ -2958,15 +2950,12 @@
                     }
                 };
 
-                const fetchSetGallery = async function (setId, prefix) {
+                const fetchSetCards = async function (setId) {
                     try {
                         const r = await fetch(baseUrl + "/sets/" + encodeURIComponent(setId));
                         if (!r.ok) return [];
                         const d = await r.json();
-                        const cards = Array.isArray(d && d.cards) ? d.cards : [];
-                        return cards.filter(function (c) {
-                            return c && c.localId && String(c.localId).toUpperCase().startsWith(prefix);
-                        });
+                        return Array.isArray(d && d.cards) ? d.cards : [];
                     } catch (e) {
                         return [];
                     }
@@ -2975,11 +2964,11 @@
                 const [irData, sirData, tg9, tg10, tg11, tg12, ggData] = await Promise.all([
                     fetchRarity("Illustration Rare"),
                     fetchRarity("Special Illustration Rare"),
-                    fetchSetGallery("swsh9", "TG"),
-                    fetchSetGallery("swsh10", "TG"),
-                    fetchSetGallery("swsh11", "TG"),
-                    fetchSetGallery("swsh12", "TG"),
-                    fetchSetGallery("swsh12.5", "GG")
+                    fetchSetCards("swsh9tg"),
+                    fetchSetCards("swsh10tg"),
+                    fetchSetCards("swsh11tg"),
+                    fetchSetCards("swsh12tg"),
+                    fetchSetCards("swsh12.5gg")
                 ]);
 
                 const tgData = tg9.concat(tg10, tg11, tg12);
