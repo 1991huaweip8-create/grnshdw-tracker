@@ -703,7 +703,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">🎴 Pokémon TCG Album (IR &amp; SIR)</h2>
-                            <p class="text-xs text-slate-400">Full-Art Pool via TCGdex (IR, SIR, UR, SEC, HR &amp; Shiny Ultra Rare) • Booster durch Level-Up, Überlauf-XP, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
+                            <p class="text-xs text-slate-400">Full-Art Pool via TCGdex (IR, SIR, UR, SEC, HR, Shiny Rare &amp; Shiny Ultra Rare) • Booster durch Level-Up, Überlauf-XP, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
                         </div>
                         <span id="cardsCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
                             0 Karten
@@ -717,6 +717,7 @@
                             <option value="Ultra Rare">Ultra Rare (UR)</option>
                             <option value="Secret Rare">Secret Rare (SEC)</option>
                             <option value="Hyper Rare">Hyper Rare (HR • Gold)</option>
+                            <option value="Shiny Rare">Shiny Rare (SR)</option>
                             <option value="Shiny Ultra Rare">Shiny Ultra Rare (SUR)</option>
                         </select>
                         <div class="flex items-center gap-2">
@@ -2938,7 +2939,7 @@
             async function loadTcgPoolIfNeeded() {
                 if (tcgCardPoolCache && tcgCardPoolCache.length > 0) return tcgCardPoolCache;
                 const statusEl = byId("boosterModalStatus");
-                if (statusEl) statusEl.textContent = "Lade Full-Art-Pool (IR, SIR, UR, SEC, HR, SUR) von TCGdex...";
+                if (statusEl) statusEl.textContent = "Lade Full-Art-Pool (IR, SIR, UR, SEC, HR, SR, SUR) von TCGdex...";
 
                 const baseUrl = "https://api.tcgdex.net/v2/en";
                 const fetchRarity = async function (rarityName) {
@@ -2952,12 +2953,13 @@
                     }
                 };
 
-                const [irData, sirData, urData, secData, hrData, surData] = await Promise.all([
+                const [irData, sirData, urData, secData, hrData, srData, surData] = await Promise.all([
                     fetchRarity("Illustration Rare"),
                     fetchRarity("Special Illustration Rare"),
                     fetchRarity("Ultra Rare"),
                     fetchRarity("Secret Rare"),
                     fetchRarity("Hyper Rare"),
+                    fetchRarity("Shiny Rare"),
                     fetchRarity("Shiny Ultra Rare")
                 ]);
 
@@ -2986,6 +2988,7 @@
                     .concat(normalize(urData, "Ultra Rare"))
                     .concat(normalize(secData, "Secret Rare"))
                     .concat(normalize(hrData, "Hyper Rare"))
+                    .concat(normalize(srData, "Shiny Rare"))
                     .concat(normalize(surData, "Shiny Ultra Rare"));
                 return tcgCardPoolCache;
             }
@@ -3025,6 +3028,7 @@
                     const urPool = pool.filter(function (c) { return c.rarity === "Ultra Rare"; });
                     const secPool = pool.filter(function (c) { return c.rarity === "Secret Rare"; });
                     const hrPool = pool.filter(function (c) { return c.rarity === "Hyper Rare"; });
+                    const srPool = pool.filter(function (c) { return c.rarity === "Shiny Rare"; });
                     const surPool = pool.filter(function (c) { return c.rarity === "Shiny Ultra Rare"; });
 
                     const rawDrawn = [];
@@ -3035,7 +3039,9 @@
                             sourcePool = surPool;
                         } else if (r < 0.08 && hrPool.length > 0) {
                             sourcePool = hrPool;
-                        } else if (r < 0.18 && secPool.length > 0) {
+                        } else if (r < 0.15 && srPool.length > 0) {
+                            sourcePool = srPool;
+                        } else if (r < 0.25 && secPool.length > 0) {
                             sourcePool = secPool;
                         } else if (r < 0.30 && sirPool.length > 0) {
                             sourcePool = sirPool;
@@ -3157,7 +3163,7 @@
                         "</div>" +
                         '<p class="text-xs font-bold text-white truncate w-full">' + c.name + "</p>" +
                         '<div class="flex items-center justify-between text-[10px] w-full">' +
-                            '<span class="font-bold ' + (isSir ? "text-amber-300" : (c.rarity === "Hyper Rare" ? "text-yellow-300" : (c.rarity === "Shiny Ultra Rare" ? "text-fuchsia-300" : "text-cyan-300"))) + '">' + ({ "Illustration Rare": "IR", "Special Illustration Rare": "SIR", "Ultra Rare": "UR", "Secret Rare": "SEC", "Hyper Rare": "HR", "Shiny Ultra Rare": "SUR" }[c.rarity] || c.rarity) + "</span>" +
+                            '<span class="font-bold ' + (isSir ? "text-amber-300" : (c.rarity === "Hyper Rare" ? "text-yellow-300" : (c.rarity === "Shiny Ultra Rare" ? "text-fuchsia-300" : (c.rarity === "Shiny Rare" ? "text-pink-300" : "text-cyan-300")))) + '">' + ({ "Illustration Rare": "IR", "Special Illustration Rare": "SIR", "Ultra Rare": "UR", "Secret Rare": "SEC", "Hyper Rare": "HR", "Shiny Rare": "SR", "Shiny Ultra Rare": "SUR" }[c.rarity] || c.rarity) + "</span>" +
                             '<span class="text-slate-400 truncate max-w-[70%]">' + (c.setName || "") + "</span>" +
                         "</div>";
                     el.addEventListener("click", function () {
