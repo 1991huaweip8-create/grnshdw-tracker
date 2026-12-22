@@ -731,6 +731,7 @@
                     </div>
                 </div>
                 <div id="cardsAlbumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                <div id="cardsPagination" class="hidden flex items-center justify-center gap-2 pt-2"></div>
             </div>
 
             <div id="metSubSection" class="hidden space-y-5">
@@ -2885,6 +2886,8 @@
             let cardRarityFilter = "all";
             let cardSortByDex = false;
             let activeDexSubTab = "dex";
+            let cardsCurrentPage = 1;
+            const CARDS_PER_PAGE = 24;
 
             function grantBooster(amount, reason) {
                 const add = Math.max(1, Number(amount) || 1);
@@ -3123,14 +3126,54 @@
                 }
             }
 
+            function updateCardRarityDropdownCounts(cards) {
+                const sel = byId("cardRaritySelect");
+                if (!sel) return;
+
+                const counts = { all: cards.length };
+                cards.forEach(function (c) {
+                    const r = c.rarity || "Unknown";
+                    counts[r] = (counts[r] || 0) + 1;
+                });
+
+                const labels = [
+                    { value: "all", text: "Alle Seltenheiten" },
+                    { value: "Illustration Rare", text: "Illustration Rare (IR)" },
+                    { value: "Special Illustration Rare", text: "Special Illustration Rare (SIR)" },
+                    { value: "Ultra Rare", text: "Ultra Rare (UR)" },
+                    { value: "Secret Rare", text: "Secret Rare (SEC)" },
+                    { value: "Hyper Rare", text: "Hyper Rare (HR • Gold)" },
+                    { value: "Shiny Rare", text: "Shiny Rare (SR)" },
+                    { value: "Shiny Ultra Rare", text: "Shiny Ultra Rare (SUR)" }
+                ];
+
+                const currentVal = sel.value || cardRarityFilter || "all";
+                Array.from(sel.options).forEach(function (opt) {
+                    const meta = labels.find(function (l) { return l.value === opt.value; });
+                    if (meta) {
+                        const cnt = counts[meta.value] || 0;
+                        opt.textContent = meta.text + " (" + cnt + ")";
+                    }
+                });
+                sel.value = currentVal;
+            }
+
             function renderCardsAlbum() {
                 const cards = Array.isArray(gameData.tcgCards) ? gameData.tcgCards : [];
                 if (byId("cardsCounterBadge")) {
                     byId("cardsCounterBadge").textContent = cards.length + " Karten";
                 }
+
+                updateCardRarityDropdownCounts(cards);
+
                 const grid = byId("cardsAlbumGrid");
+                const pagination = byId("cardsPagination");
                 if (!grid) return;
                 grid.innerHTML = "";
+                if (pagination) {
+                    pagination.innerHTML = "";
+                    pagination.classList.add("hidden");
+                }
 
                 const visible = cards.filter(function (c) {
                     return cardRarityFilter === "all" || c.rarity === cardRarityFilter;
@@ -3150,7 +3193,14 @@
                     return;
                 }
 
-                visible.forEach(function (c) {
+                const totalPages = Math.max(1, Math.ceil(visible.length / CARDS_PER_PAGE));
+                if (cardsCurrentPage > totalPages) cardsCurrentPage = totalPages;
+                if (cardsCurrentPage < 1) cardsCurrentPage = 1;
+
+                const startSlice = (cardsCurrentPage - 1) * CARDS_PER_PAGE;
+                const pageItems = visible.slice(startSlice, startSlice + CARDS_PER_PAGE);
+
+                pageItems.forEach(function (c) {
                     const isSir = c.rarity === "Special Illustration Rare";
                     const el = document.createElement("button");
                     el.type = "button";
@@ -3178,6 +3228,48 @@
                     });
                     grid.appendChild(el);
                 });
+
+                if (pagination && totalPages > 1) {
+                    pagination.classList.remove("hidden");
+
+                    const prevBtn = document.createElement("button");
+                    prevBtn.type = "button";
+                    prevBtn.textContent = "‹ Zurück";
+                    prevBtn.disabled = cardsCurrentPage === 1;
+                    prevBtn.className = cardsCurrentPage === 1
+                        ? "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-600 text-xs font-bold cursor-not-allowed"
+                        : "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-slate-200 text-xs font-bold cursor-pointer transition";
+                    prevBtn.addEventListener("click", function () {
+                        if (cardsCurrentPage > 1) {
+                            cardsCurrentPage -= 1;
+                            renderCardsAlbum();
+                            byId("cardsSubSection").scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                    });
+
+                    const info = document.createElement("span");
+                    info.className = "px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-extrabold text-amber-300";
+                    info.textContent = "Seite " + cardsCurrentPage + " / " + totalPages;
+
+                    const nextBtn = document.createElement("button");
+                    nextBtn.type = "button";
+                    nextBtn.textContent = "Weiter ›";
+                    nextBtn.disabled = cardsCurrentPage === totalPages;
+                    nextBtn.className = cardsCurrentPage === totalPages
+                        ? "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-600 text-xs font-bold cursor-not-allowed"
+                        : "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-slate-200 text-xs font-bold cursor-pointer transition";
+                    nextBtn.addEventListener("click", function () {
+                        if (cardsCurrentPage < totalPages) {
+                            cardsCurrentPage += 1;
+                            renderCardsAlbum();
+                            byId("cardsSubSection").scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                    });
+
+                    pagination.appendChild(prevBtn);
+                    pagination.appendChild(info);
+                    pagination.appendChild(nextBtn);
+                }
             }
 
             function renderHeaderAndStats() {
@@ -4290,6 +4382,7 @@
                 if (byId("cardRaritySelect")) {
                     byId("cardRaritySelect").addEventListener("change", function () {
                         cardRarityFilter = this.value || "all";
+                        cardsCurrentPage = 1;
                         renderCardsAlbum();
                     });
                 }
@@ -4297,6 +4390,7 @@
                 if (byId("sortCardsDexBtn")) {
                     byId("sortCardsDexBtn").addEventListener("click", function () {
                         cardSortByDex = !cardSortByDex;
+                        cardsCurrentPage = 1;
                         const btn = byId("sortCardsDexBtn");
                         if (btn) {
                             btn.className = cardSortByDex
