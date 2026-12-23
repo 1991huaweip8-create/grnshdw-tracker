@@ -685,13 +685,13 @@
             <div id="memoriesList" class="space-y-2.5"></div>
         </section>
 
-        <!-- ==================== TAB 6: ERFOLGE (55 SVG-ORDEN) ==================== -->
+        <!-- ==================== TAB 6: ERFOLGE (50 SVG-ORDEN) ==================== -->
         <section id="panel-album" class="tab-panel hidden space-y-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-white">🏆 Erfolge & SVG-Orden</h2>
-                        <p class="text-xs text-slate-300">55 einheitliche Vektor-Orden für alle App-Funktionen • Tippe auf einen Orden für Details</p>
+                        <p class="text-xs text-slate-300">50 einheitliche Vektor-Orden für alle App-Funktionen • Tippe auf einen Orden für Details</p>
                     </div>
                     <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs font-extrabold">
                         0 / 55 freigeschaltet
@@ -1179,15 +1179,6 @@
                 return document.getElementById(id);
             }
 
-            function escapeHtml(str) {
-                return String(str == null ? "" : str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#39;");
-            }
-
             function getTodayIso() {
                 const now = new Date();
                 const y = now.getFullYear();
@@ -1503,6 +1494,7 @@
                 const today = getTodayIso();
                 return {
                     xp: 0,
+                    gold: 0,
                     streak: 0,
                     bestStreak: 0,
                     lastActiveDate: today,
@@ -1593,6 +1585,7 @@
 
                 return {
                     xp: Number(raw.xp) || 0,
+                    gold: Number(raw.gold) || 0,
                     streak: Number(raw.streak) || 0,
                     bestStreak: Number(raw.bestStreak) || 0,
                     lastActiveDate: raw.lastActiveDate || base.lastActiveDate,
@@ -1728,6 +1721,8 @@
                         setTimeout(function () {
                             showToast("🛡️ Streak-Schild hat deine " + gameData.streak + "-Tage-Serie gerettet!", "info");
                         }, 600);
+                    } else if (diff > 1) {
+                        gameData.streak = 0;
                     }
 
                     gameData.tripleRingClaimedToday = false;
@@ -1783,20 +1778,10 @@
                         updated_at: new Date().toISOString()
                     };
                     const res = await supabaseClient.from("user_progress").upsert(payload, { onConflict: "user_id" });
-                    if (res.error) {
-                        console.error("Supabase Sync-Fehler:", res.error);
-                        if (byId("syncDetailStatus")) byId("syncDetailStatus").textContent = "Sync-Fehler: " + (res.error.message || "Unbekannt");
-                        showToast("Cloud-Sync fehlgeschlagen (lokal gesichert).", "error");
-                    } else {
-                        if (byId("syncDetailStatus")) byId("syncDetailStatus").textContent = "Verbunden mit user_progress";
-                        if (byId("lastSyncTimestamp")) {
-                            byId("lastSyncTimestamp").textContent = "Zuletzt gespeichert: " + new Date().toLocaleTimeString("de-DE");
-                        }
+                    if (!res.error && byId("lastSyncTimestamp")) {
+                        byId("lastSyncTimestamp").textContent = "Zuletzt gespeichert: " + new Date().toLocaleTimeString("de-DE");
                     }
-                } catch (err) {
-                    console.error("Supabase Netzwerkfehler:", err);
-                    if (byId("syncDetailStatus")) byId("syncDetailStatus").textContent = "Offline – nur lokal gespeichert";
-                }
+                } catch (err) {}
             }
 
             function initSupabaseClient() {
@@ -2620,7 +2605,7 @@
                 showToast("👧 Erinnerung gespeichert! +25 XP", "success");
             }
 
-            // ==================== SVG-ORDEN GENERATOR & ALBUM (55 ORDEN) ====================
+            // ==================== SVG-ORDEN GENERATOR & ALBUM (50 ORDEN) ====================
             const SVG_MEDAL_ICONS = {
                 flame: '<path d="M12 3c.5 3-2 5-2 8a4 4 0 0 0 8 0c0-2-1-4-2-5-.5 2-2 3-2 1 0-1.5-1-3-2-4Z"/>',
                 shield: '<path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/>',
@@ -2656,7 +2641,7 @@
                     locked: { c1: "#334155", c2: "#0f172a", ring: "#475569", icon: "#64748b", ribbon: "#1e293b" }
                 };
                 const p = (!isUnlocked || isHiddenSecret) ? palettes.locked : (palettes[rarity] || palettes.bronze);
-                const gradId = "mg_" + rarity + "_" + (iconKey || "x") + "_" + (isUnlocked ? "u" : "l") + "_" + (isHiddenSecret ? "s" : "v") + "_" + sz;
+                const gradId = "mg_" + rarity + "_" + (isUnlocked ? "u" : "l");
                 const path = isHiddenSecret ? SVG_MEDAL_ICONS.question : (SVG_MEDAL_ICONS[iconKey] || SVG_MEDAL_ICONS.star);
 
                 return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 64 64" class="shrink-0 drop-shadow">' +
@@ -3735,7 +3720,7 @@ if (r < 0.01 && surPool.length > 0) {
                             '<span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ' +
                             (q.completed ? "bg-emerald-500 text-slate-950" : "bg-slate-950 border border-slate-700 text-transparent") + '">✓</span>' +
                             '<div class="min-w-0 flex-1">' +
-                                '<p class="text-sm font-bold truncate ' + (q.completed ? "line-through text-slate-400" : "text-white") + '">' + escapeHtml(q.title) + "</p>" +
+                                '<p class="text-sm font-bold truncate ' + (q.completed ? "line-through text-slate-400" : "text-white") + '">' + q.title + "</p>" +
                                 '<div class="flex flex-wrap items-center gap-1.5 mt-0.5">' +
                                     '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ' + catMeta.badge + '">' + catMeta.label + "</span>" +
                                     '<span class="text-[11px] text-slate-400">+' + q.xp + " XP" + (q.intervalDays > 1 ? " • Alle " + q.intervalDays + " Tage" : "") + "</span>" +
@@ -3813,7 +3798,7 @@ if (r < 0.01 && surPool.length > 0) {
                             "<span>" + formatDeDate(entry.date) + "</span>" +
                             '<span class="text-purple-300 font-semibold">' + (entry.tags || []).join(" • ") + "</span>" +
                         "</div>" +
-                        '<p class="text-sm text-slate-100 leading-relaxed">' + escapeHtml(bodyText) + "</p>";
+                        '<p class="text-sm text-slate-100 leading-relaxed">' + bodyText + "</p>";
                     list.appendChild(card);
                 });
             }
@@ -3835,7 +3820,7 @@ if (r < 0.01 && surPool.length > 0) {
                     card.className = "bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 space-y-1";
                     card.innerHTML =
                         '<p class="text-[11px] text-blue-400 font-semibold">🔒 Eingeschlossen am ' + formatDeDate(v.date) + "</p>" +
-                        '<p class="text-xs text-slate-300">' + escapeHtml(bodyText) + "</p>";
+                        '<p class="text-xs text-slate-300">' + bodyText + "</p>";
                     archive.appendChild(card);
                 });
             }
@@ -3869,7 +3854,7 @@ if (r < 0.01 && surPool.length > 0) {
                             '<span class="text-pink-300 font-bold">' + catLabel + "</span>" +
                             "<span>" + formatDeDate(m.date) + "</span>" +
                         "</div>" +
-                        '<p class="text-sm text-white">' + escapeHtml(bodyText) + "</p>";
+                        '<p class="text-sm text-white">' + bodyText + "</p>";
                     list.appendChild(card);
                 });
             }
@@ -4029,7 +4014,7 @@ if (r < 0.01 && surPool.length > 0) {
                             ? ("./" + cleanPath)
                             : ("./collection/" + cleanPath);
                         const existing = gameData.metCollection.find(function (a) {
-                            return a.uid === uid;
+                            return a.uid === uid || String(a.objectID) === String(item.id);
                         });
 
                         if (existing) {
@@ -4478,25 +4463,21 @@ if (r < 0.01 && surPool.length > 0) {
                 if (byId("amiiboZoomModal")) byId("amiiboZoomModal").classList.add("hidden");
             }
 
-            function renderAll(forceAll) {
+            function renderAll() {
                 renderTabs();
                 renderHeaderAndStats();
-                if (forceAll || activeTab === "tasks") {
-                    renderWeeklySection();
-                    renderRandomMemoryCard();
-                    renderTasksAndRings();
-                }
-                if (forceAll || activeTab === "steps") renderStepsPanel();
-                if (forceAll || activeTab === "journal") renderJournal();
-                if (forceAll || activeTab === "vault") renderVault();
-                if (forceAll || activeTab === "memories") renderMemories();
-                if (forceAll || activeTab === "album") renderAlbum();
-                if (forceAll || activeTab === "pokedex") {
-                    if (forceAll || activeDexSubTab === "dex") renderPokedex();
-                    if (forceAll || activeDexSubTab === "cards") renderCardsAlbum();
-                    if (forceAll || activeDexSubTab === "met") renderMetCollection();
-                    if (forceAll || activeDexSubTab === "amiibo") renderAmiiboCollection();
-                }
+                renderWeeklySection();
+                renderRandomMemoryCard();
+                renderTasksAndRings();
+                renderStepsPanel();
+                renderJournal();
+                renderVault();
+                renderMemories();
+                renderAlbum();
+                renderPokedex();
+                renderCardsAlbum();
+                renderMetCollection();
+                renderAmiiboCollection();
             }
 
             function downloadBackupJson() {
@@ -5029,20 +5010,10 @@ if (r < 0.01 && surPool.length > 0) {
                         showAuthMessages("E-Mail eingeben & Passwort mindestens 6 Zeichen.", "");
                         return;
                     }
-                    const btn = byId("registerBtn");
-                    btn.disabled = true;
-                    btn.textContent = "Lädt...";
-                    try {
-                        const res = await supabaseClient.auth.signUp({ email: email, password: password });
-                        if (res.error) showAuthMessages(res.error.message, "");
-                        else if (res.data && res.data.session && res.data.user) await startAuthenticatedSession(res.data.user);
-                        else showAuthMessages("", "Konto erstellt! Bitte E-Mail bestätigen.");
-                    } catch (err) {
-                        showAuthMessages("Verbindungsfehler bei der Registrierung.", "");
-                    } finally {
-                        btn.disabled = false;
-                        btn.textContent = "Registrieren";
-                    }
+                    const res = await supabaseClient.auth.signUp({ email: email, password: password });
+                    if (res.error) showAuthMessages(res.error.message, "");
+                    else if (res.data && res.data.session && res.data.user) await startAuthenticatedSession(res.data.user);
+                    else showAuthMessages("", "Konto erstellt! Bitte E-Mail bestätigen.");
                 });
 
                 byId("logoutBtn").addEventListener("click", handleLogout);
@@ -5052,7 +5023,9 @@ if (r < 0.01 && surPool.length > 0) {
                     btn.addEventListener("click", function () {
                         activeTab = btn.getAttribute("data-tab") || "tasks";
                         renderTabs();
-                        renderAll(false);
+                        if (activeTab === "steps") renderStepsPanel();
+                        if (activeTab === "album") renderAlbum();
+                        if (activeTab === "pokedex") renderPokedex();
                     });
                 });
 
