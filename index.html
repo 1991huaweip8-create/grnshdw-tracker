@@ -41,7 +41,55 @@
         .col-card.rarity-uncommon  { border-color: #22c55e; }
         .col-card.rarity-rare      { border-color: #3b82f6; }
         .col-card.rarity-epic      { border-color: #f59e0b; }
+
         .col-card.rarity-legendary { border-color: #fde047; box-shadow: 0 0 18px rgba(250, 204, 21, 0.28); }
+        .dex-card {
+            aspect-ratio: 63 / 88;
+            border-radius: 12px;
+            padding: 3px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .dex-card:hover {
+            transform: translateY(-2px);
+        }
+        .dex-card-inner {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-radius: 9px;
+            background: rgba(2, 6, 23, 0.92);
+            padding: 6px;
+            position: relative;
+            overflow: hidden;
+            min-height: 0;
+        }
+        .dex-card-shiny {
+            background: linear-gradient(135deg, #facc15, #f59e0b, #38bdf8, #e879f9, #facc15) !important;
+            background-size: 300% 300%;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+        }
+        .dex-card-holo {
+            background: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(255,215,0,0.18) 45%, rgba(0,255,255,0.18) 55%, rgba(255,255,255,0) 80%);
+            background-size: 250% 250%;
+            animation: holoShift 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .dex-card-uncaught {
+            background: #1e293b !important;
+            opacity: 0.78;
+        }
+        #pokeZoomTiltWrap {
+            perspective: 900px;
+        }
+        #pokeZoomTiltCard {
+            transition: transform 0.12s ease-out;
+            transform-style: preserve-3d;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -694,27 +742,76 @@
                 </button>
             </div>
 
-            <div id="pokedexSubSection" class="space-y-5">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+            <div id="pokedexSubSection" class="space-y-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-white">📖 Pokémon-Sammelalbum (Gen 1–3)</h2>
-                        <p class="text-xs text-slate-400">Freischaltung über Schritt-Zonen, Wochen-Bosse (56k) &amp; 15k-Eier • Shiny-Rate 1:64</p>
+                        <p class="text-xs text-slate-400">63×88 TCG-Format • Shiny-Rate 1:16 (Walking Pad 60 Min.: 1:4)</p>
                     </div>
                     <span id="pokedexCounter" class="px-3.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold">
                         0 / 386 gefangen • ✨ 0
                     </span>
                 </div>
 
+                <!-- Meilenstein-Highlight -->
+                <div id="dexMilestoneBanner" class="bg-slate-950/90 border border-emerald-500/30 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <span id="dexMilestoneText" class="text-xs font-bold text-emerald-300">Noch 151 Pokémon bis zum vollständigen Kanto-Dex</span>
+                    <div class="flex-1 min-w-[120px] max-w-[200px] h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="dexMilestoneBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Generations-Tabs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    <button type="button" data-poke-gen="all" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-cyan-500 text-slate-950 transition cursor-pointer">Alle (0/386)</button>
+                    <button type="button" data-poke-gen="1" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Gen 1 Kanto</button>
+                    <button type="button" data-poke-gen="2" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Gen 2 Johto</button>
+                    <button type="button" data-poke-gen="3" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Gen 3 Hoenn</button>
+                </div>
+
+                <!-- Schnellfilter-Leiste -->
                 <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-poke-filter="all" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">Alle</button>
-                    <button type="button" data-poke-filter="new" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">🆕 Neu (Heute)</button>
-                    <button type="button" data-poke-filter="shiny" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">✨ Nur Shinys</button>
-                    <button type="button" data-poke-filter="boss" class="poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">⚔️ Legendäre / Bosse</button>
+                    <button type="button" data-poke-filter="all" class="poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">Alle</button>
+                    <button type="button" data-poke-filter="caught" class="poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">✅ Gefangen</button>
+                    <button type="button" data-poke-filter="missing" class="poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">⬜ Fehlt noch</button>
+                    <button type="button" data-poke-filter="shiny" class="poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">✨ Nur Shinys</button>
+                    <button type="button" data-poke-filter="new" class="poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">🆕 Neu</button>
+                    <button type="button" data-poke-filter="boss" class="poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">⚔️ Bosse</button>
+                </div>
+
+                <!-- Suche, Typ-Filter & Ansicht -->
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <input type="text" id="pokeSearchInput" placeholder="Suche Name oder #Nr..." class="flex-1 min-w-[150px] bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                    <select id="pokeTypeFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
+                        <option value="all">Alle Typen</option>
+                        <option value="grass">🌿 Pflanze</option>
+                        <option value="fire">🔥 Feuer</option>
+                        <option value="water">💧 Wasser</option>
+                        <option value="electric">⚡ Elektro</option>
+                        <option value="psychic">🔮 Psycho</option>
+                        <option value="fighting">🥊 Kampf</option>
+                        <option value="dark">🌑 Unlicht</option>
+                        <option value="dragon">🐉 Drache</option>
+                        <option value="steel">⚙️ Stahl</option>
+                        <option value="fairy">🧚 Fee</option>
+                        <option value="normal">⚪ Normal</option>
+                        <option value="bug">🐛 Käfer</option>
+                        <option value="poison">☠️ Gift</option>
+                        <option value="ground">⛰️ Boden</option>
+                        <option value="rock">🪨 Gestein</option>
+                        <option value="ghost">👻 Geist</option>
+                        <option value="ice">❄️ Eis</option>
+                        <option value="flying">🕊️ Flug</option>
+                    </select>
+                    <button type="button" id="pokeViewModeBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-xs font-bold text-slate-200 transition cursor-pointer whitespace-nowrap">
+                        📒 Binder 3×3
+                    </button>
                 </div>
             </div>
 
-            <div id="pokedexGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
+            <div id="pokedexGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            <div id="pokedexPagination" class="hidden flex items-center justify-center gap-2 pt-2"></div>
             </div>
 
             <div id="cardsSubSection" class="hidden space-y-5">
@@ -765,9 +862,17 @@
                         </span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[300px]">
-                            <option value="all">Alle Kategorien (0 / 897)</option>
-                        </select>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[260px]">
+                                <option value="all">Alle Kategorien (0 / 897)</option>
+                            </select>
+                            <select id="metSortFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
+                                <option value="newest">Neueste zuerst</option>
+                                <option value="rarity_desc">Seltenheit ↓ (Legendär zuerst)</option>
+                                <option value="rarity_asc">Seltenheit ↑ (Common zuerst)</option>
+                                <option value="name">Name (A–Z)</option>
+                            </select>
+                        </div>
                         <button type="button" id="drawMetBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
                             🎁 Pack öffnen (0)
                         </button>
@@ -940,10 +1045,18 @@
                 </button>
             </div>
 
-            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-64 sm:h-80 p-4">
+            <div id="pokeZoomTiltWrap" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-64 sm:h-72 p-4">
                 <button type="button" id="prevPokeZoomBtn" aria-label="Vorheriges Pokémon" class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">‹</button>
-                <img id="pokeZoomImg" src="" alt="Pokémon groß" class="w-48 h-48 sm:w-64 sm:h-64 object-contain pointer-events-none">
+                <div id="pokeZoomTiltCard" class="relative flex items-center justify-center rounded-2xl p-2">
+                    <img id="pokeZoomImg" src="" alt="Pokémon groß" class="w-44 h-44 sm:w-56 sm:h-56 object-contain pointer-events-none drop-shadow-2xl">
+                    <div id="pokeZoomHolo" class="hidden absolute inset-0 rounded-2xl dex-card-holo pointer-events-none"></div>
+                </div>
                 <button type="button" id="nextPokeZoomBtn" aria-label="Nächstes Pokémon" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
+            </div>
+
+            <div id="pokeEvoChainWrap" class="hidden relative z-20 bg-slate-950/90 border border-slate-800 rounded-2xl p-2.5 shrink-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 text-center">Evolutions-Kette</p>
+                <div id="pokeEvoChainList" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
             </div>
 
             <div class="relative z-20 flex items-center justify-between text-xs pt-0.5 shrink-0">
@@ -2162,8 +2275,8 @@
                     const wp60Key = today + "_wp60";
                     if (!gameData.claimedStepMilestones[wp60Key]) {
                         let drop = rollGen1To3Pokemon(false);
-                        // Erhöhte Shiny-Chance 1:32 für 60 Min. Walking Pad
-                        if (!drop.shiny && Math.floor(Math.random() * 32) === 0) {
+                        // Erhöhte Shiny-Chance 1:4 für 60 Min. Walking Pad
+                        if (!drop.shiny && Math.floor(Math.random() * 4) === 0) {
                             drop.shiny = true;
                         }
                         awardRandomPokemon("WP-60", wp60Key, false, drop);
@@ -2694,7 +2807,7 @@
                         pokeId = Math.floor(Math.random() * 386) + 1;
                     } while (WEEKLY_BOSSES_GEN1_3.indexOf(pokeId) >= 0);
                 }
-                const isShiny = Math.floor(Math.random() * 64) === 0;
+                const isShiny = Math.floor(Math.random() * 16) === 0;
                 return { id: pokeId, shiny: isShiny };
             }
 
@@ -2735,20 +2848,27 @@
 
                 if (existingIdx >= 0) {
                     const existing = gameData.pokemonTrophies[existingIdx];
+                    const nextCount = (Number(existing.count) || 1) + 1;
+                    const firstDate = existing.firstDate || existing.date || getTodayIso();
                     if (drop.shiny && !existing.shiny) {
                         // Shiny überschreibt den normalen Eintrag im Pokédex
                         gameData.pokemonTrophies[existingIdx] = {
                             id: drop.id,
                             shiny: true,
+                            hasNormal: true,
+                            count: nextCount,
+                            firstDate: firstDate,
                             source: sourceType,
                             date: getTodayIso()
                         };
-                        showToast("✨ SHINY-UPGRADE! Pokémon #" + String(drop.id).padStart(3, "0") + " ersetzt die normale Form (" + sourceType + ")!", "success");
+                        showToast("✨ SHINY-UPGRADE! Pokémon #" + String(drop.id).padStart(3, "0") + " (" + sourceType + ")!", "success");
                         return;
                     } else {
-                        // Echtes Duplikat (entweder schon als Shiny vorhanden oder beide normal): +50 XP
+                        existing.count = nextCount;
+                        existing.firstDate = firstDate;
+                        existing.date = getTodayIso();
                         gameData.xp = (Number(gameData.xp) || 0) + 50;
-                        showToast("♻️ Duplikat! Pokémon #" + String(drop.id).padStart(3, "0") + " (" + sourceType + ") • +50 XP!", "info");
+                        showToast("♻️ Duplikat x" + nextCount + "! Pokémon #" + String(drop.id).padStart(3, "0") + " (" + sourceType + ") • +50 XP!", "info");
                         return;
                     }
                 }
@@ -2756,6 +2876,9 @@
                 gameData.pokemonTrophies.unshift({
                     id: drop.id,
                     shiny: drop.shiny,
+                    hasNormal: !drop.shiny,
+                    count: 1,
+                    firstDate: getTodayIso(),
                     source: sourceType,
                     date: getTodayIso()
                 });
@@ -2803,97 +2926,301 @@
                 return "#" + String(id).padStart(3, "0");
             }
 
+            let pokeGenFilter = "all";
+            let pokeSearchQuery = "";
+            let pokeTypeFilterVal = "all";
+            let pokeBinderMode = false;
+            let pokeBinderPage = 1;
+            const pokeCardViewShiny = {};
+
+            const POKE_TYPE_META = {
+                grass:    { color: "#22c55e", icon: "🌿", label: "Pflanze" },
+                fire:     { color: "#ef4444", icon: "🔥", label: "Feuer" },
+                water:    { color: "#3b82f6", icon: "💧", label: "Wasser" },
+                electric: { color: "#eab308", icon: "⚡", label: "Elektro" },
+                psychic:  { color: "#ec4899", icon: "🔮", label: "Psycho" },
+                fighting: { color: "#f97316", icon: "🥊", label: "Kampf" },
+                dark:     { color: "#475569", icon: "🌑", label: "Unlicht" },
+                dragon:   { color: "#6366f1", icon: "🐉", label: "Drache" },
+                steel:    { color: "#94a3b8", icon: "⚙️", label: "Stahl" },
+                fairy:    { color: "#f472b6", icon: "🧚", label: "Fee" },
+                normal:   { color: "#94a3b8", icon: "⚪", label: "Normal" },
+                bug:      { color: "#84cc16", icon: "🐛", label: "Käfer" },
+                poison:   { color: "#a855f7", icon: "☠️", label: "Gift" },
+                ground:   { color: "#d97706", icon: "⛰️", label: "Boden" },
+                rock:     { color: "#a8a29e", icon: "🪨", label: "Gestein" },
+                ghost:    { color: "#7c3aed", icon: "👻", label: "Geist" },
+                ice:      { color: "#06b6d4", icon: "❄️", label: "Eis" },
+                flying:   { color: "#38bdf8", icon: "🕊️", label: "Flug" }
+            };
+
+            const POKE_TYPES_CACHE = {};
+            function getPokemonTypes(id) {
+                if (POKE_TYPES_CACHE[id]) return POKE_TYPES_CACHE[id];
+                const n = Number(id);
+                // Kompakter Offline-Typ-Mapper für Gen 1-3 (Basis)
+                if ([1,2,3].indexOf(n) >= 0) return ["grass", "poison"];
+                if ([4,5].indexOf(n) >= 0) return ["fire"];
+                if (n === 6) return ["fire", "flying"];
+                if ([7,8,9].indexOf(n) >= 0) return ["water"];
+                if ([10,11].indexOf(n) >= 0) return ["bug"];
+                if (n === 12) return ["bug", "flying"];
+                if ([13,14,15].indexOf(n) >= 0) return ["bug", "poison"];
+                if ([16,17,18,21,22,83,84,85].indexOf(n) >= 0) return ["normal", "flying"];
+                if ([25,26,100,101,125,135,145,172,179,180,181,239,243,309,310,311,312].indexOf(n) >= 0) return ["electric"];
+                if ([37,38,58,59,77,78,126,136,146,155,156,157,218,219,228,229,240,244,250,255,256,257,322,323,324].indexOf(n) >= 0) return ["fire"];
+                if ([63,64,65,96,97,122,124,150,151,196,201,202,249,251,280,281,282,325,326,358,380,381,385,386].indexOf(n) >= 0) return ["psychic"];
+                if ([92,93,94,200,353,354,355,356].indexOf(n) >= 0) return ["ghost"];
+                if ([147,148,149,334,371,372,373,384].indexOf(n) >= 0) return ["dragon", "flying"];
+                if ([144,361,362,363,364,365,378].indexOf(n) >= 0) return ["ice"];
+                if ([66,67,68,106,107,236,237,296,297,307,308].indexOf(n) >= 0) return ["fighting"];
+                if ([74,75,76,95,111,112,138,139,140,141,142,246,247,248,304,305,306,345,346,347,348,377].indexOf(n) >= 0) return ["rock"];
+                if ([27,28,50,51,104,105,231,232,328,329,330,383].indexOf(n) >= 0) return ["ground"];
+                if ([43,44,45,69,70,71,102,103,114,152,153,154,182,187,188,189,191,192,252,253,254,270,271,272,273,274,275,285,286,315,331,332,357].indexOf(n) >= 0) return ["grass"];
+                if ([54,55,60,61,62,72,73,79,80,86,87,90,91,98,99,116,117,118,119,120,121,129,130,131,134,158,159,160,170,171,183,184,186,194,195,199,211,222,223,224,226,230,245,258,259,260,278,279,283,318,319,320,321,339,340,341,342,349,350,366,367,368,369,370,382].indexOf(n) >= 0) return ["water"];
+                if ([197,198,215,261,262,302,359].indexOf(n) >= 0) return ["dark"];
+                if ([208,227,303,374,375,376,379].indexOf(n) >= 0) return ["steel"];
+                if ([35,36,39,40,173,174,175,176,209,210].indexOf(n) >= 0) return ["fairy"];
+                return ["normal"];
+            }
+
+            async function fetchPokemonTypesFromApi(id) {
+                if (POKE_TYPES_CACHE[id]) return POKE_TYPES_CACHE[id];
+                try {
+                    const res = await fetch("https://pokeapi.co/api/v2/pokemon/" + id);
+                    if (!res.ok) return getPokemonTypes(id);
+                    const data = await res.json();
+                    const types = (data.types || []).map(function (t) { return t.type.name; });
+                    if (types.length) POKE_TYPES_CACHE[id] = types;
+                    return types;
+                } catch (e) {
+                    return getPokemonTypes(id);
+                }
+            }
+
+            function getCardFrameBackground(types, isShiny, isCaught) {
+                if (!isCaught) return "#1e293b";
+                if (isShiny) return "linear-gradient(135deg, #facc15, #f59e0b, #38bdf8, #e879f9, #facc15)";
+                const c1 = (POKE_TYPE_META[types[0]] || POKE_TYPE_META.normal).color;
+                if (types.length >= 2) {
+                    const c2 = (POKE_TYPE_META[types[1]] || POKE_TYPE_META.normal).color;
+                    return "linear-gradient(135deg, " + c1 + ", " + c2 + ")";
+                }
+                return c1;
+            }
+
+            function getGenRange(gen) {
+                if (gen === "1") return [1, 151];
+                if (gen === "2") return [152, 251];
+                if (gen === "3") return [252, 386];
+                return [1, 386];
+            }
+
             function renderPokedex() {
                 const trophies = Array.isArray(gameData.pokemonTrophies) ? gameData.pokemonTrophies : [];
                 const caughtMap = {};
-                let shinyCount = 0;
+                let shinyTotal = 0;
                 trophies.forEach(function (t) {
                     if (!caughtMap[t.id] || (t.shiny && !caughtMap[t.id].shiny)) {
                         caughtMap[t.id] = t;
                     }
-                    if (t.shiny) shinyCount += 1;
+                    if (t.shiny) shinyTotal += 1;
                 });
 
+                const genCounts = {
+                    all: { c: 0, s: 0, t: 386 },
+                    "1": { c: 0, s: 0, t: 151 },
+                    "2": { c: 0, s: 0, t: 100 },
+                    "3": { c: 0, s: 0, t: 135 }
+                };
+                for (let id = 1; id <= 386; id++) {
+                    const entry = caughtMap[id];
+                    if (!entry) continue;
+                    genCounts.all.c += 1;
+                    if (entry.shiny) genCounts.all.s += 1;
+                    const g = id <= 151 ? "1" : (id <= 251 ? "2" : "3");
+                    genCounts[g].c += 1;
+                    if (entry.shiny) genCounts[g].s += 1;
+                }
+
                 if (byId("pokedexCounter")) {
-                    byId("pokedexCounter").textContent = Object.keys(caughtMap).length + " / 386 gefangen • ✨ " + shinyCount;
+                    byId("pokedexCounter").textContent = genCounts.all.c + " / 386 gefangen • ✨ " + shinyTotal;
+                }
+
+                document.querySelectorAll(".poke-gen-btn").forEach(function (btn) {
+                    const g = btn.getAttribute("data-poke-gen");
+                    const gc = genCounts[g];
+                    const nameMap = { all: "Alle", "1": "Gen 1 Kanto", "2": "Gen 2 Johto", "3": "Gen 3 Hoenn" };
+                    btn.textContent = nameMap[g] + " (" + gc.c + "/" + gc.t + " ✨" + gc.s + ")";
+                    if (g === pokeGenFilter) {
+                        btn.className = "poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
+                    } else {
+                        btn.className = "poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-200 border border-slate-700 hover:border-slate-500 transition cursor-pointer";
+                    }
+                });
+
+                // Meilenstein-Highlight
+                const activeGc = genCounts[pokeGenFilter] || genCounts.all;
+                const missingInGen = Math.max(0, activeGc.t - activeGc.c);
+                const genLabel = pokeGenFilter === "1" ? "Kanto-Dex" : (pokeGenFilter === "2" ? "Johto-Dex" : (pokeGenFilter === "3" ? "Hoenn-Dex" : "Gen 1–3 Dex"));
+                if (byId("dexMilestoneText")) {
+                    byId("dexMilestoneText").textContent = missingInGen === 0
+                        ? ("🎉 " + genLabel + " vollständig! (" + activeGc.c + "/" + activeGc.t + ")")
+                        : ("Noch " + missingInGen + " Pokémon bis zum vollständigen " + genLabel);
+                }
+                if (byId("dexMilestoneBar")) {
+                    byId("dexMilestoneBar").style.width = Math.round((activeGc.c / activeGc.t) * 100) + "%";
                 }
 
                 const grid = byId("pokedexGrid");
+                const pagination = byId("pokedexPagination");
                 if (!grid) return;
                 grid.innerHTML = "";
+                if (pagination) {
+                    pagination.innerHTML = "";
+                    pagination.classList.add("hidden");
+                }
 
+                const [minId, maxId] = getGenRange(pokeGenFilter);
                 const todayIso = getTodayIso();
+                const q = String(pokeSearchQuery || "").trim().toLowerCase();
                 const allIds = [];
-                for (let id = 1; id <= 386; id++) {
+                for (let id = minId; id <= maxId; id++) {
                     const caught = caughtMap[id] || null;
                     const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
                     const isNew = Boolean(caught && caught.date === todayIso);
+                    if (pokeFilter === "caught" && !caught) continue;
+                    if (pokeFilter === "missing" && caught) continue;
                     if (pokeFilter === "new" && !isNew) continue;
                     if (pokeFilter === "shiny" && (!caught || !caught.shiny)) continue;
                     if (pokeFilter === "boss" && !isBoss) continue;
+
+                    const nameStr = getPokemonNameDe(id);
+                    const numStr = String(id).padStart(3, "0");
+                    if (q && nameStr.toLowerCase().indexOf(q) < 0 && numStr.indexOf(q.replace("#", "")) < 0) continue;
+
+                    const types = getPokemonTypes(id);
+                    if (pokeTypeFilterVal !== "all" && types.indexOf(pokeTypeFilterVal) < 0) continue;
+
                     allIds.push(id);
                 }
 
                 if (allIds.length === 0) {
-                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-6">Keine Pokémon in dieser Kategorie vorhanden.</p>';
+                    grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Keine Pokémon in dieser Auswahl gefunden.</p>';
                     return;
                 }
 
-                allIds.forEach(function (id) {
+                let pageIds = allIds;
+                if (pokeBinderMode) {
+                    const perPage = 9;
+                    const totalPages = Math.max(1, Math.ceil(allIds.length / perPage));
+                    if (pokeBinderPage > totalPages) pokeBinderPage = totalPages;
+                    if (pokeBinderPage < 1) pokeBinderPage = 1;
+                    const start = (pokeBinderPage - 1) * perPage;
+                    pageIds = allIds.slice(start, start + perPage);
+                    grid.className = "grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-2xl mx-auto";
+
+                    if (pagination && totalPages > 1) {
+                        pagination.classList.remove("hidden");
+                        const prevB = document.createElement("button");
+                        prevB.type = "button";
+                        prevB.textContent = "‹ Seite zurück";
+                        prevB.disabled = pokeBinderPage === 1;
+                        prevB.className = pokeBinderPage === 1
+                            ? "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-600 text-xs font-bold cursor-not-allowed"
+                            : "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-slate-200 text-xs font-bold cursor-pointer";
+                        prevB.addEventListener("click", function () {
+                            if (pokeBinderPage > 1) { pokeBinderPage -= 1; renderPokedex(); }
+                        });
+                        const pageInfo = document.createElement("span");
+                        pageInfo.className = "px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-extrabold text-amber-300";
+                        pageInfo.textContent = "Blatt " + pokeBinderPage + " / " + totalPages;
+                        const nextB = document.createElement("button");
+                        nextB.type = "button";
+                        nextB.textContent = "Nächstes Blatt ›";
+                        nextB.disabled = pokeBinderPage === totalPages;
+                        nextB.className = pokeBinderPage === totalPages
+                            ? "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-600 text-xs font-bold cursor-not-allowed"
+                            : "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-slate-200 text-xs font-bold cursor-pointer";
+                        nextB.addEventListener("click", function () {
+                            if (pokeBinderPage < totalPages) { pokeBinderPage += 1; renderPokedex(); }
+                        });
+                        pagination.appendChild(prevB);
+                        pagination.appendChild(pageInfo);
+                        pagination.appendChild(nextB);
+                    }
+                } else {
+                    grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3";
+                }
+
+                pageIds.forEach(function (id) {
                     const caught = caughtMap[id] || null;
-                    const isShiny = Boolean(caught && caught.shiny);
+                    const hasShiny = Boolean(caught && caught.shiny);
+                    const showShiny = hasShiny && (pokeCardViewShiny[id] !== false);
+                    const types = getPokemonTypes(id);
                     const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
                     const isNew = Boolean(caught && caught.date === todayIso);
-                    const spriteUrl = getPokemonSpriteUrl(id, isShiny);
+                    const spriteUrl = getPokemonSpriteUrl(id, showShiny);
                     const numStr = "#" + String(id).padStart(3, "0");
                     const nameStr = getPokemonNameDe(id);
+                    const catchCount = caught ? (Number(caught.count) || 1) : 0;
+                    const firstDateStr = caught && (caught.firstDate || caught.date) ? formatDeDate(caught.firstDate || caught.date) : "";
 
                     const card = document.createElement("div");
-                    if (caught) {
-                        card.className = "relative " + (isShiny
-                            ? "bg-gradient-to-b from-amber-500/20 to-slate-900 border border-amber-400/70 rounded-2xl p-2.5 flex flex-col items-center text-center shadow"
-                            : isBoss
-                                ? "bg-gradient-to-b from-purple-950/50 to-slate-900 border border-purple-500/50 rounded-2xl p-2.5 flex flex-col items-center text-center"
-                                : isNew
-                                    ? "bg-slate-900 border-2 border-cyan-400/80 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-lg shadow-cyan-500/15"
-                                    : "bg-slate-900 border border-emerald-500/40 rounded-2xl p-2.5 flex flex-col items-center text-center");
-                    } else {
-                        card.className = "relative " + (isBoss
-                            ? "bg-slate-950/90 border border-dashed border-purple-500/35 rounded-2xl p-2.5 flex flex-col items-center text-center"
-                            : "bg-slate-950/80 border border-slate-800/80 rounded-2xl p-2.5 flex flex-col items-center text-center");
-                    }
+                    card.className = "dex-card " + (!caught ? "dex-card-uncaught" : (showShiny ? "dex-card-shiny cursor-pointer" : "cursor-pointer"));
+                    card.style.background = getCardFrameBackground(types, showShiny, Boolean(caught));
+
+                    const typeIconsHtml = types.map(function (t) {
+                        const meta = POKE_TYPE_META[t] || POKE_TYPE_META.normal;
+                        return '<span title="' + meta.label + '" class="text-[11px] leading-none">' + meta.icon + "</span>";
+                    }).join("");
 
                     const imgClass = caught
-                        ? "w-16 h-16 object-contain"
-                        : "w-16 h-16 object-contain brightness-0 invert opacity-20";
-
-                    const nameClass = caught
-                        ? "text-[11px] font-bold text-slate-100 truncate w-full"
-                        : "text-[11px] font-semibold text-slate-500 truncate w-full";
-
-                    const subLine = caught
-                        ? ('<span class="text-[9px] text-emerald-400 truncate w-full">' + caught.source + "</span>")
-                        : ('<span class="text-[9px] text-slate-600">Nicht gefangen</span>');
-
-                    const newBadge = isNew
-                        ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-cyan-400 text-slate-950 text-[9px] font-extrabold uppercase tracking-wider shadow">NEU</span>'
-                        : "";
+                        ? "w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-md"
+                        : "w-20 h-20 sm:w-24 sm:h-24 object-contain brightness-0 invert opacity-20";
 
                     card.innerHTML =
-                        newBadge +
-                        '<span class="text-[10px] font-mono ' + (caught ? "text-slate-300" : "text-slate-600") + ' self-start">' + numStr + (isShiny ? " ✨" : (isBoss ? " ⚔️" : "")) + "</span>" +
-                        '<img src="' + spriteUrl + '" alt="' + nameStr + '" class="' + imgClass + '" style="image-rendering: pixelated;" loading="lazy">' +
-                        '<span id="pokeName_' + id + '" class="' + nameClass + '">' + nameStr + "</span>" +
-                        subLine;
+                        '<div class="dex-card-inner">' +
+                            (showShiny ? '<div class="absolute inset-0 dex-card-holo z-10"></div>' : "") +
+                            // Kopfzeile
+                            '<div class="relative z-20 flex items-center justify-between gap-1">' +
+                                '<span class="text-[10px] font-extrabold truncate ' + (caught ? "text-white" : "text-slate-500") + '">' + numStr + " " + nameStr + "</span>" +
+                                '<span class="flex items-center gap-0.5 shrink-0">' + typeIconsHtml + (showShiny ? '<span class="text-[11px] ml-0.5">✨</span>' : (isBoss ? '<span class="text-[10px] ml-0.5">⚔️</span>' : "")) + "</span>" +
+                            "</div>" +
+                            // Bildfenster
+                            '<div class="relative z-20 flex-1 my-1 rounded-lg bg-slate-900/90 border border-slate-800/90 flex items-center justify-center overflow-hidden min-h-0">' +
+                                (isNew ? '<span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-cyan-400 text-slate-950 text-[8px] font-extrabold uppercase z-30">NEU</span>' : "") +
+                                '<img src="' + spriteUrl + '" alt="' + nameStr + '" class="' + imgClass + '" style="image-rendering: pixelated;" loading="lazy">' +
+                            "</div>" +
+                            // Fußzeile (Kompakt-Stats)
+                            '<div class="relative z-20 flex items-center justify-between gap-1 text-[9px]">' +
+                                (caught
+                                    ? ('<span class="font-bold text-emerald-300">x' + catchCount + '</span>' +
+                                       '<span class="text-slate-400 truncate">' + firstDateStr + '</span>')
+                                    : '<span class="text-slate-600 mx-auto">Nicht gefangen</span>') +
+                            "</div>" +
+                        "</div>";
+
                     if (caught) {
-                        card.className += " cursor-pointer hover:scale-[1.03] transition";
+                        if (hasShiny) {
+                            const toggleBtn = document.createElement("button");
+                            toggleBtn.type = "button";
+                            toggleBtn.title = "Zwischen Normal & Shiny wechseln";
+                            toggleBtn.className = "absolute top-7 right-2 z-30 w-6 h-6 rounded-full bg-slate-950/90 border border-amber-400/70 text-[10px] flex items-center justify-center cursor-pointer hover:scale-110 transition";
+                            toggleBtn.textContent = showShiny ? "✨" : "○";
+                            toggleBtn.addEventListener("click", function (e) {
+                                e.stopPropagation();
+                                pokeCardViewShiny[id] = !showShiny;
+                                renderPokedex();
+                            });
+                            card.appendChild(toggleBtn);
+                        }
                         card.addEventListener("click", function () {
                             openPokeZoom(id);
                         });
                     }
                     grid.appendChild(card);
                 });
-
             }
 
             // ==================== RENDER ALL VIEWS ====================
@@ -3550,6 +3877,7 @@
             const localCatalogCache = {};
             let localCatalogsPreloaded = false;
             let metCategoryFilterVal = "all";
+            let metSortVal = "newest";
 
             async function loadCategoryCatalog(catKey) {
                 if (Array.isArray(localCatalogCache[catKey]) && localCatalogCache[catKey].length > 0) {
@@ -3795,9 +4123,29 @@
                 if (!grid) return;
                 grid.innerHTML = "";
 
+                const RARITY_RANK = { legendary: 5, epic: 4, rare: 3, uncommon: 2, common: 1 };
                 const visible = list.filter(function (a) {
                     return metCategoryFilterVal === "all" || a.categoryKey === metCategoryFilterVal;
-                });
+                }).slice();
+                if (metSortVal === "rarity_desc") {
+                    visible.sort(function (a, b) {
+                        const ra = RARITY_RANK[String(a.rarity || "common").toLowerCase()] || 0;
+                        const rb = RARITY_RANK[String(b.rarity || "common").toLowerCase()] || 0;
+                        if (rb !== ra) return rb - ra;
+                        return String(a.title || "").localeCompare(String(b.title || ""));
+                    });
+                } else if (metSortVal === "rarity_asc") {
+                    visible.sort(function (a, b) {
+                        const ra = RARITY_RANK[String(a.rarity || "common").toLowerCase()] || 0;
+                        const rb = RARITY_RANK[String(b.rarity || "common").toLowerCase()] || 0;
+                        if (ra !== rb) return ra - rb;
+                        return String(a.title || "").localeCompare(String(b.title || ""));
+                    });
+                } else if (metSortVal === "name") {
+                    visible.sort(function (a, b) {
+                        return String(a.title || "").localeCompare(String(b.title || ""));
+                    });
+                }
 
                 if (visible.length === 0) {
                     grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie. Öffne oben ein Pack!</p>';
@@ -4323,6 +4671,12 @@
                     byId("pokeZoomDate").textContent = entry.date ? ("Gefangen: " + formatDeDate(entry.date)) : "";
                 }
                 updatePokeZoomToggleButtons();
+                const holoEl = byId("pokeZoomHolo");
+                if (holoEl) {
+                    if (isShiny) holoEl.classList.remove("hidden");
+                    else holoEl.classList.add("hidden");
+                }
+                loadAndRenderEvoChain(entry.id);
 
                 const prevBtn = byId("prevPokeZoomBtn");
                 const nextBtn = byId("nextPokeZoomBtn");
@@ -4334,6 +4688,76 @@
                         prevBtn.classList.add("hidden");
                         nextBtn.classList.add("hidden");
                     }
+                }
+            }
+
+
+            const EVO_CHAIN_CACHE = {};
+            async function loadAndRenderEvoChain(pokeId) {
+                const wrap = byId("pokeEvoChainWrap");
+                const listEl = byId("pokeEvoChainList");
+                if (!wrap || !listEl) return;
+                listEl.innerHTML = '<span class="text-[10px] text-slate-500">Lade Evolutionen...</span>';
+                wrap.classList.remove("hidden");
+
+                try {
+                    let chainIds = EVO_CHAIN_CACHE[pokeId];
+                    if (!chainIds) {
+                        const spRes = await fetch("https://pokeapi.co/api/v2/pokemon-species/" + pokeId);
+                        if (!spRes.ok) throw new Error("species");
+                        const spData = await spRes.json();
+                        const evoUrl = spData.evolution_chain && spData.evolution_chain.url;
+                        if (!evoUrl) throw new Error("no chain");
+                        const evoRes = await fetch(evoUrl);
+                        if (!evoRes.ok) throw new Error("evo");
+                        const evoData = await evoRes.json();
+
+                        const ids = [];
+                        function walk(node) {
+                            if (!node) return;
+                            const parts = String(node.species.url || "").split("/").filter(Boolean);
+                            const idNum = Number(parts[parts.length - 1]);
+                            if (idNum >= 1 && idNum <= 386) ids.push(idNum);
+                            (node.evolves_to || []).forEach(walk);
+                        }
+                        walk(evoData.chain);
+                        chainIds = ids;
+                        ids.forEach(function (i) { EVO_CHAIN_CACHE[i] = ids; });
+                    }
+
+                    if (!chainIds || chainIds.length <= 1) {
+                        wrap.classList.add("hidden");
+                        return;
+                    }
+
+                    const caughtMap = getCaughtPokemonMap();
+                    listEl.innerHTML = "";
+                    chainIds.forEach(function (cid, idx) {
+                        if (idx > 0) {
+                            const arrow = document.createElement("span");
+                            arrow.className = "text-slate-500 text-xs font-bold";
+                            arrow.textContent = "→";
+                            listEl.appendChild(arrow);
+                        }
+                        const isCaught = Boolean(caughtMap[cid]);
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "flex flex-col items-center px-2 py-1 rounded-xl border text-[10px] font-bold transition " +
+                            (cid === Number(pokeId)
+                                ? "bg-cyan-500/20 border-cyan-400 text-cyan-200"
+                                : isCaught
+                                    ? "bg-slate-900 border-slate-700 hover:border-emerald-400 text-slate-200 cursor-pointer"
+                                    : "bg-slate-950 border-slate-800 text-slate-500");
+                        btn.innerHTML =
+                            '<img src="' + getPokemonSpriteUrl(cid, isCaught && caughtMap[cid].shiny) + '" alt="" class="w-10 h-10 object-contain ' + (isCaught ? "" : "brightness-0 invert opacity-25") + '" style="image-rendering: pixelated;">' +
+                            '<span>' + getPokemonNameDe(cid) + '</span>';
+                        if (isCaught && cid !== Number(pokeId)) {
+                            btn.addEventListener("click", function () { openPokeZoom(cid); });
+                        }
+                        listEl.appendChild(btn);
+                    });
+                } catch (e) {
+                    wrap.classList.add("hidden");
                 }
             }
 
@@ -4454,6 +4878,10 @@
                 if (byId("drawMetBtn")) byId("drawMetBtn").addEventListener("click", openMetPack);
                 if (byId("metCategoryFilter")) byId("metCategoryFilter").addEventListener("change", function () {
                     metCategoryFilterVal = this.value || "all";
+                    renderMetCollection();
+                });
+                if (byId("metSortFilter")) byId("metSortFilter").addEventListener("change", function () {
+                    metSortVal = this.value || "newest";
                     renderMetCollection();
                 });
                 if (byId("drawAmiiboBtn")) byId("drawAmiiboBtn").addEventListener("click", openAmiiboPack);
@@ -4601,14 +5029,62 @@
                     });
                 });
 
+                document.querySelectorAll(".poke-gen-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        pokeGenFilter = btn.getAttribute("data-poke-gen") || "all";
+                        pokeBinderPage = 1;
+                        renderPokedex();
+                    });
+                });
+
+                if (byId("pokeSearchInput")) {
+                    byId("pokeSearchInput").addEventListener("input", function () {
+                        pokeSearchQuery = this.value || "";
+                        pokeBinderPage = 1;
+                        renderPokedex();
+                    });
+                }
+
+                if (byId("pokeTypeFilter")) {
+                    byId("pokeTypeFilter").addEventListener("change", function () {
+                        pokeTypeFilterVal = this.value || "all";
+                        pokeBinderPage = 1;
+                        renderPokedex();
+                    });
+                }
+
+                if (byId("pokeViewModeBtn")) {
+                    byId("pokeViewModeBtn").addEventListener("click", function () {
+                        pokeBinderMode = !pokeBinderMode;
+                        pokeBinderPage = 1;
+                        this.textContent = pokeBinderMode ? "▦ Grid-Ansicht" : "📒 Binder 3×3";
+                        renderPokedex();
+                    });
+                }
+
+                const tiltWrap = byId("pokeZoomTiltWrap");
+                const tiltCard = byId("pokeZoomTiltCard");
+                if (tiltWrap && tiltCard) {
+                    tiltWrap.addEventListener("mousemove", function (e) {
+                        const rect = tiltWrap.getBoundingClientRect();
+                        const x = (e.clientX - rect.left) / rect.width - 0.5;
+                        const y = (e.clientY - rect.top) / rect.height - 0.5;
+                        tiltCard.style.transform = "rotateY(" + (x * 24) + "deg) rotateX(" + (-y * 24) + "deg) scale(1.04)";
+                    });
+                    tiltWrap.addEventListener("mouseleave", function () {
+                        tiltCard.style.transform = "rotateY(0deg) rotateX(0deg) scale(1)";
+                    });
+                }
+
                 document.querySelectorAll(".poke-filter-btn").forEach(function (btn) {
                     btn.addEventListener("click", function () {
                         pokeFilter = btn.getAttribute("data-poke-filter") || "all";
+                        pokeBinderPage = 1;
                         document.querySelectorAll(".poke-filter-btn").forEach(function (b) {
                             const f = b.getAttribute("data-poke-filter");
                             b.className = f === pokeFilter
-                                ? "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer"
-                                : "poke-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
+                                ? "poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer"
+                                : "poke-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer";
                         });
                         renderPokedex();
                     });
