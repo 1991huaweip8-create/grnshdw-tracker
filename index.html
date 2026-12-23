@@ -3398,20 +3398,20 @@
                     const rawDrawn = [];
                     for (let i = 0; i < 3; i++) {
                         const r = Math.random();
-                        let sourcePool = irPool.length > 0 ? irPool : pool;
-                        if (r < 0.03 && surPool.length > 0) {
-                            sourcePool = surPool;
-                        } else if (r < 0.08 && hrPool.length > 0) {
-                            sourcePool = hrPool;
-                        } else if (r < 0.15 && srPool.length > 0) {
-                            sourcePool = srPool;
-                        } else if (r < 0.25 && secPool.length > 0) {
-                            sourcePool = secPool;
-                        } else if (r < 0.30 && sirPool.length > 0) {
-                            sourcePool = sirPool;
-                        } else if (r < 0.55 && urPool.length > 0) {
-                            sourcePool = urPool;
-                        }
+let sourcePool = irPool.length > 0 ? irPool : pool;
+if (r < 0.01 && surPool.length > 0) {
+    sourcePool = surPool;
+} else if (r < 0.04 && hrPool.length > 0) {
+    sourcePool = hrPool;
+} else if (r < 0.09 && secPool.length > 0) {
+    sourcePool = secPool;
+} else if (r < 0.22 && srPool.length > 0) {
+    sourcePool = srPool;
+} else if (r < 0.42 && urPool.length > 0) {
+    sourcePool = urPool;
+} else if (r < 0.46 && sirPool.length > 0) {
+    sourcePool = sirPool;
+}
                         const pick = Object.assign({}, sourcePool[Math.floor(Math.random() * sourcePool.length)]);
                         rawDrawn.push(pick);
                     }
