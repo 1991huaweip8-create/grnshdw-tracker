@@ -691,7 +691,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-white">🏆 Erfolge & SVG-Orden</h2>
-                        <p class="text-xs text-slate-300">50 einheitliche Vektor-Orden für alle App-Funktionen • Tippe auf einen Orden für Details</p>
+                        <p class="text-xs text-slate-300">55 einheitliche Vektor-Orden für alle App-Funktionen • Tippe auf einen Orden für Details</p>
                     </div>
                     <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs font-extrabold">
                         0 / 55 freigeschaltet
@@ -2543,6 +2543,14 @@
                 e.preventDefault();
                 const text = (byId("journalTextInput").value || "").trim();
                 if (!text) return;
+                const _jToday = getTodayIso();
+                if (gameData.lastJournalDate !== _jToday) {
+                    const _y = new Date(_jToday + "T12:00:00");
+                    _y.setDate(_y.getDate() - 1);
+                    const _yIso = _y.toISOString().slice(0, 10);
+                    gameData.journalStreak = (gameData.lastJournalDate === _yIso) ? (Number(gameData.journalStreak || 0) + 1) : 1;
+                    gameData.lastJournalDate = _jToday;
+                }
                 gameData.journalEntries.unshift({
                     id: "j_" + Date.now(),
                     date: getTodayIso(),
@@ -3445,7 +3453,7 @@ if (r < 0.01 && surPool.length > 0) {
                     if (stage) {
                         stage.innerHTML = "";
                         drawn.forEach(function (card) {
-                            const isSir = card.rarity === "Special Illustration Rare";
+                            const isSir = ["Special Illustration Rare", "Hyper Rare", "Secret Rare", "Shiny Rare", "Shiny Ultra Rare"].indexOf(card.rarity) >= 0;
                             const imgUrl = (card.images && (card.images.small || card.images.large)) ? (card.images.small || card.images.large) : "";
                             const largeUrl = (card.images && (card.images.large || card.images.small)) ? (card.images.large || card.images.small) : imgUrl;
                             const el = document.createElement("button");
@@ -3562,7 +3570,7 @@ if (r < 0.01 && surPool.length > 0) {
                 const pageItems = visible.slice(startSlice, startSlice + CARDS_PER_PAGE);
 
                 pageItems.forEach(function (c) {
-                    const isSir = c.rarity === "Special Illustration Rare";
+                    const isSir = ["Special Illustration Rare", "Hyper Rare", "Secret Rare", "Shiny Rare", "Shiny Ultra Rare"].indexOf(c.rarity) >= 0;
                     const el = document.createElement("button");
                     el.type = "button";
                     el.className = "text-left rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15 hover:border-amber-300" : "border-slate-700 hover:border-cyan-400/70") + " p-2 flex flex-col gap-1.5 relative transition transform hover:scale-[1.02] cursor-pointer";
@@ -4541,7 +4549,7 @@ if (r < 0.01 && surPool.length > 0) {
                 currentZoomCardIndex = idx;
 
                 const card = list[idx];
-                const isSir = card.rarity === "Special Illustration Rare";
+                const isSir = ["Special Illustration Rare", "Hyper Rare", "Secret Rare", "Shiny Rare", "Shiny Ultra Rare"].indexOf(card.rarity) >= 0;
                 if (byId("zoomCardName")) byId("zoomCardName").textContent = card.name || "Karte";
                 if (byId("zoomCardMeta")) byId("zoomCardMeta").textContent = (card.setName || "TCG") + " • " + (card.rarity || "Illustration Rare");
                 if (byId("zoomCardImg")) byId("zoomCardImg").src = card.imageLarge || card.image || "";
@@ -4611,15 +4619,29 @@ if (r < 0.01 && surPool.length > 0) {
             function getVisibleCaughtPokemonList() {
                 const caughtMap = getCaughtPokemonMap();
                 const todayIso = getTodayIso();
+                const query = (typeof pokeSearchQuery === "string" ? pokeSearchQuery : "").trim().toLowerCase();
+                const typeFilter = (typeof pokeTypeFilterVal === "string" ? pokeTypeFilterVal : "all");
+                const genFilter = (typeof pokeGenFilter === "string" || typeof pokeGenFilter === "number") ? String(pokeGenFilter) : "all";
                 const list = [];
                 for (let id = 1; id <= 386; id++) {
                     const caught = caughtMap[id];
                     if (!caught) continue;
+                    if (genFilter === "1" && id > 151) continue;
+                    if (genFilter === "2" && (id < 152 || id > 251)) continue;
+                    if (genFilter === "3" && id < 252) continue;
                     const isBoss = WEEKLY_BOSSES_GEN1_3.indexOf(id) >= 0;
                     const isNew = caught.date === todayIso;
                     if (pokeFilter === "new" && !isNew) continue;
                     if (pokeFilter === "shiny" && !caught.shiny) continue;
                     if (pokeFilter === "boss" && !isBoss) continue;
+                    if (query) {
+                        const name = (caught.name || "").toLowerCase();
+                        if (name.indexOf(query) === -1 && String(id) !== query) continue;
+                    }
+                    if (typeFilter !== "all" && typeof getPokemonTypes === "function") {
+                        const types = getPokemonTypes(id) || [];
+                        if (types.indexOf(typeFilter) === -1) continue;
+                    }
                     list.push(caught);
                 }
                 return list;
