@@ -912,18 +912,144 @@
 
         <!-- ==================== TAB 8: CLOUD-SYNC & BACKUP ==================== -->
         <section id="panel-syncBackup" class="tab-panel hidden space-y-5">
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
-                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-XP & Level</p>
-                    <p id="statTotalXp" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-1">0 XP • LVL 1</p>
+            <!-- ERWEITERTE STATISTIKEN -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-bold text-white">📊 Gesamt-Statistiken</h2>
+                        <p class="text-xs text-slate-400">Live-Übersicht über deinen gesamten Fortschritt</p>
+                    </div>
                 </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
-                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bester Streak</p>
-                    <p id="statBestStreak" class="text-base sm:text-lg font-extrabold text-orange-400 mt-1">0 Tage</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-XP & Level</p>
+                        <p id="statTotalXp" class="text-sm sm:text-base font-extrabold text-emerald-400 mt-1">0 XP • LVL 1</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bester Streak</p>
+                        <p id="statBestStreak" class="text-sm sm:text-base font-extrabold text-orange-400 mt-1">0 Tage</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bewegung / Triple-Ringe</p>
+                        <p id="statMoveTriple" class="text-sm sm:text-base font-extrabold text-amber-400 mt-1">0 • 0x</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Schritte / km</p>
+                        <p id="statTotalStepsKm" class="text-sm sm:text-base font-extrabold text-cyan-400 mt-1">0 • 0,0 km</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Ø Schritte / Rekordtag</p>
+                        <p id="statAvgMaxSteps" class="text-sm sm:text-base font-extrabold text-emerald-300 mt-1">0 • 0</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Walking Pad / Bosse</p>
+                        <p id="statWpBosses" class="text-sm sm:text-base font-extrabold text-amber-300 mt-1">0 • 0x</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Pokédex / Shinys</p>
+                        <p id="statDexShiny" class="text-sm sm:text-base font-extrabold text-cyan-300 mt-1">0 / 386 • ✨ 0</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">TCG / Schatzkammer</p>
+                        <p id="statTcgMet" class="text-sm sm:text-base font-extrabold text-amber-200 mt-1">0 • 0</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Amiibo / Orden</p>
+                        <p id="statAmiiboBadges" class="text-sm sm:text-base font-extrabold text-rose-300 mt-1">0 • 0 / 55</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Erledigte Aufgaben</p>
+                        <p id="statQuestsTotal" class="text-sm sm:text-base font-extrabold text-slate-200 mt-1">0</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Wochen-Kisten</p>
+                        <p id="statWeeklyChests" class="text-sm sm:text-base font-extrabold text-amber-300 mt-1">0x</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Journal / Tresor / Tochter</p>
+                        <p id="statMindFamily" class="text-sm sm:text-base font-extrabold text-purple-300 mt-1">0 • 0 • 0</p>
+                    </div>
                 </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 col-span-2 sm:col-span-1">
-                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bewegung / Triple-Ringe</p>
-                    <p id="statMoveTriple" class="text-base sm:text-lg font-extrabold text-amber-400 mt-1">0 • 0x</p>
+            </div>
+
+            <!-- DROPCHANCEN & BELOHNUNGEN ÜBERSICHT -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+                <div>
+                    <h2 class="text-base font-bold text-white">🎲 Dropchancen & Belohnungen</h2>
+                    <p class="text-xs text-slate-400">Alle Wahrscheinlichkeiten und Auslöser im direkten Überblick</p>
+                </div>
+
+                <!-- 1. TCG Booster -->
+                <div class="bg-slate-950/90 border border-amber-500/30 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🎴 TCG Booster-Pack (3 Karten / Pack)</h3>
+                        <span class="text-[11px] font-bold text-slate-400">Duplikat: +25 XP</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>IR</span><span class="font-bold text-cyan-300">54%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>UR</span><span class="font-bold text-blue-300">20%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Shiny Rare</span><span class="font-bold text-pink-300">13%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Secret Rare</span><span class="font-bold text-amber-300">5%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>SIR</span><span class="font-bold text-amber-300">4%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Hyper Rare</span><span class="font-bold text-yellow-300">3%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between col-span-2"><span>Shiny Ultra Rare</span><span class="font-bold text-fuchsia-300">1%</span></div>
+                    </div>
+                </div>
+
+                <!-- 2. Schatzkammer -->
+                <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">🏛️ Schatzkammer-Pack (3 Karten / Pack)</h3>
+                        <span class="text-[11px] font-bold text-slate-400">Duplikat: +20 XP</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[11px]">
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Common</span><span class="font-bold text-slate-300">50%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Uncommon</span><span class="font-bold text-emerald-400">25%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Rare</span><span class="font-bold text-blue-400">15%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Epic</span><span class="font-bold text-amber-400">8%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>Legendary</span><span class="font-bold text-yellow-300">2%</span></div>
+                    </div>
+                </div>
+
+                <!-- 3. Pokémon & Amiibo Chancen -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+                    <div class="bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-3.5 space-y-1.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">📖 Pokédex (Gen 1–3)</h3>
+                        <p class="text-slate-300">• Normal-Shiny: <strong class="text-amber-300">1 : 16 (6,25%)</strong></p>
+                        <p class="text-slate-300">• WP 60 Min. Shiny: <strong class="text-amber-300">1 : 4 Bonus (29,7% gesamt)</strong></p>
+                        <p class="text-slate-300">• Duplikat: <strong class="text-emerald-300">+50 XP</strong> (Smart-Roll: 5 Versuche)</p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-rose-500/30 rounded-2xl p-3.5 space-y-1.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-300">🎮 Amiibo-Pack</h3>
+                        <p class="text-slate-300">• 1 zufällige Figur aus <code class="text-rose-200">amiibo.json</code></p>
+                        <p class="text-slate-300">• Duplikat: <strong class="text-emerald-300">+25 XP</strong></p>
+                        <p class="text-slate-300">• Bonus-Drop: Triple-Ring (25%), WP 30 Min. (50%)</p>
+                    </div>
+                </div>
+
+                <!-- 4. Tabelle: Belohnungen pro Aktion -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-800">
+                    <table class="w-full text-left text-[11px] border-collapse">
+                        <thead class="bg-slate-950 text-slate-400 uppercase tracking-wider">
+                            <tr>
+                                <th class="px-3 py-2 font-bold">Aktion / Meilenstein</th>
+                                <th class="px-3 py-2 font-bold">Belohnung</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 bg-slate-900/60 text-slate-200">
+                            <tr><td class="px-3 py-2 font-semibold">Schritte (fortlaufend)</td><td class="px-3 py-2 text-emerald-300">+1 XP pro 500 Schritte</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">5k / 8k / 11k Tagesschritte</td><td class="px-3 py-2">Je 1 Pokémon (Gen 1–3)</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">15.000-Schritte-Ei</td><td class="px-3 py-2">1 Pokémon (Gen 1–3)</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">50.000-Schritte-Meilenstein</td><td class="px-3 py-2">1 Booster + 1 Schatzkammer + 1 Amiibo</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Walking Pad 30 Min.</td><td class="px-3 py-2">1 Pokémon + 25 XP + 1 Schatzkammer + 50% Amiibo</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Walking Pad 60 Min.</td><td class="px-3 py-2">1 Pokémon (1:4 Shiny) + 1 Booster + 1 Schatzkammer + 1 Amiibo</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Wochen-Boss (56k/Woche)</td><td class="px-3 py-2 text-amber-300">1 Legendäres Pokémon (Gen 1–3)</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Wochen-Ziel-Kiste (5 Tage)</td><td class="px-3 py-2">+150 XP + 1 Booster + 1 Schatzkammer + 1 Amiibo</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Triple-Ring (alle 3 Ringe)</td><td class="px-3 py-2">+75 XP + 1 Booster + 1 Schatzkammer + 25% Amiibo</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Level-Up / Überlauf-XP</td><td class="px-3 py-2">1 Booster (alle 5 Level zusätzlich +1 Schatzkammer & +1 Amiibo)</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Aufgaben / Journal / Tresor / Tochter</td><td class="px-3 py-2">20–50 XP (+15 XP 2. Ring-Aufgabe) • Journal +30 XP • Tresor/Tochter +25 XP</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -3651,9 +3777,28 @@ if (r < 0.01 && surPool.length > 0) {
                 if (byId("headerStreak")) byId("headerStreak").textContent = String(gameData.streak);
                 if (byId("headerAmiiboCount")) byId("headerAmiiboCount").textContent = String(Number(gameData.unopenedAmiiboPacks) || 0);
 
-                if (byId("statTotalXp")) byId("statTotalXp").textContent = gameData.xp + " XP • LVL " + lvlInfo.level;
+                if (byId("statTotalXp")) byId("statTotalXp").textContent = formatNumberDe(gameData.xp) + " XP • LVL " + lvlInfo.level;
                 if (byId("statBestStreak")) byId("statBestStreak").textContent = (gameData.bestStreak || 0) + " Tage";
                 if (byId("statMoveTriple")) byId("statMoveTriple").textContent = (gameData.totalMovementCompleted || 0) + " • " + (gameData.tripleRingsCount || 0) + "x";
+
+                const logs = Array.isArray(gameData.stepLogs) ? gameData.stepLogs : [];
+                const totalSteps = getTotalStepsSum(gameData);
+                const totalKm = getTotalKmSum(gameData);
+                const avgSteps = logs.length > 0 ? Math.round(totalSteps / logs.length) : 0;
+                const maxSteps = getMaxDailySteps(gameData);
+                const unlockedBadgesCount = BADGE_CATALOG.filter(function (b) {
+                    return b.current(gameData) >= b.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[b.id]);
+                }).length;
+
+                if (byId("statTotalStepsKm")) byId("statTotalStepsKm").textContent = formatNumberDe(totalSteps) + " • " + formatNumberDe(totalKm, 1) + " km";
+                if (byId("statAvgMaxSteps")) byId("statAvgMaxSteps").textContent = formatNumberDe(avgSteps) + " • " + formatNumberDe(maxSteps);
+                if (byId("statWpBosses")) byId("statWpBosses").textContent = getWalkingPadCount(gameData) + " • " + getBossWinsCount(gameData) + "x";
+                if (byId("statDexShiny")) byId("statDexShiny").textContent = getUniquePokemonCount(gameData) + " / 386 • ✨ " + getShinyPokemonCount(gameData);
+                if (byId("statTcgMet")) byId("statTcgMet").textContent = (gameData.tcgCards || []).length + " • " + (gameData.metCollection || []).length;
+                if (byId("statAmiiboBadges")) byId("statAmiiboBadges").textContent = (gameData.amiiboCollection || []).length + " • " + unlockedBadgesCount + " / " + BADGE_CATALOG.length;
+                if (byId("statQuestsTotal")) byId("statQuestsTotal").textContent = formatNumberDe(gameData.totalQuestsCompleted || 0);
+                if (byId("statWeeklyChests")) byId("statWeeklyChests").textContent = (gameData.weeklyChestsOpened || 0) + "x";
+                if (byId("statMindFamily")) byId("statMindFamily").textContent = (gameData.journalEntries || []).length + " • " + (gameData.totalVaultCount || (gameData.vaultItems || []).length) + " • " + (gameData.daughterMemories || []).length;
             }
 
             function renderTasksAndRings() {
