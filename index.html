@@ -1754,6 +1754,7 @@
             }
 
             let gameData = defaultGameData();
+            window.gameData = gameData;
 
             function migrateGameData(raw) {
                 const base = defaultGameData();
@@ -2009,6 +2010,7 @@
                     const cached = localStorage.getItem(LOCAL_CACHE_KEY);
                     if (cached) {
                         gameData = migrateGameData(JSON.parse(cached));
+                        window.gameData = gameData;
                     }
                 } catch (e) {}
 
@@ -2028,6 +2030,7 @@
                             });
                             const needsMetResetSave = !res.data.game_data.metReset3_v1;
                             gameData = migrateGameData(res.data.game_data);
+                        window.gameData = gameData;
                             if (hadMetArtifacts || needsMetResetSave) {
                                 await persistToSupabaseNow();
                             }
@@ -4736,6 +4739,7 @@ if (r < 0.01 && surPool.length > 0) {
                     try {
                         const parsed = JSON.parse(String(ev.target.result));
                         gameData = migrateGameData(parsed);
+                        window.gameData = gameData;
                         performDailyRollover();
                         renderAll();
                         persistToSupabaseNow();
@@ -5439,7 +5443,6 @@ if (r < 0.01 && surPool.length > 0) {
             } else {
                 bootstrap();
             }
-        })();
     
         // ==================== HÖHENMETER & GIPFEL-VISUALISIERUNG ====================
         const ELEVATION_PEAKS = [
@@ -5624,6 +5627,7 @@ if (r < 0.01 && surPool.length > 0) {
                 renderElevationStats();
                 renderWpMuseum();
             }, 300);
+        })();
         })();
 
     </script>
