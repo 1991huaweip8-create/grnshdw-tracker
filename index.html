@@ -5490,13 +5490,24 @@ if (r < 0.01 && surPool.length > 0) {
         let wpMuseumCategoryFilterVal = "all";
 
         async function loadWpMuseumCatalog() {
-            if (Array.isArray(wpMuseumCatalogCache) && wpMuseumCatalogCache.length > 0) return wpMuseumCatalogCache;
-            const res = await fetch("./wp_museum_wiki.json");
-            if (!res.ok) throw new Error("wp_museum_wiki.json konnte nicht geladen werden");
-            const data = await res.json();
-            wpMuseumCatalogCache = Array.isArray(data) ? data : [];
-            return wpMuseumCatalogCache;
-        }
+    if (Array.isArray(wpMuseumCatalogCache) && wpMuseumCatalogCache.length > 0) return wpMuseumCatalogCache;
+    const res = await fetch("./collection/wp_museum_wiki.json");
+    if (!res.ok) throw new Error("collection/wp_museum_wiki.json konnte nicht geladen werden (HTTP " + res.status + ")");
+    const data = await res.json();
+    
+    wpMuseumCatalogCache = (Array.isArray(data) ? data : []).map(item => {
+        const rawImg = item.image || item.img || "";
+        const fixedImg = rawImg.startsWith("./wp_museum/")
+            ? rawImg.replace("./wp_museum/", "./collection/wp_museum/")
+            : rawImg;
+        return {
+            ...item,
+            image: fixedImg,
+            img: fixedImg
+        };
+    });
+    return wpMuseumCatalogCache;
+}
 
         function grantWpMuseumPack(amount, reason) {
             const add = Math.max(1, Number(amount) || 1);
