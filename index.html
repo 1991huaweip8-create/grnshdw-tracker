@@ -1767,9 +1767,6 @@
                     const cat = q.category || "movement";
                     const defaultTod = cat === "hygiene" ? "morning" : (cat === "gratitude" ? "evening" : "day");
                     return {
-                totalElevationHm: Math.max(0, Math.round(Number(raw.totalElevationHm) || 0)),
-                wpMuseumCollection: Array.isArray(raw.wpMuseumCollection) ? raw.wpMuseumCollection : [],
-                unopenedWpMuseumPacks: Math.max(0, Number(raw.unopenedWpMuseumPacks) || 0),
                         id: q.id || ("q_" + Math.random().toString(36).slice(2, 8)),
                         title: q.title || "Aufgabe",
                         category: cat,
@@ -1794,6 +1791,9 @@
                 const currentWk = getIsoWeekKey(getTodayIso());
 
                 return {
+                    totalElevationHm: Math.max(0, Math.round(Number(raw.totalElevationHm) || 0)),
+                    wpMuseumCollection: Array.isArray(raw.wpMuseumCollection) ? raw.wpMuseumCollection : [],
+                    unopenedWpMuseumPacks: Math.max(0, Number(raw.unopenedWpMuseumPacks) || 0),
                     xp: Number(raw.xp) || 0,
                     gold: Number(raw.gold) || 0,
                     streak: Number(raw.streak) || 0,
@@ -5490,30 +5490,30 @@ if (r < 0.01 && surPool.length > 0) {
         let wpMuseumCategoryFilterVal = "all";
 
         async function loadWpMuseumCatalog() {
-    if (Array.isArray(wpMuseumCatalogCache) && wpMuseumCatalogCache.length > 0) return wpMuseumCatalogCache;
-    const res = await fetch("./collection/wp_museum_wiki.json");
-    if (!res.ok) throw new Error("collection/wp_museum_wiki.json konnte nicht geladen werden (HTTP " + res.status + ")");
-    const data = await res.json();
-    
-    wpMuseumCatalogCache = (Array.isArray(data) ? data : []).map(item => {
-        const rawImg = item.image || item.img || "";
-        const fixedImg = rawImg.startsWith("./wp_museum/")
-            ? rawImg.replace("./wp_museum/", "./collection/wp_museum/")
-            : rawImg;
-        return {
-            ...item,
-            image: fixedImg,
-            img: fixedImg
-        };
-    });
-    return wpMuseumCatalogCache;
-}
+            if (Array.isArray(wpMuseumCatalogCache) && wpMuseumCatalogCache.length > 0) return wpMuseumCatalogCache;
+            const res = await fetch("./collection/wp_museum_wiki.json");
+            if (!res.ok) throw new Error("collection/wp_museum_wiki.json konnte nicht geladen werden (HTTP " + res.status + ")");
+            const data = await res.json();
+            
+            wpMuseumCatalogCache = (Array.isArray(data) ? data : []).map(function (item) {
+                const rawImg = String(item.image || item.img || "");
+                const fixedImg = rawImg.startsWith("./wp_museum/")
+                    ? rawImg.replace("./wp_museum/", "./collection/wp_museum/")
+                    : rawImg;
+                return Object.assign({}, item, {
+                    image: fixedImg,
+                    img: fixedImg
+                });
+            });
+            return wpMuseumCatalogCache;
+        }
 
         function grantWpMuseumPack(amount, reason) {
             const add = Math.max(1, Number(amount) || 1);
             gameData.unopenedWpMuseumPacks = (Number(gameData.unopenedWpMuseumPacks) || 0) + add;
             if (typeof showToast === "function") showToast("🏃 +" + add + " WP-Museum-Pack (" + reason + ")!", "success");
             renderWpMuseum();
+            scheduleCloudSave();
         }
 
         async function openWpMuseumPack() {
@@ -5528,21 +5528,71 @@ if (r < 0.01 && surPool.length > 0) {
                 const filtered = wpMuseumCategoryFilterVal === "all" ? pool : pool.filter(function (c) { return c.category === wpMuseumCategoryFilterVal; });
                 const source = filtered.length ? filtered : pool;
                 const pick = source[Math.floor(Math.random() * source.length)];
+
                 gameData.unopenedWpMuseumPacks = Math.max(0, packs - 1);
                 if (!Array.isArray(gameData.wpMuseumCollection)) gameData.wpMuseumCollection = [];
-                const already = gameData.wpMuseumCollection.some(function (c) { return c.id === pick.id; });
-                if (already) {
+                const existing = gameData.wpMuseumCollection.find(function (c) { return String(c.id) === String(pick.id); });
+
+                if (existing) {
+                    existing.count = (existing.count || 1) + 1;
                     gameData.xp = (Number(gameData.xp) || 0) + 25;
                     if (typeof showToast === "function") showToast("♻️ Duplikat: " + pick.name + " (+25 XP)", "info");
                 } else {
-                    gameData.wpMuseumCollection.push({ id: pick.id, name: pick.name, category: pick.category, img: pick.img, desc: pick.desc || "", unlockedAt: new Date().toISOString() });
+                    gameData.wpMuseumCollection.unshift({
+                        id: pick.id,
+                        name: pick.name || "Unbenannt",
+                        category: pick.category || "WP-Museum",
+                        rarity: pick.rarity || "Common",
+                        region: pick.region || "",
+                        flag: pick.flag || "",
+                        stat1_label: pick.stat1_label || "",
+                        stat1_value: pick.stat1_value || "",
+                        stat2_label: pick.stat2_label || "",
+                        stat2_value: pick.stat2_value || "",
+                        stat3_label: pick.stat3_label || "",
+                        stat3_value: pick.stat3_value || "",
+                        wiki_url: pick.wiki_url || "",
+                        img: pick.img || pick.image || "",
+                        image: pick.image || pick.img || "",
+                        desc: pick.desc || "",
+                        count: 1,
+                        date: getTodayIso(),
+                        unlockedAt: new Date().toISOString()
+                    });
                     if (typeof showToast === "function") showToast("🎉 Neu im WP-Museum: " + pick.name + "!", "success");
                 }
-                if (typeof saveGameData === "function") saveGameData();
                 renderWpMuseum();
+                renderHeaderAndStats();
+                scheduleCloudSave();
             } catch (err) {
                 if (typeof showToast === "function") showToast("Fehler beim Laden von wp_museum_wiki.json", "error");
             }
+        }
+
+        function openWpMuseumZoom(cardId) {
+            const modal = byId("metZoomModal");
+            if (!modal) return;
+            const col = Array.isArray(gameData.wpMuseumCollection) ? gameData.wpMuseumCollection : [];
+            const filtered = wpMuseumCategoryFilterVal === "all" ? col : col.filter(function (c) { return c.category === wpMuseumCategoryFilterVal; });
+            if (!filtered.length) return;
+
+            const idx = filtered.findIndex(function (c) { return String(c.id) === String(cardId); });
+            currentMetZoomList = filtered.map(function (c) {
+                return {
+                    objectID: c.id,
+                    title: (c.flag ? c.flag + " " : "") + (c.name || "Karte"),
+                    categoryLabel: c.category || "WP-Museum",
+                    artistDisplayName: c.region || "",
+                    objectDate: [c.stat1_value, c.stat2_value].filter(Boolean).join(" • ") || c.desc || "",
+                    imageLarge: c.image || c.img || "",
+                    image: c.img || c.image || "",
+                    count: c.count || 1,
+                    date: c.date || (c.unlockedAt ? c.unlockedAt.slice(0, 10) : ""),
+                    objectURL: c.wiki_url || ""
+                };
+            });
+            renderMetZoomAtIndex(idx >= 0 ? idx : 0);
+            modal.classList.remove("hidden");
         }
 
         function renderWpMuseum() {
@@ -5558,20 +5608,50 @@ if (r < 0.01 && surPool.length > 0) {
                 drawBtn.textContent = packs > 0 ? ("🎁 WP-Pack öffnen (" + packs + ")") : "🔒 WP-Packs (0)";
             }
             if (!grid) return;
+            grid.innerHTML = "";
 
             const filtered = wpMuseumCategoryFilterVal === "all" ? col : col.filter(function (c) { return c.category === wpMuseumCategoryFilterVal; });
             if (filtered.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center text-slate-400 text-xs py-8 bg-slate-900/50 border border-slate-800 rounded-2xl">Noch keine Karten in dieser Kategorie freigeschaltet. Absolviere eine Walking-Pad-Session für Packs!</div>';
+                grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie freigeschaltet. Absolviere eine Walking-Pad-Session für Packs!</p>';
                 return;
             }
-            grid.innerHTML = filtered.map(function (c) {
-                return '<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow flex flex-col">'
-                    + '<div class="aspect-[4/3] bg-slate-950 overflow-hidden"><img src="' + (c.img || "") + '" alt="' + (c.name || "") + '" class="w-full h-full object-cover" loading="lazy"></div>'
-                    + '<div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">'
-                    + '<div><p class="text-[10px] font-bold text-cyan-400 uppercase">' + (c.category || "") + '</p>'
-                    + '<p class="text-xs font-extrabold text-white leading-tight">' + (c.name || "") + '</p></div>'
-                    + '</div></div>';
-            }).join("");
+
+            filtered.forEach(function (c) {
+                const rarity = String(c.rarity || "Common").toLowerCase();
+                const isHolo = rarity === "legendary";
+                const titleWithFlag = (c.flag ? c.flag + " " : "") + (c.name || "Karte");
+                const statParts = [c.stat1_value, c.stat2_value, c.region].filter(Boolean).slice(0, 3).join(" | ");
+
+                const el = document.createElement("button");
+                el.type = "button";
+                el.className = "col-card rarity-" + rarity + " cursor-pointer transition transform hover:scale-[1.02]";
+                el.addEventListener("click", function () {
+                    openWpMuseumZoom(c.id);
+                });
+
+                el.innerHTML =
+                    (isHolo ? '<div class="absolute inset-0 tcg-card-holo z-10"></div>' : "") +
+                    '<div class="flex items-start justify-between gap-1 w-full z-20">' +
+                        '<div class="min-w-0">' +
+                            '<p class="text-[11px] font-extrabold text-white truncate">' + titleWithFlag + '</p>' +
+                            '<p class="text-[9px] text-slate-400 truncate">' + (c.category || "WP-Museum") + '</p>' +
+                        '</div>' +
+                        '<span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold uppercase shrink-0 ' + getRarityColorClass(rarity) + '">' +
+                            (c.rarity || "Common") +
+                        '</span>' +
+                    '</div>' +
+                    '<div class="relative flex-1 min-h-0 w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800">' +
+                        '<img src="' + (c.image || c.img || "") + '" alt="' + String(c.name || "Karte").replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy">' +
+                        ((c.count || 1) > 1
+                            ? '<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold text-amber-300">x' + c.count + '</span>'
+                            : "") +
+                    '</div>' +
+                    '<div class="bg-slate-950/85 border border-slate-800 rounded-lg px-2 py-1 z-20">' +
+                        '<p class="text-[9px] font-semibold text-slate-200 truncate text-center">' + (statParts || c.desc || "WP-Museum") + '</p>' +
+                    '</div>';
+
+                grid.appendChild(el);
+            });
         }
 
         // ==================== EVENT-BINDINGS (WP-MUSEUM, 7%-BUTTON, KARTENSUCHE) ====================
@@ -5579,24 +5659,24 @@ if (r < 0.01 && surPool.length > 0) {
             const subTabWp = document.getElementById("subTabWpMuseumBtn");
             const wpSection = document.getElementById("wpMuseumSubSection");
             const otherSubIds = ["pokedexSubSection", "cardsSubSection", "metSubSection", "amiiboSubSection"];
-            const otherBtnIds = ["subTabPokedexBtn", "subTabCardsBtn", "subTabMetBtn", "subTabAmiiboBtn"];
+            const otherBtnIds = ["subTabDexBtn", "subTabCardsBtn", "subTabMetBtn", "subTabAmiiboBtn"];
 
             if (subTabWp && wpSection) {
                 subTabWp.addEventListener("click", function () {
                     otherSubIds.forEach(function (id) { const el = document.getElementById(id); if (el) el.classList.add("hidden"); });
                     otherBtnIds.forEach(function (id) {
                         const b = document.getElementById(id);
-                        if (b) { b.classList.remove("bg-cyan-500/20", "border-cyan-400/60", "text-cyan-200"); b.classList.add("bg-slate-900", "border-slate-700", "text-slate-200"); }
+                        if (b) { b.className = "py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer"; }
                     });
                     wpSection.classList.remove("hidden");
-                    subTabWp.classList.add("bg-cyan-500/20", "border-cyan-400/60", "text-cyan-200");
+                    subTabWp.className = "py-2.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
                     renderWpMuseum();
                 });
                 otherBtnIds.forEach(function (id) {
                     const b = document.getElementById(id);
                     if (b) b.addEventListener("click", function () {
                         wpSection.classList.add("hidden");
-                        subTabWp.classList.remove("bg-cyan-500/20", "border-cyan-400/60", "text-cyan-200");
+                        subTabWp.className = "py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer";
                     });
                 });
             }
@@ -5610,11 +5690,10 @@ if (r < 0.01 && surPool.length > 0) {
             if (wp7Btn) {
                 wp7Btn.addEventListener("click", function () {
                     gameData.totalElevationHm = (Number(gameData.totalElevationHm) || 0) + 191;
-                    if (typeof addDailySteps === "function") addDailySteps(3500, "Walking Pad 7% (+191 hm)");
-                    else if (typeof gameData.totalSteps === "number") gameData.totalSteps += 3500;
+                    addQuickStepsToday(3500, 30);
                     grantWpMuseumPack(1, "7% Steigung");
-                    if (typeof saveGameData === "function") saveGameData();
                     renderElevationStats();
+                    scheduleCloudSave();
                 });
             }
 
@@ -5640,7 +5719,7 @@ if (r < 0.01 && surPool.length > 0) {
                 renderElevationStats();
                 renderWpMuseum();
             }, 300);
-        })();
+                })();
         })();
 
     </script>
