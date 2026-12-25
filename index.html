@@ -435,6 +435,10 @@
                         class="py-3 px-3 rounded-xl bg-gradient-to-r from-orange-500/25 to-amber-500/25 hover:from-orange-500/35 hover:to-amber-500/35 border border-amber-400/50 text-amber-200 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
                         <span>🔥 Walking Pad 60 Min. (+7.000 &amp; Jackpot)</span>
                     </button>
+                    <button type="button" id="quickWalkingPad7PctBtn"
+                        class="sm:col-span-2 py-3 px-3 rounded-xl bg-gradient-to-r from-purple-600/30 to-cyan-500/30 hover:from-purple-600/40 hover:to-cyan-500/40 border border-purple-400/50 text-purple-100 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
+                        <span>⛰️ Walking Pad 7% Steigung (+3.500 Schritte • +191 hm &amp; WP-Pack)</span>
+                    </button>
                 </div>
             </div>
 
@@ -506,6 +510,44 @@
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
                     <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Erfasste Tage</p>
                     <p id="stepsDaysCount" class="text-base sm:text-lg font-extrabold text-slate-200 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- HÖHENMETER-STATISTIK & VISUALISIERUNG -->
+            <div class="bg-slate-900 border border-purple-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-white">⛰️ Gesammelte Höhenmeter (Walking Pad)</h3>
+                        <p id="elevationSubText" class="text-xs text-slate-400">Berechnung: 3.500 Schritte = 2.730 m × 7% = 191 hm</p>
+                    </div>
+                    <span id="totalElevationBadge" class="px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/50 text-purple-200 text-xs font-extrabold">
+                        0 hm
+                    </span>
+                </div>
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold">
+                        <span id="elevationNextPeakLabel" class="text-purple-300">Nächster Gipfel: Feldberg (1.493 hm)</span>
+                        <span id="elevationNextPeakPct" class="text-white">0 %</span>
+                    </div>
+                    <svg id="elevationProfileSvg" viewBox="0 0 400 100" class="w-full h-24 overflow-visible">
+                        <defs>
+                            <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.05"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,95 L80,70 L160,82 L260,35 L340,12 L400,28 L400,95 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                        <clipPath id="elevClip">
+                            <rect id="elevClipRect" x="0" y="0" width="0" height="100"/>
+                        </clipPath>
+                        <path d="M0,95 L80,70 L160,82 L260,35 L340,12 L400,28 L400,95 Z" fill="url(#elevGrad)" stroke="#c084fc" stroke-width="2" clip-path="url(#elevClip)"/>
+                        <circle id="elevMarkerDot" cx="0" cy="95" r="4.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+                    </svg>
+                    <div class="grid grid-cols-3 gap-1 text-[10px] text-slate-400 text-center font-semibold">
+                        <span>Feldberg (1.493 m)</span>
+                        <span>Zugspitze (2.962 m)</span>
+                        <span>Everest (8.848 m)</span>
+                    </div>
                 </div>
             </div>
 
@@ -727,7 +769,7 @@
 
         <!-- ==================== TAB 7: POKÉMON & KARTEN-ALBUM ==================== -->
         <section id="panel-pokedex" class="tab-panel hidden space-y-5">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 <button type="button" id="subTabDexBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer">
                     📖 Pokédex (Gen 1–3)
                 </button>
@@ -739,6 +781,9 @@
                 </button>
                 <button type="button" id="subTabAmiiboBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
                     🎮 Amiibo-Regal
+                </button>
+                <button type="button" id="subTabWpMuseumBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
+                    🏃 WP-Museum (120)
                 </button>
             </div>
 
@@ -826,6 +871,7 @@
                         </span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <input type="text" id="cardSearchInput" placeholder="Suche Karte oder Set..." class="flex-1 min-w-[160px] bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
                         <select id="cardRaritySelect" aria-label="Karten-Seltenheit filtern" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none focus:border-amber-400 cursor-pointer">
                             <option value="all">Alle Seltenheiten</option>
                             <option value="Illustration Rare">Illustration Rare (IR)</option>
@@ -907,6 +953,35 @@
                     </div>
                 </div>
                 <div id="amiiboGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            </div>
+        
+            <div id="wpMuseumSubSection" class="hidden space-y-5">
+                <div class="bg-slate-900 border border-cyan-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-white">🏃 Walking-Pad-Museum (Exklusiv)</h2>
+                            <p class="text-xs text-slate-400">120 Natur-, Gipfel- &amp; Wanderkarten • Packs gibt es <strong>nur</strong> über die Walking-Pad-Buttons • Duplikat = +25 XP</p>
+                        </div>
+                        <span id="wpMuseumCounterBadge" class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">
+                            0 / 120 Karten
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <select id="wpMuseumCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none">
+                            <option value="all">Alle Kategorien</option>
+                            <option value="Berge & Gipfel">🏔️ Berge &amp; Gipfel</option>
+                            <option value="Top-Wanderwege">🥾 Top-Wanderwege</option>
+                            <option value="Naturwunder">🌋 Naturwunder</option>
+                            <option value="Nationalparks">🌲 Nationalparks</option>
+                            <option value="Wüsten & Eis">❄️ Wüsten &amp; Eis</option>
+                            <option value="Küsten & Seen">🌊 Küsten &amp; Seen</option>
+                        </select>
+                        <button type="button" id="drawWpMuseumBtn" disabled class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                            🔒 WP-Packs (0)
+                        </button>
+                    </div>
+                </div>
+                <div id="wpMuseumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
             </div>
         </section>
 
@@ -1619,6 +1694,9 @@
             function defaultGameData() {
                 const today = getTodayIso();
                 return {
+                totalElevationHm: 0,
+                wpMuseumCollection: [],
+                unopenedWpMuseumPacks: 0,
                     xp: 0,
                     gold: 0,
                     streak: 0,
@@ -1686,6 +1764,9 @@
                     const cat = q.category || "movement";
                     const defaultTod = cat === "hygiene" ? "morning" : (cat === "gratitude" ? "evening" : "day");
                     return {
+                totalElevationHm: Math.max(0, Math.round(Number(raw.totalElevationHm) || 0)),
+                wpMuseumCollection: Array.isArray(raw.wpMuseumCollection) ? raw.wpMuseumCollection : [],
+                unopenedWpMuseumPacks: Math.max(0, Number(raw.unopenedWpMuseumPacks) || 0),
                         id: q.id || ("q_" + Math.random().toString(36).slice(2, 8)),
                         title: q.title || "Aufgabe",
                         category: cat,
@@ -5359,6 +5440,192 @@ if (r < 0.01 && surPool.length > 0) {
                 bootstrap();
             }
         })();
+    
+        // ==================== HÖHENMETER & GIPFEL-VISUALISIERUNG ====================
+        const ELEVATION_PEAKS = [
+            { name: "Feldberg", hm: 1493 },
+            { name: "Zugspitze", hm: 2962 },
+            { name: "Mont Blanc", hm: 4808 },
+            { name: "Kilimandscharo", hm: 5895 },
+            { name: "Mount Everest", hm: 8848 },
+            { name: "Olympus Mons", hm: 21229 }
+        ];
+
+        function renderElevationStats() {
+            const hm = Math.max(0, Math.round(Number(gameData && gameData.totalElevationHm) || 0));
+            const badge = document.getElementById("totalElevationBadge");
+            if (badge) badge.textContent = (typeof formatNumberDe === "function" ? formatNumberDe(hm) : hm) + " hm";
+
+            let nextPeak = ELEVATION_PEAKS.find(function (p) { return hm < p.hm; }) || ELEVATION_PEAKS[ELEVATION_PEAKS.length - 1];
+            const pct = Math.min(100, Math.round((hm / nextPeak.hm) * 100));
+            const lbl = document.getElementById("elevationNextPeakLabel");
+            if (lbl) {
+                const pStr = typeof formatNumberDe === "function" ? formatNumberDe(nextPeak.hm) : nextPeak.hm;
+                lbl.textContent = hm >= nextPeak.hm
+                    ? ("🏆 " + nextPeak.name + " (" + pStr + " hm) erklommen!")
+                    : ("Nächster Gipfel: " + nextPeak.name + " (" + pStr + " hm)");
+            }
+            const pctEl = document.getElementById("elevationNextPeakPct");
+            if (pctEl) pctEl.textContent = pct + " %";
+
+            const maxScale = 8848;
+            const ratio = Math.min(1, hm / maxScale);
+            const clipX = Math.round(ratio * 400);
+            const clipRect = document.getElementById("elevClipRect");
+            if (clipRect) clipRect.setAttribute("width", String(clipX));
+            const dot = document.getElementById("elevMarkerDot");
+            if (dot) {
+                dot.setAttribute("cx", String(clipX));
+                dot.setAttribute("cy", String(Math.round(95 - (ratio * 80))));
+            }
+        }
+
+        // ==================== WALKING-PAD MUSEUM (120 KARTEN) ====================
+        let wpMuseumCatalogCache = null;
+        let wpMuseumCategoryFilterVal = "all";
+
+        async function loadWpMuseumCatalog() {
+            if (Array.isArray(wpMuseumCatalogCache) && wpMuseumCatalogCache.length > 0) return wpMuseumCatalogCache;
+            const res = await fetch("./wp_museum_wiki.json");
+            if (!res.ok) throw new Error("wp_museum_wiki.json konnte nicht geladen werden");
+            const data = await res.json();
+            wpMuseumCatalogCache = Array.isArray(data) ? data : [];
+            return wpMuseumCatalogCache;
+        }
+
+        function grantWpMuseumPack(amount, reason) {
+            const add = Math.max(1, Number(amount) || 1);
+            gameData.unopenedWpMuseumPacks = (Number(gameData.unopenedWpMuseumPacks) || 0) + add;
+            if (typeof showToast === "function") showToast("🏃 +" + add + " WP-Museum-Pack (" + reason + ")!", "success");
+            renderWpMuseum();
+        }
+
+        async function openWpMuseumPack() {
+            const packs = Number(gameData.unopenedWpMuseumPacks) || 0;
+            if (packs <= 0) {
+                if (typeof showToast === "function") showToast("Kein WP-Pack verfügbar – absolviere eine Walking-Pad-Session!", "info");
+                return;
+            }
+            try {
+                const pool = await loadWpMuseumCatalog();
+                if (!pool.length) return;
+                const filtered = wpMuseumCategoryFilterVal === "all" ? pool : pool.filter(function (c) { return c.category === wpMuseumCategoryFilterVal; });
+                const source = filtered.length ? filtered : pool;
+                const pick = source[Math.floor(Math.random() * source.length)];
+                gameData.unopenedWpMuseumPacks = Math.max(0, packs - 1);
+                if (!Array.isArray(gameData.wpMuseumCollection)) gameData.wpMuseumCollection = [];
+                const already = gameData.wpMuseumCollection.some(function (c) { return c.id === pick.id; });
+                if (already) {
+                    gameData.xp = (Number(gameData.xp) || 0) + 25;
+                    if (typeof showToast === "function") showToast("♻️ Duplikat: " + pick.name + " (+25 XP)", "info");
+                } else {
+                    gameData.wpMuseumCollection.push({ id: pick.id, name: pick.name, category: pick.category, img: pick.img, desc: pick.desc || "", unlockedAt: new Date().toISOString() });
+                    if (typeof showToast === "function") showToast("🎉 Neu im WP-Museum: " + pick.name + "!", "success");
+                }
+                if (typeof saveGameData === "function") saveGameData();
+                renderWpMuseum();
+            } catch (err) {
+                if (typeof showToast === "function") showToast("Fehler beim Laden von wp_museum_wiki.json", "error");
+            }
+        }
+
+        function renderWpMuseum() {
+            const grid = document.getElementById("wpMuseumGrid");
+            const badge = document.getElementById("wpMuseumCounterBadge");
+            const drawBtn = document.getElementById("drawWpMuseumBtn");
+            const col = Array.isArray(gameData && gameData.wpMuseumCollection) ? gameData.wpMuseumCollection : [];
+            const packs = Number(gameData && gameData.unopenedWpMuseumPacks) || 0;
+
+            if (badge) badge.textContent = col.length + " / 120 Karten";
+            if (drawBtn) {
+                drawBtn.disabled = packs <= 0;
+                drawBtn.textContent = packs > 0 ? ("🎁 WP-Pack öffnen (" + packs + ")") : "🔒 WP-Packs (0)";
+            }
+            if (!grid) return;
+
+            const filtered = wpMuseumCategoryFilterVal === "all" ? col : col.filter(function (c) { return c.category === wpMuseumCategoryFilterVal; });
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center text-slate-400 text-xs py-8 bg-slate-900/50 border border-slate-800 rounded-2xl">Noch keine Karten in dieser Kategorie freigeschaltet. Absolviere eine Walking-Pad-Session für Packs!</div>';
+                return;
+            }
+            grid.innerHTML = filtered.map(function (c) {
+                return '<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow flex flex-col">'
+                    + '<div class="aspect-[4/3] bg-slate-950 overflow-hidden"><img src="' + (c.img || "") + '" alt="' + (c.name || "") + '" class="w-full h-full object-cover" loading="lazy"></div>'
+                    + '<div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">'
+                    + '<div><p class="text-[10px] font-bold text-cyan-400 uppercase">' + (c.category || "") + '</p>'
+                    + '<p class="text-xs font-extrabold text-white leading-tight">' + (c.name || "") + '</p></div>'
+                    + '</div></div>';
+            }).join("");
+        }
+
+        // ==================== EVENT-BINDINGS (WP-MUSEUM, 7%-BUTTON, KARTENSUCHE) ====================
+        (function initNewFeatures() {
+            const subTabWp = document.getElementById("subTabWpMuseumBtn");
+            const wpSection = document.getElementById("wpMuseumSubSection");
+            const otherSubIds = ["pokedexSubSection", "cardsSubSection", "metSubSection", "amiiboSubSection"];
+            const otherBtnIds = ["subTabPokedexBtn", "subTabCardsBtn", "subTabMetBtn", "subTabAmiiboBtn"];
+
+            if (subTabWp && wpSection) {
+                subTabWp.addEventListener("click", function () {
+                    otherSubIds.forEach(function (id) { const el = document.getElementById(id); if (el) el.classList.add("hidden"); });
+                    otherBtnIds.forEach(function (id) {
+                        const b = document.getElementById(id);
+                        if (b) { b.classList.remove("bg-cyan-500/20", "border-cyan-400/60", "text-cyan-200"); b.classList.add("bg-slate-900", "border-slate-700", "text-slate-200"); }
+                    });
+                    wpSection.classList.remove("hidden");
+                    subTabWp.classList.add("bg-cyan-500/20", "border-cyan-400/60", "text-cyan-200");
+                    renderWpMuseum();
+                });
+                otherBtnIds.forEach(function (id) {
+                    const b = document.getElementById(id);
+                    if (b) b.addEventListener("click", function () {
+                        wpSection.classList.add("hidden");
+                        subTabWp.classList.remove("bg-cyan-500/20", "border-cyan-400/60", "text-cyan-200");
+                    });
+                });
+            }
+
+            const wpFilter = document.getElementById("wpMuseumCategoryFilter");
+            if (wpFilter) wpFilter.addEventListener("change", function () { wpMuseumCategoryFilterVal = this.value; renderWpMuseum(); });
+            const drawBtn = document.getElementById("drawWpMuseumBtn");
+            if (drawBtn) drawBtn.addEventListener("click", openWpMuseumPack);
+
+            const wp7Btn = document.getElementById("quickWalkingPad7PctBtn");
+            if (wp7Btn) {
+                wp7Btn.addEventListener("click", function () {
+                    gameData.totalElevationHm = (Number(gameData.totalElevationHm) || 0) + 191;
+                    if (typeof addDailySteps === "function") addDailySteps(3500, "Walking Pad 7% (+191 hm)");
+                    else if (typeof gameData.totalSteps === "number") gameData.totalSteps += 3500;
+                    grantWpMuseumPack(1, "7% Steigung");
+                    if (typeof saveGameData === "function") saveGameData();
+                    renderElevationStats();
+                });
+            }
+
+            const wp30Btn = document.getElementById("quickWalkingPadBtn");
+            if (wp30Btn) wp30Btn.addEventListener("click", function () { grantWpMuseumPack(1, "Walking Pad 30 Min."); });
+            const wp60Btn = document.getElementById("quickWalkingPad60Btn");
+            if (wp60Btn) wp60Btn.addEventListener("click", function () { grantWpMuseumPack(2, "Walking Pad 60 Min."); });
+
+            const cardSearch = document.getElementById("cardSearchInput");
+            if (cardSearch) {
+                cardSearch.addEventListener("input", function () {
+                    const q = (this.value || "").trim().toLowerCase();
+                    const grid = document.getElementById("cardsAlbumGrid");
+                    if (!grid) return;
+                    Array.from(grid.children).forEach(function (cardEl) {
+                        const txt = (cardEl.textContent || "").toLowerCase();
+                        cardEl.style.display = (!q || txt.includes(q)) ? "" : "none";
+                    });
+                });
+            }
+
+            setTimeout(function () {
+                renderElevationStats();
+                renderWpMuseum();
+            }, 300);
+        })();
+
     </script>
 </body>
 </html>
