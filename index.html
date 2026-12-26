@@ -1379,6 +1379,11 @@
                 <button type="button" id="nextMetZoomBtn" aria-label="Nächstes Artefakt" class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-white font-bold text-lg flex items-center justify-center cursor-pointer transition">›</button>
             </div>
 
+            <div id="metZoomFactsWrap" class="hidden relative z-20 bg-slate-950/90 border border-amber-500/30 rounded-2xl p-3 shrink-0 space-y-1">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">💡 Fakten</p>
+                <ul id="metZoomFactsList" class="text-xs text-slate-200 space-y-1 list-disc list-inside"></ul>
+            </div>
+
             <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 text-xs pt-0.5 shrink-0">
                 <span id="metZoomCount" class="font-bold text-amber-300">Anzahl: 1</span>
                 <div class="flex items-center gap-3">
@@ -4379,6 +4384,55 @@ if (r < 0.01 && surPool.length > 0) {
                 return localCatalogCache[catKey];
             }
 
+            async function hydrateFactsIntoCollections() {
+                let changed = false;
+
+                await Promise.all(
+                    COLLECTION_CATEGORIES.map(function (c) {
+                        return loadCategoryCatalog(c.key).catch(function () { return []; });
+                    })
+                );
+
+                const metMap = new Map();
+                COLLECTION_CATEGORIES.forEach(function (c) {
+                    const arr = localCatalogCache[c.key] || [];
+                    arr.forEach(function (item) {
+                        metMap.set(c.key + ":" + String(item.id), item);
+                    });
+                });
+
+                (gameData.metCollection || []).forEach(function (entry) {
+                    const key = (entry.categoryKey || "") + ":" + String(entry.objectID || "");
+                    const src = metMap.get(key);
+                    if (src && Array.isArray(src.facts) && src.facts.length > 0) {
+                        const cur = Array.isArray(entry.facts) ? entry.facts : [];
+                        if (cur.length === 0 || cur.join("|") !== src.facts.slice(0, 3).join("|")) {
+                            entry.facts = src.facts.slice(0, 3);
+                            changed = true;
+                        }
+                    }
+                });
+
+                try {
+                    const wpCatalog = await loadWpMuseumCatalog();
+                    const wpMap = new Map(wpCatalog.map(function (item) { return [String(item.id), item]; }));
+                    (gameData.wpMuseumCollection || []).forEach(function (entry) {
+                        const src = wpMap.get(String(entry.id));
+                        if (src && Array.isArray(src.facts) && src.facts.length > 0) {
+                            const cur = Array.isArray(entry.facts) ? entry.facts : [];
+                            if (cur.length === 0 || cur.join("|") !== src.facts.slice(0, 3).join("|")) {
+                                entry.facts = src.facts.slice(0, 3);
+                                changed = true;
+                            }
+                        }
+                    });
+                } catch (e) {}
+
+                if (changed) {
+                    scheduleCloudSave();
+                }
+            }
+
             async function preloadAllCollectionCatalogs() {
                 if (localCatalogsPreloaded) return;
                 localCatalogsPreloaded = true;
@@ -4387,6 +4441,7 @@ if (r < 0.01 && surPool.length > 0) {
                         return loadCategoryCatalog(c.key).catch(function () { return []; });
                     })
                 );
+                await hydrateFactsIntoCollections();
                 renderMetCollection();
             }
 
@@ -4531,6 +4586,7 @@ if (r < 0.01 && surPool.length > 0) {
                                 image: imgPath,
                                 imageLarge: imgPath,
                                 objectURL: item.wiki_url || "",
+                                facts: Array.isArray(item.facts) ? item.facts.slice(0, 3) : [],
                                 count: 1,
                                 date: getTodayIso()
                             });
@@ -5392,6 +5448,20 @@ if (r < 0.01 && surPool.length > 0) {
                 if (byId("metZoomImg")) byId("metZoomImg").src = a.imageLarge || a.image || "";
                 if (byId("metZoomCount")) byId("metZoomCount").textContent = "Anzahl: " + (a.count || 1) + (list.length > 1 ? "  •  " + (idx + 1) + " / " + list.length : "");
                 if (byId("metZoomDate")) byId("metZoomDate").textContent = a.date ? ("Entdeckt: " + formatDeDate(a.date)) : "";
+                const factsWrap = byId("metZoomFactsWrap");
+                const factsList = byId("metZoomFactsList");
+                const facts = Array.isArray(a.facts) ? a.facts.filter(Boolean) : [];
+                if (factsWrap && factsList) {
+                    if (facts.length > 0) {
+                        factsList.innerHTML = facts.slice(0, 3).map(function (f) {
+                            return "<li>" + escapeHtml(f) + "</li>";
+                        }).join("");
+                        factsWrap.classList.remove("hidden");
+                    } else {
+                        factsList.innerHTML = "";
+                        factsWrap.classList.add("hidden");
+                    }
+                }
                 const link = byId("metZoomLink");
                 if (link) {
                     if (a.objectURL) {
@@ -5453,7 +5523,10 @@ if (r < 0.01 && surPool.length > 0) {
                 }
                 if (tab === "wpmuseum") {
                     renderWpMuseum();
-                    loadWpMuseumCatalog().then(function () { renderWpMuseum(); }).catch(function () {});
+                    loadWpMuseumCatalog().then(function () {
+                        hydrateFactsIntoCollections();
+                        renderWpMuseum();
+                    }).catch(function () {});
                 }
             }
 
@@ -5903,6 +5976,7 @@ if (r < 0.01 && surPool.length > 0) {
                         img: pick.img || pick.image || "",
                         image: pick.image || pick.img || "",
                         desc: pick.desc || "",
+                        facts: Array.isArray(pick.facts) ? pick.facts.slice(0, 3) : [],
                         count: 1,
                         date: getTodayIso(),
                         unlockedAt: new Date().toISOString()
@@ -5936,7 +6010,8 @@ if (r < 0.01 && surPool.length > 0) {
                     image: c.img || c.image || "",
                     count: c.count || 1,
                     date: c.date || (c.unlockedAt ? c.unlockedAt.slice(0, 10) : ""),
-                    objectURL: c.wiki_url || ""
+                    objectURL: c.wiki_url || "",
+                    facts: Array.isArray(c.facts) ? c.facts.slice(0, 3) : []
                 };
             });
             renderMetZoomAtIndex(idx >= 0 ? idx : 0);
