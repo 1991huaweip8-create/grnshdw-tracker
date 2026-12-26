@@ -104,7 +104,7 @@
         <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
             <div class="text-center space-y-2">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-2xl">✅</div>
-                <h1 class="text-xl font-extrabold text-white tracking-tight">Tages-Tracker</h1>
+                <h1 class="text-xl font-extrabold text-white tracking-tight">Fokus, Dankbarkeit & Schritte</h1>
                 <p class="text-xs text-slate-400">Aufgaben, Dankbarkeit & Schritte – Cloud-Sync</p>
             </div>
 
@@ -215,7 +215,7 @@
                 <button type="button" data-tab="pokedex"
                     class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
                     <span class="text-sm leading-none">📖</span>
-                    <span class="truncate max-w-full">Pokédex</span>
+                    <span class="truncate max-w-full">Sammlung</span>
                 </button>
                 <button type="button" data-tab="syncBackup"
                     class="tab-btn col-span-1 min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
@@ -233,7 +233,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <p id="todayDateLabel" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Heute</p>
-                        <h2 class="text-base sm:text-lg font-bold text-white">Tages-Ringe & Aufgaben</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-white">Tages-Ringe</h2>
                     </div>
                     <span id="tripleRingBadge" class="px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-xs font-bold text-amber-300">
                         ⭕ 0x Triple-Ring
@@ -307,7 +307,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <span id="weekLabelText" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📦 Wochen-Bilanz (KW)</span>
-                        <h3 class="text-sm sm:text-base font-bold text-white">Wochen-Ziel-Kiste & Streak-Schutz</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-white">Wochen-Bilanz & Schild</h3>
                     </div>
                     <span id="shieldStatusPill" class="px-2.5 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-200 text-[11px] font-bold">
                         🛡️ Streak-Schild aktiv (1/1 diese Woche)
@@ -326,7 +326,7 @@
                         </div>
                         <button type="button" id="claimWeeklyChestBtn" disabled
                             class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-500 font-extrabold text-xs transition">
-                            🔒 Kiste (+150 XP)
+                            🔒 5 Tage nötig (+150 XP)
                         </button>
                     </div>
                     <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
@@ -423,7 +423,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button type="button" id="quickStepsGoalBtn"
                         class="py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
-                        <span>🎯 +8.000 Schritte (Ziel)</span>
+                        <span>🎯 +8.000 (Tagesziel)</span>
                     </button>
                     <button type="button" id="quickStepsPlus1kBtn"
                         class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
@@ -431,15 +431,15 @@
                     </button>
                     <button type="button" id="quickWalkingPadBtn"
                         class="py-3 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-                        <span>🏃 Walking Pad 30 Min. (+3.500 &amp; Bonus)</span>
+                        <span>🏃 WP 30 Min. (+3.500 • +1 WP-Pack)</span>
                     </button>
                     <button type="button" id="quickWalkingPad60Btn"
                         class="py-3 px-3 rounded-xl bg-gradient-to-r from-orange-500/25 to-amber-500/25 hover:from-orange-500/35 hover:to-amber-500/35 border border-amber-400/50 text-amber-200 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
-                        <span>🔥 Walking Pad 60 Min. (+7.000 &amp; Jackpot)</span>
+                        <span>🔥 WP 60 Min. (+7.000 • +2 WP-Packs)</span>
                     </button>
                     <button type="button" id="quickWalkingPad7PctBtn"
                         class="sm:col-span-2 py-3 px-3 rounded-xl bg-gradient-to-r from-purple-600/30 to-cyan-500/30 hover:from-purple-600/40 hover:to-cyan-500/40 border border-purple-400/50 text-purple-100 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
-                        <span>⛰️ Walking Pad 7% Steigung (+3.500 Schritte • +191 hm &amp; WP-Pack)</span>
+                        <span>⛰️ WP 7 % (+3.500 • +191 hm • +1 WP-Pack)</span>
                     </button>
                 </div>
             </div>
@@ -519,7 +519,7 @@
             <div class="bg-slate-900 border border-purple-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-sm sm:text-base font-bold text-white">⛰️ Gesammelte Höhenmeter (Walking Pad)</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-white">⛰️ Höhenmeter (Walking Pad)</h3>
                         <p id="elevationSubText" class="text-xs text-slate-400">Berechnung: 3.500 Schritte = 2.730 m × 7% = 191 hm</p>
                     </div>
                     <span id="totalElevationBadge" class="px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/50 text-purple-200 text-xs font-extrabold">
@@ -575,7 +575,7 @@
 
             <form id="stepsLogForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-bold text-white">👟 Schritte & Kilometer manuell eintragen</h2>
+                    <h2 class="text-base font-bold text-white">👟 Manueller Eintrag</h2>
                     <span class="text-[11px] text-amber-300 font-semibold">1 XP pro 500 Schritte</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
@@ -607,7 +607,7 @@
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-base font-bold text-white">🗺️ Zurückgelegte Realwelt-Distanzen</h3>
+                        <h3 class="text-base font-bold text-white">🗺️ Realwelt-Distanzen</h3>
                         <p class="text-xs text-slate-400">Vergleich deiner Gesamtkilometer mit bekannten Strecken</p>
                     </div>
                     <span id="distanceMilestonesCounter" class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold">
@@ -659,7 +659,7 @@
 
             <form id="journalForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-bold text-white">🙏 Bewusster Dankbarkeits-Moment</h2>
+                    <h2 class="text-base font-bold text-white">🙏 Dankbarkeits-Eintrag</h2>
                     <span class="text-xs font-bold text-emerald-400">+30 XP</span>
                 </div>
                 <div id="journalTagsContainer" class="flex flex-wrap gap-1.5"></div>
@@ -680,7 +680,7 @@
             <form id="vaultForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h2 class="text-base font-bold text-white">🧠 Grübel-Tresor (Unveränderbares einschließen)</h2>
+                        <h2 class="text-base font-bold text-white">🧠 Grübel-Tresor</h2>
                         <p class="text-xs text-slate-400">Aus dem Kopf auf den Bildschirm – danach bewusst abschließen.</p>
                     </div>
                     <span class="text-xs font-bold text-blue-400">+25 XP</span>
@@ -704,7 +704,7 @@
         <section id="panel-memories" class="tab-panel hidden space-y-5">
             <form id="memoryForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-bold text-white">👧 Schöne Momente & Sprüche festhalten</h2>
+                    <h2 class="text-base font-bold text-white">👧 Momente & Sprüche</h2>
                     <span class="text-xs font-bold text-pink-400">+25 XP</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -729,13 +729,13 @@
             <div id="memoriesList" class="space-y-2.5"></div>
         </section>
 
-        <!-- ==================== TAB 6: ERFOLGE (50 SVG-ORDEN) ==================== -->
+        <!-- ==================== TAB 6: ERFOLGE (55 SVG-ORDEN) ==================== -->
         <section id="panel-album" class="tab-panel hidden space-y-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-white">🏆 Erfolge & SVG-Orden</h2>
-                        <p class="text-xs text-slate-300">55 einheitliche Vektor-Orden für alle App-Funktionen • Tippe auf einen Orden für Details</p>
+                        <h2 class="text-base sm:text-lg font-bold text-white">🏆 Erfolge & Orden</h2>
+                        <p class="text-xs text-slate-300">55 Meilensteine • Tippen für Details</p>
                     </div>
                     <span id="badgesCounter" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs font-extrabold">
                         0 / 55 freigeschaltet
@@ -773,19 +773,19 @@
         <section id="panel-pokedex" class="tab-panel hidden space-y-5">
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 <button type="button" id="subTabDexBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer">
-                    📖 Pokédex (Gen 1–3)
+                    📖 Pokédex
                 </button>
                 <button type="button" id="subTabCardsBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
-                    🎴 Karten-Album (Full-Art)
+                    🎴 TCG-Karten
                 </button>
                 <button type="button" id="subTabMetBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
                     🏛️ Schatzkammer
                 </button>
                 <button type="button" id="subTabAmiiboBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
-                    🎮 Amiibo-Regal
+                    🎮 Amiibo
                 </button>
                 <button type="button" id="subTabWpMuseumBtn" class="py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer">
-                    🏃 WP-Museum (120)
+                    🏃 WP-Museum
                 </button>
             </div>
 
@@ -852,7 +852,7 @@
                         <option value="flying">🕊️ Flug</option>
                     </select>
                     <button type="button" id="pokeViewModeBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-xs font-bold text-slate-200 transition cursor-pointer whitespace-nowrap">
-                        📒 Binder 3×3
+                        📒 3×3 Binder
                     </button>
                 </div>
             </div>
@@ -866,7 +866,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-white">🎴 Pokémon TCG Album (IR &amp; SIR)</h2>
-                            <p class="text-xs text-slate-400">Full-Art Pool via TCGdex (IR, SIR, UR, SEC, HR, Shiny Rare &amp; Shiny Ultra Rare) • Booster durch Level-Up, Überlauf-XP, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
+                            <p class="text-xs text-slate-400">IR, SIR, UR, SEC, HR, SR &amp; SUR • Packs via Level-Up, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
                         </div>
                         <span id="cardsCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
                             0 Karten
@@ -889,7 +889,7 @@
                                 #️⃣ Nach Dex-Nr.
                             </button>
                             <button type="button" id="openBoosterFromAlbumBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                                🎁 Booster öffnen (<span id="albumBoosterCount">0</span>)
+                                🎁 Öffnen (<span id="albumBoosterCount">0</span>)
                             </button>
                         </div>
                     </div>
@@ -933,8 +933,8 @@
                 <div class="bg-slate-900 border border-rose-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-white">🎮 Amiibo-Regal</h2>
-                            <p class="text-xs text-slate-400">Lokale Sammlung aus amiibo.json &amp; /images • Packs durch Wochen-Kiste, Triple-Ring (25%), Walking Pad 60 Min. &amp; 50k Schritte • Duplikat = +25 XP</p>
+                            <h2 class="text-base sm:text-lg font-bold text-white">🎮 Amiibo</h2>
+                            <p class="text-xs text-slate-400">Packs via Wochen-Kiste, Triple-Ring (25 %), WP 60 Min. &amp; 50k Schritte • Duplikat = +25 XP</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <span id="amiiboPacksBadge" class="px-3 py-1.5 rounded-full bg-slate-950 border border-rose-400/40 text-rose-200 text-xs font-extrabold">
@@ -950,7 +950,7 @@
                             <option value="all">Alle Serien</option>
                         </select>
                         <button type="button" id="drawAmiiboBtn" disabled class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                            🔒 Amiibo-Packs (0)
+                            🔒 Packs (0)
                         </button>
                     </div>
                 </div>
@@ -979,7 +979,7 @@
                             <option value="Küsten & Seen">🌊 Küsten &amp; Seen</option>
                         </select>
                         <button type="button" id="drawWpMuseumBtn" disabled class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                            🔒 WP-Packs (0)
+                            🔒 Packs (0)
                         </button>
                     </div>
                 </div>
@@ -1091,9 +1091,9 @@
                 <!-- 3. Pokémon & Amiibo Chancen -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
                     <div class="bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-3.5 space-y-1.5">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">📖 Pokédex (Gen 1–3)</h3>
-                        <p class="text-slate-300">• Normal-Shiny: <strong class="text-amber-300">1 : 16 (6,25%)</strong></p>
-                        <p class="text-slate-300">• WP 60 Min. Shiny: <strong class="text-amber-300">1 : 4 Bonus (29,7% gesamt)</strong></p>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">📖 Pokédex</h3>
+                        <p class="text-slate-300">• Normal: <strong class="text-amber-300">1 : 16 (6,25 %)</strong></p>
+                        <p class="text-slate-300">• WP 60 Min.: <strong class="text-amber-300">1 : 16 + 1 : 4 Bonus (≈ 29,7 % gesamt)</strong></p>
                         <p class="text-slate-300">• Duplikat: <strong class="text-emerald-300">+50 XP</strong> (Smart-Roll: 5 Versuche)</p>
                     </div>
                     <div class="bg-slate-950/90 border border-rose-500/30 rounded-2xl p-3.5 space-y-1.5">
@@ -1118,13 +1118,13 @@
                             <tr><td class="px-3 py-2 font-semibold">5k / 8k / 11k Tagesschritte</td><td class="px-3 py-2">Je 1 Pokémon (Gen 1–3)</td></tr>
                             <tr><td class="px-3 py-2 font-semibold">15.000-Schritte-Ei</td><td class="px-3 py-2">1 Pokémon (Gen 1–3)</td></tr>
                             <tr><td class="px-3 py-2 font-semibold">50.000-Schritte-Meilenstein</td><td class="px-3 py-2">1 Booster + 1 Schatzkammer + 1 Amiibo</td></tr>
-                            <tr><td class="px-3 py-2 font-semibold">Walking Pad 30 Min.</td><td class="px-3 py-2">1 Pokémon + 25 XP + 1 Schatzkammer + 50% Amiibo</td></tr>
-                            <tr><td class="px-3 py-2 font-semibold">Walking Pad 60 Min.</td><td class="px-3 py-2">1 Pokémon (1:4 Shiny) + 1 Booster + 1 Schatzkammer + 1 Amiibo</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Walking Pad 30 Min. / 7 %</td><td class="px-3 py-2">1 Pokémon + 25 XP + 1 Schatzkammer + 1 WP-Pack + 50% Amiibo</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Walking Pad 60 Min.</td><td class="px-3 py-2">1 Pokémon (1:4 Shiny) + 1 Booster + 1 Schatzkammer + 2 WP-Packs + 1 Amiibo</td></tr>
                             <tr><td class="px-3 py-2 font-semibold">Wochen-Boss (56k/Woche)</td><td class="px-3 py-2 text-amber-300">1 Legendäres Pokémon (Gen 1–3)</td></tr>
                             <tr><td class="px-3 py-2 font-semibold">Wochen-Ziel-Kiste (5 Tage)</td><td class="px-3 py-2">+150 XP + 1 Booster + 1 Schatzkammer + 1 Amiibo</td></tr>
                             <tr><td class="px-3 py-2 font-semibold">Triple-Ring (alle 3 Ringe)</td><td class="px-3 py-2">+75 XP + 1 Booster + 1 Schatzkammer + 25% Amiibo</td></tr>
                             <tr><td class="px-3 py-2 font-semibold">Level-Up / Überlauf-XP</td><td class="px-3 py-2">1 Booster (alle 5 Level zusätzlich +1 Schatzkammer & +1 Amiibo)</td></tr>
-                            <tr><td class="px-3 py-2 font-semibold">Aufgaben / Journal / Tresor / Tochter</td><td class="px-3 py-2">20–50 XP (+15 XP 2. Ring-Aufgabe) • Journal +30 XP • Tresor/Tochter +25 XP</td></tr>
+                            <tr><td class="px-3 py-2 font-semibold">Aufgaben / Journal / Tresor / Tochter</td><td class="px-3 py-2">Aufgabe: 20–50 XP (+15 XP Bonus) • Journal: +30 XP • Tresor/Tochter: +25 XP</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1134,7 +1134,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-base font-bold text-white">☁️ Supabase Cloud-Sync</h2>
-                        <p id="syncDetailStatus" class="text-xs text-emerald-400 mt-0.5">Verbunden mit user_progress</p>
+                        <p id="syncDetailStatus" class="text-xs text-emerald-400 mt-0.5">Cloud-Sync aktiv</p>
                     </div>
                     <button type="button" id="manualSyncBtn"
                         class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition cursor-pointer">
@@ -1152,10 +1152,10 @@
                 <div class="flex flex-wrap gap-3">
                     <button type="button" id="downloadBackupBtn"
                         class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition cursor-pointer">
-                        ⬇️ Backup herunterladen (.json)
+                        ⬇️ JSON exportieren
                     </button>
                     <label class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer">
-                        ⬆️ Backup wiederherstellen
+                        ⬆️ JSON importieren
                         <input type="file" id="uploadBackupInput" accept=".json,application/json" class="hidden">
                     </label>
                 </div>
@@ -1191,7 +1191,7 @@
             <div class="flex items-center justify-between gap-2">
                 <div>
                     <h3 class="text-lg font-extrabold text-amber-300">🎴 Booster-Pack öffnen</h3>
-                    <p id="boosterModalStatus" class="text-xs text-slate-300">Zieht 3 Karten (Illustration Rare &amp; Special Illustration Rare)</p>
+                    <p id="boosterModalStatus" class="text-xs text-slate-300">Zieht 3 Full-Art-Karten (IR, SIR, UR, SEC, HR, SR &amp; SUR)</p>
                 </div>
                 <button type="button" id="closeBoosterModalBtn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
             </div>
@@ -2377,7 +2377,7 @@
                     } else {
                         btn.disabled = true;
                         btn.className = "px-3.5 py-2 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-xs";
-                        btn.textContent = "🔒 Kiste (+150 XP)";
+                        btn.textContent = "🔒 5 Tage nötig (+150 XP)";
                     }
                 }
             }
@@ -2825,7 +2825,7 @@
                 showToast("👧 Erinnerung gespeichert! +25 XP", "success");
             }
 
-            // ==================== SVG-ORDEN GENERATOR & ALBUM (50 ORDEN) ====================
+            // ==================== SVG-ORDEN GENERATOR & ALBUM (55 ORDEN) ====================
             const SVG_MEDAL_ICONS = {
                 flame: '<path d="M12 3c.5 3-2 5-2 8a4 4 0 0 0 8 0c0-2-1-4-2-5-.5 2-2 3-2 1 0-1.5-1-3-2-4Z"/>',
                 shield: '<path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/>',
@@ -3496,7 +3496,7 @@
                     if (milestoneBonuses > 0) {
                         grantMetPack(milestoneBonuses, "Level-Meilenstein");
                         grantAmiiboPack(milestoneBonuses, "Level-Meilenstein");
-                        showToast("🎉 Level-Meilenstein! +" + milestoneBonuses + " Met-Pack & +" + milestoneBonuses + " Amiibo-Pack!", "success");
+                        showToast("🎉 Level-Meilenstein! +" + milestoneBonuses + " Schatzkammer-Pack & +" + milestoneBonuses + " Amiibo-Pack!", "success");
                     }
                 }
                 if (info.overflowCount > prevOver) {
@@ -4614,7 +4614,7 @@ if (r < 0.01 && surPool.length > 0) {
                     btn.disabled = packs <= 0;
                     btn.textContent = packs > 0
                         ? ("🎁 Amiibo-Pack öffnen (" + packs + ")")
-                        : "🔒 Amiibo-Packs (0)";
+                        : "🔒 Packs (0)";
                 }
 
                 const sel = byId("amiiboSeriesFilter");
@@ -5311,7 +5311,7 @@ if (r < 0.01 && surPool.length > 0) {
                     byId("pokeViewModeBtn").addEventListener("click", function () {
                         pokeBinderMode = !pokeBinderMode;
                         pokeBinderPage = 1;
-                        this.textContent = pokeBinderMode ? "▦ Grid-Ansicht" : "📒 Binder 3×3";
+                        this.textContent = pokeBinderMode ? "▦ 4er-Raster" : "📒 3×3 Binder";
                         renderPokedex();
                     });
                 }
@@ -5605,7 +5605,7 @@ if (r < 0.01 && surPool.length > 0) {
             if (badge) badge.textContent = col.length + " / 120 Karten";
             if (drawBtn) {
                 drawBtn.disabled = packs <= 0;
-                drawBtn.textContent = packs > 0 ? ("🎁 WP-Pack öffnen (" + packs + ")") : "🔒 WP-Packs (0)";
+                drawBtn.textContent = packs > 0 ? ("🎁 WP-Pack öffnen (" + packs + ")") : "🔒 Packs (0)";
             }
             if (!grid) return;
             grid.innerHTML = "";
