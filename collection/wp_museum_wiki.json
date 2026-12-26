@@ -13,7 +13,12 @@
     "stat2_value": "Himalaya",
     "stat3_label": "Erstbesteigung",
     "stat3_value": "1953",
-    "image": "./wp_museum/mount_everest.jpg"
+    "image": "./wp_museum/mount_everest.jpg",
+    "facts": [
+      "Liegt im Mahalangur Himal an der Grenze zwischen Nepal und Tibet und wächst durch Tektonik leicht weiter.",
+      "Die erste bestätigte Besteigung gelang Edmund Hillary und Tenzing Norgay am 29. Mai 1953.",
+      "In der Todeszone oberhalb von ca. 8.000 Metern ist der Sauerstoffpartialdruck extrem niedrig."
+    ]
   },
   {
     "id": "olympus_mons",
@@ -29,7 +34,12 @@
     "stat2_value": "Schildvulkan",
     "stat3_label": "Durchmesser",
     "stat3_value": "ca. 600 km",
-    "image": "./wp_museum/olympus_mons.jpg"
+    "image": "./wp_museum/olympus_mons.jpg",
+    "facts": [
+      "Ist der höchste bekannte Vulkan im Sonnensystem und rund zweieinhalb Mal so hoch wie der Mount Everest.",
+      "Die flache Schildform entstand durch langanhaltende, dünnflüssige Lavaergüsse ohne Plattentektonik-Versatz.",
+      "Die Gipfelcaldera misst rund 85 Kilometer Länge und wird von Steilwänden eingerahmt."
+    ]
   },
   {
     "id": "k2_mountain",
@@ -45,7 +55,12 @@
     "stat2_value": "Karakorum",
     "stat3_label": "Erstbesteigung",
     "stat3_value": "1954",
-    "image": "./wp_museum/k2_mountain.jpg"
+    "image": "./wp_museum/k2_mountain.jpg",
+    "facts": [
+      "Gilt wegen steiler Flanken, Wetterstürzen und objektiver Gefahren als einer der anspruchsvollsten Achttausender.",
+      "Die Wintererstbesteigung gelang erst im Januar 2021 einem nepalesischen Bergsteigerteam.",
+      "Der Name stammt aus der trigonometrischen Vermessung des Karakorum im 19. Jahrhundert."
+    ]
   },
   {
     "id": "matterhorn",
@@ -61,7 +76,12 @@
     "stat2_value": "Walliser Alpen",
     "stat3_label": "Erstbesteigung",
     "stat3_value": "1865",
-    "image": "./wp_museum/matterhorn.jpg"
+    "image": "./wp_museum/matterhorn.jpg",
+    "facts": [
+      "Die markante Pyramidenform entstand durch glaziale Erosion von mehreren Gletschern gleichzeitig.",
+      "Die Erstbesteigung 1865 endete beim Abstieg tragisch mit dem Tod von vier Seilschaftsmitgliedern.",
+      "Die Nordwand gehört zu den sechs großen Nordwänden der Alpen."
+    ]
   },
   {
     "id": "kilimanjaro",
@@ -77,7 +97,12 @@
     "stat2_value": "Schichtvulkan",
     "stat3_label": "Lage",
     "stat3_value": "Ostafrika",
-    "image": "./wp_museum/kilimanjaro.jpg"
+    "image": "./wp_museum/kilimanjaro.jpg",
+    "facts": [
+      "Ist der höchste Berg Afrikas und als freistehendes Massiv kein Teil eines Faltengebirges.",
+      "Vereint alle Klimazonen von tropischer Savanne am Fuß bis zu Gletschern am Kibo-Krater.",
+      "Die Gletscherkappe schrumpft seit Jahrzehnten deutlich."
+    ]
   },
   {
     "id": "denali",
@@ -93,7 +118,12 @@
     "stat2_value": "Alaskakette",
     "stat3_label": "Schartenhöhe",
     "stat3_value": "6.144 m",
-    "image": "./wp_museum/denali.jpg"
+    "image": "./wp_museum/denali.jpg",
+    "facts": [
+      "Besitzt eine der größten Schartenhöhen der Erde und ragt extrem steil aus dem Tiefland auf.",
+      "Durch die hohe geografische Breite herrschen selbst im Sommer arktische Bedingungen.",
+      "2015 wurde der offizielle Name wieder auf den athabaskischen Namen Denali geändert."
+    ]
   },
   {
     "id": "aconcagua",
@@ -109,7 +139,12 @@
     "stat2_value": "Anden",
     "stat3_label": "Kontinent",
     "stat3_value": "Südamerika",
-    "image": "./wp_museum/aconcagua.jpg"
+    "image": "./wp_museum/aconcagua.jpg",
+    "facts": [
+      "Ist der höchste Berg Amerikas sowie der höchste Gipfel außerhalb Asiens.",
+      "Liegt im trockenen Teil der Anden und kommt technisch ohne Seil- und Kletterpassagen aus.",
+      "Starke Höhenwinde und rasche Wetterwechsel prägen die Aufstiege."
+    ]
   },
   {
     "id": "mont_blanc",
@@ -125,7 +160,12 @@
     "stat2_value": "Alpen",
     "stat3_label": "Erstbesteigung",
     "stat3_value": "1786",
-    "image": "./wp_museum/mont_blanc.jpg"
+    "image": "./wp_museum/mont_blanc.jpg",
+    "facts": [
+      "Ist der höchste Gipfel der Alpen und wird von ausgedehnten Gletschern wie dem Mer de Glace flankiert.",
+      "Die Erstbesteigung 1786 durch Jacques Balmat und Michel Paccard gilt als Meilenstein des Alpinismus.",
+      "Die genaue Gipfelhöhe schwankt leicht durch Schnee- und Eisauflage."
+    ]
   },
   {
     "id": "zugspitze",
@@ -141,7 +181,12 @@
     "stat2_value": "Wetterstein",
     "stat3_label": "Erstbesteigung",
     "stat3_value": "1820",
-    "image": "./wp_museum/zugspitze.jpg"
+    "image": "./wp_museum/zugspitze.jpg",
+    "facts": [
+      "Ist mit 2.962 Metern der höchste Berg Deutschlands und liegt an der Grenze zu Tirol.",
+      "Drei Zahnrad- und Seilbahnen erschließen den Gipfel von deutscher und österreichischer Seite.",
+      "Auf dem Plateau befindet sich eine der ältesten Höhenforschungsstationen."
+    ]
   },
   {
     "id": "grossglockner",
@@ -157,7 +202,12 @@
     "stat2_value": "Hohe Tauern",
     "stat3_label": "Erstbesteigung",
     "stat3_value": "1800",
-    "image": "./wp_museum/grossglockner.jpg"
+    "image": "./wp_museum/grossglockner.jpg",
+    "facts": [
+      "Ist der höchste Berg Österreichs und Teil der Gruppe Glocknerkamm in den Hohen Tauern.",
+      "Die Pasterze am Fuß ist der längste Gletscher der Ostalpen.",
+      "Die Erstbesteigung fand im Jahr 1800 unter Beteiligung von Fürstbischof Salm statt."
+    ]
   },
   {
     "id": "watzmann",
@@ -173,7 +223,12 @@
     "stat2_value": "Berchtesgadener Alpen",
     "stat3_label": "Ostwand",
     "stat3_value": "1.800 m",
-    "image": "./wp_museum/watzmann.jpg"
+    "image": "./wp_museum/watzmann.jpg",
+    "facts": [
+      "Das Massiv umfasst Mittel-, Süd- und Hocheck-Gipfel und ist eng mit alpinen Sagen verknüpft.",
+      "Die Ostwand fällt rund 1.800 Meter fast senkrecht zum Königssee ab.",
+      "Die Watzmann-Überschreitung zählt zu den bekanntesten Gratwanderungen der Ostalpen."
+    ]
   },
   {
     "id": "mount_fuji",
@@ -189,7 +244,12 @@
     "stat2_value": "Schichtvulkan",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/mount_fuji.jpg"
+    "image": "./wp_museum/mount_fuji.jpg",
+    "facts": [
+      "Der nahezu symmetrische Stratovulkan liegt rund 100 Kilometer südwestlich von Tokio.",
+      "Die letzte dokumentierte Eruption fand 1707/1708 (Hōei-Ausbruch) statt.",
+      "Seit 2013 gehört er als Kulturstätte zum UNESCO-Welterbe."
+    ]
   },
   {
     "id": "feldberg_black_forest",
@@ -205,7 +265,12 @@
     "stat2_value": "Schwarzwald",
     "stat3_label": "Typ",
     "stat3_value": "Mittelgebirge",
-    "image": "./wp_museum/feldberg_black_forest.jpg"
+    "image": "./wp_museum/feldberg_black_forest.jpg",
+    "facts": [
+      "Ist die höchste Erhebung der deutschen Mittelgebirge außerhalb der Alpen.",
+      "Der Seebuck-Gipfel trägt den Bismarckturm und eine Wetterstation.",
+      "Bietet bei klarer Sicht Weitblicke bis zu den Schweizer Alpen."
+    ]
   },
   {
     "id": "brocken_harz",
@@ -221,7 +286,12 @@
     "stat2_value": "Harz",
     "stat3_label": "Nebeltage",
     "stat3_value": "ca. 306 / Jahr",
-    "image": "./wp_museum/brocken_harz.jpg"
+    "image": "./wp_museum/brocken_harz.jpg",
+    "facts": [
+      "Durch das eigene Höhenklima herrschen an über 300 Tagen im Jahr Nebel oder Wolken.",
+      "Die Brockenbahn fährt historisch auf Schmalspur bis zum Gipfel.",
+      "Der Berg war im Kalten Krieg Sperrgebiet und Abhörstandort."
+    ]
   },
   {
     "id": "fichtelberg",
@@ -237,7 +307,12 @@
     "stat2_value": "Erzgebirge",
     "stat3_label": "Typ",
     "stat3_value": "Mittelgebirge",
-    "image": "./wp_museum/fichtelberg.jpg"
+    "image": "./wp_museum/fichtelberg.jpg",
+    "facts": [
+      "Ist der höchste Berg Sachsens und durch eine Seilbahn mit Oberwiesenthal verbunden.",
+      "Auf dem Gipfel steht eine der ältesten Wetterwarten Deutschlands.",
+      "Im Winter bildet er ein Zentrum des Wintersports im Erzgebirge."
+    ]
   },
   {
     "id": "pacific_crest_trail",
@@ -253,7 +328,12 @@
     "stat2_value": "Fernwanderweg",
     "stat3_label": "Dauer",
     "stat3_value": "4–6 Monate",
-    "image": "./wp_museum/pacific_crest_trail.jpg"
+    "image": "./wp_museum/pacific_crest_trail.jpg",
+    "facts": [
+      "Verläuft von der mexikanischen Grenze in Kalifornien bis zur kanadischen Grenze in Washington.",
+      "Durchquert Wüsten, die Sierra Nevada und die Kaskadenkette mit über 130.000 Höhenmetern.",
+      "Viele Thru-Hiker benötigen rund fünf Monate für die gesamte Strecke."
+    ]
   },
   {
     "id": "appalachian_trail",
@@ -269,7 +349,12 @@
     "stat2_value": "Fernwanderweg",
     "stat3_label": "Bundesstaaten",
     "stat3_value": "14",
-    "image": "./wp_museum/appalachian_trail.jpg"
+    "image": "./wp_museum/appalachian_trail.jpg",
+    "facts": [
+      "Führt vom Springer Mountain in Georgia bis zum Mount Katahdin in Maine.",
+      "Wurde ab den 1920er-Jahren maßgeblich durch Benton MacKaye und Ehrenamtliche angelegt.",
+      "Ist einer der berühmtesten Fernwanderwege Nordamerikas mit dichtem Hüttennetz."
+    ]
   },
   {
     "id": "inca_trail",
@@ -285,7 +370,12 @@
     "stat2_value": "4.215 m",
     "stat3_label": "Ziel",
     "stat3_value": "Machu Picchu",
-    "image": "./wp_museum/inca_trail.jpg"
+    "image": "./wp_museum/inca_trail.jpg",
+    "facts": [
+      "Folgt historischen Pfaden des Inkareichs durch Nebelwald und Hochgebirgspässe.",
+      "Der Dead Woman’s Pass überschreitet rund 4.215 Meter Höhe.",
+      "Der Zugang ist streng kontingentiert und nur mit Genehmigung möglich."
+    ]
   },
   {
     "id": "tour_du_mont_blanc",
@@ -301,7 +391,12 @@
     "stat2_value": "+10.000 hm",
     "stat3_label": "Länder",
     "stat3_value": "3",
-    "image": "./wp_museum/tour_du_mont_blanc.jpg"
+    "image": "./wp_museum/tour_du_mont_blanc.jpg",
+    "facts": [
+      "Umrundet das Mont-Blanc-Massiv im Uhrzeigersinn oder gegen den Uhrzeigersinn über Pässe und Täler.",
+      "Quert Frankreich, Italien und die Schweiz und bietet vielfältige Hütten- und Etappenoptionen.",
+      "Wird oft in 10 bis 12 Tagesetappen absolviert."
+    ]
   },
   {
     "id": "milford_track",
@@ -317,7 +412,12 @@
     "stat2_value": "4 Tage",
     "stat3_label": "Region",
     "stat3_value": "Fiordland",
-    "image": "./wp_museum/milford_track.jpg"
+    "image": "./wp_museum/milford_track.jpg",
+    "facts": [
+      "Verläuft durch Regenwälder, Gletschertäler und Fjorde im Südwesten Neuseelands.",
+      "Gehört zu den „Great Walks“ und ist saisonal streng limitiert.",
+      "Der Mackinnon Pass bildet den höchsten Punkt der Route."
+    ]
   },
   {
     "id": "camino_de_santiago",
@@ -333,7 +433,12 @@
     "stat2_value": "Pilgerweg",
     "stat3_label": "Ziel",
     "stat3_value": "Santiago",
-    "image": "./wp_museum/camino_de_santiago.jpg"
+    "image": "./wp_museum/camino_de_santiago.jpg",
+    "facts": [
+      "Der Camino Francés ist die historisch meistbegangene Route nach Santiago de Compostela.",
+      "Die Jakobsmuschel und gelbe Pfeile dienen als traditionelle Wegmarkierung.",
+      "Vereint spirituelle, kulturelle und sportliche Motive."
+    ]
   },
   {
     "id": "laugavegur_trail",
@@ -349,7 +454,12 @@
     "stat2_value": "3–4 Tage",
     "stat3_label": "Landschaft",
     "stat3_value": "Vulkane & Eis",
-    "image": "./wp_museum/laugavegur_trail.jpg"
+    "image": "./wp_museum/laugavegur_trail.jpg",
+    "facts": [
+      "Verbindet die Geothermalgebiete von Landmannalaugar mit dem Tal Þórsmörk.",
+      "Bunte Rhyolithberge, Obsidianfelder und schwarze Sander sorgen für extreme Kontraste.",
+      "Wird meist im Hochsommer begangen, da Schneefelder lange liegen bleiben."
+    ]
   },
   {
     "id": "west_highland_way",
@@ -365,7 +475,12 @@
     "stat2_value": "6–8 Tage",
     "stat3_label": "Ziel",
     "stat3_value": "Fort William",
-    "image": "./wp_museum/west_highland_way.jpg"
+    "image": "./wp_museum/west_highland_way.jpg",
+    "facts": [
+      "Startet in Milngavie bei Glasgow und führt am Loch Lomond entlang nach Fort William.",
+      "Kombiniert Uferwege, Moorlandschaften und den Aufstieg ins Glen Coe.",
+      "Ist einer der beliebtesten Weitwanderwege Schottlands."
+    ]
   },
   {
     "id": "kungsleden",
@@ -381,7 +496,12 @@
     "stat2_value": "Fernwanderweg",
     "stat3_label": "Region",
     "stat3_value": "Arktis",
-    "image": "./wp_museum/kungsleden.jpg"
+    "image": "./wp_museum/kungsleden.jpg",
+    "facts": [
+      "Verläuft rund 440 Kilometer durch das schwedische Lappland, teils nördlich des Polarkreises.",
+      "Der nördliche Abschnitt zwischen Abisko und Nikkaluokta ist besonders stark frequentiert.",
+      "Einfache STF-Hütten und das Jedermannsrecht prägen das Erlebnis."
+    ]
   },
   {
     "id": "malerweg",
@@ -397,7 +517,12 @@
     "stat2_value": "+3.600 hm",
     "stat3_label": "Region",
     "stat3_value": "Elbsandstein",
-    "image": "./wp_museum/malerweg.jpg"
+    "image": "./wp_museum/malerweg.jpg",
+    "facts": [
+      "Führt in acht Etappen durch die bizarren Felslandschaften des Elbsandsteingebirges.",
+      "Der Name geht auf Maler der Romantik wie Caspar David Friedrich und Ludwig Richter zurück.",
+      "Zahlreiche Stiegen und Aussichten wechseln sich mit tiefen Gründen ab."
+    ]
   },
   {
     "id": "westweg",
@@ -413,7 +538,12 @@
     "stat2_value": "Pforzheim–Basel",
     "stat3_label": "Höchster Punkt",
     "stat3_value": "Feldberg",
-    "image": "./wp_museum/westweg.jpg"
+    "image": "./wp_museum/westweg.jpg",
+    "facts": [
+      "Ist der älteste Fernwanderweg des Schwarzwalds (angelegt 1900).",
+      "Verläuft auf dem Kamm von Pforzheim nach Basel und teilt sich am Titisee in zwei Varianten.",
+      "Bietet abwechslungsreiche Übergänge von Tannenwäldern zu Hochflächen."
+    ]
   },
   {
     "id": "rheinsteig",
@@ -429,7 +559,12 @@
     "stat2_value": "+11.700 hm",
     "stat3_label": "Etappen",
     "stat3_value": "21",
-    "image": "./wp_museum/rheinsteig.jpg"
+    "image": "./wp_museum/rheinsteig.jpg",
+    "facts": [
+      "Verläuft hoch über dem Mittelrheintal zwischen Bonn und Wiesbaden.",
+      "Ist bekannt für steile Weinberge, Burgenblicke und anspruchsvolle Auf- und Abstiege.",
+      "Enthält zahlreiche Zuwegungen zu Bahnhöfen im Tal."
+    ]
   },
   {
     "id": "rennsteig",
@@ -445,7 +580,12 @@
     "stat2_value": "Kammweg",
     "stat3_label": "Gebirge",
     "stat3_value": "Thüringer Wald",
-    "image": "./wp_museum/rennsteig.jpg"
+    "image": "./wp_museum/rennsteig.jpg",
+    "facts": [
+      "Ist ein historischer Höhen- und Grenzweg auf dem Kamm des Thüringer Waldes und Schiefergebirges.",
+      "Grenzsteine entlang der Route zeugen von jahrhundertealter Territorialgeschichte.",
+      "Der GutsMuths-Rennsteiglauf gehört zu den größten Landschaftsläufen Europas."
+    ]
   },
   {
     "id": "harzer_hexenstieg",
@@ -461,7 +601,12 @@
     "stat2_value": "Brocken (1.141 m)",
     "stat3_label": "Etappen",
     "stat3_value": "5",
-    "image": "./wp_museum/harzer_hexenstieg.jpg"
+    "image": "./wp_museum/harzer_hexenstieg.jpg",
+    "facts": [
+      "Quert den Harz von Osterode am Harz bis Thale über den Brocken.",
+      "Kombiniert Talsperren, Hochmoore und das Bodetal.",
+      "Ist sowohl als Wanderroute als auch in Teilen für Mountainbiker ausgeschildert."
+    ]
   },
   {
     "id": "neckarsteig",
@@ -477,7 +622,12 @@
     "stat2_value": "Heidelberg–Bad Wimpfen",
     "stat3_label": "Etappen",
     "stat3_value": "9",
-    "image": "./wp_museum/neckarsteig.jpg"
+    "image": "./wp_museum/neckarsteig.jpg",
+    "facts": [
+      "Verbindet Heidelberg und Bad Wimpfen durch das Neckartal und den Odenwald.",
+      "Bietet Burgen, enge Flussschleifen und aussichtsreiche Waldpassagen.",
+      "Ist durch den „N“-Logo durchgängig markiert."
+    ]
   },
   {
     "id": "grand_canyon",
@@ -493,7 +643,12 @@
     "stat2_value": "1.857 m",
     "stat3_label": "Typ",
     "stat3_value": "Schlucht",
-    "image": "./wp_museum/grand_canyon.jpg"
+    "image": "./wp_museum/grand_canyon.jpg",
+    "facts": [
+      "Der Colorado River hat über Millionen Jahre Gesteinsschichten aus rund zwei Milliarden Jahren freigelegt.",
+      "Die sichtbaren Schichten wirken wie ein geologisches Archiv der Erdgeschichte.",
+      "Das Mikroklima unterscheidet sich deutlich zwischen Rim und Schluchtgrund."
+    ]
   },
   {
     "id": "zhangjiajie",
@@ -509,7 +664,12 @@
     "stat2_value": "200 m",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/zhangjiajie.jpg"
+    "image": "./wp_museum/zhangjiajie.jpg",
+    "facts": [
+      "Die Quarzsandstein-Säulen entstanden durch Verwitterung, Erosion und subtropische Vegetation.",
+      "Die Region inspirierte visuell die schwebenden Inseln im Film *Avatar*.",
+      "Aufzüge, Stege und Seilbahnen erschließen die Steilwände."
+    ]
   },
   {
     "id": "pamukkale",
@@ -525,7 +685,12 @@
     "stat2_value": "Thermalquellen",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/pamukkale.jpg"
+    "image": "./wp_museum/pamukkale.jpg",
+    "facts": [
+      "Kalkhaltiges Thermalwasser lagert weißen Travertin an den Hängen ab.",
+      "Die antike Kurstadt Hierapolis liegt direkt oberhalb der Sinterterrassen.",
+      "Schutzmaßnahmen regulieren das Betreten, um Verfärbungen und Schäden zu begrenzen."
+    ]
   },
   {
     "id": "uluru",
@@ -541,7 +706,12 @@
     "stat2_value": "9,4 km",
     "stat3_label": "Gestein",
     "stat3_value": "Arkose-Sandstein",
-    "image": "./wp_museum/uluru.jpg"
+    "image": "./wp_museum/uluru.jpg",
+    "facts": [
+      "Ist ein Monolith aus Arkose-Sandstein, dessen sichtbarer Teil nur einen Bruchteil der Masse ausmacht.",
+      "Bei Sonnenauf- und -untergang wechselt die Farbe durch Lichtstreuung von Ocker zu Tiefrot.",
+      "Ist für die Anangu ein zentrales spirituelles Heiligtum."
+    ]
   },
   {
     "id": "victoria_falls",
@@ -557,7 +727,12 @@
     "stat2_value": "108 m",
     "stat3_label": "Fluss",
     "stat3_value": "Sambesi",
-    "image": "./wp_museum/victoria_falls.jpg"
+    "image": "./wp_museum/victoria_falls.jpg",
+    "facts": [
+      "Der lokale Name „Mosi-oa-Tunya“ bedeutet „Donnernder Rauch“.",
+      "Das Wasser stürzt in eine schmale Basaltspalte, die eine Kaskade von Schluchten bildet.",
+      "Die Wassermenge schwankt stark zwischen Regen- und Trockenzeit."
+    ]
   },
   {
     "id": "iguazu_falls",
@@ -573,7 +748,12 @@
     "stat2_value": "ca. 275",
     "stat3_label": "Max. Höhe",
     "stat3_value": "82 m",
-    "image": "./wp_museum/iguazu_falls.jpg"
+    "image": "./wp_museum/iguazu_falls.jpg",
+    "facts": [
+      "Besteht aus hunderten einzelnen Fällen an der Grenze zwischen Argentinien und Brasilien.",
+      "Der „Teufelsschlund“ (Garganta del Diablo) ist der eindrucksvollste U-förmige Abbruch.",
+      "Ist breiter als die Victoriafälle, erreicht aber je nach Abschnitt geringere Fallhöhen."
+    ]
   },
   {
     "id": "giants_causeway",
@@ -589,7 +769,12 @@
     "stat2_value": "Basalt",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/giants_causeway.jpg"
+    "image": "./wp_museum/giants_causeway.jpg",
+    "facts": [
+      "Rund 40.000 meist sechseckige Basaltsäulen entstanden durch rasche Abkühlung von Lava.",
+      "Der Mythos erzählt von einem Damm des Riesen Finn MacCool nach Schottland.",
+      "Gehört seit 1986 zum UNESCO-Weltnaturerbe."
+    ]
   },
   {
     "id": "antelope_canyon",
@@ -605,7 +790,12 @@
     "stat2_value": "Navajo-Sandstein",
     "stat3_label": "Tiefe",
     "stat3_value": "bis 37 m",
-    "image": "./wp_museum/antelope_canyon.jpg"
+    "image": "./wp_museum/antelope_canyon.jpg",
+    "facts": [
+      "Ein enger Slot Canyon, der vor allem durch Sturzfluten und Erosion geformt wurde.",
+      "Lichtstrahlen erzeugen zur Mittagszeit intensive Farb- und Kontrastspiele an den Sandsteinwänden.",
+      "Der Besuch ist wegen Sturzflutrisikos nur mit Führung möglich."
+    ]
   },
   {
     "id": "verdon_gorge",
@@ -621,7 +811,12 @@
     "stat2_value": "bis 700 m",
     "stat3_label": "Fluss",
     "stat3_value": "Verdon",
-    "image": "./wp_museum/verdon_gorge.jpg"
+    "image": "./wp_museum/verdon_gorge.jpg",
+    "facts": [
+      "Gilt als einer der tiefsten und eindrucksvollsten Canyons Europas.",
+      "Der türkisfarbene Fluss mündet in den Stausee Lac de Sainte-Croix.",
+      "Ist ein Zentrum für Klettern, Kajakfahren und Panorama-Straßen."
+    ]
   },
   {
     "id": "drachenschlucht",
@@ -637,7 +832,12 @@
     "stat2_value": "68 cm",
     "stat3_label": "Region",
     "stat3_value": "Eisenach",
-    "image": "./wp_museum/drachenschlucht.jpg"
+    "image": "./wp_museum/drachenschlucht.jpg",
+    "facts": [
+      "Eine schmale Konglomerat-Klamm bei Eisenach, in der der Bach teils direkt unter dem Steg fließt.",
+      "An der engsten Stelle trennen die Felswände oft nur gut einen halben bis knapp einen Meter.",
+      "Geht nahtlos in die Landgrafenschlucht über."
+    ]
   },
   {
     "id": "partnachklamm",
@@ -653,7 +853,12 @@
     "stat2_value": "bis 80 m",
     "stat3_label": "Ort",
     "stat3_value": "Garmisch",
-    "image": "./wp_museum/partnachklamm.jpg"
+    "image": "./wp_museum/partnachklamm.jpg",
+    "facts": [
+      "Die Partnach hat sich tief in den Kalkstein gegraben; Wege führen durch Tunnel und über Brücken.",
+      "Im Winter bilden gefrorene Wasserfälle bizarre Eisvorhänge.",
+      "Liegt unweit von Garmisch-Partenkirchen am Fuße des Wettersteingebirges."
+    ]
   },
   {
     "id": "teufelstisch",
@@ -669,7 +874,12 @@
     "stat2_value": "Buntsandstein",
     "stat3_label": "Typ",
     "stat3_value": "Pilzfelsen",
-    "image": "./wp_museum/teufelstisch.jpg"
+    "image": "./wp_museum/teufelstisch.jpg",
+    "facts": [
+      "Ein Pilzfelsen aus Buntsandstein, dessen Deckplatte durch unterschiedliche Verwitterung stehen blieb.",
+      "Ist ein Wahrzeichen des Pfälzerwaldes und Teil des Dahner Felsenlandes.",
+      "Umgeben von einem familienfreundlichen Wanderweg."
+    ]
   },
   {
     "id": "externsteine",
@@ -685,7 +895,12 @@
     "stat2_value": "Sandstein",
     "stat3_label": "Gebirge",
     "stat3_value": "Teutoburger Wald",
-    "image": "./wp_museum/externsteine.jpg"
+    "image": "./wp_museum/externsteine.jpg",
+    "facts": [
+      "Markante Sandstein-Felsformation im Teutoburger Wald mit frühgeschichtlichen und mittelalterlichen Spuren.",
+      "Auf einem Felsen befindet sich eine in den Stein gehauene Grottenkapelle.",
+      "Ist sowohl ein geologisches Naturdenkmal als auch ein viel diskutierter Geschichtsort."
+    ]
   },
   {
     "id": "triberg_waterfalls",
@@ -701,7 +916,12 @@
     "stat2_value": "7",
     "stat3_label": "Region",
     "stat3_value": "Schwarzwald",
-    "image": "./wp_museum/triberg_waterfalls.jpg"
+    "image": "./wp_museum/triberg_waterfalls.jpg",
+    "facts": [
+      "Gehören zu den höchsten Wasserfällen Deutschlands und stürzen über Granitstufen der Gutach.",
+      "Mehrere Rundwege erschließen unterschiedliche Aussichtspunkte.",
+      "Wurden früh touristisch erschlossen und sind ganzjährig zugänglich."
+    ]
   },
   {
     "id": "blautopf",
@@ -717,7 +937,12 @@
     "stat2_value": "Karstquelle",
     "stat3_label": "Ort",
     "stat3_value": "Blaubeuren",
-    "image": "./wp_museum/blautopf.jpg"
+    "image": "./wp_museum/blautopf.jpg",
+    "facts": [
+      "Die intensive Blaufärbung entsteht durch Lichtstreuung an feinsten Kalkpartikeln im Wasser.",
+      "Speist sich aus einem weit verzweigten unterirdischen Karsthöhlensystem der Schwäbischen Alb.",
+      "Ist eng mit der Sage der „Schönen Lau“ verknüpft."
+    ]
   },
   {
     "id": "torres_del_paine",
@@ -733,7 +958,12 @@
     "stat2_value": "1959",
     "stat3_label": "Lage",
     "stat3_value": "Südanden",
-    "image": "./wp_museum/torres_del_paine.jpg"
+    "image": "./wp_museum/torres_del_paine.jpg",
+    "facts": [
+      "Berühmt für die Granittürme („Cuernos“ und „Torres“) und türkisfarbene Gletscherseen.",
+      "Extreme Winde („Patagonische Winde“) prägen Klima und Vegetation.",
+      "Der W-Trek und der O-Circuit gehören zu den Top-Routen Südamerikas."
+    ]
   },
   {
     "id": "serengeti_np",
@@ -749,7 +979,12 @@
     "stat2_value": "1951",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/serengeti_np.jpg"
+    "image": "./wp_museum/serengeti_np.jpg",
+    "facts": [
+      "Schauplatz der größten zusammenhängenden Tierwanderung (Gnus, Zebras, Gazellen) der Erde.",
+      "Weite Savannen wechseln mit Kopjes (Granitfelsen) und Akazienbeständen.",
+      "Der Name leitet sich vom Maa-Wort für „endloses Land“ ab."
+    ]
   },
   {
     "id": "fiordland_np",
@@ -765,7 +1000,12 @@
     "stat2_value": "1952",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/fiordland_np.jpg"
+    "image": "./wp_museum/fiordland_np.jpg",
+    "facts": [
+      "Eiszeitliche Gletscher formten tiefe Fjorde mit steilen Wänden und dichtem Regenwald.",
+      "Enthält den Milford Sound und den Doubtful Sound.",
+      "Ist dünn besiedelt und größtenteils nur zu Fuß, per Boot oder Flugzeug erreichbar."
+    ]
   },
   {
     "id": "yosemite",
@@ -781,7 +1021,12 @@
     "stat2_value": "1890",
     "stat3_label": "Highlight",
     "stat3_value": "El Capitan",
-    "image": "./wp_museum/yosemite.jpg"
+    "image": "./wp_museum/yosemite.jpg",
+    "facts": [
+      "Granitmonolithe wie El Capitan und Half Dome entstanden durch Gletscherschliff im Yosemite Valley.",
+      "Haine von Riesenmammutbäumen (Mariposa Grove) gehören zum Schutzgebiet.",
+      "Der Yosemite Falls zählt zu den höchsten Wasserfällen Nordamerikas."
+    ]
   },
   {
     "id": "yellowstone",
@@ -797,7 +1042,12 @@
     "stat2_value": "1872",
     "stat3_label": "Typ",
     "stat3_value": "Supervulkan",
-    "image": "./wp_museum/yellowstone.jpg"
+    "image": "./wp_museum/yellowstone.jpg",
+    "facts": [
+      "Wurde 1872 als erster Nationalpark der Welt gegründet.",
+      "Sitzt über einem aktiven hydrothermalen System mit rund der Hälfte aller Geysire der Erde.",
+      "Bietet ganzjährige Wildtierbeobachtungen wie Bisons, Wölfe und Grizzlys."
+    ]
   },
   {
     "id": "banff_national_park",
@@ -813,7 +1063,12 @@
     "stat2_value": "1885",
     "stat3_label": "Gebirge",
     "stat3_value": "Rocky Mountains",
-    "image": "./wp_museum/banff_national_park.jpg"
+    "image": "./wp_museum/banff_national_park.jpg",
+    "facts": [
+      "Ist der älteste Nationalpark Kanadas und Teil des UNESCO-Welterbes der Rocky Mountains.",
+      "Gletschermehl färbt Seen wie den Lake Louise und Moraine Lake intensiv türkis.",
+      "Verbindet hochalpine Gipfel mit historischer Eisenbahn- und Tourismusgeschichte."
+    ]
   },
   {
     "id": "zion_national_park",
@@ -829,7 +1084,12 @@
     "stat2_value": "1919",
     "stat3_label": "Highlight",
     "stat3_value": "Angels Landing",
-    "image": "./wp_museum/zion_national_park.jpg"
+    "image": "./wp_museum/zion_national_park.jpg",
+    "facts": [
+      "Steile Navajo-Sandsteinwände prägen den Zion Canyon und die Schlucht „The Narrows“.",
+      "Der Virgin River hat die tiefen Canyons in das Plateau geschnitten.",
+      "Ein Shuttle-System reduziert den Autoverkehr im Haupttal."
+    ]
   },
   {
     "id": "sequoia_np",
@@ -845,7 +1105,12 @@
     "stat2_value": "1890",
     "stat3_label": "Highlight",
     "stat3_value": "Riesenmammutbäume",
-    "image": "./wp_museum/sequoia_np.jpg"
+    "image": "./wp_museum/sequoia_np.jpg",
+    "facts": [
+      "Schützt gewaltige Riesenmammutbäume, darunter den General Sherman Tree nach Volumen.",
+      "Die dicke, faserige Borke schützt die Bäume vor Bodenfeuern.",
+      "Reicht von Vorgebirgen bis in hochalpine Regionen der Sierra Nevada."
+    ]
   },
   {
     "id": "kruger_np",
@@ -861,7 +1126,12 @@
     "stat2_value": "1898",
     "stat3_label": "Typ",
     "stat3_value": "Savanne",
-    "image": "./wp_museum/kruger_np.jpg"
+    "image": "./wp_museum/kruger_np.jpg",
+    "facts": [
+      "Gehört zu den größten und artenreichsten Schutzgebieten im südlichen Afrika.",
+      "Ermöglicht Selbstfahrer-Safaris auf einem weitläufigen Straßennetz.",
+      "Ist Teil grenzüberschreitender Schutzinitiativen (Great Limpopo)."
+    ]
   },
   {
     "id": "plitvice_lakes",
@@ -877,7 +1147,12 @@
     "stat2_value": "16 Kaskaden",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/plitvice_lakes.jpg"
+    "image": "./wp_museum/plitvice_lakes.jpg",
+    "facts": [
+      "16 Terrassenseen sind durch Kalksinter-Barrieren und Wasserfälle miteinander verbunden.",
+      "Die Wasserfarbe wechselt je nach Mineralgehalt und Lichteinfall zwischen Azur und Smaragd.",
+      "Holzstege führen direkt über die Kaskaden."
+    ]
   },
   {
     "id": "bavarian_forest_np",
@@ -893,7 +1168,12 @@
     "stat2_value": "1970",
     "stat3_label": "Rang",
     "stat3_value": "1. NP Deutschlands",
-    "image": "./wp_museum/bavarian_forest_np.jpg"
+    "image": "./wp_museum/bavarian_forest_np.jpg",
+    "facts": [
+      "Wurde 1970 als erster Nationalpark Deutschlands gegründet.",
+      "Verfolgt das Leitbild „Natur Natur sein lassen“ mit Totholz- und Borkenkäferdynamik.",
+      "Bildet zusammen mit dem Šumava-Nationalpark ein grenzüberschreitendes Schutzgebiet."
+    ]
   },
   {
     "id": "saxon_switzerland_np",
@@ -909,7 +1189,12 @@
     "stat2_value": "1990",
     "stat3_label": "Highlight",
     "stat3_value": "Basteibrücke",
-    "image": "./wp_museum/saxon_switzerland_np.jpg"
+    "image": "./wp_museum/saxon_switzerland_np.jpg",
+    "facts": [
+      "Schützt den Kernbereich des Elbsandsteingebirges mit Tafelbergen und Schluchten.",
+      "Ist ein Wiegegebiet des freien Kletterns (Sächsische Schweiz).",
+      "Strenge Zonenregelungen schützen seltene Farn- und Flechtenstandorte."
+    ]
   },
   {
     "id": "black_forest_np",
@@ -925,7 +1210,12 @@
     "stat2_value": "2014",
     "stat3_label": "Region",
     "stat3_value": "Nordschwarzwald",
-    "image": "./wp_museum/black_forest_np.jpg"
+    "image": "./wp_museum/black_forest_np.jpg",
+    "facts": [
+      "Liegt auf dem Nordschwarzwald-Rücken und gliedert sich in zwei Teilgebiete um den Ruhestein.",
+      "Grindelflächen, Hochmoore und Bergfichtenwälder prägen das Bild.",
+      "Verbindet Naturschutz mit einem dichten Netz an Wanderwegen."
+    ]
   },
   {
     "id": "harz_np",
@@ -941,7 +1231,12 @@
     "stat2_value": "2006",
     "stat3_label": "Highlight",
     "stat3_value": "Brocken",
-    "image": "./wp_museum/harz_np.jpg"
+    "image": "./wp_museum/harz_np.jpg",
+    "facts": [
+      "Reicht vom Unterharz bis zum Brocken und umfasst Niedersachsen und Sachsen-Anhalt.",
+      "Historische Bergbau-Wasserwirtschaft (Oberharzer Wasserregal) ist Teil des Welterbes.",
+      "Wiederansiedlungsprojekte begleiten Luchs- und Waldbestände."
+    ]
   },
   {
     "id": "berchtesgaden_np",
@@ -957,7 +1252,12 @@
     "stat2_value": "1978",
     "stat3_label": "Typ",
     "stat3_value": "Alpen-Nationalpark",
-    "image": "./wp_museum/berchtesgaden_np.jpg"
+    "image": "./wp_museum/berchtesgaden_np.jpg",
+    "facts": [
+      "Ist der einzige deutsche Alpen-Nationalpark und umschließt den Königssee.",
+      "Steile Kalkstöcke wie Watzmann und Steinernes Meer treffen auf Bergwälder.",
+      "Bietet alpine Hochtouren sowie geführte Naturprogramme."
+    ]
   },
   {
     "id": "antarctica_dry_valleys",
@@ -973,7 +1273,12 @@
     "stat2_value": "Kältewüste",
     "stat3_label": "Besonderheit",
     "stat3_value": "Kein Schnee/Eis",
-    "image": "./wp_museum/antarctica_dry_valleys.jpg"
+    "image": "./wp_museum/antarctica_dry_valleys.jpg",
+    "facts": [
+      "Katabatische Fallwinde verdunsten Feuchtigkeit so schnell, dass kaum Schnee liegen bleibt.",
+      "Gilt als eines der marsähnlichsten Ökosysteme der Erde.",
+      "Im Blood Falls tritt eisenhaltiges, rot gefärbtes Salzwasser aus dem Gletscher."
+    ]
   },
   {
     "id": "salar_de_uyuni",
@@ -989,7 +1294,12 @@
     "stat2_value": "3.656 m",
     "stat3_label": "Typ",
     "stat3_value": "Salzwüste",
-    "image": "./wp_museum/salar_de_uyuni.jpg"
+    "image": "./wp_museum/salar_de_uyuni.jpg",
+    "facts": [
+      "Entstand durch das Austrocknen prähistorischer Seen auf dem Altiplano.",
+      "In der Regenzeit verwandelt eine dünne Wasserschicht die Fläche in einen Riesenspiegel.",
+      "Enthält einen großen Teil der weltweit bekannten Lithium-Reserven."
+    ]
   },
   {
     "id": "atacama_desert",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Trockenwüste",
     "stat3_label": "Highlight",
     "stat3_value": "Nachthimmel",
-    "image": "./wp_museum/atacama_desert.jpg"
+    "image": "./wp_museum/atacama_desert.jpg",
+    "facts": [
+      "Zählt zu den trockensten nicht-polaren Wüsten der Erde im Regenschatten der Anden.",
+      "Extrem klare, trockene Luft macht sie zum Spitzenstandort für Observatorien (z. B. ALMA).",
+      "Seltene Regenfälle lösen das Phänomen der „Blühenden Wüste“ aus."
+    ]
   },
   {
     "id": "perito_moreno",
@@ -1021,7 +1336,12 @@
     "stat2_value": "30 km",
     "stat3_label": "Abbruchkante",
     "stat3_value": "bis 74 m",
-    "image": "./wp_museum/perito_moreno.jpg"
+    "image": "./wp_museum/perito_moreno.jpg",
+    "facts": [
+      "Gehört zu den wenigen Gletschern weltweit, die zeitweise stabil bleiben oder vorrücken.",
+      "Regelmäßige Eisabbrüche an der Front erzeugen lautes Donnern.",
+      "Ist Teil des Südpatagonischen Eisfeldes."
+    ]
   },
   {
     "id": "vatnajokull",
@@ -1037,7 +1357,12 @@
     "stat2_value": "bis 950 m",
     "stat3_label": "Typ",
     "stat3_value": "Eiskappe",
-    "image": "./wp_museum/vatnajokull.jpg"
+    "image": "./wp_museum/vatnajokull.jpg",
+    "facts": [
+      "Ist nach Volumen die größte Eiskappe Islands und bedeckt aktive Vulkane.",
+      "Subglaziale Ausbrüche können gewaltige Gletscherläufe (Jökulhlaups) auslösen.",
+      "Blaue Eishöhlen entstehen im Winter durch Schmelzwasserkanäle."
+    ]
   },
   {
     "id": "namib_desert",
@@ -1053,7 +1378,12 @@
     "stat2_value": "ca. 55 Mio. J.",
     "stat3_label": "Highlight",
     "stat3_value": "Sossusvlei",
-    "image": "./wp_museum/namib_desert.jpg"
+    "image": "./wp_museum/namib_desert.jpg",
+    "facts": [
+      "Trifft direkt auf den kalten Atlantik, was häufig Küstennebel erzeugt.",
+      "Die Dünen im Sossusvlei gehören zu den höchsten Sanddünen der Welt.",
+      "Spezialisierte Arten wie Nebeltrinker-Käfer nutzen die Feuchtigkeit."
+    ]
   },
   {
     "id": "sahara_desert",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Trockenwüste",
     "stat3_label": "Rang",
     "stat3_value": "Größte heiße Wüste",
-    "image": "./wp_museum/sahara_desert.jpg"
+    "image": "./wp_museum/sahara_desert.jpg",
+    "facts": [
+      "Besteht nur zu einem Teil aus Sanddünen (Ergs); Stein- und Kieswüsten dominieren.",
+      "Veränderungen der Erdumlaufbahn ließen sie in erdgeschichtlichen Phasen begrünen.",
+      "Staub aus der Sahara düngt teils Regenwälder und Ozeane bis Amerika."
+    ]
   },
   {
     "id": "wadi_rum",
@@ -1085,7 +1420,12 @@
     "stat2_value": "Sandsteinwüste",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/wadi_rum.jpg"
+    "image": "./wp_museum/wadi_rum.jpg",
+    "facts": [
+      "Sandsteinmassive und Schluchten prägen die Landschaft im Süden Jordaniens.",
+      "Felsinschriften belegen jahrtausendealte Karawanen- und Siedlungsgeschichte.",
+      "Wird häufig als Drehort für Wüsten- und Weltraumfilme genutzt."
+    ]
   },
   {
     "id": "gobi_desert",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Kältewüste",
     "stat3_label": "Klima",
     "stat3_value": "Extrem",
-    "image": "./wp_museum/gobi_desert.jpg"
+    "image": "./wp_museum/gobi_desert.jpg",
+    "facts": [
+      "Weist starke Temperaturgegensätze zwischen heißen Sommern und eisigen Wintern auf.",
+      "Ist eine wichtige Fundstätte für Dinosaurier-Fossilien und -Eier.",
+      "Schotter- und Felsflächen überwiegen gegenüber großen Sandmeeren."
+    ]
   },
   {
     "id": "death_valley",
@@ -1117,7 +1462,12 @@
     "stat2_value": "Salzwüste / Tal",
     "stat3_label": "Rekord",
     "stat3_value": "56,7 °C",
-    "image": "./wp_museum/death_valley.jpg"
+    "image": "./wp_museum/death_valley.jpg",
+    "facts": [
+      "Das Badwater Basin liegt rund 86 Meter unter dem Meeresspiegel.",
+      "Extreme Hitze und geringe Luftfeuchtigkeit führen zu intensiver Verdunstung.",
+      "Trotz der Härte existieren angepasste Wüstenpflanzen und -fische."
+    ]
   },
   {
     "id": "monument_valley",
@@ -1133,7 +1483,12 @@
     "stat2_value": "Tafelberge",
     "stat3_label": "Region",
     "stat3_value": "Colorado-Plateau",
-    "image": "./wp_museum/monument_valley.jpg"
+    "image": "./wp_museum/monument_valley.jpg",
+    "facts": [
+      "Markante Zeugenberg-Formationen aus rotem Sandstein prägen das Navajo Nation Tribal Park Gebiet.",
+      "Die Silhouetten sind durch unzählige Western-Filme weltbekannt.",
+      "Entstanden durch langfristige Erosion einer ehemals zusammenhängenden Schicht."
+    ]
   },
   {
     "id": "mojave_desert",
@@ -1149,7 +1504,12 @@
     "stat2_value": "Halbwüste",
     "stat3_label": "Pflanze",
     "stat3_value": "Josua-Palmlilie",
-    "image": "./wp_museum/mojave_desert.jpg"
+    "image": "./wp_museum/mojave_desert.jpg",
+    "facts": [
+      "Liegt zwischen Great Basin und Sonora-Wüste im Südwesten der USA.",
+      "Die Josua-Palmlilie (Joshua Tree) ist eine Leitart der Region.",
+      "Umfasst sowohl Beckenlagen als auch über 2.000 Meter hohe Gebirgszüge."
+    ]
   },
   {
     "id": "aletsch_glacier",
@@ -1165,7 +1525,12 @@
     "stat2_value": "82 km²",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/aletsch_glacier.jpg"
+    "image": "./wp_museum/aletsch_glacier.jpg",
+    "facts": [
+      "Ist der größte und längste Eisstrom der Alpen.",
+      "Schmilzt im Zuge des Klimawandels deutlich zurück und zieht sich aus Tälern zurück.",
+      "Ist Teil des UNESCO-Welterbes Schweizer Alpen Jungfrau-Aletsch."
+    ]
   },
   {
     "id": "jokulsarlon",
@@ -1181,7 +1546,12 @@
     "stat2_value": "18 km²",
     "stat3_label": "Typ",
     "stat3_value": "Gletschersee",
-    "image": "./wp_museum/jokulsarlon.jpg"
+    "image": "./wp_museum/jokulsarlon.jpg",
+    "facts": [
+      "Entstand durch den Rückzug der Gletscherzunge des Breiðamerkurjökull.",
+      "Kalbender Eisberge treiben langsam Richtung Meer; am Strand liegen Eisstücke („Diamond Beach“).",
+      "Seehunde nutzen die Schollen als Ruheplatz."
+    ]
   },
   {
     "id": "dunes_of_pilat",
@@ -1197,7 +1567,12 @@
     "stat2_value": "2,7 km",
     "stat3_label": "Rang",
     "stat3_value": "Höchste Düne Europas",
-    "image": "./wp_museum/dunes_of_pilat.jpg"
+    "image": "./wp_museum/dunes_of_pilat.jpg",
+    "facts": [
+      "Wandert durch Wind und Gezeiten langsam landeinwärts und bedeckt teils Kiefernwälder.",
+      "Bietet Blick auf die Banc d’Arguin und die Einfahrt zum Becken von Arcachon.",
+      "Ist ein beliebtes Ziel für Gleitschirmflieger."
+    ]
   },
   {
     "id": "geirangerfjord",
@@ -1213,7 +1588,12 @@
     "stat2_value": "260 m",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/geirangerfjord.jpg"
+    "image": "./wp_museum/geirangerfjord.jpg",
+    "facts": [
+      "Berühmt für steile Felswände und Wasserfälle wie „Die sieben Schwestern“.",
+      "Gehört zu den westnorwegischen Fjorden im UNESCO-Welterbe.",
+      "Wird im Sommer von Kreuzfahrt- und Ausflugsschiffen angelaufen."
+    ]
   },
   {
     "id": "lake_baikal",
@@ -1229,7 +1609,12 @@
     "stat2_value": "31.722 km²",
     "stat3_label": "Typ",
     "stat3_value": "Tiefster See",
-    "image": "./wp_museum/lake_baikal.jpg"
+    "image": "./wp_museum/lake_baikal.jpg",
+    "facts": [
+      "Enthält rund ein Fünftel des gesamten ungefrorenen Süßwassers der Erde.",
+      "Ist der älteste bekannte See der Erde (ca. 25–30 Millionen Jahre).",
+      "Über 80 % der Tier- und Pflanzenarten sind endemisch, darunter die Baikalrobbe."
+    ]
   },
   {
     "id": "great_barrier_reef",
@@ -1245,7 +1630,12 @@
     "stat2_value": "Korallenriff",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/great_barrier_reef.jpg"
+    "image": "./wp_museum/great_barrier_reef.jpg",
+    "facts": [
+      "Ist das größte Korallenriffsystem der Erde und aus dem Weltall sichtbar.",
+      "Bietet Lebensraum für tausende Fisch-, Korallen- und Wirbellosenarten.",
+      "Leidet stark unter marinen Hitzewellen und Korallenbleiche."
+    ]
   },
   {
     "id": "lake_louise",
@@ -1261,7 +1651,12 @@
     "stat2_value": "Gletschersee",
     "stat3_label": "Länge",
     "stat3_value": "2 km",
-    "image": "./wp_museum/lake_louise.jpg"
+    "image": "./wp_museum/lake_louise.jpg",
+    "facts": [
+      "Die milchig-türkise Farbe stammt von feinstem Gletschermehl im Schmelzwasser.",
+      "Wird vom Victoria-Gletscher im Hintergrund eingerahmt.",
+      "Ist Ausgangspunkt für Höhenwanderungen wie zum Lake Agnes."
+    ]
   },
   {
     "id": "moraine_lake",
@@ -1277,7 +1672,12 @@
     "stat2_value": "Gletschersee",
     "stat3_label": "Gebirge",
     "stat3_value": "Rocky Mountains",
-    "image": "./wp_museum/moraine_lake.jpg"
+    "image": "./wp_museum/moraine_lake.jpg",
+    "facts": [
+      "Liegt im Valley of the Ten Peaks und ist für sein intensives Blau bekannt.",
+      "Wird primär durch Schmelzwasser umliegender Gletscher gespeist.",
+      "Der Zugang ist saisonal geregelt, um Überlastung zu vermeiden."
+    ]
   },
   {
     "id": "crater_lake",
@@ -1293,7 +1693,12 @@
     "stat2_value": "Caldera-See",
     "stat3_label": "Rang",
     "stat3_value": "Tiefster See der USA",
-    "image": "./wp_museum/crater_lake.jpg"
+    "image": "./wp_museum/crater_lake.jpg",
+    "facts": [
+      "Füllte die Caldera des eingestürzten Vulkans Mount Mazama.",
+      "Hat keinen Zu- und Abfluss, was zu außergewöhnlicher Klarheit führt.",
+      "Wizard Island ist ein später entstandener Schlackenkegel im See."
+    ]
   },
   {
     "id": "halong_bay",
@@ -1309,7 +1714,12 @@
     "stat2_value": "Kalkstein-Karst",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/halong_bay.jpg"
+    "image": "./wp_museum/halong_bay.jpg",
+    "facts": [
+      "Tausende bewaldete Kalksteininseln und -felsen ragen aus dem Golf von Tonkin.",
+      "Karstverwitterung und Meeresspiegelanstieg formten die heutige Inselwelt.",
+      "Ist ein Zentrum traditioneller Dschunken- und Fischerkultur."
+    ]
   },
   {
     "id": "amalfi_coast",
@@ -1325,7 +1735,12 @@
     "stat2_value": "Steilküste",
     "stat3_label": "Status",
     "stat3_value": "UNESCO",
-    "image": "./wp_museum/amalfi_coast.jpg"
+    "image": "./wp_museum/amalfi_coast.jpg",
+    "facts": [
+      "Steile Küstenorte kleben an Hängen über dem Tyrrhenischen Meer.",
+      "Zitronenterrassen und schmale Küstenstraßen prägen das Landschaftsbild.",
+      "Gehört zum UNESCO-Welterbe."
+    ]
   },
   {
     "id": "twelve_apostles",
@@ -1341,7 +1756,12 @@
     "stat2_value": "Great Ocean Road",
     "stat3_label": "Verbleibend",
     "stat3_value": "8 Säulen",
-    "image": "./wp_museum/twelve_apostles.jpg"
+    "image": "./wp_museum/twelve_apostles.jpg",
+    "facts": [
+      "Brandungserosion löste Kalkstein-Felsen vom Festland und formte Brandungspfeiler.",
+      "Durch Unterspülung stürzen immer wieder Säulen ein, während neue entstehen.",
+      "Liegt an der Great Ocean Road in Victoria."
+    ]
   },
   {
     "id": "koenigssee",
@@ -1357,7 +1777,12 @@
     "stat2_value": "7,7 km",
     "stat3_label": "Höhe",
     "stat3_value": "603 m",
-    "image": "./wp_museum/koenigssee.jpg"
+    "image": "./wp_museum/koenigssee.jpg",
+    "facts": [
+      "Liegt eingebettet zwischen Watzmann und Hagengebirge und wirkt wie ein Gebirgsfjord.",
+      "Elektroboote befahren den See, um Ruhe und Wasserqualität zu schützen.",
+      "An der Halbinsel St. Bartholomä liegt die bekannte Wallfahrtskirche."
+    ]
   },
   {
     "id": "eibsee",
@@ -1373,7 +1798,12 @@
     "stat2_value": "973 m",
     "stat3_label": "Lage",
     "stat3_value": "Zugspitz-Fuß",
-    "image": "./wp_museum/eibsee.jpg"
+    "image": "./wp_museum/eibsee.jpg",
+    "facts": [
+      "Kristallklares Wasser wird von unterirdischen Quellen und Schmelzwasser gespeist.",
+      "Acht Inseln gliedern den See in unterschiedliche Uferbereiche.",
+      "Ist ein beliebter Startpunkt für Aufstiege zur Zugspitze."
+    ]
   },
   {
     "id": "cliffs_of_moher",
@@ -1389,7 +1819,12 @@
     "stat2_value": "14 km",
     "stat3_label": "Meer",
     "stat3_value": "Atlantik",
-    "image": "./wp_museum/cliffs_of_moher.jpg"
+    "image": "./wp_museum/cliffs_of_moher.jpg",
+    "facts": [
+      "Steile Sand- und Tonschieferwände fallen direkt in den Atlantik ab.",
+      "Bieten Brutkolonien für Seevögel wie Papageitaucher und Trottellummen.",
+      "Der O’Brien’s Tower markiert einen der höchsten Aussichtspunkte."
+    ]
   },
   {
     "id": "kreidefelsen_ruegen",
@@ -1405,7 +1840,12 @@
     "stat2_value": "Kreide",
     "stat3_label": "Nationalpark",
     "stat3_value": "Jasmund",
-    "image": "./wp_museum/kreidefelsen_ruegen.jpg"
+    "image": "./wp_museum/kreidefelsen_ruegen.jpg",
+    "facts": [
+      "Weiße Schreibkreide entstand aus Kalkskeletten mikroskopischer Meeresorganismen.",
+      "Ständige Abrisse verändern die Küstenlinie kontinuierlich.",
+      "Das Nationalparkzentrum ergänzt den Blick vom Königsstuhl."
+    ]
   },
   {
     "id": "lake_bled",
@@ -1421,7 +1861,12 @@
     "stat2_value": "30 m",
     "stat3_label": "Highlight",
     "stat3_value": "Kircheninsel",
-    "image": "./wp_museum/lake_bled.jpg"
+    "image": "./wp_museum/lake_bled.jpg",
+    "facts": [
+      "Auf der kleinen Insel steht die Marienkirche, erreichbar mit traditionellen Pletna-Booten.",
+      "Oberhalb thront die Burg von Bled auf einem Felsvorsprung.",
+      "Thermalquellen sorgen für lokal mildere Wassertemperaturen."
+    ]
   },
   {
     "id": "lake_constance",
@@ -1437,7 +1882,12 @@
     "stat2_value": "251 m",
     "stat3_label": "Länder",
     "stat3_value": "3",
-    "image": "./wp_museum/lake_constance.jpg"
+    "image": "./wp_museum/lake_constance.jpg",
+    "facts": [
+      "Wird vom Alpenrhein durchflossen und grenzt an Deutschland, Österreich und die Schweiz.",
+      "Gliedert sich in Obersee, Untersee und Seerhein.",
+      "Prägt Klima, Schifffahrt und Obstbau der Region."
+    ]
   },
   {
     "id": "trolltunga",
@@ -1453,7 +1903,12 @@
     "stat2_value": "700 m",
     "stat3_label": "Wanderung",
     "stat3_value": "27 km",
-    "image": "./wp_museum/trolltunga.jpg"
+    "image": "./wp_museum/trolltunga.jpg",
+    "facts": [
+      "Die Felszunge ragt rund 700 Meter über den Ringedalsvatnet.",
+      "Der Auf- und Abstieg erfordert Ausdauer, Trittsicherheit und passende Witterung.",
+      "Der Name bedeutet „Trollzunge“."
+    ]
   },
   {
     "id": "aiguille_du_midi",
@@ -1469,7 +1924,12 @@
     "stat2_value": "Mont Blanc",
     "stat3_label": "Highlight",
     "stat3_value": "Glaskabine",
-    "image": "./wp_museum/aiguille_du_midi.jpg"
+    "image": "./wp_museum/aiguille_du_midi.jpg",
+    "facts": [
+      "Eine Seilbahn überwindet in zwei Sektionen über 2.800 Höhenmeter von Chamonix aus.",
+      "Ausgangspunkt für die berühmte Hochtour Vallée Blanche.",
+      "Bietet direkten Blick auf Nordwand und Gipfel des Mont Blanc."
+    ]
   },
   {
     "id": "preikestolen",
@@ -1485,7 +1945,12 @@
     "stat2_value": "25 × 25 m",
     "stat3_label": "Fjord",
     "stat3_value": "Lysefjord",
-    "image": "./wp_museum/preikestolen.jpg"
+    "image": "./wp_museum/preikestolen.jpg",
+    "facts": [
+      "Ein nahezu rechteckiges Felsplateau über dem Lysefjord.",
+      "Entstand durch Frostsprengung entlang von Gesteinsklüften.",
+      "Gehört zu den meistbesuchten Naturzielen Norwegens."
+    ]
   },
   {
     "id": "kjeragbolten",
@@ -1501,7 +1966,12 @@
     "stat2_value": "Klemmstein",
     "stat3_label": "Fjord",
     "stat3_value": "Lysefjord",
-    "image": "./wp_museum/kjeragbolten.jpg"
+    "image": "./wp_museum/kjeragbolten.jpg",
+    "facts": [
+      "Ein rund fünf Kubikmeter großer Felsblock klemmt in einer Felsspalte über dem Abgrund.",
+      "Erreichbar über eine anspruchsvolle Wanderung mit steilen Granitpassagen.",
+      "Liegt ebenfalls am Lysefjord."
+    ]
   },
   {
     "id": "seceda",
@@ -1517,7 +1987,12 @@
     "stat2_value": "Geislergruppe",
     "stat3_label": "Region",
     "stat3_value": "Südtirol",
-    "image": "./wp_museum/seceda.jpg"
+    "image": "./wp_museum/seceda.jpg",
+    "facts": [
+      "Bekannt für die sägezahnartigen Geislerspitzen und weite Almwiesen.",
+      "Liegt im Naturpark Puez-Geisler in Südtirol.",
+      "Ist ein beliebtes Motiv für Landschafts- und Drohnenfotografie."
+    ]
   },
   {
     "id": "grossglockner_road",
@@ -1533,7 +2008,12 @@
     "stat2_value": "48 km",
     "stat3_label": "Kehren",
     "stat3_value": "36",
-    "image": "./wp_museum/grossglockner_road.jpg"
+    "image": "./wp_museum/grossglockner_road.jpg",
+    "facts": [
+      "Erschließt den Hochalpenraum mit Panoramapunkten wie der Kaiser-Franz-Josefs-Höhe.",
+      "Wurde in den 1930er-Jahren als Straßenbau- und Beschäftigungsprojekt errichtet.",
+      "Ist meist von Anfang Mai bis Spätherbst befahrbar."
+    ]
   },
   {
     "id": "horseshoe_bend",
@@ -1549,7 +2029,12 @@
     "stat2_value": "Colorado River",
     "stat3_label": "Typ",
     "stat3_value": "Flussschleife",
-    "image": "./wp_museum/horseshoe_bend.jpg"
+    "image": "./wp_museum/horseshoe_bend.jpg",
+    "facts": [
+      "Eine enge Mäanderschleife des Colorado River nahe Page in Arizona.",
+      "Durch Tiefenerosion im Sandstein entstand der hufeisenförmige Umlaufberg.",
+      "Steile, ungesicherte Abbruchkanten erfordern Vorsicht."
+    ]
   },
   {
     "id": "glacier_point",
@@ -1565,7 +2050,12 @@
     "stat2_value": "Half Dome",
     "stat3_label": "Park",
     "stat3_value": "Yosemite",
-    "image": "./wp_museum/glacier_point.jpg"
+    "image": "./wp_museum/glacier_point.jpg",
+    "facts": [
+      "Bietet einen klassischen Panorama-Blick auf Yosemite Valley, Half Dome und Wasserfälle.",
+      "Die Straße ist im Winter oft schneebedingt gesperrt.",
+      "Verbindet sich gut mit dem Panorama Trail."
+    ]
   },
   {
     "id": "dachstein_skywalk",
@@ -1581,7 +2071,12 @@
     "stat2_value": "250 m",
     "stat3_label": "Typ",
     "stat3_value": "Aussichtsplattform",
-    "image": "./wp_museum/dachstein_skywalk.jpg"
+    "image": "./wp_museum/dachstein_skywalk.jpg",
+    "facts": [
+      "Eine verglaste Aussichtsplattform am Südwandabbruch des Hohen Dachsteins.",
+      "In der Nähe führen Hängebrücke und „Treppe ins Nichts“ über den Abgrund.",
+      "Blick reicht bei klarer Sicht bis zu den Alpenhauptkämmen."
+    ]
   },
   {
     "id": "stelvio_pass",
@@ -1597,7 +2092,12 @@
     "stat2_value": "48 (Nordrampe)",
     "stat3_label": "Typ",
     "stat3_value": "Gebirgspass",
-    "image": "./wp_museum/stelvio_pass.jpg"
+    "image": "./wp_museum/stelvio_pass.jpg",
+    "facts": [
+      "Ist der höchste asphaltierte Gebirgspass der Ostalpen.",
+      "Die Nordrampe von Prad zählt 48 Kehren auf rund 24 Kilometern.",
+      "Historisch und sportlich eng mit dem Giro d’Italia verbunden."
+    ]
   },
   {
     "id": "bastei_bridge",
@@ -1613,7 +2113,12 @@
     "stat2_value": "194 m",
     "stat3_label": "Länge Brücke",
     "stat3_value": "76,5 m",
-    "image": "./wp_museum/bastei_bridge.jpg"
+    "image": "./wp_museum/bastei_bridge.jpg",
+    "facts": [
+      "Die heutige Sandsteinbrücke ersetzte 1851 eine Holzkonstruktion.",
+      "Verbindet zerklüftete Felsriffe hoch über dem Elbtal.",
+      "Gehört zu den ältesten Touristenzielen der Sächsischen Schweiz."
+    ]
   },
   {
     "id": "heuchelberger_warte",
@@ -1629,7 +2134,12 @@
     "stat2_value": "1483",
     "stat3_label": "Region",
     "stat3_value": "Heilbronn / Leingarten",
-    "image": "./wp_museum/heuchelberger_warte.jpg"
+    "image": "./wp_museum/heuchelberger_warte.jpg",
+    "facts": [
+      "Historischer Wartturm auf dem Heuchelberg westlich von Heilbronn.",
+      "Diente früher als Teil des Warn- und Beobachtungssystems im Kraichgau/Zabergäu.",
+      "Beliebtes Ausflugsziel für Spaziergänge und Weinbergsblicke."
+    ]
   },
   {
     "id": "drachenfels",
@@ -1645,7 +2155,12 @@
     "stat2_value": "Rhein",
     "stat3_label": "Typ",
     "stat3_value": "Berg & Ruine",
-    "image": "./wp_museum/drachenfels.jpg"
+    "image": "./wp_museum/drachenfels.jpg",
+    "facts": [
+      "Einer der bekanntesten Berge des Siebengebirges mit Burgruine und Schloss.",
+      "Die Drachenfelsbahn fährt seit 1883 auf den Berg.",
+      "Trachyt-Steinbrüche lieferten Baumaterial u. a. für den Kölner Dom."
+    ]
   },
   {
     "id": "loreley",
@@ -1661,7 +2176,12 @@
     "stat2_value": "Mittelrhein",
     "stat3_label": "Typ",
     "stat3_value": "Schieferfelsen",
-    "image": "./wp_museum/loreley.jpg"
+    "image": "./wp_museum/loreley.jpg",
+    "facts": [
+      "Engste Stelle des Mittelrheins mit starker Strömung und Schifffahrtsgeschichte.",
+      "Clemens Brentano und Heinrich Heine prägten den Mythos der Loreley.",
+      "Ein Freilichttheater nutzt die Hanglage für Konzerte."
+    ]
   },
   {
     "id": "saarschleife",
@@ -1677,7 +2197,12 @@
     "stat2_value": "Saar",
     "stat3_label": "Typ",
     "stat3_value": "Flussschleife",
-    "image": "./wp_museum/saarschleife.jpg"
+    "image": "./wp_museum/saarschleife.jpg",
+    "facts": [
+      "Die Saar schneidet sich in einer engen Schleife durch Quarzit-Riegel.",
+      "Der Baumwipfelpfad und der Aussichtspunkt Cloef bieten Höhenblicke.",
+      "Ist ein Wahrzeichen des Saarlandes."
+    ]
   },
   {
     "id": "aurora_borealis",
@@ -1693,7 +2218,12 @@
     "stat2_value": "Leuchterscheinung",
     "stat3_label": "Saison",
     "stat3_value": "Winter",
-    "image": "./wp_museum/aurora_borealis.jpg"
+    "image": "./wp_museum/aurora_borealis.jpg",
+    "facts": [
+      "Entsteht, wenn Sonnenwind-Teilchen in der Magnetosphäre auf Gase der Hochatmosphäre treffen.",
+      "Grün dominiert meist durch Sauerstoff in ca. 100 km Höhe; Rot und Violett treten seltener auf.",
+      "Starke Sonnenstürme können Polarlichter bis nach Mitteleuropa verschieben."
+    ]
   },
   {
     "id": "milky_way_night",
@@ -1709,7 +2239,12 @@
     "stat2_value": "Spiralgalaxie",
     "stat3_label": "Saison",
     "stat3_value": "Sommer",
-    "image": "./wp_museum/milky_way_night.jpg"
+    "image": "./wp_museum/milky_way_night.jpg",
+    "facts": [
+      "Unsere Heimatgalaxie ist eine Balkenspiralgalaxie mit Hunderten Milliarden Sternen.",
+      "Im Sommer steht das galaktische Zentrum mit Dunkelwolken besonders günstig am Nachthimmel.",
+      "Lichtverschmutzung bestimmt maßgeblich, wie deutlich das Band sichtbar ist."
+    ]
   },
   {
     "id": "solar_eclipse",
@@ -1725,7 +2260,12 @@
     "stat2_value": "Himmelsereignis",
     "stat3_label": "Besonderheit",
     "stat3_value": "Korona sichtbar",
-    "image": "./wp_museum/solar_eclipse.jpg"
+    "image": "./wp_museum/solar_eclipse.jpg",
+    "facts": [
+      "Der Mond verdeckt die Sonnenscheibe exakt, weil scheinbarer Durchmesser und Abstand zufällig ähnlich sind.",
+      "Nur in der Totalität werden Korona und Chromosphäre mit bloßem Auge sichtbar.",
+      "Außerhalb der Totalitätszone ist zwingend zertifizierter Augenschutz nötig."
+    ]
   },
   {
     "id": "brocken_spectre",
@@ -1741,7 +2281,12 @@
     "stat2_value": "Schatten + Nebel",
     "stat3_label": "Namensgeber",
     "stat3_value": "Brocken (Harz)",
-    "image": "./wp_museum/brocken_spectre.jpg"
+    "image": "./wp_museum/brocken_spectre.jpg",
+    "facts": [
+      "Der eigene Schatten wird auf Nebeltröpfchen projiziert und wirkt stark vergrößert.",
+      "Oft umgibt ein Lichtkranz (Glorie) den Schattenkopf durch Beugung.",
+      "Tritt häufig bei tiefstehender Sonne auf Bergrücken auf."
+    ]
   },
   {
     "id": "nacreous_clouds",
@@ -1757,7 +2302,12 @@
     "stat2_value": "unter -78 °C",
     "stat3_label": "Schicht",
     "stat3_value": "Stratosphäre",
-    "image": "./wp_museum/nacreous_clouds.jpg"
+    "image": "./wp_museum/nacreous_clouds.jpg",
+    "facts": [
+      "Polare Stratosphärenwolken entstehen nur bei extrem tiefen Temperaturen in großer Höhe.",
+      "Sie leuchten intensiv perlmuttartig, wenn sie nach Sonnenuntergang noch Sonne abbekommen.",
+      "Chemische Prozesse an ihren Partikeln spielen eine Rolle beim Ozonabbau."
+    ]
   },
   {
     "id": "sea_of_clouds",
@@ -1773,7 +2323,12 @@
     "stat2_value": "Herbst / Winter",
     "stat3_label": "Effekt",
     "stat3_value": "Wolken unter Gipfel",
-    "image": "./wp_museum/sea_of_clouds.jpg"
+    "image": "./wp_museum/sea_of_clouds.jpg",
+    "facts": [
+      "Entsteht häufig bei Hochdrucklagen mit Temperaturinversion in Tälern.",
+      "Über der Wolkendecke herrscht oft Sonnenschein und klare Fernsicht.",
+      "Ein klassisches Ziel für frühe Gipfel- und Kammwanderungen."
+    ]
   },
   {
     "id": "blood_moon",
@@ -1789,7 +2344,12 @@
     "stat2_value": "Kupferrot",
     "stat3_label": "Ursache",
     "stat3_value": "Erdschatten",
-    "image": "./wp_museum/blood_moon.jpg"
+    "image": "./wp_museum/blood_moon.jpg",
+    "facts": [
+      "Bei einer totalen Mondfinsternis bricht die Erdatmosphäre langwelliges Rotlicht in den Kernschatten.",
+      "Die genaue Helligkeit und Färbung hängt von Staub und Aerosolen in der Atmosphäre ab.",
+      "Ist im Gegensatz zur Sonnenfinsternis von der gesamten Nachtseite der Erde aus sichtbar."
+    ]
   },
   {
     "id": "lenticular_clouds",
@@ -1805,7 +2365,12 @@
     "stat2_value": "Föhn / Lee-Wellen",
     "stat3_label": "Form",
     "stat3_value": "UFO-förmig",
-    "image": "./wp_museum/lenticular_clouds.jpg"
+    "image": "./wp_museum/lenticular_clouds.jpg",
+    "facts": [
+      "Entstehen als stehende Wellenwolken im Lee von Gebirgen bei feuchter Luftströmung.",
+      "Ihre glatte, linsenförmige Gestalt wird oft mit UFOs verwechselt.",
+      "Sie zeigen teils starke Turbulenzen in der Höhe an."
+    ]
   },
   {
     "id": "perseids_meteor",
@@ -1821,7 +2386,12 @@
     "stat2_value": "bis 100 / Std.",
     "stat3_label": "Tempo",
     "stat3_value": "59 km/s",
-    "image": "./wp_museum/perseids_meteor.jpg"
+    "image": "./wp_museum/perseids_meteor.jpg",
+    "facts": [
+      "Stammen von Staubpartikeln des Kometen Swift-Tuttle, die die Erdbahn kreuzen.",
+      "Der Radiant liegt im Sternbild Perseus.",
+      "Warme Augustnächte machen sie zu einem der populärsten Meteorschwärme."
+    ]
   },
   {
     "id": "noctilucent_clouds",
@@ -1837,7 +2407,12 @@
     "stat2_value": "Juni – Juli",
     "stat3_label": "Schicht",
     "stat3_value": "Mesosphäre",
-    "image": "./wp_museum/noctilucent_clouds.jpg"
+    "image": "./wp_museum/noctilucent_clouds.jpg",
+    "facts": [
+      "Sind die höchsten Wolken der Erde und bestehen aus winzigen Eiskristallen.",
+      "Sie leuchten silbrig-blau in der tiefen Dämmerung, wenn untere Schichten schon dunkel sind.",
+      "Treten vor allem in den Sommermonaten in höheren und mittleren Breiten auf."
+    ]
   },
   {
     "id": "sun_dog",
@@ -1853,7 +2428,12 @@
     "stat2_value": "Halo-Phänomen",
     "stat3_label": "Ursache",
     "stat3_value": "Eiskristalle",
-    "image": "./wp_museum/sun_dog.jpg"
+    "image": "./wp_museum/sun_dog.jpg",
+    "facts": [
+      "Entsteht durch Lichtbrechung an hexagonalen Eiskristallen in Zirruswolken.",
+      "Erscheint meist links und/oder rechts der Sonne im Abstand von rund 22 Grad.",
+      "Zeigt oft eine rötliche Innenseite und bläuliche Außenkante."
+    ]
   },
   {
     "id": "rainbow_phenomenon",
@@ -1869,7 +2449,12 @@
     "stat2_value": "Opt. Phänomen",
     "stat3_label": "Entstehung",
     "stat3_value": "Sonne + Regen",
-    "image": "./wp_museum/rainbow_phenomenon.jpg"
+    "image": "./wp_museum/rainbow_phenomenon.jpg",
+    "facts": [
+      "Beim Nebenregenbogen ist die Farbfolge durch eine zweite Reflexion im Regentropfen umgekehrt.",
+      "Zwischen Haupt- und Nebenbogen liegt oft das dunklere Alexandersche Band.",
+      "Ist ein optisches Phänomen ohne festen Standort im Raum."
+    ]
   },
   {
     "id": "crepuscular_rays",
@@ -1885,7 +2470,12 @@
     "stat2_value": "Wolkenlücken",
     "stat3_label": "Zeitpunkt",
     "stat3_value": "Dämmerung",
-    "image": "./wp_museum/crepuscular_rays.jpg"
+    "image": "./wp_museum/crepuscular_rays.jpg",
+    "facts": [
+      "Entstehen durch perspektivische Wirkung parallel einfallender Sonnenstrahlen durch Wolkenlücken.",
+      "Gegenläufige Strahlen können sich am gegenüberliegenden Himmel scheinbar wieder treffen.",
+      "Besonders ausgeprägt bei Dunst, Staub oder leichter Luftfeuchte."
+    ]
   },
   {
     "id": "alpenglow",
@@ -1901,7 +2491,12 @@
     "stat2_value": "Rot / Violett",
     "stat3_label": "Zeitpunkt",
     "stat3_value": "Sonnenuntergang",
-    "image": "./wp_museum/alpenglow.jpg"
+    "image": "./wp_museum/alpenglow.jpg",
+    "facts": [
+      "Rot- und Rosatöne entstehen durch Streuung des tiefstehenden Sonnenlichts in der Atmosphäre.",
+      "Ein zweites Aufleuchten („Nachglühen“) kann durch Reflexion an Hochwolken entstehen.",
+      "Besonders intensiv an hellen Kalk- und Granitwänden."
+    ]
   },
   {
     "id": "mammatus_clouds",
@@ -1917,6 +2512,11 @@
     "stat2_value": "Nach Gewittern",
     "stat3_label": "Optik",
     "stat3_value": "Beutelartig",
-    "image": "./wp_museum/mammatus_clouds.jpg"
+    "image": "./wp_museum/mammatus_clouds.jpg",
+    "facts": [
+      "Die sackförmigen Auswölbungen entstehen durch absinkende Kaltluftpakete an der Wolkenbasis.",
+      "Treten oft an Schirmwolken von Gewittern auf, sind aber selbst kein sicheres Tornado-Zeichen.",
+      "Wirkungsvoll vor allem bei schrägem Abendlicht."
+    ]
   }
 ]

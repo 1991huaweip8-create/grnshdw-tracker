@@ -13,7 +13,12 @@
     "stat2_value": "bis 389 km/h",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felsen / Städte",
-    "image": "./birds/falco_peregrinus.jpg"
+    "image": "./birds/falco_peregrinus.jpg",
+    "facts": [
+      "Im Sturzflug erreicht der Wanderfalke bis zu 389 km/h und ist damit das schnellste Tier der Welt.",
+      "Kleine Knochenzapfen in seinen Nasenlöchern lenken den extremen Luftstrom ab, damit er bei Vollgas atmen kann.",
+      "Er brütet nicht nur in steilen Felswänden, sondern nutzt in Großstädten auch Hochhäuser und Kirchtürme als künstliche Felsen."
+    ]
   },
   {
     "id": "falco_rusticolus",
@@ -29,7 +34,12 @@
     "stat2_value": "bis 209 km/h",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tundra / Küsten",
-    "image": "./birds/falco_rusticolus.jpg"
+    "image": "./birds/falco_rusticolus.jpg",
+    "facts": [
+      "Der Gerfalke ist die größte Falkenart der Erde und perfekt an das eisige Klima der Arktis angepasst.",
+      "Sein Gefieder variiert von fast reinem Weiß über Silbergrau bis hin zu Dunkelbraun.",
+      "Im Mittelalter war ein weißer Gerfalke ein Statussymbol, das nur Königen und Kaisern zustand."
+    ]
   },
   {
     "id": "falco_cherrug",
@@ -45,7 +55,12 @@
     "stat2_value": "bis 150 km/h",
     "stat3_label": "Lebensraum",
     "stat3_value": "Steppe / Offenland",
-    "image": "./birds/falco_cherrug.jpg"
+    "image": "./birds/falco_cherrug.jpg",
+    "facts": [
+      "Er ist ein klassischer Steppen- und Wüstenjäger und gilt in Ungarn als mythischer Nationalvogel („Turul“).",
+      "Im Gegensatz zum Wanderfalken jagt er seine Beute häufiger in niedriger Verfolgung dicht über dem Boden.",
+      "In der traditionellen arabischen Falknerei gehört der Sakerfalke zu den beliebtesten und wertvollsten Beizvögeln."
+    ]
   },
   {
     "id": "falco_biarmicus",
@@ -61,7 +76,12 @@
     "stat2_value": "bis 140 km/h",
     "stat3_label": "Lebensraum",
     "stat3_value": "Halbwüste / Felsen",
-    "image": "./birds/falco_biarmicus.jpg"
+    "image": "./birds/falco_biarmicus.jpg",
+    "facts": [
+      "Der Lannerfalke ist extrem ausdauernd und jagt oft im Paar: Einer scheucht die Beute auf, der andere schlägt sie.",
+      "Er ist typisch für trockene, offene Landschaften rund um das Mittelmeer und in Afrika.",
+      "Sein rostbrauner bis gelblicher Scheitel unterscheidet ihn gut vom nahe verwandten Wanderfalken."
+    ]
   },
   {
     "id": "falco_tinnunculus",
@@ -77,7 +97,12 @@
     "stat2_value": "140–250 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Städte",
-    "image": "./birds/falco_tinnunculus.jpg"
+    "image": "./birds/falco_tinnunculus.jpg",
+    "facts": [
+      "Typisch für den Turmfalken ist der „Rüttelflug“, bei dem er mit schnellen Flügelschlägen punktgenau in der Luft steht.",
+      "Er kann ultraviolettes Licht sehen und erkennt dadurch die Urinspuren von Mäusen auf den Feldern aus großer Höhe.",
+      "Wie alle Falken baut er kein eigenes Nest, sondern nutzt alte Krähennester, Felsnischen oder Kirchtürme."
+    ]
   },
   {
     "id": "falco_subbuteo",
@@ -93,7 +118,12 @@
     "stat2_value": "175–285 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Offenland",
-    "image": "./birds/falco_subbuteo.jpg"
+    "image": "./birds/falco_subbuteo.jpg",
+    "facts": [
+      "Im Sommer jagt der Baumfalke extrem wendig fliegende Schwalben, Mauersegler und sogar Libellen im freien Luftraum.",
+      "Er legt eine der weitesten Zugstrecken aller europäischen Falken zurück und überwintert im südlichen Afrika.",
+      "Seine langen, sichelförmigen Flügel verleihen ihm eine enorme Wendigkeit bei der Verfolgungsjagd."
+    ]
   },
   {
     "id": "falco_columbarius",
@@ -109,7 +139,12 @@
     "stat2_value": "150–250 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Moore / Tundra",
-    "image": "./birds/falco_columbarius.jpg"
+    "image": "./birds/falco_columbarius.jpg",
+    "facts": [
+      "Der Merlin ist die kleinste Falkenart Europas und wiegt oft weniger als eine Tafel Schokolade.",
+      "Trotz seiner geringen Größe ist er ein furchtloser Jäger, der Singvögel in dichter Bodenjagd verfolgt.",
+      "Er brütet fast ausschließlich in weiten Mooren, Heiden und der baumlosen Tundra."
+    ]
   },
   {
     "id": "falco_vespertinus",
@@ -125,7 +160,12 @@
     "stat2_value": "130–200 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Steppe / Auen",
-    "image": "./birds/falco_vespertinus.jpg"
+    "image": "./birds/falco_vespertinus.jpg",
+    "facts": [
+      "Im Gegensatz zu fast allen anderen Falken brütet der Rotfußfalke gesellig in großen Kolonien.",
+      "Sein Hauptnahrungsmittel sind große Insekten wie Heuschrecken, Libellen und Käfer, die er oft in der Dämmerung fängt.",
+      "Männchen sind schiefergrau mit leuchtend roten Beinen, Weibchen tragen einen auffälligen rostroten Kopf und Bauch."
+    ]
   },
   {
     "id": "falco_naumanni",
@@ -141,7 +181,12 @@
     "stat2_value": "110–210 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Steppe / Felsen",
-    "image": "./birds/falco_naumanni.jpg"
+    "image": "./birds/falco_naumanni.jpg",
+    "facts": [
+      "Der Rötelfalke ist ein geselliger Koloniebrüter und bevorzugt alte Dächer, Ruinen und Steilwände.",
+      "Anders als beim Turmfalken ist der Rücken der Männchen ungefleckt kastanienbraun, und die Krallen sind hell.",
+      "Er ernährt sich fast ausschließlich von Großinsekten wie Grillen und Heuschrecken."
+    ]
   },
   {
     "id": "falco_eleonorae",
@@ -157,7 +202,12 @@
     "stat2_value": "350–400 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Steilküsten / Inseln",
-    "image": "./birds/falco_eleonorae.jpg"
+    "image": "./birds/falco_eleonorae.jpg",
+    "facts": [
+      "Er brütet erst im Hochsommer, genau dann, wenn Millionen kleiner Singvögel auf ihrem Herbstzug das Mittelmeer überqueren.",
+      "Seine Nester liegen auf einsamen Steilküsten und felsigen Inseln rund um das Mittelmeer.",
+      "Den Winter verbringt der Eleonorenfalke im fernen Madagaskar und an der Ostküste Afrikas."
+    ]
   },
   {
     "id": "falco_sparverius",
@@ -173,7 +223,12 @@
     "stat2_value": "80–165 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Wiesen",
-    "image": "./birds/falco_sparverius.jpg"
+    "image": "./birds/falco_sparverius.jpg",
+    "facts": [
+      "Er ist der kleinste und häufigste Falke Nordamerikas und wird oft auf Stromleitungen an Straßenrändern beobachtet.",
+      "Auf dem Hinterkopf besitzt er zwei schwarze „Augenflecken“, die potenzielle Angreifer täuschen sollen.",
+      "Auch er beherrscht den Rüttelflug perfekt, um Mäuse und große Insekten am Boden aufzuspüren."
+    ]
   },
   {
     "id": "falco_mexicanus",
@@ -189,7 +244,12 @@
     "stat2_value": "500–900 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Prärie / Canyons",
-    "image": "./birds/falco_mexicanus.jpg"
+    "image": "./birds/falco_mexicanus.jpg",
+    "facts": [
+      "Der Präriefalke ist an den trockenen Westen Nordamerikas angepasst und jagt vor allem Erdhörnchen und Prärievögel.",
+      "Im Flug ist er gut an den dunklen „Achseln“ unter den Flügeln zu erkennen.",
+      "Er kann sowohl aus dem Steilflug als auch in rasanter Tiefflugjagd zuschlagen."
+    ]
   },
   {
     "id": "falco_novaeseelandiae",
@@ -205,7 +265,12 @@
     "stat2_value": "250–600 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald / Gebirge",
-    "image": "./birds/falco_novaeseelandiae.jpg"
+    "image": "./birds/falco_novaeseelandiae.jpg",
+    "facts": [
+      "Er ist der einzige echte Falke Neuseelands und war früher sogar das Motiv auf der 20-Dollar-Note.",
+      "Da er ein extrem mutiger und schneller Jäger ist, schlägt er manchmal Beute, die schwerer ist als er selbst.",
+      "Er ist als einzige Falkenart in der Lage, sowohl im dichten Regenwald als auch im offenen Hochgebirge zu jagen."
+    ]
   },
   {
     "id": "falco_cenchroides",
@@ -221,7 +286,12 @@
     "stat2_value": "150–185 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Savanne",
-    "image": "./birds/falco_cenchroides.jpg"
+    "image": "./birds/falco_cenchroides.jpg",
+    "facts": [
+      "Er ist der australische Gegenpart zu unserem heimischen Turmfalken und ebenfalls ein Meister des Rüttelflugs.",
+      "Seine hellen Flügel und der lange, fächerartige Schwanz machen ihn über offenen Savannen unverwechselbar.",
+      "In trockenen Jahren wandert er weite Strecken auf der Suche nach Mäuse- oder Heuschreckenplagen."
+    ]
   },
   {
     "id": "falco_jugger",
@@ -237,7 +307,12 @@
     "stat2_value": "500–850 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockengebiete",
-    "image": "./birds/falco_jugger.jpg"
+    "image": "./birds/falco_jugger.jpg",
+    "facts": [
+      "Der Laggarfalke ist ein naher Verwandter des Lannerfalken und in den trockenen Ebenen Südasiens beheimatet.",
+      "Er jagt oft kooperativ im Paar, wobei die beiden Partner ihre Angriffe geschickt abstimmen.",
+      "Sein Bestand ist in den letzten Jahrzehnten durch Pestizide und Lebensraumverlust stark zurückgegangen."
+    ]
   },
   {
     "id": "falco_amurensis",
@@ -253,7 +328,12 @@
     "stat2_value": "100–190 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldsteppe",
-    "image": "./birds/falco_amurensis.jpg"
+    "image": "./birds/falco_amurensis.jpg",
+    "facts": [
+      "Er absolviert eine der längsten Vogelzugrouten aller Greifvögel: von Ostsibirien über den Indischen Ozean bis nach Südafrika.",
+      "Dabei fliegen die Vögel oft tausende Kilometer Nonstop über das offene Meer.",
+      "In riesigen Schlafgemeinschaften versammeln sich manchmal zehntausende Amurfalken."
+    ]
   },
   {
     "id": "falco_chicquera",
@@ -269,7 +349,12 @@
     "stat2_value": "160–300 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Savanne / Palmen",
-    "image": "./birds/falco_chicquera.jpg"
+    "image": "./birds/falco_chicquera.jpg",
+    "facts": [
+      "Die rostrote Kopfhaube ist das eindeutige Erkennungsmerkmal dieses wendigen Palmen- und Savannenjägers.",
+      "Er baut kein eigenes Nest, sondern brütet fast ausschließlich in verlassenen Krähen- oder Geiernestern in Palmen.",
+      "Seine Hauptnahrung sind kleine Vögel, Fledermäuse und große Fluginsekten."
+    ]
   },
   {
     "id": "falco_fasciinucha",
@@ -285,7 +370,12 @@
     "stat2_value": "200–350 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Schluchten / Felsen",
-    "image": "./birds/falco_fasciinucha.jpg"
+    "image": "./birds/falco_fasciinucha.jpg",
+    "facts": [
+      "Er gehört zu den seltensten Falkenarten der Welt und bewohnt fast nur unzugängliche Felsenschluchten in Ostafrika.",
+      "Sein kompakter, muskulöser Körperbau erinnert an einen geschrumpften Wanderfalken.",
+      "Er gilt als extrem scheu und schwer zu beobachten."
+    ]
   },
   {
     "id": "falco_berigora",
@@ -301,7 +391,12 @@
     "stat2_value": "300–650 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Buschland / Savanne",
-    "image": "./birds/falco_berigora.jpg"
+    "image": "./birds/falco_berigora.jpg",
+    "facts": [
+      "Im Gegensatz zu den meisten anderen Falken ernährt er sich relativ häufig auch von Aas und Reptilien.",
+      "Er fliegt oft direkt über Grasbrände, um vor den Flammen flüchtende Insekten und Mäuse zu schnappen.",
+      "Sein Gefieder variiert extrem stark zwischen fast weiß und sehr dunklem Schokoladenbraun."
+    ]
   },
   {
     "id": "falco_femoralis",
@@ -317,7 +412,12 @@
     "stat2_value": "200–450 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Savanne / Grasland",
-    "image": "./birds/falco_femoralis.jpg"
+    "image": "./birds/falco_femoralis.jpg",
+    "facts": [
+      "Die schwarzen „Wangenbänder“ und die rostrote Brust verleihen ihm ein besonders elegantes Aussehen.",
+      "Er ist ein extrem geschickter und schneller Teamjäger in den Savannen und Graslandschaften Amerikas.",
+      "Die Paare bleiben oft das ganze Jahr über zusammen und verteidigen gemeinsam ihr Revier."
+    ]
   },
   {
     "id": "aquila_chrysaetos",
@@ -333,7 +433,12 @@
     "stat2_value": "3,0–6,5 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Hochgebirge",
-    "image": "./birds/aquila_chrysaetos.jpg"
+    "image": "./birds/aquila_chrysaetos.jpg",
+    "facts": [
+      "Im Sturzflug kann der Steinadler Geschwindigkeiten von über 240 km/h erreichen.",
+      "Er ist der „König der Lüfte“ in den Alpen und hält in seinem riesigen Horst oft bis zu 20 Jahre lang am selben Nistplatz fest.",
+      "Er kann Beutetiere bis zur Größe eines Murmeltiers, eines Fuchses oder sogar eines jungen Rehs schlagen."
+    ]
   },
   {
     "id": "haliaeetus_albicilla",
@@ -349,7 +454,12 @@
     "stat2_value": "3,5–6,9 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Seen / Küsten",
-    "image": "./birds/haliaeetus_albicilla.jpg"
+    "image": "./birds/haliaeetus_albicilla.jpg",
+    "facts": [
+      "Mit bis zu 2,45 m Spannweite ist der Seeadler der größte Greifvogel Mitteleuropas.",
+      "Er gilt als „fliegende Tür“, weil seine riesigen, breiten Flügel im Segelflug fast rechteckig wirken.",
+      "Dank intensiver Schutzmaßnahmen hat sich sein Bestand in Deutschland nach fast vollständiger Ausrottung wieder stark erholt."
+    ]
   },
   {
     "id": "haliaeetus_leucocephalus",
@@ -365,7 +475,12 @@
     "stat2_value": "3,0–6,3 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Flüsse / Küsten",
-    "image": "./birds/haliaeetus_leucocephalus.jpg"
+    "image": "./birds/haliaeetus_leucocephalus.jpg",
+    "facts": [
+      "Er ist seit 1782 das offizielle Wappentier der USA – das weiße Kopfgefieder bekommen die Tiere aber erst ab dem 4. Lebensjahr.",
+      "In Filmen wird sein Ruf fast immer durch den deutlich kräftigeren Schrei eines Rotschwanzbussards ersetzt.",
+      "Ein einziges Nest kann über Jahrzehnte weitergebaut werden und bis zu zwei Tonnen schwer werden."
+    ]
   },
   {
     "id": "harpia_harpyja",
@@ -381,7 +496,12 @@
     "stat2_value": "4,0–9,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./birds/harpia_harpyja.jpg"
+    "image": "./birds/harpia_harpyja.jpg",
+    "facts": [
+      "Die Harpyie ist einer der stärksten Greifvögel der Erde; ihre Hinterkralle ist so groß wie die eines Grizzlybären.",
+      "Sie jagt im dichten Regenwald bevorzugt Faultiere und Affen direkt aus den Baumkronen.",
+      "Dank ihrer vergleichsweise kurzen, breiten Flügel kann sie extrem wendig zwischen den Baumstämmen manövrieren."
+    ]
   },
   {
     "id": "pithecophaga_jefferyi",
@@ -397,7 +517,12 @@
     "stat2_value": "4,7–8,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Berg-Regenwald",
-    "image": "./birds/pithecophaga_jefferyi.jpg"
+    "image": "./birds/pithecophaga_jefferyi.jpg",
+    "facts": [
+      "Er ist der Nationalvogel der Philippinen und gehört zu den größten und seltensten Adlern der Welt.",
+      "Typisch ist seine auffällige Haube aus langen, lanzettförmigen Federn, die er bei Erregung aufstellt.",
+      "Er lebt streng monogam und zieht in der Regel nur alle zwei Jahre ein einziges Jungtier groß."
+    ]
   },
   {
     "id": "haliaeetus_pelagicus",
@@ -413,7 +538,12 @@
     "stat2_value": "5,0–9,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Küsten / Flüsse",
-    "image": "./birds/haliaeetus_pelagicus.jpg"
+    "image": "./birds/haliaeetus_pelagicus.jpg",
+    "facts": [
+      "Mit bis zu 9 kg Gewicht ist der Riesenseeadler der schwerste aller Adler weltweit.",
+      "Sein riesiger, leuchtend gelber Schnabel und die weißen Schulterflecken machen ihn unverwechselbar.",
+      "Im Winter versammeln sich hunderte Tiere an den eisfreien Küsten Nordjapans, um Lachse zu fischen."
+    ]
   },
   {
     "id": "aquila_audax",
@@ -429,7 +559,12 @@
     "stat2_value": "3,0–5,3 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Wald",
-    "image": "./birds/aquila_audax.jpg"
+    "image": "./birds/aquila_audax.jpg",
+    "facts": [
+      "Sein langer, keilförmiger Schwanz gibt ihm seinen Namen und sorgt für enorme Wendigkeit im Thermikflug.",
+      "Er ist der größte Greifvogel Australiens und kann sogar Kängurus jagen.",
+      "Im Jahr 2018 wurde dokumentiert, wie Keilschwanzadler in Australien sogar kleine Vermessungsdrohnen im Flug angriffen."
+    ]
   },
   {
     "id": "aquila_heliaca",
@@ -445,7 +580,12 @@
     "stat2_value": "2,4–4,5 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldsteppe",
-    "image": "./birds/aquila_heliaca.jpg"
+    "image": "./birds/aquila_heliaca.jpg",
+    "facts": [
+      "Charakteristisch sind die hellen, gelblich-weißen Schulterflecken auf seinem ansonsten dunkelbraunen Gefieder.",
+      "Er brütet meist in einzeln stehenden, alten Bäumen in weiten Steppen und Agrarlandschaften.",
+      "Sein wissenschaftlicher Name „heliaca“ bedeutet „der Sonne zugewandt“."
+    ]
   },
   {
     "id": "aquila_adalberti",
@@ -461,7 +601,12 @@
     "stat2_value": "2,5–4,8 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Macchia / Korkeichen",
-    "image": "./birds/aquila_adalberti.jpg"
+    "image": "./birds/aquila_adalberti.jpg",
+    "facts": [
+      "Er gehört zu den seltensten Greifvögeln Europas und kommt fast ausschließlich auf der Iberischen Halbinsel vor.",
+      "Durch das Aussterben vieler Wildkaninchen (seiner Hauptbeute) geriet er an den Rand der Ausrottung.",
+      "Im Vergleich zum Östlichen Kaiseradler hat er deutlich größere weiße Schulterabzeichen."
+    ]
   },
   {
     "id": "aquila_verreauxii",
@@ -477,7 +622,12 @@
     "stat2_value": "3,0–5,8 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gebirge / Felsen",
-    "image": "./birds/aquila_verreauxii.jpg"
+    "image": "./birds/aquila_verreauxii.jpg",
+    "facts": [
+      "Fast seine gesamte Beute besteht aus Klippschliefern, die er in extrem engen Sturzflügen entlang steiler Felswände überrascht.",
+      "Erwachsene Vögel sind tiefschwarz mit einer auffälligen weißen V-Zeichnung auf dem Rücken.",
+      "Die Paare zeigen bei der Balz spektakuläre gemeinsame Sturzflüge und Drehungen."
+    ]
   },
   {
     "id": "polemaetus_bellicosus",
@@ -493,7 +643,12 @@
     "stat2_value": "3,0–6,2 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Savanne",
-    "image": "./birds/polemaetus_bellicosus.jpg"
+    "image": "./birds/polemaetus_bellicosus.jpg",
+    "facts": [
+      "Der Kampfadler ist der größte Adler Afrikas und kann problemlos Schakale, Warane und junge Antilopen schlagen.",
+      "Er verbringt viele Stunden im extrem hohen Segelflug, sodass er vom Boden aus oft kaum noch zu erkennen ist.",
+      "Wegen seiner enormen Kraft baut er Horste, die mehrere Meter Durchmesser erreichen können."
+    ]
   },
   {
     "id": "stephanoaetus_coronatus",
@@ -509,7 +664,12 @@
     "stat2_value": "2,5–4,7 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./birds/stephanoaetus_coronatus.jpg"
+    "image": "./birds/stephanoaetus_coronatus.jpg",
+    "facts": [
+      "Er gilt als der „Leopard der Lüfte“ – kein anderer afrikanischer Adler jagt so große Beutetiere im dichten Regenwald.",
+      "Seine Kraft ist so gewaltig, dass er Beute tragen kann, die fast sein eigenes Körpergewicht übersteigt.",
+      "Seine auffällige Federhaube dient ihm sowohl als Schmuck als auch zur Abschreckung."
+    ]
   },
   {
     "id": "haliaeetus_vocifer",
@@ -525,7 +685,12 @@
     "stat2_value": "2,0–3,6 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Seen / Flüsse",
-    "image": "./birds/haliaeetus_vocifer.jpg"
+    "image": "./birds/haliaeetus_vocifer.jpg",
+    "facts": [
+      "Sein lauter, trompetenartiger Ruf gilt als das unverwechselbare „Geräusch Afrikas“.",
+      "Er ist ein extrem geschickter Fischer, der seine Beute meist in weniger als einer Sekunde von der Wasseroberfläche greift.",
+      "Fängt er einen zu schweren Fisch, lässt er ihn nicht los, sondern „paddelt“ mit den Flügeln ans Ufer."
+    ]
   },
   {
     "id": "clanga_pomarina",
@@ -541,7 +706,12 @@
     "stat2_value": "1,2–2,1 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Feuchtwälder",
-    "image": "./birds/clanga_pomarina.jpg"
+    "image": "./birds/clanga_pomarina.jpg",
+    "facts": [
+      "In fast jedem Nest schlüpfen zwei Küken, aber das ältere tötet fast immer das jüngere („Kainismus“).",
+      "Er ist ein ausgeprägter Langstreckenzieher und fliegt im Herbst bis ins südliche Afrika.",
+      "In Deutschland brütet er fast nur noch in den feuchten Wäldern im Nordosten."
+    ]
   },
   {
     "id": "clanga_clanga",
@@ -557,7 +727,12 @@
     "stat2_value": "1,6–3,2 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auen / Moore",
-    "image": "./birds/clanga_clanga.jpg"
+    "image": "./birds/clanga_clanga.jpg",
+    "facts": [
+      "Der Schelladler ist eng mit dem Schreiadler verwandt, aber kräftiger und insgesamt deutlich dunkler gefärbt.",
+      "Er ist in ganz Europa extrem selten und steht unter strengstem Naturschutz.",
+      "Er jagt gerne Amphibien, Wasservögel und kleine Säugetiere in ausgedehnten Flussauen und Mooren."
+    ]
   },
   {
     "id": "hieraaetus_pennatus",
@@ -573,7 +748,12 @@
     "stat2_value": "0,5–1,2 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Hänge",
-    "image": "./birds/hieraaetus_pennatus.jpg"
+    "image": "./birds/hieraaetus_pennatus.jpg",
+    "facts": [
+      "Trotz seines Namens ist er immer noch etwa so groß wie ein Mäusebussard, aber deutlich schlanker und wendiger.",
+      "Es gibt eine helle und eine dunkle Farbmorphe, die sogar im selben Nest auftreten können.",
+      "Er ist ein extrem geschickter Flieger, der Singvögel sogar zwischen dichten Baumkronen verfolgen kann."
+    ]
   },
   {
     "id": "aquila_fasciata",
@@ -589,7 +769,12 @@
     "stat2_value": "1,5–2,5 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felsgebirge",
-    "image": "./birds/aquila_fasciata.jpg"
+    "image": "./birds/aquila_fasciata.jpg",
+    "facts": [
+      "Er gilt als einer der mutigsten und schnellsten mittelgroßen Adler und schlägt regelmäßig Rebhühner, Kaninchen und Tauben.",
+      "Die Paare bleiben oft ein Leben lang zusammen und jagen in ihrem felsigen Revier kooperativ.",
+      "Sein helles Bauchgefieder kontrastiert stark mit den dunklen Flügeln."
+    ]
   },
   {
     "id": "circaetus_gallicus",
@@ -605,7 +790,12 @@
     "stat2_value": "1,2–2,3 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockenwälder",
-    "image": "./birds/circaetus_gallicus.jpg"
+    "image": "./birds/circaetus_gallicus.jpg",
+    "facts": [
+      "Sein Name ist Programm: Er ernährt sich fast ausschließlich von Schlangen – auch hochgiftige Vipern schrecken ihn nicht ab.",
+      "Er kann wie ein Turmfalke über offenem Gelände rütteln, um getarnte Reptilien im Gras aufzuspüren.",
+      "Sein Kopf wirkt wegen der großen, nach vorne gerichteten Augen fast ein wenig eulenartig."
+    ]
   },
   {
     "id": "terathopius_ecaudatus",
@@ -621,7 +811,12 @@
     "stat2_value": "1,8–3,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Savanne",
-    "image": "./birds/terathopius_ecaudatus.jpg"
+    "image": "./birds/terathopius_ecaudatus.jpg",
+    "facts": [
+      "Sein extrem kurzer Schwanz gibt ihm ein einzigartiges Flugbild – seine Füße ragen beim Fliegen nach hinten hinaus.",
+      "Er verdankt seinen Namen „Gaukler“ seinen spektakulären Balzflügen, bei denen er wie ein Akrobat in der Luft taumelt.",
+      "Das nackte, leuchtend rote Gesicht und die gleichfarbigen Beine sind unverwechselbar."
+    ]
   },
   {
     "id": "pandion_haliaetus",
@@ -637,7 +832,12 @@
     "stat2_value": "1,2–2,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gewässer / Seen",
-    "image": "./birds/pandion_haliaetus.jpg"
+    "image": "./birds/pandion_haliaetus.jpg",
+    "facts": [
+      "Er ist der einzige Greifvogel, der sich fast ausschließlich von lebenden Fischen ernährt und dabei komplett ins Wasser taucht.",
+      "Seine äußere Zehe ist eine „Wendezehe“, mit der er rutschige Fische wie mit einer Zange im Flug greift.",
+      "Im Flug dreht er den gefangenen Fisch immer mit dem Kopf nach vorne, um den Luftwiderstand zu verringern."
+    ]
   },
   {
     "id": "morphnus_guianensis",
@@ -653,7 +853,12 @@
     "stat2_value": "1,2–3,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./birds/morphnus_guianensis.jpg"
+    "image": "./birds/morphnus_guianensis.jpg",
+    "facts": [
+      "Er ist ein naher Verwandter der Harpyie, aber schlanker und auf etwas kleinere Beute in den Baumkronen spezialisiert.",
+      "Auf dem Kopf trägt er eine hohe, spitz zulaufende Federkrone.",
+      "Er ist im dichten Amazonasregenwald extrem heimlich und wird selbst von Forschern nur selten gesichtet."
+    ]
   },
   {
     "id": "spizaetus_ornatus",
@@ -669,7 +874,12 @@
     "stat2_value": "0,9–1,6 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./birds/spizaetus_ornatus.jpg"
+    "image": "./birds/spizaetus_ornatus.jpg",
+    "facts": [
+      "Seine auffällige schwarz-weiße Bänderung auf der Brust und die lange Federhaube machen ihn zu einem der prächtigsten Adler Südamerikas.",
+      "Er baut seine großen Horste tief im dichten Primärregenwald in den höchsten Urwaldriesen.",
+      "Als Ansitzjäger wartet er oft stundenlang lautlos auf einen unachtsamen Moment seiner Beute."
+    ]
   },
   {
     "id": "nisaetus_nipalensis",
@@ -685,7 +895,12 @@
     "stat2_value": "1,8–3,5 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwälder",
-    "image": "./birds/nisaetus_nipalensis.jpg"
+    "image": "./birds/nisaetus_nipalensis.jpg",
+    "facts": [
+      "Er ist ein kräftiger Wald- und Gebirgsadler Asiens, der sich selbst an großen Affen und Fasanen versucht.",
+      "Die Jungvögel sind deutlich heller als die erwachsenen Tiere und bekommen ihre markante Bänderung erst nach Jahren.",
+      "Er ist in dichten, steilen Bergwäldern bis über 3.000 Meter Höhe zu finden."
+    ]
   },
   {
     "id": "aquila_nipalensis",
@@ -701,7 +916,12 @@
     "stat2_value": "2,0–4,9 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Steppe",
-    "image": "./birds/aquila_nipalensis.jpg"
+    "image": "./birds/aquila_nipalensis.jpg",
+    "facts": [
+      "Im Frühjahr ziehen tausende Steppenadler in langen Ketten über die Meerenge von Bosporus und Israel.",
+      "Er brütet meist direkt auf dem Boden in weiten, baumlosen Grassteppen.",
+      "Im Winter ernährt er sich in Afrika oft von Schwärmen aus Termiten und Heuschrecken."
+    ]
   },
   {
     "id": "aquila_rapax",
@@ -717,7 +937,12 @@
     "stat2_value": "1,6–3,1 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Savanne",
-    "image": "./birds/aquila_rapax.jpg"
+    "image": "./birds/aquila_rapax.jpg",
+    "facts": [
+      "Er ist ein bekannter „Kleptoparasit“: Statt selbst zu jagen, stiehlt er anderen Greifvögeln oft die Beute im Flug.",
+      "Er ist ein sehr ausdauernder Bodenjäger und schreitet auch mal zu Fuß über die Savanne auf der Suche nach Insekten.",
+      "In weiten Teilen Afrikas ist er eine der häufigsten großen Adlerarten."
+    ]
   },
   {
     "id": "buteo_buteo",
@@ -733,7 +958,12 @@
     "stat2_value": "0,5–1,3 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Offenland",
-    "image": "./birds/buteo_buteo.jpg"
+    "image": "./birds/buteo_buteo.jpg",
+    "facts": [
+      "Er ist der häufigste Greifvogel Mitteleuropas und oft schon von Weitem an seinem miauenden Ruf („hiäääh“) zu erkennen.",
+      "Seine Gefiederfärbung ist extrem variabel und reicht von fast reinem Weiß bis zu dunklem Schokoladenbraun.",
+      "Er sitzt oft stundenlang regungslos auf Weidepfählen entlang von Autobahnen und lauert auf Feldmäuse."
+    ]
   },
   {
     "id": "buteo_lagopus",
@@ -749,7 +979,12 @@
     "stat2_value": "0,6–1,6 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tundra / Offenland",
-    "image": "./birds/buteo_lagopus.jpg"
+    "image": "./birds/buteo_lagopus.jpg",
+    "facts": [
+      "Wie sein Name verrät, sind seine Beine bis zu den Zehen dicht befiedert – ein perfekter Kälteschutz für die Arktis.",
+      "Im Winter zieht er aus Skandinavien und Sibirien bis nach Mitteleuropa, wo man ihn beim Rütteln über Äckern sieht.",
+      "Er ist ein noch geschickterer Rüttelflieger als unser heimischer Mäusebussard."
+    ]
   },
   {
     "id": "buteo_rufinus",
@@ -765,7 +1000,12 @@
     "stat2_value": "0,9–1,8 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Steppe / Halbwüste",
-    "image": "./birds/buteo_rufinus.jpg"
+    "image": "./birds/buteo_rufinus.jpg",
+    "facts": [
+      "Er ist deutlich größer als der Mäusebussard und leuchtet im Flug oft in warmen Rost- und Zimttönen.",
+      "In den heißen Steppen und Halbwüsten Südosteuropas und Asiens ist er einer der charakteristischsten Jäger.",
+      "Im Segelflug hält er seine Flügel leicht V-förmig angewinkelt."
+    ]
   },
   {
     "id": "pernis_apivorus",
@@ -781,7 +1021,12 @@
     "stat2_value": "0,5–1,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubmischwälder",
-    "image": "./birds/pernis_apivorus.jpg"
+    "image": "./birds/pernis_apivorus.jpg",
+    "facts": [
+      "Er ist auf Wespen- und Hummelnester spezialisiert und gräbt sie mit seinen kräftigen Krallen einfach aus dem Boden.",
+      "Dichte, schuppenartige Federn um Augen und Schnabel schützen ihn vor den schmerzhaften Stichen der Insekten.",
+      "Er ist ein extremer Langstreckenzieher und überwintert in den tropischen Regenwäldern Zentralafrikas."
+    ]
   },
   {
     "id": "buteo_jamaicensis",
@@ -797,7 +1042,12 @@
     "stat2_value": "0,7–1,5 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Parks",
-    "image": "./birds/buteo_jamaicensis.jpg"
+    "image": "./birds/buteo_jamaicensis.jpg",
+    "facts": [
+      "Sein heiserer, langgezogener Schrei ist in fast jedem Hollywood-Film als „Soundtrack“ für Adler und Wüsten zu hören.",
+      "Er ist der häufigste Bussard Nordamerikas und passt sich hervorragend an Großstädte und Parks an.",
+      "Sein namensgebender rostroter Schwanz wächst erst bei erwachsenen Vögeln nach dem ersten Lebensjahr."
+    ]
   },
   {
     "id": "buteo_regalis",
@@ -813,7 +1063,12 @@
     "stat2_value": "1,0–2,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Prärie / Steppe",
-    "image": "./birds/buteo_regalis.jpg"
+    "image": "./birds/buteo_regalis.jpg",
+    "facts": [
+      "Er ist der größte Bussard Nordamerikas und beeindruckt durch seine schneeweiße Unterseite und die rotbraunen „Hosen“.",
+      "Er bewohnt fast ausschließlich weite, unberührte Prärien und Halbwüsten.",
+      "Sein bevorzugtes Beutetier sind Präriehunde, denen er an ihren Erdhöhlen auflauert."
+    ]
   },
   {
     "id": "buteo_swainsoni",
@@ -829,7 +1084,12 @@
     "stat2_value": "0,7–1,4 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Prärie / Felder",
-    "image": "./birds/buteo_swainsoni.jpg"
+    "image": "./birds/buteo_swainsoni.jpg",
+    "facts": [
+      "Er unternimmt eine der größten Wanderungen aller Bussarde: von Nordamerika bis in die Pampa Argentiniens (über 10.000 km).",
+      "Auf dem Zug schließen sich tausende Vögel zu riesigen, kreisenden Trupps („Kettles“) zusammen.",
+      "Im Sommer frisst er Mäuse, im Winter in Südamerika ernährt er sich fast ausschließlich von Heuschrecken."
+    ]
   },
   {
     "id": "buteo_rufofuscus",
@@ -845,7 +1105,12 @@
     "stat2_value": "0,8–1,6 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Berge / Savanne",
-    "image": "./birds/buteo_rufofuscus.jpg"
+    "image": "./birds/buteo_rufofuscus.jpg",
+    "facts": [
+      "Sein Name stammt von seinem heiseren, abgehackten Ruf, der täuschend ähnlich wie das Bellen eines Schakals klingt.",
+      "Das Zusammenspiel aus schiefergrauem Rücken, rostroter Brust und rotem Schwanz macht ihn unverwechselbar.",
+      "Er brütet bevorzugt an steilen Felswänden in den Bergen Südafrikas."
+    ]
   },
   {
     "id": "buteo_augur",
@@ -861,7 +1126,12 @@
     "stat2_value": "0,9–1,5 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Hochland / Savanne",
-    "image": "./birds/buteo_augur.jpg"
+    "image": "./birds/buteo_augur.jpg",
+    "facts": [
+      "Der Augurbussard ist im ostafrikanischen Hochland weit verbreitet und zeigt oft eine kontrastreiche schwarz-weiße Zeichnung.",
+      "Im alten Rom beobachteten Priester (Auguren) den Flug ähnlicher Vögel, um die Zukunft vorauszusagen.",
+      "Es existiert eine deutlich seltenere, komplett schwarze Farbmorphe dieser Art."
+    ]
   },
   {
     "id": "parabuteo_unicinctus",
@@ -877,7 +1147,12 @@
     "stat2_value": "0,6–1,2 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wüste / Savanne",
-    "image": "./birds/parabuteo_unicinctus.jpg"
+    "image": "./birds/parabuteo_unicinctus.jpg",
+    "facts": [
+      "Er ist der einzige Greifvogel, der regelmäßig in geordneten Familienverbänden („Rudeln“) wie Wölfe jagt.",
+      "Einige Vögel treiben die Beute aus dem Gebüsch heraus, während andere in der Luft auf sie lauern.",
+      "Wegen seiner Intelligenz und Sozialkompetenz ist er heute weltweit der beliebteste Vogel in der Falknerei."
+    ]
   },
   {
     "id": "milvus_milvus",
@@ -893,7 +1168,12 @@
     "stat2_value": "0,8–1,3 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kulturland / Wald",
-    "image": "./birds/milvus_milvus.jpg"
+    "image": "./birds/milvus_milvus.jpg",
+    "facts": [
+      "Sein tief gegabelter, rostrot leuchtender Schwanz ist im Flug ein unverwechselbares Erkennungsmerkmal.",
+      "Mehr als die Hälfte des gesamten weltweiten Bestands des Rotmilans brütet allein in Deutschland.",
+      "Er nutzt seinen langen Schwanz ständig als Steuerruder und gleitet oft federleicht über Feldern dahin."
+    ]
   },
   {
     "id": "milvus_migrans",
@@ -909,7 +1189,12 @@
     "stat2_value": "0,6–1,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gewässer / Auen",
-    "image": "./birds/milvus_migrans.jpg"
+    "image": "./birds/milvus_migrans.jpg",
+    "facts": [
+      "Er ist einer der häufigsten Greifvögel weltweit und in vielen Ländern als nützlicher Müll- und Aasverwerter bekannt.",
+      "Im Flug ist sein Schwanz nur leicht eingekerbt und wirkt viel dunkler als beim Rotmilan.",
+      "Er ist ein extrem geschickter Opportunist und kreist oft über Waldbränden oder frisch gemähten Feldern."
+    ]
   },
   {
     "id": "accipiter_gentilis",
@@ -925,7 +1210,12 @@
     "stat2_value": "0,6–1,4 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Parks",
-    "image": "./birds/accipiter_gentilis.jpg"
+    "image": "./birds/accipiter_gentilis.jpg",
+    "facts": [
+      "Er ist ein Meister des Kurzstrecken-Sprints und jagt extrem wendig im dichten Wald zwischen Bäumen hindurch.",
+      "Seine relativ kurzen, runden Flügel und der lange Schwanz wirken wie die eines Sportwagens für enge Kurven.",
+      "Weibchen sind deutlich größer und schwerer als die Männchen („Terzel“)."
+    ]
   },
   {
     "id": "accipiter_nisus",
@@ -941,7 +1231,12 @@
     "stat2_value": "110–350 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./birds/accipiter_nisus.jpg"
+    "image": "./birds/accipiter_nisus.jpg",
+    "facts": [
+      "Der Sperber ist der Schrecken vieler Gartenvögel – er schießt blitzschnell um Hecken und Häuserecken herum.",
+      "Wie beim Habicht sind auch hier die Weibchen fast doppelt so schwer wie die zierlichen Männchen.",
+      "Männchen haben eine rostrot gebänderte Unterseite, Weibchen sind schlicht grau-weiß gesperbert."
+    ]
   },
   {
     "id": "circus_aeruginosus",
@@ -957,7 +1252,12 @@
     "stat2_value": "400–800 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Schilf / Seen",
-    "image": "./birds/circus_aeruginosus.jpg"
+    "image": "./birds/circus_aeruginosus.jpg",
+    "facts": [
+      "Im gaukelnden Tiefflug über Schilfgürteln hält sie ihre Flügel meist in einem deutlichen V-Winkel.",
+      "Sie baut ihr Nest gut versteckt mitten im dichten Röhricht über dem Wasser.",
+      "Im Frühjahr vollführen die Männchen atemberaubende Flugkunststücke mit Sturzflügen und Überschlägen."
+    ]
   },
   {
     "id": "circus_cyaneus",
@@ -973,7 +1273,12 @@
     "stat2_value": "300–600 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Moore / Felder",
-    "image": "./birds/circus_cyaneus.jpg"
+    "image": "./birds/circus_cyaneus.jpg",
+    "facts": [
+      "Das Männchen ist silbergrau mit tiefschwarzen Flügelspitzen und wird deshalb oft als „Gespenstervogel“ bezeichnet.",
+      "Wie alle Weihen besitzt sie ein feines Gesichtsschleier-Gefieder (wie Eulen), das Geräusche zu den Ohren leitet.",
+      "Sie brütet meist gut versteckt am Boden in Mooren, Heiden oder weiten Getreidefeldern."
+    ]
   },
   {
     "id": "circus_pygargus",
@@ -989,7 +1294,12 @@
     "stat2_value": "220–450 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Getreide / Wiesen",
-    "image": "./birds/circus_pygargus.jpg"
+    "image": "./birds/circus_pygargus.jpg",
+    "facts": [
+      "Sie ist eine elegante Bodenbrüterin, deren Nester heute in Mitteleuropa oft von Naturschützern vor Mähdreschern gerettet werden.",
+      "Ihr wissenschaftlicher Name ehrt den englischen Naturforscher George Montagu.",
+      "Sie ist ein extremer Langstreckenzieher und überwintert in der Sahelzone südlich der Sahara."
+    ]
   },
   {
     "id": "sagittarius_serpentarius",
@@ -1005,7 +1315,12 @@
     "stat2_value": "3,3–4,2 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Savanne",
-    "image": "./birds/sagittarius_serpentarius.jpg"
+    "image": "./birds/sagittarius_serpentarius.jpg",
+    "facts": [
+      "Er jagt fast ausschließlich zu Fuß und legt dabei täglich bis zu 30 Kilometer in der afrikanischen Savanne zurück.",
+      "Schlangen tötet er durch blitzschnelle, wuchtige Fußtritte mit der fünffachen Kraft seines Körpergewichts.",
+      "Sein Name stammt vermutlich von den langen Federn am Hinterkopf, die wie Schreibfedern hinter dem Ohr eines Sekretärs aussehen."
+    ]
   },
   {
     "id": "gypaetus_barbatus",
@@ -1021,7 +1336,12 @@
     "stat2_value": "4,5–7,8 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Hochgebirge",
-    "image": "./birds/gypaetus_barbatus.jpg"
+    "image": "./birds/gypaetus_barbatus.jpg",
+    "facts": [
+      "Seine Hauptnahrung sind Knochen – er trägt sie hoch in die Luft und lässt sie über Felsplatten zerschellen.",
+      "Seine extrem aggressive Magensäure löst selbst große Knochensplitter problemlos auf.",
+      "Er badet sich absichtlich in eisenoxidhaltigem Schlamm, um seinem ursprünglich weißen Gefieder eine rostrote Farbe zu geben."
+    ]
   },
   {
     "id": "gyps_fulvus",
@@ -1037,7 +1357,12 @@
     "stat2_value": "6,0–11,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felsgebirge",
-    "image": "./birds/gyps_fulvus.jpg"
+    "image": "./birds/gyps_fulvus.jpg",
+    "facts": [
+      "Als reiner Aasfresser spielt er eine unersetzliche Rolle als „Gesundheitspolizei“ der Natur.",
+      "Dank riesiger Flügel und warmer Thermik kann er hunderte Kilometer weit segeln, ohne ein einziges Mal zu schlagen.",
+      "Er ist extrem gesellig und brütet in großen Kolonien an steilen Felswänden."
+    ]
   },
   {
     "id": "garrulus_glandarius",
@@ -1053,7 +1378,12 @@
     "stat2_value": "140–190 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Mischwald / Parks",
-    "image": "./birds/garrulus_glandarius.jpg"
+    "image": "./birds/garrulus_glandarius.jpg",
+    "facts": [
+      "Im Herbst vergräbt ein einziger Eichelhäher bis zu 5.000 Eicheln als Wintervorrat – vergessene Eicheln lassen neue Wälder wachsen.",
+      "Er gilt als „Wächter des Waldes“, weil sein lautes, raues Kreischen sofort vor Menschen oder Füchsen warnt.",
+      "Er kann die Stimmen anderer Vögel (wie des Mäusebussards) und sogar Tierlaute täuschend echt imitieren."
+    ]
   },
   {
     "id": "pica_pica",
@@ -1069,7 +1399,12 @@
     "stat2_value": "180–270 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Offenland",
-    "image": "./birds/pica_pica.jpg"
+    "image": "./birds/pica_pica.jpg",
+    "facts": [
+      "Die Elster ist das einzige Nicht-Säugetier, das sich nachweislich im Spiegeltest selbst erkennt.",
+      "Das Gerücht von der „diebischen Elster“ ist widerlegt – in Experimenten zeigte sie sogar eher Angst vor glitzernden Gegenständen.",
+      "Sie baut extrem stabile, kugelförmige Nester mit einem schützenden Dach aus dornigen Zweigen."
+    ]
   },
   {
     "id": "corvus_corax",
@@ -1085,7 +1420,12 @@
     "stat2_value": "0,8–1,6 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gebirge",
-    "image": "./birds/corvus_corax.jpg"
+    "image": "./birds/corvus_corax.jpg",
+    "facts": [
+      "Er ist der größte Singvogel der Welt und besitzt die Intelligenz eines mehrjährigen Menschenkindes.",
+      "Kolkraben zeigen echtes Spielverhalten: Sie rutschen im Winter auf dem Rücken über schneebedeckte Dächer.",
+      "Sie gehen eine lebenslange Partnerschaft ein und führen spektakuläre synchrone Flugmanöver auf."
+    ]
   },
   {
     "id": "corvus_corone",
@@ -1101,7 +1441,12 @@
     "stat2_value": "370–650 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kulturland / Städte",
-    "image": "./birds/corvus_corone.jpg"
+    "image": "./birds/corvus_corone.jpg",
+    "facts": [
+      "Sie nutzt aktiv Werkzeuge, lässt Nüsse von Autos überfahren und merkt sich menschliche Gesichter über Jahre hinweg.",
+      "In Deutschland verläuft die Verbreitungsgrenze zur Nebelkrähe ungefähr entlang der Elbe.",
+      "Rabenkrähen sind extrem sozial und versammeln sich im Winter in riesigen Schlafgemeinschaften."
+    ]
   },
   {
     "id": "corvus_cornix",
@@ -1117,7 +1462,12 @@
     "stat2_value": "390–650 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Parks",
-    "image": "./birds/corvus_cornix.jpg"
+    "image": "./birds/corvus_cornix.jpg",
+    "facts": [
+      "Sie ist die graumäntelige Schwesterart der Rabenkrähe; beide können sich fruchtbar paaren.",
+      "Sie besitzt die gleiche enorme Intelligenz und Anpassungsfähigkeit an menschliche Städte.",
+      "Ihr wissenschaftlicher Name „cornix“ leitet sich direkt vom lateinischen Wort für Krähe ab."
+    ]
   },
   {
     "id": "corvus_frugilegus",
@@ -1133,7 +1483,12 @@
     "stat2_value": "340–550 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felder / Alleen",
-    "image": "./birds/corvus_frugilegus.jpg"
+    "image": "./birds/corvus_frugilegus.jpg",
+    "facts": [
+      "Erwachsene Saatkrähen verlieren an der Schnabelbasis ihre Federn – der nackte, helle Schnabelgrund unterscheidet sie sicher von Rabenkrähen.",
+      "Sie sind extrem gesellig und brüten in großen Kolonien mit dutzenden Nestern dicht nebeneinander in hohen Bäumen.",
+      "Im Gegensatz zu Rabenkrähen leben sie überwiegend von Insektenlarven, Regenwürmern und Sämereien."
+    ]
   },
   {
     "id": "coloeus_monedula",
@@ -1149,7 +1504,12 @@
     "stat2_value": "175–280 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Städte / Felsen",
-    "image": "./birds/coloeus_monedula.jpg"
+    "image": "./birds/coloeus_monedula.jpg",
+    "facts": [
+      "Die Dohle ist eine der kleinsten Rabenvogelarten und fällt sofort durch ihre hellblauen bis silbergrauen Augen auf.",
+      "Als Höhlenbrüter nutzt sie Baumhöhlen, Kirchtürme, Schornsteine und Felsnischen.",
+      "Dohlen bleiben ihrem Partner ein Leben lang treu und fliegen auch im großen Schwarm immer dicht nebeneinander."
+    ]
   },
   {
     "id": "nucifraga_caryocatactes",
@@ -1165,7 +1525,12 @@
     "stat2_value": "120–220 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Berg-Nadelwald",
-    "image": "./birds/nucifraga_caryocatactes.jpg"
+    "image": "./birds/nucifraga_caryocatactes.jpg",
+    "facts": [
+      "Er vergräbt bis zu 100.000 Zirbelkiefern-Samen pro Saison und findet im tiefsten Winter unter meterhohem Schnee fast alle wieder.",
+      "Durch seine vergessenen Vorräte ist er der wichtigste „Förster“ für das Überleben der Zirbelkiefer in den Alpen.",
+      "Mit seinem langen, kräftigen Meißelschnabel knackt er selbst harte Haselnüsse spielend leicht."
+    ]
   },
   {
     "id": "pyrrhocorax_graculus",
@@ -1181,7 +1546,12 @@
     "stat2_value": "160–240 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Hochgebirge",
-    "image": "./birds/pyrrhocorax_graculus.jpg"
+    "image": "./birds/pyrrhocorax_graculus.jpg",
+    "facts": [
+      "Sie ist eine unübertroffene Flugkünstlerin und nutzt selbst stärkste Bergwinde für atemberaubende Sturzflüge.",
+      "Ihr gelber Schnabel und die leuchtend roten Beine heben sich deutlich vom dunklen Gefieder ab.",
+      "In den Alpen ist sie an Bergstationen und Gipfelkreuzen oft überhaupt nicht scheu gegenüber Wanderern."
+    ]
   },
   {
     "id": "pyrrhocorax_pyrrhocorax",
@@ -1197,7 +1567,12 @@
     "stat2_value": "270–360 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Steilküsten / Berge",
-    "image": "./birds/pyrrhocorax_pyrrhocorax.jpg"
+    "image": "./birds/pyrrhocorax_pyrrhocorax.jpg",
+    "facts": [
+      "Ihr langer, stark gebogener roter Schnabel und die roten Beine machen sie zu einem der elegantesten Rabenvögel.",
+      "Sie ist deutlich seltener als die Alpendohle und kommt oft an windumtosten Steilküsten (wie in Irland) vor.",
+      "Mit ihrem gebogenen Schnabel stochert sie tief in Grassoden nach Käfern und Larven."
+    ]
   },
   {
     "id": "cyanocitta_cristata",
@@ -1213,7 +1588,12 @@
     "stat2_value": "70–100 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./birds/cyanocitta_cristata.jpg"
+    "image": "./birds/cyanocitta_cristata.jpg",
+    "facts": [
+      "Die blaue Farbe seiner Federn entsteht nicht durch blaue Pigmente, sondern durch mikroskopische Lichtbrechung (Strukturfarbe).",
+      "Er ist bekannt dafür, die Rufe des Rotschwanzbussards perfekt nachzuahmen, um andere Vögel vom Futterplatz zu vertreiben.",
+      "Er trägt eine markante blaue Federhaube, deren Stellung seine Stimmung verrät."
+    ]
   },
   {
     "id": "cyanocitta_stelleri",
@@ -1229,7 +1609,12 @@
     "stat2_value": "100–140 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadelwälder",
-    "image": "./birds/cyanocitta_stelleri.jpg"
+    "image": "./birds/cyanocitta_stelleri.jpg",
+    "facts": [
+      "Er ist der westliche Verwandte des Blauhhähers und durch seinen tiefschwarzen Kopf mit leuchtend blauem Körper unverwechselbar.",
+      "Er bewohnt vor allem dichte, dunkle Nadelwälder in den Bergen Nordamerikas.",
+      "Auch er ist ein brillanter Stimmenimitator und ahmt unter anderem Greifvögel und sogar Eichhörnchen nach."
+    ]
   },
   {
     "id": "cissa_chinensis",
@@ -1245,7 +1630,12 @@
     "stat2_value": "120–140 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./birds/cissa_chinensis.jpg"
+    "image": "./birds/cissa_chinensis.jpg",
+    "facts": [
+      "Ihre smaragdgrüne Farbe ist erstaunlich empfindlich – bei starker Sonneneinstrahlung verblasst sie durch UV-Licht ins Türkisblaue.",
+      "Sie ist ein geschickter Jäger im dichten tropischen Unterholz und frisst große Insekten, Frösche und kleine Eidechsen.",
+      "Die schwarze „Zorro-Maske“ um die Augen kontrastiert stark mit ihrem knallroten Schnabel."
+    ]
   },
   {
     "id": "urocissa_erythroryncha",
@@ -1261,7 +1651,12 @@
     "stat2_value": "190–230 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwälder",
-    "image": "./birds/urocissa_erythroryncha.jpg"
+    "image": "./birds/urocissa_erythroryncha.jpg",
+    "facts": [
+      "Ihre extrem langen, blauen Schwanzfedern mit weißen Spitzen machen fast zwei Drittel ihrer gesamten Körperlänge aus.",
+      "Sie ist eng mit den Elstern verwandt und bewegt sich meist in lauten, geselligen Familiengruppen.",
+      "Ihr leuchtend orangeroter Schnabel und die gleichfarbigen Beine sind ein echtes Markenzeichen."
+    ]
   },
   {
     "id": "perisoreus_infaustus",
@@ -1277,7 +1672,12 @@
     "stat2_value": "75–100 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Taiga",
-    "image": "./birds/perisoreus_infaustus.jpg"
+    "image": "./birds/perisoreus_infaustus.jpg",
+    "facts": [
+      "Er ist das ganze Jahr über in den tiefsten, eisigsten Wäldern der skandinavischen und sibirischen Taiga zu Hause.",
+      "Im Gegensatz zu vielen anderen Rabenvögeln ist er gegenüber Menschen oft überraschend neugierig und zutraulich.",
+      "Um den Winter zu überleben, klebt er Nahrungsbrocken mit seinem Speichel hoch oben an Fichtenzweige."
+    ]
   },
   {
     "id": "corvus_cryptoleucus",
@@ -1293,7 +1693,12 @@
     "stat2_value": "450–650 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wüste / Prärie",
-    "image": "./birds/corvus_cryptoleucus.jpg"
+    "image": "./birds/corvus_cryptoleucus.jpg",
+    "facts": [
+      "Unter seinen schwarzen Halsfedern verstecken sich schneeweiße Federbasen, die man nur bei starkem Wind oder in der Balz sieht.",
+      "Er ist perfekt an trockene Wüsten und Halbwüsten Nordamerikas angepasst.",
+      "Er baut seine Nester häufig in Yucca-Palmen oder auf Strommasten."
+    ]
   },
   {
     "id": "corvus_albicollis",
@@ -1309,7 +1714,12 @@
     "stat2_value": "760–1100 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gebirge / Felsen",
-    "image": "./birds/corvus_albicollis.jpg"
+    "image": "./birds/corvus_albicollis.jpg",
+    "facts": [
+      "Er hat einen der massivsten Schnäbel aller Rabenvögel und eine auffällige weiße Mondsichel im Nacken.",
+      "In den Bergen Afrikas stürzt er sich gern in tiefen Winden an steilen Klippen hinab.",
+      "Ähnlich wie Schildkröten-Fressende Adler lässt er Knochen auf Felsen fallen, um an das Mark zu gelangen."
+    ]
   },
   {
     "id": "alcedo_atthis",
@@ -1325,7 +1735,12 @@
     "stat2_value": "30–45 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Flüsse / Bäche",
-    "image": "./birds/alcedo_atthis.jpg"
+    "image": "./birds/alcedo_atthis.jpg",
+    "facts": [
+      "Der „fliegende Edelstein“ schillert leuchtend kobaltblau – doch auch bei ihm entsteht das Blau nur durch Lichtbrechung in den Federn.",
+      "Er stürzt sich kopfüber wie ein Pfeil ins Wasser und schließt dabei eine durchsichtige Nickhaut über den Augen.",
+      "Seine Brutröhre gräbt er bis zu einem Meter tief in senkrechte, sandige Flussufer."
+    ]
   },
   {
     "id": "upupa_epops",
@@ -1341,7 +1756,12 @@
     "stat2_value": "50–90 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Streuobst / Weinberge",
-    "image": "./birds/upupa_epops.jpg"
+    "image": "./birds/upupa_epops.jpg",
+    "facts": [
+      "Sein deutscher Name ahmt exakt seinen typischen, weit tragenden Balzruf nach: „Hup-hup-hup“.",
+      "Die auffällige rotbraune Federkrone kann er bei Aufregung oder beim Landen blitzschnell wie einen Fächer aufstellen.",
+      "Im Nest versprühen die Küken bei Gefahr ein extrem übelriechendes Sekret aus ihrer Bürzeldrüse."
+    ]
   },
   {
     "id": "merops_apiaster",
@@ -1357,7 +1777,12 @@
     "stat2_value": "45–70 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Sandgruben / Hänge",
-    "image": "./birds/merops_apiaster.jpg"
+    "image": "./birds/merops_apiaster.jpg",
+    "facts": [
+      "Wie sein Name verrät, frisst er Bienen und Wespen – vorher reibt er den Stachel aber geschickt an einem Ast ab.",
+      "Dank des Klimawandels breitet sich dieser tropisch bunt gefärbte Vogel heute immer weiter in Deutschland aus.",
+      "Er brütet in großen Kolonien und gräbt meterlange Röhren in sonnige Sand- und Lösswände."
+    ]
   },
   {
     "id": "oriolus_oriolus",
@@ -1373,7 +1798,12 @@
     "stat2_value": "60–80 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder / Parks",
-    "image": "./birds/oriolus_oriolus.jpg"
+    "image": "./birds/oriolus_oriolus.jpg",
+    "facts": [
+      "Trotz seines leuchtend goldgelben Gefieders ist das Männchen in grünen, sonnendurchfluteten Baumkronen extrem schwer zu entdecken.",
+      "Man hört ihn viel häufiger als man ihn sieht: Sein flötendes „Düdelioh“ ist ein unverwechselbares Sommergeräusch.",
+      "Er ist ein echter Langstreckenzieher und verbringt nur rund vier Monate im Jahr bei uns in Europa."
+    ]
   },
   {
     "id": "picus_viridis",
@@ -1389,7 +1819,12 @@
     "stat2_value": "180–220 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Parks / Streuobst",
-    "image": "./birds/picus_viridis.jpg"
+    "image": "./birds/picus_viridis.jpg",
+    "facts": [
+      "Im Gegensatz zu anderen Spechten verbringt der Grünspecht viel Zeit auf dem Boden und frisst am liebsten Ameisen.",
+      "Seine bis zu 10 cm lange, klebrige Zunge reicht tief in Ameisenhügel hinein und rollt sich im Schädel um das Gehirn herum.",
+      "Sein weit tragender Ruf klingt wie ein lautes, schallendes Lachen („glü-glü-glü“)."
+    ]
   },
   {
     "id": "dendrocopos_major",
@@ -1405,7 +1840,12 @@
     "stat2_value": "70–100 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./birds/dendrocopos_major.jpg"
+    "image": "./birds/dendrocopos_major.jpg",
+    "facts": [
+      "Er klopft im Frühjahr bis zu 20-mal pro Sekunde gegen morsche Äste, um sein Revier zu markieren.",
+      "Eine spezielle schwammartige Knochenstruktur und kräftige Muskeln verhindern, dass er dabei eine Gehirnerschütterung bekommt.",
+      "Im Winter ernährt er sich in „Spechtschmieden“ von Fichtenzapfen, die er fest in Rindenspalten klemmt."
+    ]
   },
   {
     "id": "dryocopus_martius",
@@ -1421,7 +1861,12 @@
     "stat2_value": "250–370 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Buchen-/Nadelwald",
-    "image": "./birds/dryocopus_martius.jpg"
+    "image": "./birds/dryocopus_martius.jpg",
+    "facts": [
+      "Mit der Größe einer Krähe ist der Schwarzspecht der größte Specht Europas.",
+      "Seine bis zu 40 cm tiefen Bruthöhlen dienen später unzähligen anderen Waldbewohnern wie Raufußkäuzen, Dohlen oder Fledermäusen als Wohnung.",
+      "Er ist komplett tiefschwarz mit einer knallroten Kappe – bei Männchen über den ganzen Scheitel, bei Weibchen nur am Hinterkopf."
+    ]
   },
   {
     "id": "bubo_bubo",
@@ -1437,7 +1882,12 @@
     "stat2_value": "1,5–4,2 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felsen / Wälder",
-    "image": "./birds/bubo_bubo.jpg"
+    "image": "./birds/bubo_bubo.jpg",
+    "facts": [
+      "Der Uhu ist die größte Eule der Welt und erreicht bis zu 1,88 m Flügelspannweite.",
+      "Dank einer feinen Kammstruktur an den vorderen Schwungfedern fliegt er für seine Beute völlig lautlos.",
+      "Seinen Hals kann er um beeindruckende 270 Grad drehen, da seine großen Augen unbeweglich im Schädel sitzen."
+    ]
   },
   {
     "id": "tyto_alba",
@@ -1453,7 +1903,12 @@
     "stat2_value": "280–400 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kulturland / Scheunen",
-    "image": "./birds/tyto_alba.jpg"
+    "image": "./birds/tyto_alba.jpg",
+    "facts": [
+      "Ihr herzförmiger Gesichtsschleier bündelt selbst leisestes Rascheln einer Maus unter dichtem Schnee wie eine Satellitenschüssel.",
+      "Ihre Ohren sitzen asymmetrisch am Kopf, sodass sie die genaue Höhe und Richtung eines Geräusches millisekundengenau orten kann.",
+      "Sie ist eine der weltweit am weitesten verbreiteten Vogelarten und kommt auf allen Kontinenten außer der Antarktis vor."
+    ]
   },
   {
     "id": "strix_aluco",
@@ -1469,7 +1924,12 @@
     "stat2_value": "380–650 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder / Parks",
-    "image": "./birds/strix_aluco.jpg"
+    "image": "./birds/strix_aluco.jpg",
+    "facts": [
+      "Der bekannte „Schuhu“-Ruf aus fast jedem Gruselfilm stammt in Wirklichkeit fast immer vom Waldkauz.",
+      "Er ist die häufigste Eule Mitteleuropas und fühlt sich sogar in großen Stadtparks und auf Friedhöfen wohl.",
+      "Es gibt sowohl eine graubraune als auch eine deutlich rötlichere Farbmorphe."
+    ]
   },
   {
     "id": "athene_noctua",
@@ -1485,7 +1945,12 @@
     "stat2_value": "140–200 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Streuobstwiesen",
-    "image": "./birds/athene_noctua.jpg"
+    "image": "./birds/athene_noctua.jpg",
+    "facts": [
+      "In der griechischen Antike war er der heilige Begleiter der Weisheitsgöttin Athene.",
+      "Anders als viele andere Eulen ist der kleine Steinkauz auch häufig in der Dämmerung und am helllichten Tag zu sehen.",
+      "Bei Gefahr macht er schnelle, ruckartige Knicksbewegungen mit dem ganzen Körper."
+    ]
   },
   {
     "id": "asio_otus",
@@ -1501,7 +1966,12 @@
     "stat2_value": "220–350 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Feldgehölze / Parks",
-    "image": "./birds/asio_otus.jpg"
+    "image": "./birds/asio_otus.jpg",
+    "facts": [
+      "Ihre auffälligen „Federohren“ sind keine echten Ohren, sondern dienen zur Tarnung und Kommunikation.",
+      "Im Winter versammeln sich oft dutzende Waldohreulen gemeinsam auf einem einzigen Schlafbaum mitten in Dörfern oder Städten.",
+      "Sie baut kein eigenes Nest, sondern nutzt fast immer alte Elstern- oder Krähennester."
+    ]
   },
   {
     "id": "columba_palumbus",
@@ -1517,7 +1987,12 @@
     "stat2_value": "450–550 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Städte",
-    "image": "./birds/columba_palumbus.jpg"
+    "image": "./birds/columba_palumbus.jpg",
+    "facts": [
+      "Sie ist die größte heimische Taubenart und an den weißen Flecken am Hals und den weißen Flügelbinden leicht zu erkennen.",
+      "Im Gegensatz zu anderen Vögeln kann sie Wasser einsaugen, ohne den Kopf zum Schlucken in den Nacken zu legen.",
+      "Sie füttert ihre Küken in den ersten Tagen mit einer nährstoffreichen „Kropfmilch“, die beide Eltern produzieren."
+    ]
   },
   {
     "id": "cyanistes_caeruleus",
@@ -1533,7 +2008,12 @@
     "stat2_value": "9–13 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Laubwald",
-    "image": "./birds/cyanistes_caeruleus.jpg"
+    "image": "./birds/cyanistes_caeruleus.jpg",
+    "facts": [
+      "Durch ihre geringe Größe und enorme Akrobatik kann sie kopfüber an dünnsten Zweigen hängen, um Insekten zu suchen.",
+      "Im Frühjahr legt ein Blaumeisen-Weibchen oft 10 bis 14 Eier – mehr als die meisten anderen Singvögel.",
+      "Ihre blaue Kappe schillert im UV-Licht für andere Blaumeisen extrem hell und verrät die Fitness des Partners."
+    ]
   },
   {
     "id": "parus_major",
@@ -1549,7 +2029,12 @@
     "stat2_value": "16–22 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wälder",
-    "image": "./birds/parus_major.jpg"
+    "image": "./birds/parus_major.jpg",
+    "facts": [
+      "Sie ist unsere größte heimische Meise und an ihrem breiten schwarzen Bauchband („Krawatte“) leicht zu erkennen.",
+      "Kohlmeisen sind erstaunlich lernfähig und haben in England sogar gelernt, die Aludeckel von Milchflaschen aufzupicken.",
+      "Sie ist eine Höhlenbrüterin und nimmt gerne künstliche Nistkästen im Garten an."
+    ]
   },
   {
     "id": "aegithalos_caudatus",
@@ -1565,7 +2050,12 @@
     "stat2_value": "7–10 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gebüsch / Waldrand",
-    "image": "./birds/aegithalos_caudatus.jpg"
+    "image": "./birds/aegithalos_caudatus.jpg",
+    "facts": [
+      "Mit ihrem winzigen, runden Körper und dem extrem langen Schwanz sieht sie aus wie ein kleiner weiß-rosa „Lollipop mit Schwanz“.",
+      "Sie baut ein kunstvolles, kugelförmiges Nest aus Moos und Flechten, das mit bis zu 2.000 weichen Federn ausgepolstert ist.",
+      "Im Winter kuscheln sich oft ganze Familienverbände dicht aneinander auf einem Ast, um gemeinsam Wärme zu speichern."
+    ]
   },
   {
     "id": "erithacus_rubecula",
@@ -1581,7 +2071,12 @@
     "stat2_value": "14–21 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./birds/erithacus_rubecula.jpg"
+    "image": "./birds/erithacus_rubecula.jpg",
+    "facts": [
+      "Trotz seines friedlichen Aussehens ist das Rotkehlchen gegenüber Artgenossen extrem aggressiv und verteidigt sein Revier das ganze Jahr.",
+      "Es nutzt einen eingebauten Magnetsinn im Auge, um sich auf dem nächtlichen Vogelzug am Erdmagnetfeld zu orientieren.",
+      "Aufgrund seiner Neugier begleitet es oft Gärtner bei der Umgrabarbeit, um aufgescheuchte Würmer zu schnappen."
+    ]
   },
   {
     "id": "turdus_merula",
@@ -1597,7 +2092,12 @@
     "stat2_value": "80–120 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wälder",
-    "image": "./birds/turdus_merula.jpg"
+    "image": "./birds/turdus_merula.jpg",
+    "facts": [
+      "Männchen sind tiefschwarz mit gelbem Schnabel, Weibchen tragen ein unauffälliges, warmes Braun.",
+      "In Städten singen Amselmännchen wegen der nächtlichen Straßenbeleuchtung oft schon mitten in der Nacht.",
+      "Ihre klangvolle Stimme gehört zu den melodischsten und vielfältigsten Gesängen unserer Gärten."
+    ]
   },
   {
     "id": "sitta_europaea",
@@ -1613,7 +2113,12 @@
     "stat2_value": "18–26 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder / Parks",
-    "image": "./birds/sitta_europaea.jpg"
+    "image": "./birds/sitta_europaea.jpg",
+    "facts": [
+      "Der Kleiber ist der einzige europäische Vogel, der problemlos kopfüber einen Baumstamm hinunterlaufen kann.",
+      "Ist ihm das Einflugloch einer Bruthöhle zu groß, mauert er es mit feuchtem Lehm und Speichel exakt auf seine Körpergröße zu.",
+      "Im Herbst klemmt er Nüsse fest in Baumrinde und hackt sie wie ein Specht mit dem Schnabel auf."
+    ]
   },
   {
     "id": "carduelis_carduelis",
@@ -1629,7 +2134,12 @@
     "stat2_value": "14–19 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Streuobst / Gärten",
-    "image": "./birds/carduelis_carduelis.jpg"
+    "image": "./birds/carduelis_carduelis.jpg",
+    "facts": [
+      "Sein buntes Gefieder aus rotem Gesicht, schwarzem Scheitel und leuchtend gelben Flügelbinden macht ihn unverwechselbar.",
+      "Er wird auch „Distelfink“ genannt, weil er mit seinem feinen Pinzettenschnabel geschickt Distelsamen aus den dornigen Blüten pickt.",
+      "Im Winter schließen sich Stieglitze oft zu munteren, zwitschernden Trupps zusammen."
+    ]
   },
   {
     "id": "pyrrhula_pyrrhula",
@@ -1645,7 +2155,12 @@
     "stat2_value": "21–30 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./birds/pyrrhula_pyrrhula.jpg"
+    "image": "./birds/pyrrhula_pyrrhula.jpg",
+    "facts": [
+      "Das Männchen trägt eine leuchtend zinnoberrote Brust, während das Weibchen dezent bräunlich-grau gefärbt ist.",
+      "Er ist bekannt für seinen sanften, traurig klingenden Pfeifruf („düh“).",
+      "Gimpel leben meist streng monogam und bleiben auch außerhalb der Brutzeit fast immer als Paar zusammen."
+    ]
   },
   {
     "id": "lanius_collurio",
@@ -1661,7 +2176,12 @@
     "stat2_value": "25–35 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Heckenlandschaften",
-    "image": "./birds/lanius_collurio.jpg"
+    "image": "./birds/lanius_collurio.jpg",
+    "facts": [
+      "Er legt sich eine „Vorratskammer“ an, indem er gefangene Käfer, Mäuse oder Eidechsen auf spitze Dornen von Hecken aufspießt.",
+      "Sein Name „Neuntöter“ stammt vom alten Aberglauben, er müsse jeden Tag neun Tiere töten, bevor er frisst.",
+      "Er ist ein Langstreckenzieher und fliegt im Herbst bis in den Süden Afrikas."
+    ]
   },
   {
     "id": "ciconia_ciconia",
@@ -1677,7 +2197,12 @@
     "stat2_value": "2,3–4,4 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Feuchtwiesen / Dörfer",
-    "image": "./birds/ciconia_ciconia.jpg"
+    "image": "./birds/ciconia_ciconia.jpg",
+    "facts": [
+      "Der Weißstorch hat keine Stimmbänder und verständigt sich deshalb ausschließlich durch lautes Schnabelklappern.",
+      "Er nutzt warme Aufwinde (Thermik), um ohne großen Energieaufwand tausende Kilometer bis nach Afrika zu segeln.",
+      "Paare sind meist sehr standorttreu und nutzen dasselbe Nest über Jahrzehnte, wobei es immer größer und schwerer wird."
+    ]
   },
   {
     "id": "ardea_cinerea",
@@ -1693,7 +2218,12 @@
     "stat2_value": "1,0–2,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Seen / Flüsse",
-    "image": "./birds/ardea_cinerea.jpg"
+    "image": "./birds/ardea_cinerea.jpg",
+    "facts": [
+      "Er kann minutenlang regungslos wie eine Statue im flachen Wasser stehen und blitzschnell nach Fischen schnappen.",
+      "Trotz seiner enormen Spannweite von fast 2 Metern wiegt ein Graureiher oft weniger als zwei Kilogramm.",
+      "Sein Hals ist im Flug typisch S-förmig eingezogen – ein sicheres Unterscheidungsmerkmal zu Störchen und Kranichen."
+    ]
   },
   {
     "id": "grus_grus",
@@ -1709,7 +2239,12 @@
     "stat2_value": "4,0–6,0 kg",
     "stat3_label": "Lebensraum",
     "stat3_value": "Moore / Felder",
-    "image": "./birds/grus_grus.jpg"
+    "image": "./birds/grus_grus.jpg",
+    "facts": [
+      "Auf dem Zug fliegen Kraniche in charakteristischer V-Formation, um im Windschatten des Vordermanns Energie zu sparen.",
+      "Ihr lauter, trompetender Ruf ist schon Kilometer vorher zu hören und gilt als echtes Zeichen des Frühlings oder Herbstes.",
+      "Im Frühjahr führen Paare kunstvolle, synchronisierte „Kranichtänze“ mit Sprüngen und Flügelschlägen auf."
+    ]
   },
   {
     "id": "regulus_regulus",
@@ -1725,7 +2260,12 @@
     "stat2_value": "5–7 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadelwälder",
-    "image": "./birds/regulus_regulus.jpg"
+    "image": "./birds/regulus_regulus.jpg",
+    "facts": [
+      "Mit nur 5 bis 7 Gramm Gewicht ist es der kleinste Vogel Europas – kaum schwerer als ein 1-Euro-Stück.",
+      "Sein auffälliger gelb-oranger Scheitelstreifen brachte ihm den Namen „Zaunkönig des Nordens“ ein.",
+      "Es muss ununterbrochen fressen, um bei eisigen Temperaturen nicht zu erfrieren – im Winter schlägt sein Herz über 1.000-mal pro Minute."
+    ]
   },
   {
     "id": "bombycilla_garrulus",
@@ -1741,7 +2281,12 @@
     "stat2_value": "45–70 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Taiga / Beerensträucher",
-    "image": "./birds/bombycilla_garrulus.jpg"
+    "image": "./birds/bombycilla_garrulus.jpg",
+    "facts": [
+      "Er ist ein echter „Invasionsvogel“: Wenn im Norden die Beeren knapp werden, tauchen im Winter plötzlich riesige Schwärme in Mitteleuropa auf.",
+      "An seinen Flügeln sitzen kleine, leuchtend rote Hornplättchen, die wie rotes Siegellack wirken.",
+      "Er liebt vergorene Beeren und kann sich dabei tatsächlich einen kleinen „Rausch“ anfressen."
+    ]
   },
   {
     "id": "cinclus_cinclus",
@@ -1757,7 +2302,12 @@
     "stat2_value": "50–75 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gebirgsbäche",
-    "image": "./birds/cinclus_cinclus.jpg"
+    "image": "./birds/cinclus_cinclus.jpg",
+    "facts": [
+      "Die Wasseramsel ist der einzige Singvogel, der unter Wasser taucht und auf dem Grund schneller Gebirgsbäche nach Insektenlarven läuft.",
+      "Ihre Federn sind extrem wasserabweisend und dicht – sie kann im eiskalten Winter problemlos unter Wasser jagen.",
+      "Sie baut ihr kugelförmiges Moosnest oft direkt hinter einem tosenden Wasserfall."
+    ]
   },
   {
     "id": "phoenicurus_ochruros",
@@ -1773,7 +2323,12 @@
     "stat2_value": "14–20 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Dörfer / Felsen",
-    "image": "./birds/phoenicurus_ochruros.jpg"
+    "image": "./birds/phoenicurus_ochruros.jpg",
+    "facts": [
+      "Ursprünglich ein Bewohner alpiner Felswände, hat er unsere Städte und Dörfer als „künstliche Felslandschaft“ erobert.",
+      "Er ist oft schon vor Sonnenaufgang der allererste Vogel, der auf dem Dachfirst zu singen beginnt.",
+      "Bei Nervosität zeigt er ein charakteristisches, schnelles Schwanzzittern."
+    ]
   },
   {
     "id": "motacilla_alba",
@@ -1789,7 +2344,12 @@
     "stat2_value": "18–25 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Ufer / Höfe",
-    "image": "./birds/motacilla_alba.jpg"
+    "image": "./birds/motacilla_alba.jpg",
+    "facts": [
+      "Typisch für die Bachstelze ist ihr ständiges, wippendes Auf- und Abbewegen des langen Schwanzes beim Laufen.",
+      "Sie bewegt sich nicht hüpfend, sondern in schnellen, trippelnden Schritten über Wege und Flussufer.",
+      "Ihr schwarz-weißes Gefieder kontrastiert elegant bei ihrem wellenförmigen Flug."
+    ]
   },
   {
     "id": "sturnus_vulgaris",
@@ -1805,7 +2365,12 @@
     "stat2_value": "60–90 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Parks / Wiesen",
-    "image": "./birds/sturnus_vulgaris.jpg"
+    "image": "./birds/sturnus_vulgaris.jpg",
+    "facts": [
+      "Im Herbst bilden tausende Stare riesige, hypnotische Wolken („Murmurations“) am Himmel, die sich wie ein einziger Organismus bewegen.",
+      "Er ist ein brillanter Stimmenimitator und ahmt nicht nur andere Vögel, sondern sogar Handyklingeltöne und Sirenen nach.",
+      "Durch seine schillernden Federn wirkt sein schwarzes Gefieder im richtigen Licht wie mit Öl übergossen."
+    ]
   },
   {
     "id": "passer_domesticus",
@@ -1821,6 +2386,11 @@
     "stat2_value": "24–38 g",
     "stat3_label": "Lebensraum",
     "stat3_value": "Städte / Dörfer",
-    "image": "./birds/passer_domesticus.jpg"
+    "image": "./birds/passer_domesticus.jpg",
+    "facts": [
+      "Der Haussperling begleitet den Menschen seit rund 10.000 Jahren, seit Beginn des Ackerbaus.",
+      "Er lebt fast ausschließlich in geselligen Gruppen und liebt gemeinsame Sandbäder zur Gefiederpflege.",
+      "Durch immer modernere, dicht versiegelte Hausfassaden verliert er heute leider viele seiner traditionellen Brutplätze."
+    ]
   }
 ]

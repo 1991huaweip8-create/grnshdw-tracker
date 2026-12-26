@@ -13,7 +13,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/morpho_menelaus.jpg"
+    "image": "./butterflies/morpho_menelaus.jpg",
+    "facts": [
+      "Das metallische Blau ist kein Pigment, sondern entsteht durch Lichtbrechung in mikroskopischen Lamellen der Flügelschuppen (Strukturfarbe).",
+      "Die braune, mit Augenflecken gemusterte Flügelunterseite tarnt den Falter im Sitzen nahezu unsichtbar gegen Fressfeinde.",
+      "Erwachsene Tiere ernähren sich kaum von Nektar, sondern bevorzugen vergorene Früchte, Baumsäfte und feuchten Boden."
+    ]
   },
   {
     "id": "ornithoptera_alexandrae",
@@ -29,7 +34,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tiefland-Regenwald",
-    "image": "./butterflies/ornithoptera_alexandrae.jpg"
+    "image": "./butterflies/ornithoptera_alexandrae.jpg",
+    "facts": [
+      "Gilt als der größte Tagfalter der Welt; Weibchen erreichen bis zu 28 cm Spannweite und etwa 12 Gramm Gewicht.",
+      "Die Art ist endemisch in einem winzigen Regenwaldgebiet der Provinz Oro in Papua-Neuguinea und steht unter strengstem Artenschutz.",
+      "Die Raupen fressen ausschließlich giftige Pfeifenwinden-Pflanzen (Aristolochia), wodurch auch der Falter für Vögel ungenießbar wird."
+    ]
   },
   {
     "id": "attacus_atlas",
@@ -45,7 +55,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/attacus_atlas.jpg"
+    "image": "./butterflies/attacus_atlas.jpg",
+    "facts": [
+      "Mit bis zu 400 cm² besitzt er die größte Flügelfläche aller bekannten Schmetterlinge.",
+      "Die Spitzen der Vorderflügel ahmen in Form und Zeichnung den Kopf einer Schlange nach, um Fressfeinde abzuschrecken.",
+      "Als erwachsener Falter hat er keine funktionsfähigen Mundwerkzeuge und lebt nur 1 bis 2 Wochen von den Fettreserven der Raupe."
+    ]
   },
   {
     "id": "greta_oto",
@@ -61,7 +76,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/greta_oto.jpg"
+    "image": "./butterflies/greta_oto.jpg",
+    "facts": [
+      "Seine transparenten Flügel besitzen winzige, unregelmäßige Nanostrukturen, die Lichtreflexionen auf fast 2 % reduzieren und ihn nahezu unsichtbar machen.",
+      "Durch die Aufnahme giftiger Alkaloide aus Nachtschattengewächsen im Raupenstadium schmeckt der Falter für Vögel extrem bitter.",
+      "Er kann während der Fortpflanzungszeit das bis zu 40-fache seines eigenen Körpergewichts im Flug tragen."
+    ]
   },
   {
     "id": "danaus_plexippus",
@@ -77,7 +97,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Wiesen",
-    "image": "./butterflies/danaus_plexippus.jpg"
+    "image": "./butterflies/danaus_plexippus.jpg",
+    "facts": [
+      "Vollführt eine der längsten Insektenwanderungen der Welt: Bis zu 4.500 km von Kanada und den USA in die Bergwälder Mexikos.",
+      "Die Raupe frisst ausschließlich Seidenpflanzen (Asclepias), deren Herzglykoside den Falter hochgiftig machen.",
+      "Aufgrund seiner Giftigkeit nutzen andere Schmetterlinge wie der Eisvogel-Vizekönig seine Warnfärbung als Mimikry."
+    ]
   },
   {
     "id": "chrysiridia_rhipheus",
@@ -93,7 +118,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/chrysiridia_rhipheus.jpg"
+    "image": "./butterflies/chrysiridia_rhipheus.jpg",
+    "facts": [
+      "Zählt zu den Nachtfaltern (Uraniidae), ist aber strikt tagaktiv und leuchtet dank Strukturfarben in allen Regenbogenfarben.",
+      "Trotz seiner schillernden Pracht ist er hochgiftig; die auffälligen Farben dienen Vögeln als klares Warnsignal.",
+      "In der viktorianischen Zeit wurden seine Flügel häufig für die Herstellung von Schmuck verarbeitet."
+    ]
   },
   {
     "id": "argema_mittrei",
@@ -109,7 +139,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/argema_mittrei.jpg"
+    "image": "./butterflies/argema_mittrei.jpg",
+    "facts": [
+      "Die Männchen besitzen bis zu 15 cm lange Schwanzfortsätze an den Hinterflügeln, die vermutlich Fledermaus-Sonar ablenken.",
+      "Als erwachsenes Tier besitzt der Falter keinen Rüssel und lebt nur etwa 4 bis 5 Tage ausschließlich zur Fortpflanzung.",
+      "Sein Kokon ist mit feinen Poren durchzogen, damit die Puppe im feuchten Regenwald Madagaskars nicht ertrinkt."
+    ]
   },
   {
     "id": "thysania_agrippina",
@@ -125,7 +160,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/thysania_agrippina.jpg"
+    "image": "./butterflies/thysania_agrippina.jpg",
+    "facts": [
+      "Mit einer bestätigten Rekordspannweite von bis zu 30 cm gilt er als der Schmetterling mit der größten Flügelspannweite der Welt.",
+      "Trotz seiner extremen Größe ist seine Biologie in den Kronendächern des Regenwalds bis heute nur lückenhaft erforscht.",
+      "Die marmorierte, grau-weiße Flügelzeichnung tarnt den Falter tagsüber perfekt an bemoosten Baumstämmen."
+    ]
   },
   {
     "id": "cethosia_cyane",
@@ -141,7 +181,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/cethosia_cyane.jpg"
+    "image": "./butterflies/cethosia_cyane.jpg",
+    "facts": [
+      "Die Unterseite seiner Flügel erinnert an filigrane Spitzenstickerei, weshalb er im Englischen 'Leopard Lacewing' heißt.",
+      "Die Weibchen legen ihre Eier bevorzugt auf giftigen Passionsblumen ab, deren Abwehrstoffe die Raupen einlagern.",
+      "Bei Gefahr können die erwachsenen Tiere einen unangenehm riechenden Duftstoff ausstoßen."
+    ]
   },
   {
     "id": "kallima_inachus",
@@ -157,7 +202,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwald",
-    "image": "./butterflies/kallima_inachus.jpg"
+    "image": "./butterflies/kallima_inachus.jpg",
+    "facts": [
+      "Gilt als eines der perfektesten Beispiele für Tarnung (Mimese) im Tierreich: Mit geschlossenen Flügeln gleicht er exakt einem welken Blatt samt Stiel und Adern.",
+      "Selbst kleine Verfärbungen, die wie Pilzbefall oder Fraßspuren aussehen, sind auf der Flügelunterseite nachgebildet.",
+      "Die Flügeloberseite ist hingegen leuchtend blau und orange, was er beim Auffliegen blitzartig zur Verwirrung von Räubern nutzt."
+    ]
   },
   {
     "id": "actias_luna",
@@ -173,7 +223,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwald",
-    "image": "./butterflies/actias_luna.jpg"
+    "image": "./butterflies/actias_luna.jpg",
+    "facts": [
+      "Die langen, gedrehten Hinterflügelschwänze erzeugen im Flug Schallwirbel, die das Echoortungssystem von Fledermäusen stören.",
+      "Erwachsene Mondspinner nehmen keine Nahrung mehr zu sich und leben nur rund eine Woche.",
+      "Männchen spüren unbefruchtete Weibchen über ihre stark gefiederten Fühler aus mehreren Kilometern Entfernung auf."
+    ]
   },
   {
     "id": "actias_selene",
@@ -189,7 +244,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald",
-    "image": "./butterflies/actias_selene.jpg"
+    "image": "./butterflies/actias_selene.jpg",
+    "facts": [
+      "Die Raupen durchlaufen fünf Entwicklungsstadien und verändern dabei ihre Farbe von Rot-Schwarz zu leuchtendem Grün.",
+      "Die großen Augenflecken auf allen vier Flügeln sollen Fressfeinde erschrecken oder von den lebenswichtigen Körperteilen ablenken.",
+      "Wie alle Pfauenspinner besitzt die Imago zurückgebildete Mundwerkzeuge und lebt nur wenige Tage."
+    ]
   },
   {
     "id": "coscincoscera_hercules",
@@ -205,7 +265,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/coscincoscera_hercules.jpg"
+    "image": "./butterflies/coscincoscera_hercules.jpg",
+    "facts": [
+      "Ist der größte Schmetterling Australiens und erreicht bei den Weibchen Spannweiten von bis zu 27 cm.",
+      "Die grünen Raupen können bis zu 12 cm lang und über 50 Gramm schwer werden.",
+      "Männchen besitzen deutlich längere Schwanzfortsätze als die Weibchen und lokalisieren Partnerinnen über Pheromone."
+    ]
   },
   {
     "id": "teino_palpus_imperialis",
@@ -221,7 +286,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwald",
-    "image": "./butterflies/teino_palpus_imperialis.jpg"
+    "image": "./butterflies/teino_palpus_imperialis.jpg",
+    "facts": [
+      "Aufgrund seiner Seltenheit und seines strengen Schutzes zählt er zu den begehrtesten und teuersten Sammlerobjekten der Welt.",
+      "Er bewohnt unberührte, nebelverhangene Bergwälder im Himalaya in Höhen zwischen 1.800 und 3.000 Metern.",
+      "Die smaragdgrüne Färbung entsteht durch komplexe 3D-Nanostrukturen in den Flügelschuppen."
+    ]
   },
   {
     "id": "papilio_blumei",
@@ -237,7 +307,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/papilio_blumei.jpg"
+    "image": "./butterflies/papilio_blumei.jpg",
+    "facts": [
+      "Die leuchtend türkisgrünen Bänder verändern ihren Farbton je nach Blickwinkel von Grün über Türkis bis Violett.",
+      "Die Art ist endemisch auf der indonesischen Insel Sulawesi und bevorzugt sonnige Waldlichtungen.",
+      "Die löffelförmig verbreiterten Schwanzfortsätze stabilisieren den schnellen, wendigen Flug."
+    ]
   },
   {
     "id": "papilio_ulysses",
@@ -253,7 +328,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/papilio_ulysses.jpg"
+    "image": "./butterflies/papilio_ulysses.jpg",
+    "facts": [
+      "Aufgrund seines schockartig leuchtenden Blaus ist er für das menschliche Auge noch aus hunderten Metern Entfernung sichtbar.",
+      "Die dunkle Flügelunterseite lässt ihn sofort 'verschwinden', sobald er sich mit zusammengeklappten Flügeln niederlässt.",
+      "Er ist das offizielle Wappentier des australischen Bundesstaates Queensland."
+    ]
   },
   {
     "id": "papilio_antimachus",
@@ -269,7 +349,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/papilio_antimachus.jpg"
+    "image": "./butterflies/papilio_antimachus.jpg",
+    "facts": [
+      "Gilt als der giftigste Tagfalter der Welt; sein Körpergewebe enthält genug Herzglykoside, um kleinere Tiere zu töten.",
+      "Mit bis zu 23 cm Spannweite ist er der größte Tagfalter des afrikanischen Kontinents.",
+      "Aufgrund seiner extremen Giftigkeit hat der Falter in seinem Verbreitungsgebiet keine bekannten natürlichen Fressfeinde."
+    ]
   },
   {
     "id": "lamproptera_meges",
@@ -285,7 +370,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Flussufer / Wald",
-    "image": "./butterflies/lamproptera_meges.jpg"
+    "image": "./butterflies/lamproptera_meges.jpg",
+    "facts": [
+      "Die Vorderflügel sind teilweise transparent, während die extrem langen Hinterflügelschwänze fast so lang wie der restliche Falter sind.",
+      "Er schlägt seine Flügel im Schwirrflug extrem schnell und erinnert in seiner Flugweise stark an eine Libelle.",
+      "Männchen versammeln sich häufig in großen Gruppen an feuchten Flussufern, um Mineralien aufzunehmen ('Mud-puddling')."
+    ]
   },
   {
     "id": "idea_leuconoe",
@@ -301,7 +391,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Mangroven / Wald",
-    "image": "./butterflies/idea_leuconoe.jpg"
+    "image": "./butterflies/idea_leuconoe.jpg",
+    "facts": [
+      "Wegen ihres extrem langsamen, schwebenden Flugs wird sie auch 'Papierdrachen' (Paper Kite) genannt.",
+      "Die Puppe ist eine der auffälligsten im Tierreich: Sie schimmert vollständig metallisch golden.",
+      "Die weiße Grundfarbe mit schwarzen Punkten warnt Vögel vor den Giftstoffen aus den Raupenfutterpflanzen."
+    ]
   },
   {
     "id": "graphium_sarpedon",
@@ -317,7 +412,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald / Gärten",
-    "image": "./butterflies/graphium_sarpedon.jpg"
+    "image": "./butterflies/graphium_sarpedon.jpg",
+    "facts": [
+      "Gehört zu den schnellsten Fliegern unter den Ritterfaltern und ist kaum im Flug zu fangen.",
+      "Die leuchtend türkisen Flügelbänder enthalten ein spezielles Pigment (Sarpedobilin), das in dieser Form kaum bei anderen Tieren vorkommt.",
+      "Männchen trinken oft stundenlang mineralreiches Wasser an Flussufern und Pfützen."
+    ]
   },
   {
     "id": "papilio_machaon",
@@ -333,7 +433,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Hänge",
-    "image": "./butterflies/papilio_machaon.jpg"
+    "image": "./butterflies/papilio_machaon.jpg",
+    "facts": [
+      "Ist einer der größten und auffälligsten heimischen Tagfalter Mitteleuropas.",
+      "Die Raupen besitzen ein ausstülpbares, orangefarbenes Nackenorgan (Osmaterium), das bei Gefahr einen üblen Geruch verströmt.",
+      "Er überwintert nicht als Falter, sondern als gut getarnte Gürtelpuppe an Pflanzenstängeln."
+    ]
   },
   {
     "id": "iphiclides_podalirius",
@@ -349,7 +454,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Streuobst / Hänge",
-    "image": "./butterflies/iphiclides_podalirius.jpg"
+    "image": "./butterflies/iphiclides_podalirius.jpg",
+    "facts": [
+      "Hat seinen Namen von seinem extrem eleganten, langen Gleitflug ohne Flügelschlag erhalten.",
+      "Die Raupen ernähren sich fast ausschließlich von Schlehen, Weißdorn und älteren Obstbäumen wie Kirsche und Pfirsich.",
+      "In Deutschland ist der Bestand stark gefährdet, da wärmebegünstigte Streuobstwiesen und Trockenhänge zurückgehen."
+    ]
   },
   {
     "id": "parnassius_apollo",
@@ -365,7 +475,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gebirge / Felsen",
-    "image": "./butterflies/parnassius_apollo.jpg"
+    "image": "./butterflies/parnassius_apollo.jpg",
+    "facts": [
+      "Ist ein echtes Eiszeitrelikt und in Mitteleuropa heute fast ausschließlich in den Alpen und wenigen Felsgebieten (z. B. Moseltal) zu finden.",
+      "Die roten Augenflecken auf den Hinterflügeln variieren von Region zu Region stark in Größe und Form.",
+      "Steht in ganz Europa unter strengstem Artenschutz (FFH-Richtlinie)."
+    ]
   },
   {
     "id": "aglais_io",
@@ -381,7 +496,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Waldränder",
-    "image": "./butterflies/aglais_io.jpg"
+    "image": "./butterflies/aglais_io.jpg",
+    "facts": [
+      "Bei Bedrohung reibt es die Flügel aneinander und erzeugt so ein hörbares Zischen, das zusammen mit den großen Augenflecken Mäuse und Vögel vertreibt.",
+      "Überwintert als erwachsener Falter an kühlen, frostfreien Orten wie Kellern, Dachböden oder Baumhöhlen.",
+      "Die schwarzen Raupen leben gesellig in großen Nestern ausschließlich auf Brennnesseln."
+    ]
   },
   {
     "id": "apatura_iris",
@@ -397,7 +517,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubmischwald",
-    "image": "./butterflies/apatura_iris.jpg"
+    "image": "./butterflies/apatura_iris.jpg",
+    "facts": [
+      "Nur die Männchen zeigen je nach Lichteinfall ein intensiv metallisches Blau auf den Flügeloberseiten.",
+      "Er meidet Blütennektar und wird stattdessen stark von Baumsäften, feuchtem Waldboden, Aas und Tierkot angezogen.",
+      "Die meiste Zeit verbringt er hoch oben in den Baumkronen alter Salweiden und Eichen."
+    ]
   },
   {
     "id": "limenitis_populi",
@@ -413,7 +538,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder",
-    "image": "./butterflies/limenitis_populi.jpg"
+    "image": "./butterflies/limenitis_populi.jpg",
+    "facts": [
+      "Zählt zu den größten heimischen Edelfaltern und wird nur selten beobachtet, da er fast ausschließlich in den Wipfeln fliegt.",
+      "Die Raupen überwintern als winzige Larven in einem selbst gesponnenen Blattwickel (Hibernarium) an Zitterpappeln.",
+      "Männchen kommen nur an heißen Tagen zum Boden herunter, um an Pfützen oder Kot Mineralien aufzunehmen."
+    ]
   },
   {
     "id": "limenitis_camilla",
@@ -429,7 +559,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Feuchtwälder",
-    "image": "./butterflies/limenitis_camilla.jpg"
+    "image": "./butterflies/limenitis_camilla.jpg",
+    "facts": [
+      "Fliegt mit charakteristischen, eleganten Gleitphasen knapp über dem Boden im lichten Halbschatten von Wäldern.",
+      "Die Raupe frisst ausschließlich Heckenkirsche und spinnt sich zur Tarnung Kotklümpchen an die Blattspitzen.",
+      "Aufgrund seiner speziellen Ansprüche an luftfeuchte, strukturreiche Wälder gilt er als guter Indikator für intakte Waldökosysteme."
+    ]
   },
   {
     "id": "vanessa_atalanta",
@@ -445,7 +580,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Obstwiesen",
-    "image": "./butterflies/vanessa_atalanta.jpg"
+    "image": "./butterflies/vanessa_atalanta.jpg",
+    "facts": [
+      "Ein klassischer Wanderfalter: Jedes Jahr fliegen Tiere im Frühjahr aus dem Mittelmeerraum bis nach Skandinavien.",
+      "Im Herbst ernähren sich Admirale bevorzugt von gärendem Fallobst in Gärten und Obstwiesen.",
+      "Durch die Klimaerwärmung gelingt es zunehmend mehr Individuen, auch in Mitteleuropa zu überwintern."
+    ]
   },
   {
     "id": "vanessa_cardui",
@@ -461,7 +601,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Wiesen",
-    "image": "./butterflies/vanessa_cardui.jpg"
+    "image": "./butterflies/vanessa_cardui.jpg",
+    "facts": [
+      "Ist der am weitesten verbreitete Tagfalter der Erde und kommt auf allen Kontinenten außer der Antarktis und Südamerika vor.",
+      "In extremen Flugjahren wandern hunderte Millionen Distelfalter von Nordafrika bis über den Polarkreis hinaus.",
+      "Seine Wanderroute über mehrere Generationen hinweg kann insgesamt bis zu 15.000 Kilometer umfassen."
+    ]
   },
   {
     "id": "aglais_urticae",
@@ -477,7 +622,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wiesen",
-    "image": "./butterflies/aglais_urticae.jpg"
+    "image": "./butterflies/aglais_urticae.jpg",
+    "facts": [
+      "Als typischer Kulturfolger findet man ihn fast überall, solange Brennnesseln als Raupenfutterpflanzen wachsen.",
+      "Er kann als erwachsener Falter bei Temperaturen knapp über dem Gefrierpunkt in Winterstarre monatelang überleben.",
+      "Männchen bewachen feste Reviere an sonnigen Stellen und vertreiben dort aktiv Rivalen."
+    ]
   },
   {
     "id": "polygonia_c_album",
@@ -493,7 +643,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Gärten",
-    "image": "./butterflies/polygonia_c_album.jpg"
+    "image": "./butterflies/polygonia_c_album.jpg",
+    "facts": [
+      "Verdankt seinen Namen dem scharf abgegrenzten, reinweißen 'C' auf der dunklen Flügelunterseite.",
+      "Die stark ausgefransten Flügelränder lassen ihn im Sitzen wie ein eingerolltes, trockenes Blatt wirken.",
+      "Die Raupen imitieren mit ihrem weiß-braunen Muster täuschend echt Vogelkot (Vogelkotmimese)."
+    ]
   },
   {
     "id": "nymphalis_antiopa",
@@ -509,7 +664,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Mischwälder",
-    "image": "./butterflies/nymphalis_antiopa.jpg"
+    "image": "./butterflies/nymphalis_antiopa.jpg",
+    "facts": [
+      "Zählt zu den langlebigsten Tagfaltern Mitteleuropas: Erwachsene Falter können bis zu 10 bis 11 Monate alt werden.",
+      "Der ursprünglich cremefarbene Flügelrand bleicht nach der Überwinterung im Frühjahr fast schneeweiß aus.",
+      "Die Art ist in ganz Europa heimisch, tritt aber je nach Jahr in sehr stark schwankenden Beständen auf."
+    ]
   },
   {
     "id": "charaxes_jasius",
@@ -525,7 +685,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Macchia / Küsten",
-    "image": "./butterflies/charaxes_jasius.jpg"
+    "image": "./butterflies/charaxes_jasius.jpg",
+    "facts": [
+      "Gilt als der größte Tagfalter Europas mit extrem kräftigem, schnellem Flug und zwei Schwanzfortsätzen pro Hinterflügel.",
+      "Die Raupen besitzen eine ungewöhnliche, kopfförmige Kopfkapsel mit vier nach hinten gerichteten Hörnern.",
+      "Erwachsene Tiere trinken keinen Blütennektar, sondern ausschließlich den Saft reifer, vergorener Früchte wie Feigen."
+    ]
   },
   {
     "id": "gonepteryx_rhamni",
@@ -541,7 +706,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./butterflies/gonepteryx_rhamni.jpg"
+    "image": "./butterflies/gonepteryx_rhamni.jpg",
+    "facts": [
+      "Mit einer Lebensdauer von bis zu 12 Monaten ist er der langlebigste aller mitteleuropäischen Tagfalter.",
+      "Er überwintert meist völlig ungeschützt zwischen Blättern; ein körpereigenes Frostschutzmittel (Glycerin) verhindert das Erfrieren.",
+      "Während die Männchen leuchtend zitronengelb sind, besitzen die Weibchen eine blasse, grünlich-weiße Färbung."
+    ]
   },
   {
     "id": "anthocharis_cardamines",
@@ -557,7 +727,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Feuchtwiesen / Waldrand",
-    "image": "./butterflies/anthocharis_cardamines.jpg"
+    "image": "./butterflies/anthocharis_cardamines.jpg",
+    "facts": [
+      "Nur die Männchen tragen die namensgebenden, leuchtend orangen Flügelspitzen; Weibchen sind rein weiß-schwarz.",
+      "Er ist einer der ersten Frühlingsboten und fliegt meist nur in einer einzigen Generation zwischen April und Juni.",
+      "Die Puppe hat die bizarre Form einer spitzen Dornenhülse und überwintert bis zu zehn Monate lang an Stängeln."
+    ]
   },
   {
     "id": "colias_croceus",
@@ -573,7 +748,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockenwiesen",
-    "image": "./butterflies/colias_croceus.jpg"
+    "image": "./butterflies/colias_croceus.jpg",
+    "facts": [
+      "Setzt sich fast nie mit geöffneten Flügeln hin, sodass die leuchtend orange Oberseite meist nur im Flug sichtbar ist.",
+      "Er ist ein ausdauernder Wanderfalter, der jedes Jahr aus Südeuropa nach Deutschland einfliegt.",
+      "Ein kleiner Teil der Weibchen tritt in einer genetisch bedingten, blass-weißen Farbvariante (f. helice) auf."
+    ]
   },
   {
     "id": "argynnis_paphia",
@@ -589,7 +769,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldlichtungen",
-    "image": "./butterflies/argynnis_paphia.jpg"
+    "image": "./butterflies/argynnis_paphia.jpg",
+    "facts": [
+      "Ist der größte der in Deutschland heimischen Perlmuttfalter.",
+      "Die Weibchen legen ihre Eier nicht direkt an Veilchen, sondern in tiefe Rindenritzen von Bäumen in der Nähe ab.",
+      "Die Männchen besitzen auf den Vorderflügeln gut sichtbare, schwarze Duftschuppenstreifen zur Anlockung der Weibchen."
+    ]
   },
   {
     "id": "melitaea_didyma",
@@ -605,7 +790,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockenrasen",
-    "image": "./butterflies/melitaea_didyma.jpg"
+    "image": "./butterflies/melitaea_didyma.jpg",
+    "facts": [
+      "Die Männchen sind intensiv feuerrot gefärbt, während die Weibchen eher blass orange bis grünlich-grau wirken.",
+      "Bewohnt extrem warme, trockene und blütenreiche Magerwiesen, oft an südexponierten Hängen.",
+      "Die Falter lassen sich in der Mittagshitze oft in großer Zahl auf warmen Steinen oder kargem Boden nieder."
+    ]
   },
   {
     "id": "melanargia_galathea",
@@ -621,7 +811,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Blumenwiesen",
-    "image": "./butterflies/melanargia_galathea.jpg"
+    "image": "./butterflies/melanargia_galathea.jpg",
+    "facts": [
+      "Obwohl er wie ein Weißling aussieht, gehört er biologisch zu den Augenfaltern (Satyrinae) innerhalb der Edelfalter.",
+      "Die Weibchen werfen ihre Eier im Flug oder im Sitzen einfach wahllos in die Grasnarbe fallen, statt sie festzukleben.",
+      "Er ist ein typischer Charakterfalter extensiv genutzter, ungedüngter Blumenwiesen."
+    ]
   },
   {
     "id": "lycaena_virgaureae",
@@ -637,7 +832,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwiesen",
-    "image": "./butterflies/lycaena_virgaureae.jpg"
+    "image": "./butterflies/lycaena_virgaureae.jpg",
+    "facts": [
+      "Die Männchen schimmern im Sonnenlicht intensiv feurig-kupferrot, was ihm den Namen 'Dukatenfalter' einbrachte.",
+      "Die Raupen fressen fast ausschließlich Sauerampfer (Rumex acetosa).",
+      "Er bevorzugt blütenreiche Bergwiesen, Waldschneisen und windgeschützte Lichtungen im Mittel- und Hochgebirge."
+    ]
   },
   {
     "id": "polyommatus_icarus",
@@ -653,7 +853,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Offenland",
-    "image": "./butterflies/polyommatus_icarus.jpg"
+    "image": "./butterflies/polyommatus_icarus.jpg",
+    "facts": [
+      "Einer der häufigsten Bläulinge Europas; während Männchen strahlend blau sind, sind Weibchen meist braun mit orangen Randflecken.",
+      "Die Raupen leben häufig in einer lockeren Symbiose mit Ameisen, die von ihnen zuckerhaltige Sekrete erhalten und sie dafür schützen.",
+      "Schläft nachts meist kopfüber dicht gedrängt an trockenen Grashalmen."
+    ]
   },
   {
     "id": "polyommatus_bellargus",
@@ -669,7 +874,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kalkmagerrasen",
-    "image": "./butterflies/polyommatus_bellargus.jpg"
+    "image": "./butterflies/polyommatus_bellargus.jpg",
+    "facts": [
+      "Die Männchen leuchten in einem extrem intensiven, fast schon fluoreszierenden Himmelblau mit weißem Flügelsaum.",
+      "Er ist streng an warme, nährstoffarme Kalkmagerrasen gebunden und reagiert extrem empfindlich auf Düngung.",
+      "Die Raupen sind stark auf Ameisen angewiesen, die sie vor Schlupfwespen und Räubern bewahren."
+    ]
   },
   {
     "id": "thecla_betulae",
@@ -685,7 +895,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Hecken / Streuobst",
-    "image": "./butterflies/thecla_betulae.jpg"
+    "image": "./butterflies/thecla_betulae.jpg",
+    "facts": [
+      "Führt ein extrem verstecktes Leben hoch oben in Schlehenhecken und Obstbäumen, weshalb er viel seltener gesehen wird, als er tatsächlich ist.",
+      "Nur die Weibchen tragen einen auffälligen, großen orangen Fleck auf den Vorderflügeln.",
+      "Er überwintert im Eistadium; die kugeligen, weißen Eier kleben fest an jungen Zweigen."
+    ]
   },
   {
     "id": "callophrys_rubi",
@@ -701,7 +916,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Heiden",
-    "image": "./butterflies/callophrys_rubi.jpg"
+    "image": "./butterflies/callophrys_rubi.jpg",
+    "facts": [
+      "Als einziger mitteleuropäischer Tagfalter besitzt er eine komplett leuchtend smaragdgrüne Flügelunterseite.",
+      "Sobald er landet, klappt er die Flügel sofort zusammen und verschwindet optisch vollkommen im Laub.",
+      "Die Puppe kann durch Reiben von Körpersegmenten leise Zirptöne erzeugen, um Ameisen anzulocken."
+    ]
   },
   {
     "id": "macroglossum_stellatarum",
@@ -717,7 +937,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wiesen",
-    "image": "./butterflies/macroglossum_stellatarum.jpg"
+    "image": "./butterflies/macroglossum_stellatarum.jpg",
+    "facts": [
+      "Wegen seines extrem schnellen Schwirrflugs (bis zu 80 Flügelschläge pro Sekunde) wird er oft für einen winzigen Kolibri gehalten.",
+      "Er kann im Flug punktgenau vor einer Blüte stehen bleiben und trinkt Nektar mit seinem bis zu 3 cm langen Rüssel.",
+      "Er gehört zu den wenigen Faltern, die sich Blumenfarben und sogar den Standort guter Nektarquellen über Tage hinweg merken können."
+    ]
   },
   {
     "id": "acherontia_atropos",
@@ -733,7 +958,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Gärten",
-    "image": "./butterflies/acherontia_atropos.jpg"
+    "image": "./butterflies/acherontia_atropos.jpg",
+    "facts": [
+      "Besitzt auf dem Bruststück eine helle Zeichnung, die täuschend echt einem menschlichen Totenschädel ähnelt.",
+      "Er ist ein berüchtigter Honigräuber: Er dringt nachts in Bienenstöcke ein und imitiert den Stockgeruch, um nicht abgestochen zu werden.",
+      "Bei Bedrohung kann er durch Auspressen von Luft aus dem Rachen ein lautes, pfeifendes Geräusch erzeugen."
+    ]
   },
   {
     "id": "deilephila_elpenor",
@@ -749,7 +979,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Waldränder",
-    "image": "./butterflies/deilephila_elpenor.jpg"
+    "image": "./butterflies/deilephila_elpenor.jpg",
+    "facts": [
+      "Die Raupe hat am Vorderkörper große Augenflecken und zieht den Kopf bei Gefahr ein, um wie eine kleine Schlange auszusehen.",
+      "Trotz seiner leuchtend pink-grünen Färbung ist der Falter streng dämmerungs- und nachtaktiv.",
+      "Er besitzt ein exzellentes Farbsehen und kann Blütenfarben selbst bei schwachem Sternenlicht unterscheiden."
+    ]
   },
   {
     "id": "hyles_livornica",
@@ -765,7 +1000,12 @@
     "stat2_value": "Dämmerungsaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockengebiete",
-    "image": "./butterflies/hyles_livornica.jpg"
+    "image": "./butterflies/hyles_livornica.jpg",
+    "facts": [
+      "Zählt zu den ausdauerndsten Fernwanderern unter den Schwärmern und fliegt aus Afrika oft bis nach Nordeuropa.",
+      "Er ist nicht nur nachts, sondern bei gutem Wetter häufig auch in der prallen Mittagssonne beim Nektarsaugen zu beobachten.",
+      "Erreicht im schnellen Geradeausflug Geschwindigkeiten von über 40 km/h."
+    ]
   },
   {
     "id": "sphinx_ligustri",
@@ -781,7 +1021,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Parks / Hecken",
-    "image": "./butterflies/sphinx_ligustri.jpg"
+    "image": "./butterflies/sphinx_ligustri.jpg",
+    "facts": [
+      "Mit bis zu 12 cm Spannweite gehört er zu den größten in Mitteleuropa heimischen Schmetterlingen.",
+      "Die große, grüne Raupe nimmt bei Störung die charakteristische 'Sphinx-Haltung' ein, indem sie den Vorderkörper steil aufrichtet.",
+      "Seine Hinterflügel und der Hinterleib sind auffällig schwarz-rosa gebändert, werden aber erst bei Gefahr gezeigt."
+    ]
   },
   {
     "id": "smerinthus_ocellata",
@@ -797,7 +1042,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder / Gärten",
-    "image": "./butterflies/smerinthus_ocellata.jpg"
+    "image": "./butterflies/smerinthus_ocellata.jpg",
+    "facts": [
+      "Zeigt bei Störung blitzartig die tiefblauen, schwarz gerandeten Augenflecken auf seinen rosa Hinterflügeln.",
+      "Als erwachsener Falter hat er nur einen winzigen, funktionslosen Rüssel und nimmt keinerlei Nahrung mehr auf.",
+      "In Ruhestellung klappt er die Vorderflügel so zusammen, dass er einem Stück Baumrinde oder einem welken Blatt gleicht."
+    ]
   },
   {
     "id": "saturnia_pyri",
@@ -813,7 +1063,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Streuobst / Hänge",
-    "image": "./butterflies/saturnia_pyri.jpg"
+    "image": "./butterflies/saturnia_pyri.jpg",
+    "facts": [
+      "Ist der größte Schmetterling Europas und erreicht Spannweiten von bis zu 16 Zentimetern.",
+      "Sein englischer Name 'Giant Peacock Moth' leitet sich von den großen, bunten Augenflecken auf allen vier Flügeln ab.",
+      "Erwachsene Tiere leben nur etwa ein bis zwei Wochen, da ihnen funktionsfähige Mundwerkzeuge fehlen."
+    ]
   },
   {
     "id": "saturnia_pavonia",
@@ -829,7 +1084,12 @@
     "stat2_value": "Tag-/Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Heiden / Moore",
-    "image": "./butterflies/saturnia_pavonia.jpg"
+    "image": "./butterflies/saturnia_pavonia.jpg",
+    "facts": [
+      "Während die Männchen tagsüber in wildem Zickzackflug nach Weibchen suchen, sind die größeren Weibchen streng nachtaktiv.",
+      "Die Männchen können den Sexuallockstoff (Pheromon) eines Weibchens mit ihren gefiederten Fühlern noch aus mehreren Kilometern Entfernung wittern.",
+      "Die Raupe durchläuft eine komplette Farbverwandlung von Schwarz zu leuchtendem Grün mit rosa Warzen."
+    ]
   },
   {
     "id": "euplagia_quadripunctaria",
@@ -845,7 +1105,12 @@
     "stat2_value": "Tag-/Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bachtäler / Waldränder",
-    "image": "./butterflies/euplagia_quadripunctaria.jpg"
+    "image": "./butterflies/euplagia_quadripunctaria.jpg",
+    "facts": [
+      "Im Gegensatz zu den meisten Bärenspinnern ist er häufig auch tagsüber beim Nektarsaugen auf Wasserdost anzutreffen.",
+      "Die auffällige schwarz-weiße Streifenzeichnung auf den Vorderflügeln gab ihm den Beinamen 'Spanische Flagge'.",
+      "Im bekannten 'Tal der Schmetterlinge' auf der Insel Rhodos sammeln sich im Sommer Millionen dieser Tiere."
+    ]
   },
   {
     "id": "arctia_caja",
@@ -861,7 +1126,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wiesen",
-    "image": "./butterflies/arctia_caja.jpg"
+    "image": "./butterflies/arctia_caja.jpg",
+    "facts": [
+      "Durch die Aufnahme von Giftstoffen aus der Nahrung ist er für Vögel ungenießbar; die grellroten Hinterflügel dienen als Warnsignal.",
+      "Bei Angriffen klappt er die Vorderflügel nach vorne und scheidet zusätzlich giftige Tropfen aus seinen Nackendrüsen aus.",
+      "Die extrem dicht und lang behaarte Raupe wird im Volksmund auch 'Wollbär' genannt."
+    ]
   },
   {
     "id": "catocala_fraxini",
@@ -877,7 +1147,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder / Parks",
-    "image": "./butterflies/catocala_fraxini.jpg"
+    "image": "./butterflies/catocala_fraxini.jpg",
+    "facts": [
+      "Gilt als die größte Eulenfalter-Art Mitteleuropas.",
+      "Die leuchtend blauen Bänder auf den Hinterflügeln blitzen beim Auffliegen auf, um Fressfeinde kurzzeitig zu blenden und zu verwirren.",
+      "Tagsüber ruht er extrem gut getarnt an grauer Pappel- oder Eschenrinde."
+    ]
   },
   {
     "id": "catocala_nupta",
@@ -893,7 +1168,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder / Parks",
-    "image": "./butterflies/catocala_nupta.jpg"
+    "image": "./butterflies/catocala_nupta.jpg",
+    "facts": [
+      "Seine knallroten Hinterflügel sind in Ruhestellung komplett unter den rindenfarbenen Vorderflügeln verborgen.",
+      "Er wird nachts stark von Lichtquellen, aber noch mehr von gärenden Baum- und Obstsäften angezogen.",
+      "Man findet ihn im Spätsommer häufig tagsüber ruhend an schattigen Hauswänden oder Gartenzäunen."
+    ]
   },
   {
     "id": "zygaena_filipendulae",
@@ -909,7 +1189,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockenwiesen",
-    "image": "./butterflies/zygaena_filipendulae.jpg"
+    "image": "./butterflies/zygaena_filipendulae.jpg",
+    "facts": [
+      "Lagert blausäurehaltige Verbindungen (cyanogene Glykoside) ein und ist dadurch für Vögel hochgiftig.",
+      "Die metallisch blaugrüne Färbung mit sechs knallroten Flecken ist ein typisches Warnsignal (Aposematismus).",
+      "Im Gegensatz zu den meisten Nachtfaltern ist es strikt tagaktiv und schläft nachts oft gesellig auf Blütenköpfen."
+    ]
   },
   {
     "id": "pieris_brassicae",
@@ -925,7 +1210,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Felder",
-    "image": "./butterflies/pieris_brassicae.jpg"
+    "image": "./butterflies/pieris_brassicae.jpg",
+    "facts": [
+      "Seine Raupen fressen gesellig Kreuzblütler wie Kohl und speichern dabei Senfölglykoside, was sie für viele Vögel ungenießbar macht.",
+      "In günstigen Jahren kann er in Europa bis zu drei Generationen pro Jahr hervorbringen.",
+      "Er ist ein klassischer Wanderfalter, der große Distanzen zurücklegen kann."
+    ]
   },
   {
     "id": "papilio_glaucus",
@@ -941,7 +1231,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Parks",
-    "image": "./butterflies/papilio_glaucus.jpg"
+    "image": "./butterflies/papilio_glaucus.jpg",
+    "facts": [
+      "Ein Teil der Weibchen tritt in einer völlig schwarzen (melanistischen) Form auf, um den giftigen Pfeifenwinde-Schwalbenschwanz zu imitieren.",
+      "Die Raupe hat eine grüne Färbung mit zwei riesigen Augenflecken, die sie wie eine kleine Baumnatter wirken lassen.",
+      "Er ist der offizielle Staatsfalter mehrerer US-Bundesstaaten, darunter Virginia und Georgia."
+    ]
   },
   {
     "id": "papilio_multicaudata",
@@ -957,7 +1252,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Schluchten / Wälder",
-    "image": "./butterflies/papilio_multicaudata.jpg"
+    "image": "./butterflies/papilio_multicaudata.jpg",
+    "facts": [
+      "Besitzt als Besonderheit auf jedem Hinterflügel zwei statt nur einem Schwanzfortsatz.",
+      "Mit bis zu 13 cm Spannweite gehört er zu den größten Tagfaltern Nordamerikas.",
+      "Männchen patrouillieren unermüdlich entlang von Bergschluchten und Flussläufen auf der Suche nach Weibchen."
+    ]
   },
   {
     "id": "hyalophora_cecropia",
@@ -973,7 +1273,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder",
-    "image": "./butterflies/hyalophora_cecropia.jpg"
+    "image": "./butterflies/hyalophora_cecropia.jpg",
+    "facts": [
+      "Ist der größte einheimische Nachtfalter Nordamerikas.",
+      "Die Raupen sind mit bunten, knallgelben, blauen und roten Auswüchsen übersät.",
+      "Die erwachsenen Tiere haben keinen funktionsfähigen Rüssel und leben nur etwa zwei Wochen."
+    ]
   },
   {
     "id": "heliconius_charithonia",
@@ -989,7 +1294,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/heliconius_charithonia.jpg"
+    "image": "./butterflies/heliconius_charithonia.jpg",
+    "facts": [
+      "Im Gegensatz zu fast allen anderen Schmetterlingen fressen erwachsene Tiere nicht nur Nektar, sondern auch eiweißreichen Blütenpollen.",
+      "Durch die proteinreiche Ernährung erreichen die Falter eine außergewöhnlich hohe Lebensdauer von mehreren Monaten.",
+      "Nachts versammeln sich die Tiere oft zu dutzenden an denselben geschützten Ästen zum gemeinsamen Schlafen."
+    ]
   },
   {
     "id": "diaethria_anna",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/diaethria_anna.jpg"
+    "image": "./butterflies/diaethria_anna.jpg",
+    "facts": [
+      "Auf der Unterseite der Hinterflügel bildet die schwarze Zeichnung auf weißem Grund täuschend echt die Zahl '88' oder '89'.",
+      "Diese auffällige Zeichnung dient vermutlich dazu, Räuber zu verwirren und Angriffe vom lebenswichtigen Körper abzulenken.",
+      "Die Oberseite der Flügel ist schlicht dunkelbraun mit einem metallisch schimmernden, blaugrünen Band."
+    ]
   },
   {
     "id": "diaethria_clymena",
@@ -1021,7 +1336,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/diaethria_clymena.jpg"
+    "image": "./butterflies/diaethria_clymena.jpg",
+    "facts": [
+      "Ähnelt dem 88-Falter stark, zeigt aber auf der Flügelunterseite meist die Ziffernfolge '89' oder '98'.",
+      "Er bevorzugt feuchte, warme Regenwälder Südamerikas und nimmt häufig Mineralien an Flussufern oder auf Kot auf.",
+      "Die exakte Form und Dicke der 'Zahlen' variiert von Individuum zu Individuum leicht."
+    ]
   },
   {
     "id": "caligo_memnon",
@@ -1037,7 +1357,12 @@
     "stat2_value": "Dämmerungsaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/caligo_memnon.jpg"
+    "image": "./butterflies/caligo_memnon.jpg",
+    "facts": [
+      "Die riesigen, schwarz-gelben Augenflecken auf der Flügelunterseite ähneln verblüffend den Augen einer Eule oder eines kleinen Säugetiers.",
+      "Er ist strikt dämmerungsaktiv und fliegt vor allem in den frühen Morgen- und späten Abendstunden.",
+      "Da er sich von reifen, vergorenen Bananen ernährt, gilt er in Plantagenregionen manchmal als Schädling."
+    ]
   },
   {
     "id": "siproeta_stelenes",
@@ -1053,7 +1378,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/siproeta_stelenes.jpg"
+    "image": "./butterflies/siproeta_stelenes.jpg",
+    "facts": [
+      "Sein Name stammt von der leuchtend lindgrünen Flügelzeichnung, die an das Mineral Malachit erinnert.",
+      "Die grüne Färbung ist eine hervorragende Tarnung im dichten, sonnendurchfluteten Blätterdach des Regenwaldes.",
+      "Erwachsene Tiere ernähren sich vorwiegend von verrottenden Früchten, Baumsäften und Blütennektar."
+    ]
   },
   {
     "id": "agrias_claudina",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/agrias_claudina.jpg"
+    "image": "./butterflies/agrias_claudina.jpg",
+    "facts": [
+      "Gehört zu den schnellsten Fliegern der Regenwälder Südamerikas und verbringt fast sein gesamtes Leben hoch in den Baumkronen.",
+      "Aufgrund ihrer extrem intensiven Rot-, Blau- und Gelbtöne zählen Agrias-Falter zu den teuersten Schmetterlingen in historischen Sammlungen.",
+      "Man kann sie fast nur mit Fallen ködern, die mit vergorenen Bananen oder faulendem Fisch bestückt sind."
+    ]
   },
   {
     "id": "agrias_amydon",
@@ -1085,7 +1420,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/agrias_amydon.jpg"
+    "image": "./butterflies/agrias_amydon.jpg",
+    "facts": [
+      "Die Art ist bekannt für ihre enorme regionale Farbvariabilität, mit Unterarten in leuchtendem Rot, Gelb oder tiefem Blau.",
+      "Im schnellen Sturzflug können sie Vögel ausmanövrieren, die versuchen, sie aus der Luft zu fangen.",
+      "Ihre Lebensweise in den oberen Baumkronen ist bis heute nur bruchstückhaft erforscht."
+    ]
   },
   {
     "id": "battus_philenor",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./butterflies/battus_philenor.jpg"
+    "image": "./butterflies/battus_philenor.jpg",
+    "facts": [
+      "Die Raupen fressen giftige Pfeifenwinden-Pflanzen (Aristolochia) und machen den Falter so ungenießbar für Fressfeinde.",
+      "Mehrere ungiftige nordamerikanische Schmetterlingsarten (z. B. der Gewürzstrauch-Schwalbenschwanz) ahmen sein Aussehen nach (Bates'sche Mimikry).",
+      "Sein metallisch blauer Glanz auf den Hinterflügeln wird im Sonnenlicht besonders intensiv sichtbar."
+    ]
   },
   {
     "id": "dryas_iulia",
@@ -1117,7 +1462,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder",
-    "image": "./butterflies/dryas_iulia.jpg"
+    "image": "./butterflies/dryas_iulia.jpg",
+    "facts": [
+      "Die schmalen, langgezogenen, leuchtend orangen Flügel brachten ihm im Englischen den Namen 'Julia Heliconian' oder 'Flame' ein.",
+      "Er ist bekannt dafür, auf den Köpfen von Kaimanen und Schildkröten zu landen, um deren salzhaltige Tränenflüssigkeit zu trinken (Lachryphagie).",
+      "Er kann über das ganze Jahr hinweg ununterbrochen in mehreren Generationen fliegen."
+    ]
   },
   {
     "id": "heliconius_melpomene",
@@ -1133,7 +1483,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/heliconius_melpomene.jpg"
+    "image": "./butterflies/heliconius_melpomene.jpg",
+    "facts": [
+      "Gilt in der Evolutionsbiologie als Paradebeispiel für Müller'sche Mimikry: Er teilt sich sein Warnmuster mit dem giftigen Postboten-Falter (H. erato).",
+      "Auch er ernährt sich zusätzlich von eiweißreichem Blütenpollen, was ihm ein langes Leben von mehreren Monaten ermöglicht.",
+      "Die Falter besitzen ein ausgeprägtes räumliches Gedächtnis und fliegen jeden Tag exakt dieselbe Route zu ihren Futterpflanzen ab ('Traplining')."
+    ]
   },
   {
     "id": "morpho_helenor",
@@ -1149,7 +1504,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/morpho_helenor.jpg"
+    "image": "./butterflies/morpho_helenor.jpg",
+    "facts": [
+      "Ähnlich wie der Blaue Morpho besitzt er eine leuchtend blaue Strukturfarbe, die jedoch oft von breiten schwarzen Rändern eingerahmt ist.",
+      "Er fliegt meist bodennah entlang schattiger Waldwege und Bachläufe durch den Regenwald.",
+      "Im schnellen, hüpfenden Flug blitzt das Blau abwechselnd mit dem dunklen Braun der Unterseite auf, um Vögel zu irritieren."
+    ]
   },
   {
     "id": "automeris_io",
@@ -1165,7 +1525,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder",
-    "image": "./butterflies/automeris_io.jpg"
+    "image": "./butterflies/automeris_io.jpg",
+    "facts": [
+      "Trägt zwei riesige, tiefblaue und schwarz umrandete Augenflecken auf den gelben Hinterflügeln, die bei Gefahr blitzartig gezeigt werden.",
+      "Die Raupen sind mit verzweigten Brennhaaren übersät, die bei Hautkontakt einen schmerzhaften, bienenstichähnlichen Ausschlag auslösen.",
+      "Erwachsene Tiere besitzen keinen Rüssel und leben nur wenige Tage zur Paarung."
+    ]
   },
   {
     "id": "eacles_imperialis",
@@ -1181,7 +1546,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder",
-    "image": "./butterflies/eacles_imperialis.jpg"
+    "image": "./butterflies/eacles_imperialis.jpg",
+    "facts": [
+      "Die Weibchen sind deutlich größer und reiner gelb gefärbt, während die Männchen starke rötlich-braune Flecken auf den Flügeln zeigen.",
+      "Die bis zu 14 cm langen Raupen vergraben sich zur Verpuppung tief in der Erde, statt einen Seidenkokon zu spinnen.",
+      "Der Bestand ist in Teilen Nordamerikas in den letzten Jahrzehnten durch Lichtverschmutzung und Pestizide stark zurückgegangen."
+    ]
   },
   {
     "id": "citheronia_regalis",
@@ -1197,7 +1567,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder",
-    "image": "./butterflies/citheronia_regalis.jpg"
+    "image": "./butterflies/citheronia_regalis.jpg",
+    "facts": [
+      "Seine Raupe gilt als eine der furchteinflößendsten der Welt: Sie heißt 'Hickory Horned Devil' und hat lange, rote, schwarzspitzige Hörner.",
+      "Trotz ihres monströsen Aussehens ist die Raupe für den Menschen völlig harmlos und besitzt kein Gift.",
+      "Der erwachsene Falter hat keine Mundwerkzeuge und überlebt nur etwa eine Woche."
+    ]
   },
   {
     "id": "rothschildia_erycina",
@@ -1213,7 +1588,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/rothschildia_erycina.jpg"
+    "image": "./butterflies/rothschildia_erycina.jpg",
+    "facts": [
+      "Besitzt auf allen vier Flügeln auffällige, dreieckige transparente 'Fenster' ohne Schuppen.",
+      "Diese durchsichtigen Stellen brechen die Silhouette des Falters auf und erschweren es Fressfeinden, ihn als Ganzes zu erkennen.",
+      "Die Puppe ruht in einem außergewöhnlich zähen, pergamentartigen Kokon, der an einem Zweig baumelt."
+    ]
   },
   {
     "id": "hamadryas_februa",
@@ -1229,7 +1609,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/hamadryas_februa.jpg"
+    "image": "./butterflies/hamadryas_februa.jpg",
+    "facts": [
+      "Die Männchen können im Flug ein deutlich hörbares Klick- oder Knackgeräusch erzeugen, indem sie spezielle Strukturen an den Flügeladern zusammenschlagen.",
+      "Dieses Knacken dient dazu, Konkurrenten im Revier abzuschrecken und einzuschüchtern.",
+      "Er ruht fast immer kopfüber flach an Baumstämmen und ist durch seine rindenartige Musterung extrem gut getarnt."
+    ]
   },
   {
     "id": "prepona_laertes",
@@ -1245,7 +1630,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/prepona_laertes.jpg"
+    "image": "./butterflies/prepona_laertes.jpg",
+    "facts": [
+      "Auf den Hinterflügeln der Männchen befinden sich auffällige gelbe Haarbüschel, die zur Verbreitung von Sexuallockstoffen dienen.",
+      "Durch die gewaltige Brustmuskulatur gehört er zu den kräftigsten und schnellsten Fliegern unter den tropischen Edelfaltern.",
+      "Die Unterseite der Flügel ist schlicht grau-braun und tarnt ihn perfekt gegen Baumrinde."
+    ]
   },
   {
     "id": "ornithoptera_priamus",
@@ -1261,7 +1651,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/ornithoptera_priamus.jpg"
+    "image": "./butterflies/ornithoptera_priamus.jpg",
+    "facts": [
+      "Sein englischer Name 'Common Green Birdwing' bezieht sich auf den vogelähnlichen, kraftvollen Flug der großen Tiere.",
+      "Es besteht ein extremer Geschlechtsdimorphismus: Männchen sind leuchtend smaragdgrün-schwarz, Weibchen hingegen deutlich größer und unscheinbar braun-weiß.",
+      "Er ist eine der wenigen Vogelfalter-Arten, die sich auch in tropischen Gärten und Parks gut behaupten kann."
+    ]
   },
   {
     "id": "troides_helena",
@@ -1277,7 +1672,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./butterflies/troides_helena.jpg"
+    "image": "./butterflies/troides_helena.jpg",
+    "facts": [
+      "Die goldgelben, leuchtenden Hinterflügel stehen in starkem Kontrast zu den samtig schwarzen Vorderflügeln.",
+      "Um illegale Wilderei einzudämmen, steht die Art weltweit unter dem Schutz des Washingtoner Artenschutzübereinkommens (CITES Anhang II).",
+      "Die Weibchen können Spannweiten von bis zu 17 cm erreichen."
+    ]
   },
   {
     "id": "papilio_paris",
@@ -1293,7 +1693,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwald",
-    "image": "./butterflies/papilio_paris.jpg"
+    "image": "./butterflies/papilio_paris.jpg",
+    "facts": [
+      "Auf den Hinterflügeln sitzt ein großer, extrem auffälliger, metallisch blau-türkiser Fleck, der je nach Lichtwinkel intensiv leuchtet.",
+      "Er bevorzugt kühle, feuchte Bergwälder Asiens bis in Höhen von etwa 2.000 Metern.",
+      "Im schnellen, unsteten Flug wirken die leuchtenden Flecken wie ein Flackern im Schatten des Waldes."
+    ]
   },
   {
     "id": "papilio_maackii",
@@ -1309,7 +1714,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder",
-    "image": "./butterflies/papilio_maackii.jpg"
+    "image": "./butterflies/papilio_maackii.jpg",
+    "facts": [
+      "Ist einer der größten Ritterfalter Ostasiens und verträgt dank seines Verbreitungsgebiets auch deutlich kühlere Temperaturen.",
+      "Die Flügeloberseiten sind mit feinem, smaragdgrünem bis blauem Goldstaub überzogen.",
+      "In Japan ist er ein weitverbreiteter Bewohner von Laubwäldern in Bergregionen."
+    ]
   },
   {
     "id": "papilio_dardanus",
@@ -1325,7 +1735,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald / Savanne",
-    "image": "./butterflies/papilio_dardanus.jpg"
+    "image": "./butterflies/papilio_dardanus.jpg",
+    "facts": [
+      "Berühmt in der Evolutionsbiologie: Die Weibchen treten in über einem Dutzend völlig verschiedener Formen auf, die jeweils andere giftige Falterarten nachahmen.",
+      "Die Männchen hingegen sehen überall fast gleich aus, sind cremegelb mit Schwanzfortsätzen.",
+      "Dieses Phänomen macht die Art zu einem der wichtigsten Modellorganismen für die Erforschung von Genetik und Mimikry."
+    ]
   },
   {
     "id": "papilio_demodocus",
@@ -1341,7 +1756,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Savanne",
-    "image": "./butterflies/papilio_demodocus.jpg"
+    "image": "./butterflies/papilio_demodocus.jpg",
+    "facts": [
+      "Die jungen Raupen imitieren täuschend echt Vogelkot; ältere Raupen sind grün mit großen Augenflecken.",
+      "Er ist in Afrika südlich der Sahara weitverbreitet und gilt in Zitrusplantagen oft als ernstzunehmender Schädling.",
+      "Aufgrund seiner weiten Verbreitung und Häufigkeit ist er als 'Christmas Butterfly' bekannt."
+    ]
   },
   {
     "id": "charaxes_brutus",
@@ -1357,7 +1777,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald",
-    "image": "./butterflies/charaxes_brutus.jpg"
+    "image": "./butterflies/charaxes_brutus.jpg",
+    "facts": [
+      "Besitzt eine extrem kräftige Brustmuskulatur und kann mit hoher Geschwindigkeit durch dichte Baumkronen manövrieren.",
+      "Die auffällige weiße Binde über beide Flügelpaare gab ihm seinen deutschen Namen.",
+      "Er besucht kaum Blüten, sondern ernährt sich hauptsächlich von vergorenen Früchten und Baumsäften."
+    ]
   },
   {
     "id": "euphaedra_neophron",
@@ -1373,7 +1798,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Küstenwald",
-    "image": "./butterflies/euphaedra_neophron.jpg"
+    "image": "./butterflies/euphaedra_neophron.jpg",
+    "facts": [
+      "Typisch für die Gattung Euphaedra fliegt er vor allem dicht über dem schattigen Boden afrikanischer Küstenwälder.",
+      "Er ernährt sich vorwiegend von abgefallenen, reifen Früchten im Unterholz.",
+      "Seine metallisch blaugrüne Färbung schimmert besonders im gefilterten Licht des Walddachs."
+    ]
   },
   {
     "id": "hypolimnas_bolina",
@@ -1389,7 +1819,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Offenland",
-    "image": "./butterflies/hypolimnas_bolina.jpg"
+    "image": "./butterflies/hypolimnas_bolina.jpg",
+    "facts": [
+      "Die Weibchen dieser Art betreiben eine außergewöhnlich aktive Brutpflege: Sie bewachen ihr Gelege und die frisch geschlüpften Raupen gegen Ameisen und Wespen.",
+      "Nur die Männchen besitzen die typischen leuchtend weißen, blau umrandeten Flecken auf schwarzem Grund.",
+      "Weibchen treten in unzähligen verschiedenen Farbvarianten auf, um giftige Danaiden-Falter zu imitieren."
+    ]
   },
   {
     "id": "parthenos_sylvia",
@@ -1405,7 +1840,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/parthenos_sylvia.jpg"
+    "image": "./butterflies/parthenos_sylvia.jpg",
+    "facts": [
+      "Sein charakteristischer Flug besteht aus wenigen schnellen Flügelschlägen, gefolgt von langen, horizontalen Gleitphasen.",
+      "Er ist im ganzen südostasiatischen Raum in einer Vielzahl sehr unterschiedlich gefärbter Unterarten (grün, blau, braun) verbreitet.",
+      "Aufgrund seiner Eleganz und Robustheit ist er einer der häufigsten Falter in tropischen Schmetterlingshäusern."
+    ]
   },
   {
     "id": "junonia_orithya",
@@ -1421,7 +1861,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Offenland / Wiesen",
-    "image": "./butterflies/junonia_orithya.jpg"
+    "image": "./butterflies/junonia_orithya.jpg",
+    "facts": [
+      "Nur die Männchen tragen die leuchtend azurblauen Hinterflügel; die Weibchen sind unscheinbarer braun.",
+      "Er liebt offene, sonnige und heiße Grasflächen und sitzt häufig mit ausgebreiteten Flügeln auf der blanken Erde.",
+      "Bei Störung fliegt er nur ein kurzes Stück extrem schnell und flach über den Boden weg."
+    ]
   },
   {
     "id": "sasakia_charonda",
@@ -1437,7 +1882,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder",
-    "image": "./butterflies/sasakia_charonda.jpg"
+    "image": "./butterflies/sasakia_charonda.jpg",
+    "facts": [
+      "Ist seit 1957 offiziell der Nationalfalter Japans (O-Murasaki).",
+      "Nur die Männchen zeigen im Sonnenlicht einen tiefen, königlichen Violett-Glanz auf den Vorderflügeln.",
+      "Die Raupen überwintern zwischen abgestorbenem Laub am Fuß von Zürgelbäumen (Celtis)."
+    ]
   },
   {
     "id": "stichophthalma_howqua",
@@ -1453,7 +1903,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bambuswald",
-    "image": "./butterflies/stichophthalma_howqua.jpg"
+    "image": "./butterflies/stichophthalma_howqua.jpg",
+    "facts": [
+      "Bewohnt vor allem schattige Bambuswälder und Dickichte in China und Taiwan.",
+      "Er fliegt vorwiegend in den kühlen Dämmerungsstunden und hält sich tagsüber tief im Unterholz versteckt.",
+      "Seine gewaltige Flügelunterseite ist mit markanten Augenflecken übersät."
+    ]
   },
   {
     "id": "samia_cynthia",
@@ -1469,7 +1924,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Parks",
-    "image": "./butterflies/samia_cynthia.jpg"
+    "image": "./butterflies/samia_cynthia.jpg",
+    "facts": [
+      "Wurde im 19. Jahrhundert für die Seidenproduktion (Eri-Seide) nach Europa und Nordamerika eingeführt und hat sich dort stellenweise etabliert.",
+      "Die Raupen ernähren sich fast ausschließlich von den Blättern des invasiven Götterbaums (Ailanthus altissima).",
+      "Seine Seide kann nicht als einzelner langer Faden abgewickelt werden, sondern wird wie Baumwolle versponnen."
+    ]
   },
   {
     "id": "antheraea_mylitta",
@@ -1485,7 +1945,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald",
-    "image": "./butterflies/antheraea_mylitta.jpg"
+    "image": "./butterflies/antheraea_mylitta.jpg",
+    "facts": [
+      "Aus den extrem stabilen Kokons dieses Falters wird die berühmte indische Tussah-Seide (Wildseide) gewonnen.",
+      "Im Gegensatz zur weißen Seide des Maulbeerspinners besitzt Tussah-Seide eine charakteristische, natürlich goldbraune Farbe.",
+      "Die Art ist von wirtschaftlich hoher Bedeutung für ländliche Gemeinschaften in Indien."
+    ]
   },
   {
     "id": "brahmaea_wallichii",
@@ -1501,7 +1966,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwald",
-    "image": "./butterflies/brahmaea_wallichii.jpg"
+    "image": "./butterflies/brahmaea_wallichii.jpg",
+    "facts": [
+      "Die komplizierte, wellenförmige Flügelzeichnung erinnert stark an Eulenfedern oder die Musterung von Baumrinde.",
+      "In Ruhestellung nimmt er eine charakteristische Haltung ein, bei der er die Flügel dachartig über den Körper legt.",
+      "Die Raupen durchlaufen mehrere drastische Farbwechsel und haben in den frühen Stadien lange, gekrümmte Hörner."
+    ]
   },
   {
     "id": "graphium_agamemnon",
@@ -1517,7 +1987,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wald",
-    "image": "./butterflies/graphium_agamemnon.jpg"
+    "image": "./butterflies/graphium_agamemnon.jpg",
+    "facts": [
+      "Gehört zu den rastlosesten Schmetterlingen Asiens: Er flattert selbst beim Nektarsaugen ununterbrochen weiter.",
+      "Sein grünes Punktemuster auf schwarzem Grund bietet eine ideale Tarnung im gefleckten Licht- und Schattenspiel des Waldes.",
+      "Er ist einer der wenigen tropischen Schwalbenschwänze, die sich perfekt an städtische Gärten und Parks angepasst haben."
+    ]
   },
   {
     "id": "hebomia_glaucippe",
@@ -1533,7 +2008,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./butterflies/hebomia_glaucippe.jpg"
+    "image": "./butterflies/hebomia_glaucippe.jpg",
+    "facts": [
+      "Ist die größte Weißlingsart der Welt mit einer Spannweite von bis zu 10 Zentimetern.",
+      "In seinen leuchtend orangen Flügelspitzen ist ein Giftstoff (Glacippin) eingelagert, der Fressfeinde abschreckt.",
+      "Die Raupe ahmt in Form und Haltung verblüffend echt eine kleine grüne Grubenotter nach."
+    ]
   },
   {
     "id": "saletara_liberia",
@@ -1549,7 +2029,12 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald",
-    "image": "./butterflies/saletara_liberia.jpg"
+    "image": "./butterflies/saletara_liberia.jpg",
+    "facts": [
+      "Besitzt schmale, spitz zulaufende Flügel, die ihm einen sehr schnellen und direkten Flug ermöglichen.",
+      "Männchen sammeln sich oft zu hunderten an feuchten Uferbänken, um Salze und Mineralien aufzunehmen.",
+      "Kommt ausschließlich auf verschiedenen indonesischen Inselgruppen (wie den Molukken) vor."
+    ]
   },
   {
     "id": "salamis_parhassus",
@@ -1565,6 +2050,11 @@
     "stat2_value": "Tagaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wald / Buschland",
-    "image": "./butterflies/salamis_parhassus.jpg"
+    "image": "./butterflies/salamis_parhassus.jpg",
+    "facts": [
+      "Seine Flügel schimmern dank feiner Schuppenstruktur wie echtes Perlmutt in Rosa-, Grün- und Weißtönen.",
+      "In Ruhestellung ahmt er täuschend echt ein vertrocknetes, leicht gerolltes Blatt nach.",
+      "Die Männchen sind extrem territorial und vertreiben jeden Eindringling, der in ihr Revier eindringt."
+    ]
   }
 ]

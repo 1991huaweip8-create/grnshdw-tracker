@@ -13,7 +13,12 @@
     "stat2_value": "Regenbogen-Treppe",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kristallzucht",
-    "image": "./minerals/bismuth_crystal.jpg"
+    "image": "./minerals/bismuth_crystal.jpg",
+    "facts": [
+      "Die charakteristischen bunten Regenbogenfarben entstehen durch eine hauchdünne Oxidschicht (Interferenz) und nicht durch das Metall selbst.",
+      "Bismut dehnt sich beim Erstarren aus – eine seltene Eigenschaft, die es mit Wasser teilt.",
+      "Die treppenförmigen „Hopper“-Kristalle wachsen schneller an den Rändern als in der Mitte, was die hohlen Pyramiden erzeugt."
+    ]
   },
   {
     "id": "black_opal",
@@ -29,7 +34,12 @@
     "stat2_value": "Irisierendes Farbspiel",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Sedimentgestein",
-    "image": "./minerals/black_opal.jpg"
+    "image": "./minerals/black_opal.jpg",
+    "facts": [
+      "Sein einzigartiges Farbspiel entsteht durch mikroskopisch kleine Kieselgel-Kügelchen, die das Licht wie ein Prisma brechen.",
+      "Schwarze Opale sind die seltenste und wertvollste Opalart der Welt; die berühmtesten Funde stammen aus Lightning Ridge in Australien.",
+      "Im Gegensatz zu anderen Edelsteinen hat Opal keine feste Kristallstruktur, sondern enthält bis zu 20 Prozent Wasser."
+    ]
   },
   {
     "id": "diamond",
@@ -45,7 +55,12 @@
     "stat2_value": "Höchste Härte",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kimberlit",
-    "image": "./minerals/diamond.jpg"
+    "image": "./minerals/diamond.jpg",
+    "facts": [
+      "Diamant besteht aus reinem Kohlenstoff, der unter extremem Druck und über 1.000 °C in über 150 Kilometern Tiefe entsteht.",
+      "Er hat mit 10 den höchsten Wert auf der Mohsschen Härteskala – er kann nur von einem anderen Diamanten geritzt werden.",
+      "Trotz seiner enormen Härte ist er spröde und kann durch einen gezielten Schlag entlang seiner Spaltflächen zerbrochen werden."
+    ]
   },
   {
     "id": "alexandrite",
@@ -61,7 +76,12 @@
     "stat2_value": "Farbwechsel Grün/Rot",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Pegmatite",
-    "image": "./minerals/alexandrite.jpg"
+    "image": "./minerals/alexandrite.jpg",
+    "facts": [
+      "Er gilt als „Smaragd bei Tag, Rubin bei Nacht“: Bei Tageslicht schimmert er grün, unter Glüh- oder Kerzenlicht wechselt er zu Rot.",
+      "Dieser extreme Farbwechsel (Alexandrit-Effekt) wird durch Spuren von Chrom im Kristallgitter verursacht.",
+      "Benannt wurde der extrem seltene Edelstein nach dem russischen Zaren Alexander II., an dessen Geburtstag 1830 er im Ural entdeckt wurde."
+    ]
   },
   {
     "id": "ammonite_opalized",
@@ -77,7 +97,12 @@
     "stat2_value": "Schimmernde Spirale",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kreidezeit",
-    "image": "./minerals/ammonite_opalized.jpg"
+    "image": "./minerals/ammonite_opalized.jpg",
+    "facts": [
+      "Ammolit besteht aus dem versteinerten Perlmutt (Aragonit) urzeitlicher Ammonitenschalen aus der Kreidezeit.",
+      "Die schillernden Farben entstehen durch Interferenz des Lichts an mikroskopisch dünnen Schichten.",
+      "Er gilt als einer der wenigen offiziell anerkannten Edelsteine organischen Ursprungs."
+    ]
   },
   {
     "id": "archaeopteryx",
@@ -93,7 +118,12 @@
     "stat2_value": "Übergang Dino/Vogel",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Plattenkalk",
-    "image": "./minerals/archaeopteryx.jpg"
+    "image": "./minerals/archaeopteryx.jpg",
+    "facts": [
+      "Das Fossil vereint Merkmale von Dinosauriern (Zähne, langer knochiger Schwanz, Krallen an den Flügeln) mit denen moderner Vögel (Federn).",
+      "Fast alle bekannten Exemplare stammen aus dem feinkörnigen Plattenkalk rund um Solnhofen in Bayern.",
+      "Die Entdeckung des ersten Skeletts 1861, nur zwei Jahre nach Darwins Hauptwerk, war ein wichtiger Beleg für die Evolutionstheorie."
+    ]
   },
   {
     "id": "tyrannosaurus_rex",
@@ -109,7 +139,12 @@
     "stat2_value": "Spitzenräuber",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Obere Kreide",
-    "image": "./minerals/tyrannosaurus_rex.jpg"
+    "image": "./minerals/tyrannosaurus_rex.jpg",
+    "facts": [
+      "Mit einer geschätzten Beißkraft von über 35.000 bis 57.000 Newton konnte er mühelos massive Knochen seiner Beute zertrümmern.",
+      "Seine winzigen Vorderarme waren erstaunlich muskulös – jeder Arm konnte schätzungsweise über 180 Kilogramm heben.",
+      "T. rex hatte dank nach vorne gerichteter Augen ein ausgezeichnetes räumliches Sehvermögen, besser als das eines modernen Falken."
+    ]
   },
   {
     "id": "tourmaline_watermelon",
@@ -125,7 +160,12 @@
     "stat2_value": "Rosa Kern, grüner Rand",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Pegmatite",
-    "image": "./minerals/tourmaline_watermelon.jpg"
+    "image": "./minerals/tourmaline_watermelon.jpg",
+    "facts": [
+      "Die zweifarbige Zonenbildung entsteht, weil sich die chemische Zusammensetzung der Lösung während des Kristallwachstums verändert hat (Mangan für Rosa, Eisen/Chrom für Grün).",
+      "Sein Querschnitt erinnert täuschend echt an eine aufgeschnittene Wassermelone.",
+      "Turmaline sind pyroelektrisch: Bei Erwärmung oder Reibung laden sich die Kristallenden elektrisch auf und ziehen Staub an."
+    ]
   },
   {
     "id": "labradorite",
@@ -141,7 +181,12 @@
     "stat2_value": "Blauer Metallschimmer",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Magmatite",
-    "image": "./minerals/labradorite.jpg"
+    "image": "./minerals/labradorite.jpg",
+    "facts": [
+      "Das geheimnisvolle blaue, grüne oder goldene Schillern heißt Labradoreszenz und entsteht durch Lichtbrechung an feinsten Zwillingslamellen im Inneren.",
+      "Benannt wurde das Mineral nach der kanadischen Halbinsel Labrador, wo es im 18. Jahrhundert erstmals entdeckt wurde.",
+      "Er gehört zur Gruppe der Feldspäte, die zusammen über 60 Prozent der Erdkruste ausmachen."
+    ]
   },
   {
     "id": "amber_inclusion",
@@ -157,7 +202,12 @@
     "stat2_value": "Konservierte Insekten",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Eozän",
-    "image": "./minerals/amber_inclusion.jpg"
+    "image": "./minerals/amber_inclusion.jpg",
+    "facts": [
+      "Bernstein ist kein Mineral, sondern fossiles Baumharz, das über Millionen von Jahren ausgehärtet ist.",
+      "Eingeschlossene Insekten oder Pflanzenreste bleiben darin dreidimensional und oft bis ins mikroskopische Detail perfekt erhalten.",
+      "Aufgrund seiner geringen Dichte kann echter Bernstein in stark salzhaltigem Wasser schwimmen."
+    ]
   },
   {
     "id": "amethyst_geode",
@@ -173,7 +223,12 @@
     "stat2_value": "Tiefviolette Kristalle",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Vulkanische Mandeln",
-    "image": "./minerals/amethyst_geode.jpg"
+    "image": "./minerals/amethyst_geode.jpg",
+    "facts": [
+      "Die violette Farbe entsteht durch winzige Spuren von Eisen in Kombination mit natürlicher radioaktiver Strahlung über Millionen von Jahren.",
+      "Drusen bilden sich in Gasblasen (Mandeln) abkühlender Vulkangesteine, in denen kieselsäurereiche Flüssigkeiten langsam auskristallisieren.",
+      "Bei starker Erhitzung (ab ca. 400 °C) verliert Amethyst seine violette Farbe und verfärbt sich dauerhaft gelb bis orange."
+    ]
   },
   {
     "id": "malachite",
@@ -189,7 +244,12 @@
     "stat2_value": "Grüne Bänderung",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kupferlagerstätten",
-    "image": "./minerals/malachite.jpg"
+    "image": "./minerals/malachite.jpg",
+    "facts": [
+      "Die markanten hell- und dunkelgrünen Bänder entstehen durch rhythmische Ablagerung von Kupferkarbonat in der Oxidationszone von Kupfererzen.",
+      "Im alten Ägypten und im Mittelalter wurde Malachit fein zerrieben als grünes Farbpigment für Wandmalereien und Lidschatten genutzt.",
+      "Da er Kupfer enthält, sollte geschliffener Malachit nicht ungeschützt als Staub eingeatmet werden."
+    ]
   },
   {
     "id": "emerald",
@@ -205,7 +265,12 @@
     "stat2_value": "Tiefes Grün",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Beryll-Adern",
-    "image": "./minerals/emerald.jpg"
+    "image": "./minerals/emerald.jpg",
+    "facts": [
+      "Smaragd ist die grüne Varietät des Minerals Beryll; seine tiefgrüne Farbe verdankt er winzigen Spuren von Chrom und Vanadium.",
+      "Im Gegensatz zum Diamanten sind natürliche Einschlüsse („Jardin“ genannt) beim Smaragd völlig normal und gelten als Echtheitsmerkmal.",
+      "Die berühmtesten Smaragde der Welt stammen seit Jahrhunderten aus den Minen von Muzo in Kolumbien."
+    ]
   },
   {
     "id": "ruby",
@@ -221,7 +286,12 @@
     "stat2_value": "Taubenblutrot",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Korund-Gestein",
-    "image": "./minerals/ruby.jpg"
+    "image": "./minerals/ruby.jpg",
+    "facts": [
+      "Rubin und Saphir sind chemisch exakt dasselbe Mineral (Korund) – nur die rote Varietät heißt Rubin, alle anderen Farben sind Saphire.",
+      "Die intensive rote Farbe („Taubenblutrot“) wird durch Spuren von Chrom im Aluminiumoxid-Gitter verursacht.",
+      "Mit Härte 9 ist der Rubin nach dem Diamanten das zweithärteste natürlich vorkommende Mineral."
+    ]
   },
   {
     "id": "sapphire",
@@ -237,7 +307,12 @@
     "stat2_value": "Königsblau",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Korund-Gestein",
-    "image": "./minerals/sapphire.jpg"
+    "image": "./minerals/sapphire.jpg",
+    "facts": [
+      "Obwohl man meist an Königsblau denkt, gibt es Saphire in nahezu allen Farben – von Gelb und Rosa bis Grün oder Farblos.",
+      "Die blaue Färbung entsteht durch das Zusammenspiel von Eisen- und Titan-Atomen im Kristall.",
+      "Wegen seiner extremen Kratzfestigkeit wird synthetischer Saphir heute oft als Uhrenglas für hochwertige Armbanduhren verwendet."
+    ]
   },
   {
     "id": "fluorite",
@@ -253,7 +328,12 @@
     "stat2_value": "Perfekte Würfel, UV-Leuchten",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Hydrothermalgänge",
-    "image": "./minerals/fluorite.jpg"
+    "image": "./minerals/fluorite.jpg",
+    "facts": [
+      "Der Begriff „Fluoreszenz“ wurde nach diesem Mineral benannt, da viele Exemplare unter UV-Licht intensiv blau oder violett leuchten.",
+      "Fluorit bildet von Natur aus nahezu perfekte geometrische Würfel und Oktaeder.",
+      "Er dient als Referenzmineral für die Härtestufe 4 auf der Mohsschen Härteskala."
+    ]
   },
   {
     "id": "lapis_lazuli",
@@ -269,7 +349,12 @@
     "stat2_value": "Ultramarin mit Pyrit",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kontaktmetamorph",
-    "image": "./minerals/lapis_lazuli.jpg"
+    "image": "./minerals/lapis_lazuli.jpg",
+    "facts": [
+      "Die kleinen goldenen Einsprengsel in diesem tiefblauen Gestein sind Pyrit-Kristalle.",
+      "Bis ins 19. Jahrhundert war pulverisierter Lapislazuli aus Afghanistan als Pigment „Ultramarin“ wertvoller als Gold.",
+      "Die historischen Minen von Sar-e-Sang in Afghanistan werden bereits seit über 6.000 Jahren abgebaut."
+    ]
   },
   {
     "id": "azurite",
@@ -285,7 +370,12 @@
     "stat2_value": "Tiefes Azurblau",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kupfer-Oxidationszone",
-    "image": "./minerals/azurite.jpg"
+    "image": "./minerals/azurite.jpg",
+    "facts": [
+      "Azurit ist ein tiefblaues Kupfermineral, das oft gemeinsam mit dem grünen Malachit auftritt.",
+      "Im Laufe von Jahrtausenden kann sich Azurit durch Aufnahme von Wasser langsam direkt in grünen Malachit umwandeln.",
+      "Er diente in der Renaissance-Malerei als wichtiges blaues Farbpigment, dunkelte jedoch mit der Zeit manchmal grünlich nach."
+    ]
   },
   {
     "id": "rhodochrosite",
@@ -301,7 +391,12 @@
     "stat2_value": "Himbeerrote Bänder",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Erzgänge",
-    "image": "./minerals/rhodochrosite.jpg"
+    "image": "./minerals/rhodochrosite.jpg",
+    "facts": [
+      "Der Name stammt aus dem Griechischen und bedeutet wörtlich „rosenfarbig“.",
+      "Die spektakulären himbeerroten Bänderungen entstehen schichtweise wie Tropfsteine in unterirdischen Höhlen und Erzgängen.",
+      "Rhodochrosit ist der offizielle National-Edelstein Argentiniens, wo er als „Inka-Rose“ bekannt ist."
+    ]
   },
   {
     "id": "vanadinite",
@@ -317,7 +412,12 @@
     "stat2_value": "Feuerrote Sechsecke",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Blei-Lagerstätten",
-    "image": "./minerals/vanadinite.jpg"
+    "image": "./minerals/vanadinite.jpg",
+    "facts": [
+      "Das Mineral bildet scharfkantige, feuerrote bis orangefarbene sechseckige Prismen.",
+      "Es ist eines der wichtigsten Erze zur Gewinnung des Metalls Vanadium, das zum Härten von Stahl genutzt wird.",
+      "Aufgrund seines hohen Bleigehalts besitzt Vanadinit ein überraschend hohes Gewicht für seine Größe."
+    ]
   },
   {
     "id": "wulfenite",
@@ -333,7 +433,12 @@
     "stat2_value": "Orangefarbene Tafeln",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Blei-Erzgänge",
-    "image": "./minerals/wulfenite.jpg"
+    "image": "./minerals/wulfenite.jpg",
+    "facts": [
+      "Wulfenit bildet extrem dünne, fast durchsichtige, leuchtend orangefarbene oder gelbe quadratische Tafeln.",
+      "Benannt wurde es nach dem österreichischen Botaniker und Mineralogen Franz Xaver von Wulfen.",
+      "Es entsteht typischerweise in der Oxidationszone von Blei-Lagerstätten."
+    ]
   },
   {
     "id": "turquoise",
@@ -349,7 +454,12 @@
     "stat2_value": "Himmelblau mit Matrix",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Trockene Regionen",
-    "image": "./minerals/turquoise.jpg"
+    "image": "./minerals/turquoise.jpg",
+    "facts": [
+      "Der Name „Türkis“ bedeutet „türkischer Stein“, weil er im Mittelalter über Handelsrouten durch die Türkei nach Europa gelangte.",
+      "Seine himmelblaue Farbe verdankt er Kupfer; ein höherer Eisengehalt verschiebt den Farbton ins Grünliche.",
+      "Türkis ist porös und kann sich durch Hautfett, Kosmetik oder direktes Sonnenlicht im Laufe der Zeit verfärben."
+    ]
   },
   {
     "id": "aquamarin",
@@ -365,7 +475,12 @@
     "stat2_value": "Klares Meerblau",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Pegmatite",
-    "image": "./minerals/aquamarin.jpg"
+    "image": "./minerals/aquamarin.jpg",
+    "facts": [
+      "Aquamarin ist wie der Smaragd eine Varietät des Minerals Beryll, gefärbt durch geringe Mengen Eisen.",
+      "Die größten jemals gefundenen Aquamarin-Kristalle wiegen über 100 Kilogramm.",
+      "Der Name leitet sich vom lateinischen „aqua marina“ (Meerwasser) ab."
+    ]
   },
   {
     "id": "trilobite",
@@ -381,7 +496,12 @@
     "stat2_value": "Dreilappiger Panzer",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Paläozoikum",
-    "image": "./minerals/trilobite.jpg"
+    "image": "./minerals/trilobite.jpg",
+    "facts": [
+      "Trilobiten beherrschten über 270 Millionen Jahre lang die urzeitlichen Meere und starben erst beim großen Massenaussterben am Ende des Perms aus.",
+      "Viele Arten besaßen als erste Tiere der Erdgeschichte komplexe Facettenaugen mit Linsen aus kristallinem Calcit.",
+      "Bei Gefahr konnten sich manche Trilobiten wie moderne Asseln zu einer festen Panzerkugel zusammenrollen."
+    ]
   },
   {
     "id": "megalodon_tooth",
@@ -397,7 +517,12 @@
     "stat2_value": "Bis 18 cm lang",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Miozän / Pliozän",
-    "image": "./minerals/megalodon_tooth.jpg"
+    "image": "./minerals/megalodon_tooth.jpg",
+    "facts": [
+      "Da Haie ein Skelett aus Knorpel besitzen, sind die massiven versteinerten Zähne fast die einzigen Überreste dieses Urzeithais.",
+      "Megalodon-Zähne können bis zu 18 Zentimeter lang werden – größer als eine menschliche Hand.",
+      "Der Hai wechselte wie heutige Haie lebenslang seine Zähne und verlor im Laufe seines Lebens Zehntausende."
+    ]
   },
   {
     "id": "petrified_wood",
@@ -413,7 +538,12 @@
     "stat2_value": "Verkieselte Jahresringe",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Trias",
-    "image": "./minerals/petrified_wood.jpg"
+    "image": "./minerals/petrified_wood.jpg",
+    "facts": [
+      "Bei der Versteinerung wird das organische Holz über Millionen von Jahren Molekül für Molekül durch Quarz (Kieselsäure) ersetzt.",
+      "Dadurch bleiben selbst feinste Jahresringe, Zellstrukturen und die Rinde vollständig erhalten.",
+      "Die bunten Farben entstehen durch Spuren von Eisen (Rot/Gelb), Mangan (Schwarz/Violett) oder Kupfer (Grün)."
+    ]
   },
   {
     "id": "pyrite",
@@ -429,7 +559,12 @@
     "stat2_value": "Perfekte Goldwürfel",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Sedimente / Gänge",
-    "image": "./minerals/pyrite.jpg"
+    "image": "./minerals/pyrite.jpg",
+    "facts": [
+      "Der Spitzname „Katzengold“ rührt daher, dass sein metallischer Glanz Goldsucher früher oft in die Irre führte.",
+      "Im Gegensatz zu weichem, biegsamem Gold ist Pyrit hart, spröde und schlägt beim Aufeinanderprallen mit Stahl Funken.",
+      "Die berühmten, wie maschinell geschliffenen perfekten Würfel aus Navajún in Spanien wachsen völlig natürlich im Gestein."
+    ]
   },
   {
     "id": "crocoite",
@@ -445,7 +580,12 @@
     "stat2_value": "Orangerote Nadeln",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Blei-Lagerstätten",
-    "image": "./minerals/crocoite.jpg"
+    "image": "./minerals/crocoite.jpg",
+    "facts": [
+      "Krokoit bildet leuchtend orangerote, nadelförmige Kristalle und ist das offizielle Mineral des australischen Bundesstaats Tasmanien.",
+      "Im Jahr 1797 entdeckte der Chemiker Louis-Nicolas Vauquelin in diesem Mineral das bis dahin unbekannte chemische Element Chrom.",
+      "Die Kristalle sind extrem zerbrechlich und bleichen bei dauerhafter starker UV-Strahlung langsam aus."
+    ]
   },
   {
     "id": "dioptase",
@@ -461,7 +601,12 @@
     "stat2_value": "Smaragdgrüne Kristalle",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kupfer-Oxidationszone",
-    "image": "./minerals/dioptase.jpg"
+    "image": "./minerals/dioptase.jpg",
+    "facts": [
+      "Aufgrund seiner intensiven smaragdgrünen Farbe wurde Dioptas anfangs häufig mit echten Smaragden verwechselt.",
+      "Im Gegensatz zum Smaragd ist er jedoch deutlich weicher und besitzt eine starke Spaltbarkeit.",
+      "Seine leuchtende Farbe entsteht durch einen hohen Gehalt an Kupfer."
+    ]
   },
   {
     "id": "kunzite",
@@ -477,7 +622,12 @@
     "stat2_value": "Flieder-rosa Prismen",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Pegmatite",
-    "image": "./minerals/kunzite.jpg"
+    "image": "./minerals/kunzite.jpg",
+    "facts": [
+      "Kunzit zeigt einen starken Pleochroismus: Je nach Blickwinkel wirkt der Kristall blassrosa, violett oder fast farblos.",
+      "Er ist benannt nach George Frederick Kunz, dem berühmten Edelsteinexperten des Juweliers Tiffany & Co.",
+      "Bei längerer direkter Sonneneinstrahlung kann die zarte rosa Farbe langsam verblassen."
+    ]
   },
   {
     "id": "agate",
@@ -493,7 +643,12 @@
     "stat2_value": "Konzentrische Bänder",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Vulkanische Blasen",
-    "image": "./minerals/agate.jpg"
+    "image": "./minerals/agate.jpg",
+    "facts": [
+      "Die farbenfrohen, konzentrischen Bänder entstehen, wenn kieselsäurereiche Flüssigkeiten schichtweise Hohlräume in Vulkangestein füllen.",
+      "Das deutsche Zentrum für Achatverarbeitung war jahrhundertelang Idar-Oberstein im Hunsrück.",
+      "Da Achat feinkristallin und leicht porös ist, lässt er sich gut künstlich einfärben."
+    ]
   },
   {
     "id": "citrine",
@@ -509,7 +664,12 @@
     "stat2_value": "Honig- bis Goldgelb",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Quarz-Adern",
-    "image": "./minerals/citrine.jpg"
+    "image": "./minerals/citrine.jpg",
+    "facts": [
+      "Citrin ist eine gelbe bis goldbraune Varietät des Quarzes; sein Name leitet sich vom französischen Wort für Zitrone ab.",
+      "Natürlich vorkommender Citrin ist relativ selten – ein Großteil der im Handel angebotenen Steine entsteht durch Erhitzen von Amethyst.",
+      "Er ist einer der wenigen gelben Edelsteine, die eine hohe Härte von 7 auf der Mohs-Skala erreichen."
+    ]
   },
   {
     "id": "rose_quartz",
@@ -525,7 +685,12 @@
     "stat2_value": "Zartes Rosa",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Pegmatite",
-    "image": "./minerals/rose_quartz.jpg"
+    "image": "./minerals/rose_quartz.jpg",
+    "facts": [
+      "Die zartrosa Färbung wird durch mikroskopisch feine Einschlüsse von Dumortierit-Fasern oder Spuren von Titan und Eisen verursacht.",
+      "Im Gegensatz zu Bergkristall oder Amethyst bildet Rosenquarz in der Natur fast nie klar begrenzte Einzelkristalle.",
+      "Besonders klares Material stammt häufig aus den Pegmatiten Brasiliens und Madagaskars."
+    ]
   },
   {
     "id": "smoky_quartz",
@@ -541,7 +706,12 @@
     "stat2_value": "Braun bis Schwarz",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Alpine Klüfte",
-    "image": "./minerals/smoky_quartz.jpg"
+    "image": "./minerals/smoky_quartz.jpg",
+    "facts": [
+      "Die rauchbraune bis fast schwarze Farbe entsteht durch natürliche radioaktive Strahlung aus dem umliegenden Granitgestein.",
+      "In den Schweizer Alpen wurden riesige, hunderte Kilogramm schwere Rauchquarz-Stufen in sogenannten „Klüften“ entdeckt.",
+      "Völlig schwarze, undurchsichtige Exemplare werden als Morion bezeichnet."
+    ]
   },
   {
     "id": "tigers_eye",
@@ -557,7 +727,12 @@
     "stat2_value": "Goldener Lichtstreifen",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Metamorphit",
-    "image": "./minerals/tigers_eye.jpg"
+    "image": "./minerals/tigers_eye.jpg",
+    "facts": [
+      "Der charakteristische goldene Lichtstreifen (Katzenaugeneffekt / Chatoyance) entsteht durch parallele, mit Quarz ersetzte Asbestfasern.",
+      "Wenn das Mineral bei der Entstehung nicht vollständig oxidiert, entsteht eine blaugraue Variante, das sogenannte Falkenauge.",
+      "Bei Lichteinfall scheint der helle Streifen über den Stein zu wandern."
+    ]
   },
   {
     "id": "obsidian",
@@ -573,7 +748,12 @@
     "stat2_value": "Tiefschwarz, scharfkantig",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Schnell abgekühlte Lava",
-    "image": "./minerals/obsidian.jpg"
+    "image": "./minerals/obsidian.jpg",
+    "facts": [
+      "Obsidian ist ein vulkanisches Glas, das entsteht, wenn Lava so schnell abkühlt, dass sich keine Kristalle bilden können.",
+      "Die Bruchkanten von Obsidian können schärfer sein als moderne chirurgische Stahlskalpelle.",
+      "In der Steinzeit und bei indigenen Völkern Amerikas war er ein extrem begehrter Rohstoff für Speerspitzen und Messer."
+    ]
   },
   {
     "id": "celestine",
@@ -589,7 +769,12 @@
     "stat2_value": "Himmelblaue Drusen",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Sedimentgestein",
-    "image": "./minerals/celestine.jpg"
+    "image": "./minerals/celestine.jpg",
+    "facts": [
+      "Sein Name leitet sich vom lateinischen „caelestis“ (himmlisch) ab und beschreibt das zarte Himmelblau der Kristalle.",
+      "Coelestin ist das wichtigste Erz zur Gewinnung des Elements Strontium, das für die rote Farbe in Feuerwerken sorgt.",
+      "Die berühmtesten, oft kopfgroßen Drusen stammen aus Madagaskar."
+    ]
   },
   {
     "id": "garnet",
@@ -605,7 +790,12 @@
     "stat2_value": "Dunkelrote Kugeln",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Metamorphe Schiefer",
-    "image": "./minerals/garnet.jpg"
+    "image": "./minerals/garnet.jpg",
+    "facts": [
+      "Der Name leitet sich vom Granatapfel ab, dessen tiefrote Kerne den Granatkristallen ähneln.",
+      "Granate bilden in der Natur oft markante, fast runde Rhombendodekaeder-Kristalle.",
+      "Aufgrund seiner hohen Härte wird Granat nicht nur als Schmuckstein, sondern auch als Schleifmittel genutzt."
+    ]
   },
   {
     "id": "peridot",
@@ -621,7 +811,12 @@
     "stat2_value": "Olivgrün",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Vulkanite / Meteorite",
-    "image": "./minerals/peridot.jpg"
+    "image": "./minerals/peridot.jpg",
+    "facts": [
+      "Peridot (Edelstein-Varietät von Olivin) ist einer der wenigen Edelsteine, die es von Natur aus nur in einer einzigen Farbe – Grün – gibt.",
+      "Er entsteht nicht nur im Erdmantel, sondern wurde auch schon in bestimmten Stein-Eisen-Meteoriten (Pallasiten) nachgewiesen.",
+      "Auf Hawaii bestehen ganze Strände aus kleingeriebenem grünem Olivin-Sand."
+    ]
   },
   {
     "id": "moonstone",
@@ -637,7 +832,12 @@
     "stat2_value": "Bläuliches Schimmern",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Feldspat-Adern",
-    "image": "./minerals/moonstone.jpg"
+    "image": "./minerals/moonstone.jpg",
+    "facts": [
+      "Der milchig-bläuliche Schimmer (Adulareszenz) entsteht durch Lichtstreuung an hauchdünnen Schichten zweier verschiedener Feldspat-Arten.",
+      "Besonders begehrte Exemplare zeigen eine deutliche blaue Lichtwolke, die über die geschliffene Oberfläche gleitet.",
+      "Er gilt in vielen Kulturen seit Jahrhunderten als Stein des Glücks und der Reisenden."
+    ]
   },
   {
     "id": "topaz",
@@ -653,7 +853,12 @@
     "stat2_value": "Klar oder Goldbraun",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Pegmatite",
-    "image": "./minerals/topaz.jpg"
+    "image": "./minerals/topaz.jpg",
+    "facts": [
+      "Reiner Topas ist völlig farblos; erst geringe Verunreinigungen erzeugen die bekannten blauen, gelben oder goldbraunen Varianten.",
+      "Topas besitzt mit Härte 8 eine sehr hohe Kratzfestigkeit, ist aber in einer Richtung extrem gut spaltbar.",
+      "Die wertvollste und seltenste Farbe ist der rötlich-orangefarbene „Kaiser-Topas“ aus Brasilien."
+    ]
   },
   {
     "id": "jade",
@@ -669,7 +874,12 @@
     "stat2_value": "Zähe grüne Struktur",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Metamorphe Zonen",
-    "image": "./minerals/jade.jpg"
+    "image": "./minerals/jade.jpg",
+    "facts": [
+      "Unter dem Begriff „Jade“ werden zwei verschiedene Mineralien zusammengefasst: der etwas härtere Jadeit und der extrem zähe Nephrit.",
+      "Aufgrund seiner verfilzten Faserstruktur ist Nephrit so zäh, dass er selbst starken Schlägen besser standhält als mancher Stahl.",
+      "In der traditionellen chinesischen Kultur galt Jade über Jahrtausende als wertvoller als Gold oder Diamanten."
+    ]
   },
   {
     "id": "bornite",
@@ -685,7 +895,12 @@
     "stat2_value": "Bunte Anlauffarben",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kupferlagerstätten",
-    "image": "./minerals/bornite.jpg"
+    "image": "./minerals/bornite.jpg",
+    "facts": [
+      "Auf frischem Bruch ist Bornit bronzefarben, doch an der Luft läuft er innerhalb von Stunden bunt violett, blau und grün an – daher der Spitzname „Pfauenerz“.",
+      "Er ist ein wichtiges Kupfererz mit einem hohen Kupfergehalt von über 60 Prozent.",
+      "Die schillernde Farbpalette entsteht durch hauchdünne Oxidationsschichten auf der Oberfläche."
+    ]
   },
   {
     "id": "galena",
@@ -701,7 +916,12 @@
     "stat2_value": "Silberne Würfel",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Hydrothermalgänge",
-    "image": "./minerals/galena.jpg"
+    "image": "./minerals/galena.jpg",
+    "facts": [
+      "Galenit ist das wichtigste Bleierz der Welt und besticht durch extrem schwere, silbrig-glänzende würfelförmige Kristalle.",
+      "Da Blei eine extrem hohe Dichte hat, fühlt sich schon ein kleines Handstück überraschend schwer an.",
+      "Im frühen 20. Jahrhundert wurden Galenit-Kristalle in den ersten einfachen Detektor-Radios als Gleichrichter verwendet."
+    ]
   },
   {
     "id": "arsenopyrite",
@@ -717,7 +937,12 @@
     "stat2_value": "Metallisch-silbern",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Erzgänge",
-    "image": "./minerals/arsenopyrite.jpg"
+    "image": "./minerals/arsenopyrite.jpg",
+    "facts": [
+      "Das silbrig-metallische Mineral ist das wichtigste Erz zur Gewinnung von Arsen.",
+      "Schlägt man mit Stahl gegen Arsenopyrit, entstehen Funken und ein deutlicher Geruch nach Knoblauch.",
+      "Es tritt häufig zusammen mit Zinn-, Wolfram- und Golderzen auf."
+    ]
   },
   {
     "id": "desert_rose",
@@ -733,7 +958,12 @@
     "stat2_value": "Rosetten aus Sand",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Wüstenbecken",
-    "image": "./minerals/desert_rose.jpg"
+    "image": "./minerals/desert_rose.jpg",
+    "facts": [
+      "Wüstenrosen sind keine Blumen, sondern Rosetten aus Gips- oder Baryt-Kristallen, die beim Verdunsten von Grundwasser im Wüstensand wachsen.",
+      "Die charakteristische sandige Oberfläche entsteht dadurch, dass lose Sandkörner während des Wachstums im Kristall eingeschlossen werden.",
+      "Sie entstehen ausschließlich in extrem trockenen, heißen Regionen wie der Sahara oder Mexiko."
+    ]
   },
   {
     "id": "sulfur_crystal",
@@ -749,7 +979,12 @@
     "stat2_value": "Knallgelbe Kristalle",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Vulkankrater",
-    "image": "./minerals/sulfur_crystal.jpg"
+    "image": "./minerals/sulfur_crystal.jpg",
+    "facts": [
+      "Reiner Schwefel bildet an vulkanischen Gasöffnungen (Fumarolen) knallgelbe, glänzende Kristalle.",
+      "Er ist ein schlechter Wärmeleiter – hält man einen Kristall zu lange in der warmen Hand, kann er durch innere Spannungen knistern und reißen.",
+      "Schwefel brennt mit einer schwach blauen Flamme und setzt dabei stechend riechendes Schwefeldioxid frei."
+    ]
   },
   {
     "id": "copper_native",
@@ -765,7 +1000,12 @@
     "stat2_value": "Metallisch verzweigt",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Hydrothermal",
-    "image": "./minerals/copper_native.jpg"
+    "image": "./minerals/copper_native.jpg",
+    "facts": [
+      "Kupfer kommt in der Natur selten auch in reinem, gediegenem Zustand vor – oft in verzweigten, baumartigen Formen.",
+      "Die größte jemals gefundene Masse gediegenen Kupfers wog über 400 Tonnen und wurde in Michigan (USA) entdeckt.",
+      "Aufgrund seiner leichten Formbarkeit war gediegenes Kupfer eines der allerersten Metalle, das Menschen vor über 9.000 Jahren verarbeiteten."
+    ]
   },
   {
     "id": "silver_native",
@@ -781,7 +1021,12 @@
     "stat2_value": "Locken / Drähte",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Erzgänge",
-    "image": "./minerals/silver_native.jpg"
+    "image": "./minerals/silver_native.jpg",
+    "facts": [
+      "Gediegenes Silber wächst in Erzgängen oft in faszinierenden, gebogenen Drähten, Locken oder verzweigten Ästen.",
+      "Silber besitzt die höchste elektrische Leitfähigkeit und Wärmeleitfähigkeit aller Metalle.",
+      "An der Luft läuft es durch Schwefelverbindungen langsam schwarz an."
+    ]
   },
   {
     "id": "gold_nugget",
@@ -797,7 +1042,12 @@
     "stat2_value": "Schweres Edelmetall",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Flussseifen / Quarz",
-    "image": "./minerals/gold_nugget.jpg"
+    "image": "./minerals/gold_nugget.jpg",
+    "facts": [
+      "Gold ist so dehnbar, dass sich aus einem einzigen Gramm ein über zwei Kilometer langer feiner Draht ziehen lässt.",
+      "Da es chemisch extrem reaktionsträge ist, rostet oder korrodiert Gold selbst nach Millionen Jahren im Flussbett nicht.",
+      "Die meisten Goldnuggets bestehen nicht zu 100 Prozent aus Gold, sondern enthalten geringe Anteile Silber oder Kupfer."
+    ]
   },
   {
     "id": "ammonite_pyrite",
@@ -813,7 +1063,12 @@
     "stat2_value": "Eingerollte Schale",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Jura / Kreide",
-    "image": "./minerals/ammonite_pyrite.jpg"
+    "image": "./minerals/ammonite_pyrite.jpg",
+    "facts": [
+      "Ammoniten sind ausgestorbene Kopffüßer und entfernte Verwandte heutiger Tintenfische und Kalmare.",
+      "In bestimmten sauerstoffarmen Meeresböden wurde ihre Kalkschale während der Versteinerung durch goldglänzendes Pyrit ersetzt.",
+      "Die komplexen Kammerwände im Inneren der Spirale dienten früher zur Regulierung des Auftriebs im Wasser."
+    ]
   },
   {
     "id": "crinoid",
@@ -829,7 +1084,12 @@
     "stat2_value": "Blütenartige Stiele",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Jura",
-    "image": "./minerals/crinoid.jpg"
+    "image": "./minerals/crinoid.jpg",
+    "facts": [
+      "Trotz ihres blumenartigen Aussehens sind Seelilien keine Pflanzen, sondern mit Seesternen und Seeigeln verwandte Meerestiere.",
+      "Die einzelnen runden Stielglieder zerfallen nach dem Tod des Tieres oft und sind als „Bonifatiuspfennige“ bekannt.",
+      "Aus den Schieferbrüchen von Holzmaden in Baden-Württemberg stammen einige der weltweit größten und am besten erhaltenen Seelilien-Platten."
+    ]
   },
   {
     "id": "triceratops_skull",
@@ -845,7 +1105,12 @@
     "stat2_value": "Drei Hörner, Nackenschild",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Obere Kreide",
-    "image": "./minerals/triceratops_skull.jpg"
+    "image": "./minerals/triceratops_skull.jpg",
+    "facts": [
+      "Der massive knöcherne Nackenschild und die drei Hörner dienten vermutlich sowohl zur Verteidigung als auch zur Schau bei Rivalenkämpfen.",
+      "Mit über zwei Metern Länge besaß Triceratops einen der größten Schädel aller jemals an Land lebenden Tiere.",
+      "Die Tiere ernährten sich von zähen Pflanzen und nutzten einen papageienartigen Schnabel sowie hunderte nachwachsende Zähne."
+    ]
   },
   {
     "id": "fern_fossil",
@@ -861,7 +1126,12 @@
     "stat2_value": "Schwarzer Abdruck",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Steinkohlenzeit",
-    "image": "./minerals/fern_fossil.jpg"
+    "image": "./minerals/fern_fossil.jpg",
+    "facts": [
+      "Im Karbon (Steinkohlenzeit) bedeckten riesige Sumpfwälder aus Baumfarnen und Schachtelhalmen weite Teile der Erde.",
+      "Die dichten Abdrücke in Schiefer und Kohle entstanden unter Sauerstoffabschluss, bevor die Pflanzenmasse zu Steinkohle umgewandelt wurde.",
+      "Diese urzeitlichen Farne sind die direkte Quelle eines Großteils der heutigen Steinkohlevorkommen."
+    ]
   },
   {
     "id": "orthoceras",
@@ -877,7 +1147,12 @@
     "stat2_value": "Gerades Kegelgehäuse",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Ordovizium / Devon",
-    "image": "./minerals/orthoceras.jpg"
+    "image": "./minerals/orthoceras.jpg",
+    "facts": [
+      "Orthoceras war ein urzeitlicher Kopffüßer mit einem kerzengeraden, spitz zulaufenden Kegelgehäuse statt einer eingerollten Spirale.",
+      "Viele Fossilien aus Marokko werden im Handel als polierte schwarze Kalksteinplatten angeboten, in denen die weißen Kammern gut sichtbar sind.",
+      "Er bewegte sich mithilfe eines Rückstoßprinzips durch das Wasser, ähnlich wie heutige Tintenfische."
+    ]
   },
   {
     "id": "rock_crystal",
@@ -893,7 +1168,12 @@
     "stat2_value": "Glasklare Spitzen",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Alpine Klüfte",
-    "image": "./minerals/rock_crystal.jpg"
+    "image": "./minerals/rock_crystal.jpg",
+    "facts": [
+      "Bergkristall ist die reinste, völlig farblose Form des Minerals Quarz (Siliciumdioxid).",
+      "In der Antike glaubte man, Bergkristall sei ewig gefrorenes Eis aus den höchsten Gipfeln der Alpen.",
+      "Aufgrund seiner piezoelektrischen Eigenschaften werden synthetische Quarzkristalle als Taktgeber in fast allen Quarzuhren und Computern eingesetzt."
+    ]
   },
   {
     "id": "calcite",
@@ -909,7 +1189,12 @@
     "stat2_value": "Doppelbrechung",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kalksteine",
-    "image": "./minerals/calcite.jpg"
+    "image": "./minerals/calcite.jpg",
+    "facts": [
+      "Klare Calcit-Kristalle (Doppelspat) zeigen eine starke Doppelbrechung: Ein Text darunter erscheint doppelt.",
+      "Calcit ist der Hauptbestandteil von Kalkstein, Marmor und Kreide.",
+      "Gibt man einen Tropfen Säure (z. B. Essig) auf Calcit, schäumt er sofort unter Freisetzung von Kohlendioxid auf."
+    ]
   },
   {
     "id": "hematite",
@@ -925,7 +1210,12 @@
     "stat2_value": "Metallisch-grau, roter Strich",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Eisenerz-Lager",
-    "image": "./minerals/hematite.jpg"
+    "image": "./minerals/hematite.jpg",
+    "facts": [
+      "Obwohl der Stein metallisch-grau bis schwarz glänzt, ist sein Pulver (der Strich) blutrot – daher der Name „Blutstein“.",
+      "Er ist eines der wichtigsten Eisenerze der Welt und verleiht auch dem Planeten Mars seine rötliche Farbe.",
+      "Aus Hämatit geschliffene Schmucksteine sind so dicht, dass sie sich erstaunlich schwer und kühl anfühlen."
+    ]
   },
   {
     "id": "gypsum_selenite",
@@ -941,7 +1231,12 @@
     "stat2_value": "Seidige weiße Fasern",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Salzlagerstätten",
-    "image": "./minerals/gypsum_selenite.jpg"
+    "image": "./minerals/gypsum_selenite.jpg",
+    "facts": [
+      "Selenit ist eine klare bis seidig-faserige Varietät von Gips und so weich, dass man ihn leicht mit dem Fingernagel ritzen kann.",
+      "In den gigantischen Höhlen von Naica in Mexiko wachsen die größten bekannten Selenit-Kristalle der Erde – bis zu elf Meter lang.",
+      "Früher wurden dünne, transparente Platten als günstiger Ersatz für Fensterglas („Marienglas“) genutzt."
+    ]
   },
   {
     "id": "feldspar",
@@ -957,7 +1252,12 @@
     "stat2_value": "Häufigstes Mineral",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Granite / Gneise",
-    "image": "./minerals/feldspar.jpg"
+    "image": "./minerals/feldspar.jpg",
+    "facts": [
+      "Feldspat ist das mit Abstand häufigste Mineral der gesamten Erdkruste und bildet einen wesentlichen Teil von Granit.",
+      "Er spielt eine Schlüsselrolle bei der Herstellung von Porzellan, Keramik und Glas.",
+      "Der Name leitet sich vermutlich davon ab, dass verwitterte Feldspäte auf Feldern oft als auffällige helle Steine liegen."
+    ]
   },
   {
     "id": "mica_muscovite",
@@ -973,7 +1273,12 @@
     "stat2_value": "Blätterige Tafeln",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Pegmatite",
-    "image": "./minerals/mica_muscovite.jpg"
+    "image": "./minerals/mica_muscovite.jpg",
+    "facts": [
+      "Muskovit lässt sich mühelos in hauchdünne, biegsame und nahezu durchsichtige Blätter spalten.",
+      "Da er extrem hitzebeständig und elektrisch isolierend ist, wird er noch heute in Sichtfenstern von Öfen und in der Elektrotechnik eingesetzt.",
+      "Sein Name stammt vom alten Namen für Moskau („Muscovy“), da er dort früher als Fensterglas genutzt wurde."
+    ]
   },
   {
     "id": "magnetite",
@@ -989,7 +1294,12 @@
     "stat2_value": "Stark magnetisch",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Magmatite",
-    "image": "./minerals/magnetite.jpg"
+    "image": "./minerals/magnetite.jpg",
+    "facts": [
+      "Magnetit ist das am stärksten natürlich magnetische Mineral der Erde und diente schon in der Antike als Kompass.",
+      "Bestimmte Zugvögel, Meeresschildkröten und sogar Bakterien nutzen winzige Magnetit-Kristalle im Körper, um sich am Erdmagnetfeld zu orientieren.",
+      "Es enthält über 72 Prozent Eisen und ist damit eines der reichhaltigsten Eisenerze."
+    ]
   },
   {
     "id": "jasper_red",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Undurchsichtig ziegelrot",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Sedimente",
-    "image": "./minerals/jasper_red.jpg"
+    "image": "./minerals/jasper_red.jpg",
+    "facts": [
+      "Roter Jaspis ist eine undurchsichtige, feinkörnige Variante von Quarz, die ihre ziegelroten Töne fein verteiltem Eisenoxid (Hämatit) verdankt.",
+      "Bereits in der Antike wurde er wegen seiner hohen Zähigkeit und guten Polierbarkeit für Siegel, Amulette und Mosaiken verwendet.",
+      "Er kommt weltweit häufig in Sediment- und Vulkangesteinen vor."
+    ]
   },
   {
     "id": "onyx",
@@ -1021,7 +1336,12 @@
     "stat2_value": "Schwarz-weiße Lagen",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Vulkanische Gesteine",
-    "image": "./minerals/onyx.jpg"
+    "image": "./minerals/onyx.jpg",
+    "facts": [
+      "Onyx zeichnet sich durch streng parallele, meist schwarz-weiße Lagen aus, im Gegensatz zum gebogenen Muster des Achats.",
+      "Schon die Römer schnitzten aus ihm aufwendige Kameen, bei denen das weiße Motiv plastisch aus dem dunklen Hintergrund hervortritt.",
+      "Ein Großteil des im Handel verkauften tiefschwarzen Onyx wird heute durch gezieltes Einfärben von Chalcedon hergestellt."
+    ]
   },
   {
     "id": "halite",
@@ -1037,7 +1357,12 @@
     "stat2_value": "Würfel, salzig",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Salzstöcke",
-    "image": "./minerals/halite.jpg"
+    "image": "./minerals/halite.jpg",
+    "facts": [
+      "Halit ist nichts anderes als natürlich vorkommendes Steinsalz (Natriumchlorid).",
+      "Es bildet von Natur aus perfekte würfelförmige Kristalle und ist leicht wasserlöslich.",
+      "Mächtige Salzstöcke in Deutschland entstanden vor über 250 Millionen Jahren, als das urzeitliche Zechsteinmeer verdunstete."
+    ]
   },
   {
     "id": "flint",
@@ -1053,7 +1378,12 @@
     "stat2_value": "Muscheliger Bruch",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Kreideformationen",
-    "image": "./minerals/flint.jpg"
+    "image": "./minerals/flint.jpg",
+    "facts": [
+      "Beim Abschlagen bricht Feuerstein scharfkantig-muschelig – ideal für prähistorische Klingen, Schaber und Pfeilspitzen.",
+      "Sein Name stammt daher, dass er beim Zusammenschlagen mit Pyrit oder Stahl heiße Funken erzeugt, um Zunder zu entzünden.",
+      "Feuerstein besteht aus extrem feinkörnigem Quarz, der sich oft in Knollen innerhalb von Kreidefelsen bildet."
+    ]
   },
   {
     "id": "basalt_column",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Sechseckige Säulen",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Vulkanismus",
-    "image": "./minerals/basalt_column.jpg"
+    "image": "./minerals/basalt_column.jpg",
+    "facts": [
+      "Die verblüffend regelmäßigen fünf- bis sechseckigen Säulen entstehen, wenn heiße Lava langsam abkühlt und sich dabei gleichmäßig zusammenzieht.",
+      "Das wohl berühmteste Beispiel weltweit ist der „Giant’s Causeway“ (Damm des Riesen) an der Küste Nordirlands.",
+      "Basalt ist das häufigste Vulkangestein der Erde und bildet den größten Teil der Ozeanböden."
+    ]
   },
   {
     "id": "granite",
@@ -1085,7 +1420,12 @@
     "stat2_value": "Körnig: Quarz/Feldspat/Glimmer",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Tiefengestein",
-    "image": "./minerals/granite.jpg"
+    "image": "./minerals/granite.jpg",
+    "facts": [
+      "Granit ist ein Tiefengestein, das langsam tief in der Erdkruste auskristallisiert und deshalb große, gut sichtbare Körner besitzt.",
+      "Er besteht hauptsächlich aus drei Mineralien: hellem Quarz, buntem Feldspat und glitzerndem Glimmer.",
+      "Aufgrund seiner extremen Härte und Wetterbeständigkeit ist er eines der beliebtesten Bau- und Pflastermaterialien."
+    ]
   },
   {
     "id": "pumice",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Schwimmt auf Wasser",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Explosiver Vulkanismus",
-    "image": "./minerals/pumice.jpg"
+    "image": "./minerals/pumice.jpg",
+    "facts": [
+      "Bimsstein ist ein vulkanisches Gestein, das so voller eingeschlossener Gasblasen ist, dass es leichter als Wasser ist und schwimmt.",
+      "Er entsteht bei explosiven Vulkanausbrüchen, wenn gasreiche Lava schlagartig aufschäumt und abkühlt.",
+      "Schon die Römer mischten Bimsstein als leichten Zuschlagstoff in ihren berühmten wasserfesten Beton (Opus caementicium)."
+    ]
   },
   {
     "id": "belemnite",
@@ -1117,6 +1462,11 @@
     "stat2_value": "Spitzes Geschoss",
     "stat3_label": "Vorkommen / Zeit",
     "stat3_value": "Jura / Kreide",
-    "image": "./minerals/belemnite.jpg"
+    "image": "./minerals/belemnite.jpg",
+    "facts": [
+      "Die spitzen, zigarrenförmigen „Donnerkeile“ sind die versteinerten Kalkstempel (Rostren) ausgestorbener Tintenfische.",
+      "Im Volksglauben hielt man sie früher für die Spitzen von Blitzschlägen, die bei Gewittern im Boden stecken blieben.",
+      "Sie lebten während des Jura und der Kreidezeit und sind in europäischen Kalk- und Tonsteinen extrem häufig zu finden."
+    ]
   }
 ]

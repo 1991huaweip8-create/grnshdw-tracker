@@ -13,7 +13,12 @@
     "stat2_value": "Längster Käfer",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/dynastes_hercules.jpg"
+    "image": "./beetles/dynastes_hercules.jpg",
+    "facts": [
+      "Mit Horn kann der Herkuleskäfer bis zu 17 cm lang werden – das macht ihn zu einem der längsten Käfer der Welt.",
+      "Nur die Männchen tragen die langen Hörner, mit denen sie bei Rivalenkämpfen Konkurrenten vom Ast hebeln.",
+      "Die Larven verbringen bis zu zwei Jahre in verrottendem Holz, bevor sie sich zum ausgewachsenen Käfer verpuppen."
+    ]
   },
   {
     "id": "goliathus_goliatus",
@@ -29,7 +34,12 @@
     "stat2_value": "Schwerster Käfer",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./beetles/goliathus_goliatus.jpg"
+    "image": "./beetles/goliathus_goliatus.jpg",
+    "facts": [
+      "Die Larven des Goliathkäfers können über 100 Gramm wiegen und zählen zu den schwersten Insekten der Erde.",
+      "Trotz seines massigen Körpers kann der ausgewachsene Käfer dank zweier großer Hinterflügel problemlos fliegen.",
+      "Seine samtig gemusterten Flügeldecken dienen im tropischen Regenwald als Tarnung zwischen Licht und Schatten."
+    ]
   },
   {
     "id": "titanus_giganteus",
@@ -45,7 +55,12 @@
     "stat2_value": "Extrem große Mandibeln",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/titanus_giganteus.jpg"
+    "image": "./beetles/titanus_giganteus.jpg",
+    "facts": [
+      "Seine gewaltigen Mandibeln sind so stark, dass sie problemlos einen Bleistift durchbeißen können.",
+      "Ausgewachsene Titanenkäfer nehmen keine Nahrung mehr zu sich und leben nur wenige Wochen allein für die Fortpflanzung.",
+      "Bis heute wurde die Larve dieses riesigen Bockkäfers in der Natur noch nie eindeutig gefunden."
+    ]
   },
   {
     "id": "megasoma_elephas",
@@ -61,7 +76,12 @@
     "stat2_value": "Dicht behaart",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/megasoma_elephas.jpg"
+    "image": "./beetles/megasoma_elephas.jpg",
+    "facts": [
+      "Sein Körper ist von feinen, gelblichen Härchen bedeckt, die ihm ein samtiges, braungoldenes Aussehen verleihen.",
+      "Die dichte Behaarung hilft wahrscheinlich dabei, die Körperwärme in kühleren Regenwaldnächten zu speichern.",
+      "Männchen nutzen ihr langes, nach vorne gebogenes Kopfhorn in Kämpfen um Weibchen und Futterplätze."
+    ]
   },
   {
     "id": "lucanus_cervus",
@@ -77,7 +97,12 @@
     "stat2_value": "Geweihartige Mandibeln",
     "stat3_label": "Lebensraum",
     "stat3_value": "Eichenwälder",
-    "image": "./beetles/lucanus_cervus.jpg"
+    "image": "./beetles/lucanus_cervus.jpg",
+    "facts": [
+      "Der Hirschkäfer ist Europas größter Käfer; seine Larvenentwicklung in morschem Eichenholz dauert 3 bis 8 Jahre.",
+      "Das imposante „Geweih“ der Männchen sind stark vergrößerte Oberkiefer (Mandibeln), die für Kämpfe genutzt werden.",
+      "Als ausgewachsener Käfer lebt er nur wenige Wochen und ernährt sich fast ausschließlich von ausfließendem Baumsaft."
+    ]
   },
   {
     "id": "chalcosoma_atlas",
@@ -93,7 +118,12 @@
     "stat2_value": "Drei lange Hörner",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./beetles/chalcosoma_atlas.jpg"
+    "image": "./beetles/chalcosoma_atlas.jpg",
+    "facts": [
+      "Die Männchen besitzen drei auffällige, nach vorne gerichtete Hörner und gehören zu den kräftigsten Käfern Asiens.",
+      "Sein Panzer glänzt metallisch schwarz-grünlich und wirkt durch die gewölbte Form wie eine mittelalterliche Rüstung.",
+      "Bei Störungen kann der Atlaskäfer laute Zischgeräusche erzeugen, indem er seinen Hinterleib an den Flügeldecken reibt."
+    ]
   },
   {
     "id": "phalacrognathus_muelleri",
@@ -109,7 +139,12 @@
     "stat2_value": "Metallischer Regenbogen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/phalacrognathus_muelleri.jpg"
+    "image": "./beetles/phalacrognathus_muelleri.jpg",
+    "facts": [
+      "Sein metallischer Glanz entsteht nicht durch Farbpigmente, sondern durch mikroskopisch kleine Oberflächenstrukturen (Strukturfarbe).",
+      "Er gilt als einziger Vertreter seiner Gattung und kommt ausschließlich in den Regenwäldern Nordost-Australiens vor.",
+      "Die Weibchen sind meist etwas kleiner und haben deutlich kürzere Mandibeln als die prachtvollen Männchen."
+    ]
   },
   {
     "id": "trachelophorus_giraffa",
@@ -125,7 +160,12 @@
     "stat2_value": "Extrem langer Hals",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/trachelophorus_giraffa.jpg"
+    "image": "./beetles/trachelophorus_giraffa.jpg",
+    "facts": [
+      "Der extreme „Hals“ der Männchen ist bis zu dreimal länger als der der Weibchen und dient bei Kämpfen um Paarungspartner.",
+      "Er ist ein Endemit Madagaskars und verbringt fast sein gesamtes Leben auf bestimmten endemischen Wirtsbäumen.",
+      "Die Weibchen rollen nach der Paarung ein einzelnes Blatt zu einer Röhre auf und legen darin ein einziges Ei ab."
+    ]
   },
   {
     "id": "chrysina_resplendens",
@@ -141,7 +181,12 @@
     "stat2_value": "Spiegelndes Gold",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwald",
-    "image": "./beetles/chrysina_resplendens.jpg"
+    "image": "./beetles/chrysina_resplendens.jpg",
+    "facts": [
+      "Seine Flügeldecken reflektieren Licht wie poliertes Gold und wirken dadurch sogar aus nächster Nähe wie ein Metallspiegel.",
+      "Die spiegelnde Oberfläche tarnt ihn überraschend gut im Laub, da sie die Lichtreflexe von Regentropfen imitiert.",
+      "Seine Larven entwickeln sich über mehrere Monate hinweg in verrottendem Holz der Bergregenwälder."
+    ]
   },
   {
     "id": "mormolyce_phyllodes",
@@ -157,7 +202,12 @@
     "stat2_value": "Blattförmiger Körper",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/mormolyce_phyllodes.jpg"
+    "image": "./beetles/mormolyce_phyllodes.jpg",
+    "facts": [
+      "Die extrem abgeflachten, blattartigen Ränder seiner Flügeldecken erinnern optisch an den Resonanzkörper einer Geige.",
+      "Sein flacher Körper erlaubt es ihm, sich tagsüber perfekt in engen Ritzen unter Baumrinden zu verstecken.",
+      "Bei Gefahr spritzt er ein übelriechendes, ätzendes Wehrsekret aus Buttersäure aus seinem Hinterleib."
+    ]
   },
   {
     "id": "eupholus_schoenherri",
@@ -173,7 +223,12 @@
     "stat2_value": "Türkis-schwarze Bänder",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/eupholus_schoenherri.jpg"
+    "image": "./beetles/eupholus_schoenherri.jpg",
+    "facts": [
+      "Die leuchtenden türkis-schwarzen Bänder wirken als Warnfarbe (Aposematismus) gegen hungrige Fressfeinde.",
+      "Wie alle Rüsselkäfer besitzt er einen nach vorne verlängerten Kopf, an dessen Spitze die Mundwerkzeuge sitzen.",
+      "Er ernährt sich hauptsächlich von Blättern und weichen Pflanzentrieben im Unterholz Papua-Neuguineas."
+    ]
   },
   {
     "id": "acrocinus_longimanus",
@@ -189,7 +244,12 @@
     "stat2_value": "Extrem lange Vorderbeine",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/acrocinus_longimanus.jpg"
+    "image": "./beetles/acrocinus_longimanus.jpg",
+    "facts": [
+      "Die Vorderbeine der Männchen können länger sein als der gesamte restliche Körper und dienen zum Klettern sowie als Waffe.",
+      "Auf seinen Flügeldecken reisen oftwinzige Pseudoskorpione als blinde Passagiere (Phoresie) von Baum zu Baum.",
+      "Sein auffälliges Muster in Schwarz, Rot, Gelb und Olivgrün bietet eine hervorragende Tarnung auf moosiger Baumrinde."
+    ]
   },
   {
     "id": "oryctes_nasicornis",
@@ -205,7 +265,12 @@
     "stat2_value": "Auffälliges Stirnhorn",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kompost / Laubwald",
-    "image": "./beetles/oryctes_nasicornis.jpg"
+    "image": "./beetles/oryctes_nasicornis.jpg",
+    "facts": [
+      "Trotz seines bedrohlich wirkenden Stirnhorns ist der Nashornkäfer für den Menschen völlig harmlos.",
+      "Seine Larven (Engerlinge) fressen ausschließlich totes, verrottendes Pflanzenmaterial wie Holzmulm oder Kompost.",
+      "In Deutschland steht der Nashornkäfer unter besonderem Schutz, da alte Laubwälder und Totholz seltener werden."
+    ]
   },
   {
     "id": "charidotella_sexpunctata",
@@ -221,7 +286,12 @@
     "stat2_value": "Farbwechsel möglich",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Gärten",
-    "image": "./beetles/charidotella_sexpunctata.jpg"
+    "image": "./beetles/charidotella_sexpunctata.jpg",
+    "facts": [
+      "Bei Stress oder Störung kann dieser winzige Käfer seine Farbe in weniger als zwei Minuten von Gold zu Rotbraun wechseln.",
+      "Der Farbwechsel funktioniert über winzige Flüssigkeitskanäle im Panzer, die das einfallende Licht anders brechen.",
+      "Seine Larven tragen eine schützende Gabel voller Kot und abgestreifter Häute als Tarnschild über dem Rücken."
+    ]
   },
   {
     "id": "sternocera_aequisignata",
@@ -237,7 +307,12 @@
     "stat2_value": "Irideszierendes Grün",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./beetles/sternocera_aequisignata.jpg"
+    "image": "./beetles/sternocera_aequisignata.jpg",
+    "facts": [
+      "Seine extrem stabilen, smaragdgrün schillernden Flügeldecken wurden in Südostasien traditionell für Schmuck und Stickereien genutzt.",
+      "Anders als viele andere Käfer fliegen Smaragd-Prachtkäfer besonders aktiv bei heißem, direktem Sonnenschein.",
+      "Die Larven entwickeln sich unter der Rinde von Bäumen und Sträuchern in den tropischen Wäldern."
+    ]
   },
   {
     "id": "prosopocoilus_giraffa",
@@ -253,7 +328,12 @@
     "stat2_value": "Längster Hirschkäfer",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./beetles/prosopocoilus_giraffa.jpg"
+    "image": "./beetles/prosopocoilus_giraffa.jpg",
+    "facts": [
+      "Er ist der längste Hirschkäfer der Welt – große Männchen erreichen über 12 cm Körperlänge.",
+      "Trotz der furchteinflößenden Zangen ernährt er sich friedlich von Baumsäften und überreifen Früchten.",
+      "In Japan und Südostasien ist er ein äußerst beliebter Käfer bei Insektenhaltern."
+    ]
   },
   {
     "id": "mecynorhina_torquata",
@@ -269,7 +349,12 @@
     "stat2_value": "Samtig-grün",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./beetles/mecynorhina_torquata.jpg"
+    "image": "./beetles/mecynorhina_torquata.jpg",
+    "facts": [
+      "Sein samtiges Grün schimmert je nach Lichteinfall leicht bräunlich oder bläulich.",
+      "Die Männchen tragen ein kleines Y-förmiges Horn an der Stirn für Revierkämpfe an Saftflüssen.",
+      "Ausgewachsene Tiere lassen ihre Flügeldecken beim Fliegen geschlossen und schieben die Hautflügel seitlich darunter hervor."
+    ]
   },
   {
     "id": "dicronorhina_derbyana",
@@ -285,7 +370,12 @@
     "stat2_value": "Weiße Randstreifen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Savanne / Wald",
-    "image": "./beetles/dicronorhina_derbyana.jpg"
+    "image": "./beetles/dicronorhina_derbyana.jpg",
+    "facts": [
+      "Der auffällige weiße Randstreifen entlang des Halsschilds und der Flügeldecken macht ihn unverwechselbar.",
+      "Er ist ein geschickter und schneller Flieger, der oft in den Kronen blühender Akazien zu finden ist.",
+      "Sein deutscher Name ehrt Edward Smith-Stanley, den 13. Earl of Derby und bekannten Naturforscher."
+    ]
   },
   {
     "id": "allomyrina_dichotoma",
@@ -301,7 +391,12 @@
     "stat2_value": "Gabelhorn",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwald",
-    "image": "./beetles/allomyrina_dichotoma.jpg"
+    "image": "./beetles/allomyrina_dichotoma.jpg",
+    "facts": [
+      "In Japan heißt er „Kabutomushi“ (Helmkäfer) und gilt als populäres Sommer-Haustier für Kinder.",
+      "Er kann mehr als das 800-Fache seines eigenen Körpergewichts ziehen oder stemmen.",
+      "Die Männchen nutzen ihr gegabeltes Horn, um Rivalen im Kampf um Baumsäfte einfach umzuwerfen."
+    ]
   },
   {
     "id": "dynastes_tityus",
@@ -317,7 +412,12 @@
     "stat2_value": "Grünlich gefleckt",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwald",
-    "image": "./beetles/dynastes_tityus.jpg"
+    "image": "./beetles/dynastes_tityus.jpg",
+    "facts": [
+      "Seine Flügeldecken wechseln ihre Farbe je nach Luftfeuchtigkeit zwischen olivgrün und dunkelbraun bis schwarz.",
+      "Der Östliche Herkuleskäfer ist der größte und schwerste Käfer in den Vereinigten Staaten.",
+      "Bei hoher Luftfeuchtigkeit wirken seine Flügeldecken dunkler, weil Wasser in den Poren die Lichtbrechung verändert."
+    ]
   },
   {
     "id": "megasoma_actaeon",
@@ -333,7 +433,12 @@
     "stat2_value": "Massiver Panzer",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/megasoma_actaeon.jpg"
+    "image": "./beetles/megasoma_actaeon.jpg",
+    "facts": [
+      "Mit bis zu 12 cm Länge und einem extrem breiten Körperbau zählt er zu den massigsten Insekten der Erde.",
+      "Die Männchen können über 100 Gramm schwer werden und besitzen einen besonders dicken Chitinpanzer.",
+      "Trotz seines Gewichts ist der Actaeon-Käfer ein reiner Pflanzen- und Fruchtsaftfresser."
+    ]
   },
   {
     "id": "cerambyx_cerdo",
@@ -349,7 +454,12 @@
     "stat2_value": "Extrem lange Fühler",
     "stat3_label": "Lebensraum",
     "stat3_value": "Alte Eichenwälder",
-    "image": "./beetles/cerambyx_cerdo.jpg"
+    "image": "./beetles/cerambyx_cerdo.jpg",
+    "facts": [
+      "Die Fühler der Männchen sind oft deutlich länger als der gesamte Körper des Käfers.",
+      "Er ist ein streng geschützter „Urwaldrelikt“-Käfer, der auf alte, besonnte Eichen angewiesen ist.",
+      "Die Larven fressen sich 3 bis 5 Jahre lang durch das Holz lebender Eichen, bevor sie sich verpuppen."
+    ]
   },
   {
     "id": "rosalia_alpina",
@@ -365,7 +475,12 @@
     "stat2_value": "Himmelblau-schwarz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Buchenwälder",
-    "image": "./beetles/rosalia_alpina.jpg"
+    "image": "./beetles/rosalia_alpina.jpg",
+    "facts": [
+      "Mit seiner puderblauen Grundfarbe und den samtig-schwarzen Flecken gehört er zu den schönsten Käfern Europas.",
+      "Er ist fast ausschließlich auf absterbende oder frisch gefällte Buchenstämme in sonnigen Bergwäldern angewiesen.",
+      "Zum Schutz der Art gilt der Alpenbock europaweit als streng geschützt."
+    ]
   },
   {
     "id": "ergates_faber",
@@ -381,7 +496,12 @@
     "stat2_value": "Einer der größten Europas",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadelwälder",
-    "image": "./beetles/ergates_faber.jpg"
+    "image": "./beetles/ergates_faber.jpg",
+    "facts": [
+      "Der Mulmbock ist einer der größten Bockkäfer Mitteleuropas und erreicht bis zu 6 cm Körperlänge.",
+      "Er ist überwiegend dämmerungs- und nachtaktiv und fliegt in warmen Sommernächten oft zu künstlichem Licht.",
+      "Seine Larven entwickeln sich in morschem Nadelholz, vor allem in alten Kiefern- und Fichtenstubben."
+    ]
   },
   {
     "id": "carabus_auratus",
@@ -397,7 +517,12 @@
     "stat2_value": "Metallisch goldgrün",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felder / Wiesen",
-    "image": "./beetles/carabus_auratus.jpg"
+    "image": "./beetles/carabus_auratus.jpg",
+    "facts": [
+      "Der Goldlaufkäfer ist ein extrem nützlicher Räuber, der Schnecken, Raupen und Kartoffelkäferlarven frisst.",
+      "Seine Flügeldecken sind fest zusammengewachsen – er kann nicht fliegen, ist aber ein sehr schneller Läufer.",
+      "Bei Gefahr sondert er aus seinem Hinterleib eine übelriechende, reizende Flüssigkeit zur Abwehr ab."
+    ]
   },
   {
     "id": "carabus_violaceus",
@@ -413,7 +538,12 @@
     "stat2_value": "Violetter Flügelrand",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder",
-    "image": "./beetles/carabus_violaceus.jpg"
+    "image": "./beetles/carabus_violaceus.jpg",
+    "facts": [
+      "Charakteristisch ist der feine, metallisch violett bis blau schimmernde Saum um seine schwarzen Flügeldecken.",
+      "Er jagt vor allem nachts nach Schnecken, Würmern und anderen kleinen Insekten auf dem Waldboden.",
+      "Auch er ist flugunfähig und verlässt sich im Notfall auf seine kräftigen Laufbeine und ein Wehrsekret."
+    ]
   },
   {
     "id": "dytiscus_marginalia",
@@ -429,7 +559,12 @@
     "stat2_value": "Räuberischer Taucher",
     "stat3_label": "Lebensraum",
     "stat3_value": "Teiche / Tümpel",
-    "image": "./beetles/dytiscus_marginalia.jpg"
+    "image": "./beetles/dytiscus_marginalia.jpg",
+    "facts": [
+      "Der Gelbrandkäfer speichert einen Luftvorrat unter seinen Flügeldecken und kann damit bis zu 15 Minuten tauchen.",
+      "Er ist ein gefräßiger Räuber unter Wasser und überwältigt sogar kleine Fische und Kaulquappen.",
+      "Nachts verlässt er manchmal das Wasser und fliegt weite Strecken auf der Suche nach neuen Teichen."
+    ]
   },
   {
     "id": "hydrophilus_piceus",
@@ -445,7 +580,12 @@
     "stat2_value": "Größter Wasserkäfer DE",
     "stat3_label": "Lebensraum",
     "stat3_value": "Stehende Gewässer",
-    "image": "./beetles/hydrophilus_piceus.jpg"
+    "image": "./beetles/hydrophilus_piceus.jpg",
+    "facts": [
+      "Mit bis zu 5 cm ist er der größte Wasserkäfer Deutschlands und einer der größten Käfer Europas.",
+      "Im Gegensatz zum räuberischen Gelbrandkäfer ernährt sich der ausgewachsene Kolbenwasserkäfer überwiegend von Wasserpflanzen.",
+      "An seiner Bauchseite hält ein feiner Haarfilm eine silbrig glänzende Luftblase zur Atmung unter Wasser."
+    ]
   },
   {
     "id": "chrysina_aurigans",
@@ -461,7 +601,12 @@
     "stat2_value": "Spiegelgoldene Flügel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nebelwald",
-    "image": "./beetles/chrysina_aurigans.jpg"
+    "image": "./beetles/chrysina_aurigans.jpg",
+    "facts": [
+      "Sein metallisches Gold entsteht durch komplexe, mikroskopisch dünne Chitinschichten, die zirkular polarisiertes Licht reflektieren.",
+      "Die spiegelnde Oberfläche macht ihn für Fressfeinde im nassen Nebelwald schwer erkennbar.",
+      "Wie viele Schmuckkäfer ist er vor allem nachts aktiv und ruht tagsüber regungslos auf Blättern."
+    ]
   },
   {
     "id": "lamprima_adolphinae",
@@ -477,7 +622,12 @@
     "stat2_value": "Farbvariantenreich",
     "stat3_label": "Lebensraum",
     "stat3_value": "Bergwald",
-    "image": "./beetles/lamprima_adolphinae.jpg"
+    "image": "./beetles/lamprima_adolphinae.jpg",
+    "facts": [
+      "Seine Färbung ist extrem variabel und reicht von metallisch grün über kupferrot bis tiefblau.",
+      "Die Männchen besitzen nach oben gebogene Mandibeln, mit denen sie bei Kämpfen Konkurrenten vom Ast werfen.",
+      "Er lebt ausschließlich in den kühleren Bergregenwäldern Neuguineas."
+    ]
   },
   {
     "id": "popillia_japonica",
@@ -493,7 +643,12 @@
     "stat2_value": "Kupfer-grün glänzend",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wiesen",
-    "image": "./beetles/popillia_japonica.jpg"
+    "image": "./beetles/popillia_japonica.jpg",
+    "facts": [
+      "Obwohl er sehr hübsch kupfer-grün glänzt, gilt der Japankäfer außerhalb Ostasiens als gefürchteter invasiver Schädling.",
+      "Er ernährt sich von über 300 verschiedenen Pflanzenarten, darunter Obstbäume, Weinreben und Rosen.",
+      "Typisches Erkennungsmerkmal sind die fünf kleinen weißen Haarbüschel an jeder Seite des Hinterleibs."
+    ]
   },
   {
     "id": "phanaeus_vindex",
@@ -509,7 +664,12 @@
     "stat2_value": "Kupferrot & smaragdgrün",
     "stat3_label": "Lebensraum",
     "stat3_value": "Weiden / Offenland",
-    "image": "./beetles/phanaeus_vindex.jpg"
+    "image": "./beetles/phanaeus_vindex.jpg",
+    "facts": [
+      "Männchen tragen ein gebogenes Horn am Kopf und eine schillernde Mischung aus Kupferrot, Smaragdgrün und Gold.",
+      "Als Dungkäfer leistet er wichtige Dienste: Er gräbt Kot schnell in den Boden ein und düngt so die Weiden.",
+      "Männchen und Weibchen arbeiten oft als Paar zusammen, um Nahrungskugeln für ihren Nachwuchs unter der Erde zu vergraben."
+    ]
   },
   {
     "id": "pyrophorus_noctilucus",
@@ -525,7 +685,12 @@
     "stat2_value": "Zwei Leuchtorgane",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./beetles/pyrophorus_noctilucus.jpg"
+    "image": "./beetles/pyrophorus_noctilucus.jpg",
+    "facts": [
+      "Er besitzt zwei Leuchtorgane am Halsschild und eines am Hinterleib, die ein helles, grünliches Licht erzeugen.",
+      "Sein kaltes Biolumineszenz-Licht ist so hell, dass man bei mehreren Käfern im Glas problemlos lesen kann.",
+      "Als Schnellkäfer kann er sich aus der Rückenlage mit einem hörbaren Klickgeräusch in die Luft katapultieren."
+    ]
   },
   {
     "id": "cyphogastra_javanica",
@@ -541,7 +706,12 @@
     "stat2_value": "Metallischer Schimmer",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald",
-    "image": "./beetles/cyphogastra_javanica.jpg"
+    "image": "./beetles/cyphogastra_javanica.jpg",
+    "facts": [
+      "Die metallisch schillernde Oberfläche dient im Sonnenlicht der Tropen als optisches Ablenkungssignal gegen Vögel.",
+      "Er gehört zur Familie der Prachtkäfer (Buprestidae), deren Larven sich meist unter Baumrinden entwickeln.",
+      "Ausgewachsene Tiere sind extrem flinke Flieger und schwer mit der Hand zu fangen."
+    ]
   },
   {
     "id": "sagra_buqueti",
@@ -557,7 +727,12 @@
     "stat2_value": "Verdickte Hinterbeine",
     "stat3_label": "Lebensraum",
     "stat3_value": "Regenwald",
-    "image": "./beetles/sagra_buqueti.jpg"
+    "image": "./beetles/sagra_buqueti.jpg",
+    "facts": [
+      "Die massiv verdickten Hinterbeine der Männchen erinnern an Froschschenkel und dienen als Zangen in Rivalenkämpfen.",
+      "Sein Panzer schimmert in prächtigen Metalltönen von Smaragdgrün über Gold bis hin zu Purpurrot.",
+      "Die Käfer verbringen viel Zeit auf Kletterpflanzen und ernähren sich von deren Stängeln und Blättern."
+    ]
   },
   {
     "id": "cetonia_aurata",
@@ -573,7 +748,12 @@
     "stat2_value": "Smagradgrün metallisch",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Waldränder",
-    "image": "./beetles/cetonia_aurata.jpg"
+    "image": "./beetles/cetonia_aurata.jpg",
+    "facts": [
+      "Beim Fliegen hält der Rosenkäfer seine smaragdgrünen Flügeldecken geschlossen und fädelt die Hautflügel seitlich heraus.",
+      "Im Garten ist er ein wertvoller Nützling, da seine Larven ausschließlich verrottendes Holz und Kompost zu fruchtbarem Humus verarbeiten.",
+      "Der ausgewachsene Käfer liebt Pollen und Nektar von Rosen, Holunder und Obstblüten."
+    ]
   },
   {
     "id": "protaetia_cuprea",
@@ -589,7 +769,12 @@
     "stat2_value": "Kupferfarben",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./beetles/protaetia_cuprea.jpg"
+    "image": "./beetles/protaetia_cuprea.jpg",
+    "facts": [
+      "Er ähnelt dem Gemeinen Rosenkäfer, ist aber meist etwas größer und schimmert eher kupfer- oder bronzefarben.",
+      "Seine Larven entwickeln sich gelegentlich sogar in den Nestern von Waldameisen, wo sie vor Fressfeinden geschützt sind.",
+      "Er ist an warmen Sommertagen häufig an reifem Obst oder ausfließendem Baumsaft anzutreffen."
+    ]
   },
   {
     "id": "trichius_fasciatus",
@@ -605,7 +790,12 @@
     "stat2_value": "Hummel-Mimikry",
     "stat3_label": "Lebensraum",
     "stat3_value": "Blütenwiesen",
-    "image": "./beetles/trichius_fasciatus.jpg"
+    "image": "./beetles/trichius_fasciatus.jpg",
+    "facts": [
+      "Mit seinem dicht behaarten, gelb-schwarz gestreiften Körper ahmt er eine Hummel nach (Bates'sche Mimikry).",
+      "Durch diese harmlose Verkleidung werden Vögel abgeschreckt, obwohl der Käfer keinen Stachel besitzt.",
+      "Er ist ein wichtiger Bestäuber und sitzt besonders gern auf Doldenblüten und Disteln."
+    ]
   },
   {
     "id": "aromia_moschata",
@@ -621,7 +811,12 @@
     "stat2_value": "Duftet nach Moschus",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder / Weiden",
-    "image": "./beetles/aromia_moschata.jpg"
+    "image": "./beetles/aromia_moschata.jpg",
+    "facts": [
+      "Bei Gefahr sondert der Moschusbock ein stark nach Moschus oder Rosen duftendes Sekret ab.",
+      "Seine Larven entwickeln sich 2 bis 3 Jahre lang im Holz alter Weidenbäume in feuchten Auwäldern.",
+      "Je nach Lichteinfall schimmert sein schlanker Körper metallisch grün, blau oder kupfern."
+    ]
   },
   {
     "id": "rutpela_maculata",
@@ -637,7 +832,12 @@
     "stat2_value": "Gelb-schwarze Binden",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Blüten",
-    "image": "./beetles/rutpela_maculata.jpg"
+    "image": "./beetles/rutpela_maculata.jpg",
+    "facts": [
+      "Seine gelb-schwarze Bänderung erinnert an eine Wespe und dient ihm als Schutz vor Fressfeinden.",
+      "Er ist einer der häufigsten Bockkäfer Europas und im Sommer massenhaft auf Blüten zu finden.",
+      "Die Larven entwickeln sich über zwei bis drei Jahre in morschem Laub- und Nadelholz."
+    ]
   },
   {
     "id": "dorcus_parallelipipedus",
@@ -653,7 +853,12 @@
     "stat2_value": "Mattschwarzer Hirschkäfer",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder",
-    "image": "./beetles/dorcus_parallelipipedus.jpg"
+    "image": "./beetles/dorcus_parallelipipedus.jpg",
+    "facts": [
+      "Der Balkenschröter ist ein kleinerer, mattschwarzer Verwandter des Hirschkäfers mit kräftigen, aber kurzen Mandibeln.",
+      "Sein Name leitet sich von seinem sehr breiten, kantigen und parallelseitigen Körperbau ab.",
+      "Er ist vor allem dämmerungsaktiv und verbringt den Tag oft versteckt unter loser Rinde."
+    ]
   },
   {
     "id": "pyrochroa_coccinea",
@@ -669,7 +874,12 @@
     "stat2_value": "Signalfarbe Rot",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Totholz",
-    "image": "./beetles/pyrochroa_coccinea.jpg"
+    "image": "./beetles/pyrochroa_coccinea.jpg",
+    "facts": [
+      "Die leuchtend scharlachrote Farbe signalisiert Fressfeinden: „Ich schmecke nicht und bin ungenießbar!“",
+      "Seine Larven leben räuberisch unter der Rinde abgestorbener Bäume und fressen andere Insektenlarven.",
+      "Die gekämmten Fühler der Männchen sind besonders stark ausgeprägt, um die Duftstoffe der Weibchen zu orten."
+    ]
   },
   {
     "id": "cicindela_campestris",
@@ -685,7 +895,12 @@
     "stat2_value": "Extrem schneller Jäger",
     "stat3_label": "Lebensraum",
     "stat3_value": "Sandige Wege",
-    "image": "./beetles/cicindela_campestris.jpg"
+    "image": "./beetles/cicindela_campestris.jpg",
+    "facts": [
+      "Der Feld-Sandlaufkäfer ist einer der schnellsten Läufer unter den Insekten – im Sprint legt er bis zu 2,5 m pro Sekunde zurück.",
+      "Wegen seines extrem schnellen Sprints schaltet sein Gehirn kurzzeitig „auf Blind“, weil er seine Beute optisch nicht schnell genug verarbeiten kann.",
+      "Die Larven graben senkrechte Wohnröhren in den Sand und schnappen blitzschnell nach vorbeilaufenden Insekten."
+    ]
   },
   {
     "id": "nicrophorus_vespillo",
@@ -701,7 +916,12 @@
     "stat2_value": "Orange-schwarze Binden",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Wiesen",
-    "image": "./beetles/nicrophorus_vespillo.jpg"
+    "image": "./beetles/nicrophorus_vespillo.jpg",
+    "facts": [
+      "Totengräber vergraben kleine Tierkadaver (wie Mäuse) in Teamarbeit, damit ihre Larven ungestört fressen können.",
+      "Sie betreiben eine für Insekten ungewöhnlich intensive Brutpflege und füttern ihre Larven sogar mit vorverdauter Nahrung.",
+      "Durch ein Reiben am Hinterleib können sie deutlich hörbare Zirptöne zur Kommunikation erzeugen."
+    ]
   },
   {
     "id": "geotrupes_stercorarius",
@@ -717,7 +937,12 @@
     "stat2_value": "Blau-schwarz glänzend",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Weiden",
-    "image": "./beetles/geotrupes_stercorarius.jpg"
+    "image": "./beetles/geotrupes_stercorarius.jpg",
+    "facts": [
+      "Der Gemeine Mistkäfer gräbt bis zu 60 cm tiefe Brutröhren unter Dungstellen und füllt sie mit Kot als Larvennahrung.",
+      "Auf seiner blauschwarz glänzenden Unterseite sitzen oft zahlreiche winzige Milben, die ihm als „Reinigungsdienst“ helfen.",
+      "Er kann nachts fliegen und orientiert sich dabei sogar am polarisierten Licht der Milchstraße."
+    ]
   },
   {
     "id": "anoplotrupes_stercorosus",
@@ -733,7 +958,12 @@
     "stat2_value": "Metallisch blaue Unterseite",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder",
-    "image": "./beetles/anoplotrupes_stercorosus.jpg"
+    "image": "./beetles/anoplotrupes_stercorosus.jpg",
+    "facts": [
+      "Der Waldmistkäfer ist enger mit dem Gemeinen Mistkäfer verwandt, bleibt aber etwas kleiner und lebt fast nur im Wald.",
+      "Er frisst nicht nur Kot, sondern auch verrottende Pilze und faulendes Laub auf dem Waldboden.",
+      "Seine Flügeldecken schimmern bei direkter Sonne intensiv metallisch blau bis violett."
+    ]
   },
   {
     "id": "scarabaeus_sacer",
@@ -749,7 +979,12 @@
     "stat2_value": "Kultsymbol Ägyptens",
     "stat3_label": "Lebensraum",
     "stat3_value": "Sandküsten / Steppen",
-    "image": "./beetles/scarabaeus_sacer.jpg"
+    "image": "./beetles/scarabaeus_sacer.jpg",
+    "facts": [
+      "Im Alten Ägypten galt der Pillendreher als heiliges Symbol des Sonnengottes Chepri, der die Sonne über den Himmel rollt.",
+      "Er formt aus Dung perfekte Kugeln und rollt sie rückwärts mit den Hinterbeinen in ein sicheres Erdloch.",
+      "Auch er nutzt bei Nacht die Milchstraße als Kompass, um seine Kugel geradlinig von der Konkurrenz wegzubewegen."
+    ]
   },
   {
     "id": "lampyris_noctiluca",
@@ -765,7 +1000,12 @@
     "stat2_value": "Biolumineszenz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Gärten",
-    "image": "./beetles/lampyris_noctiluca.jpg"
+    "image": "./beetles/lampyris_noctiluca.jpg",
+    "facts": [
+      "Nur die flugunfähigen, larvenähnlichen Weibchen leuchten stark, um die geflügelten Männchen in Sommernächten anzulocken.",
+      "Ausgewachsene Große Glühwürmchen nehmen keine Nahrung mehr zu sich und leben nur wenige Wochen.",
+      "Ihre Larven sind geschickte Räuber und ernähren sich fast ausschließlich von Schnecken."
+    ]
   },
   {
     "id": "meloe_proscarabaeus",
@@ -781,7 +1021,12 @@
     "stat2_value": "Verkürzte Flügeldecken",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wärmehänge / Wiesen",
-    "image": "./beetles/meloe_proscarabaeus.jpg"
+    "image": "./beetles/meloe_proscarabaeus.jpg",
+    "facts": [
+      "Bei Gefahr presst er aus seinen Beingelenken gelbe Öltropfen mit dem hochgiftigen Stoff Cantharidin heraus.",
+      "Seine Larven (Triungulinen) klettern auf Blüten, klammern sich an Wildbienen fest und lassen sich ins Bienennest tragen.",
+      "Seine stark verkürzten Flügeldecken bedecken nur einen kleinen Teil seines prallen Hinterleibs."
+    ]
   },
   {
     "id": "lytta_vesicatoria",
@@ -797,7 +1042,12 @@
     "stat2_value": "Metallisch smaragdgrün",
     "stat3_label": "Lebensraum",
     "stat3_value": "Parks / Waldränder",
-    "image": "./beetles/lytta_vesicatoria.jpg"
+    "image": "./beetles/lytta_vesicatoria.jpg",
+    "facts": [
+      "Trotz ihres Namens ist die Spanische Fliege keine Fliege, sondern ein smaragdgrün schillernder Ölkäfer.",
+      "Sie produziert das hochgiftige Cantharidin, das früher irrtümlich als Aphrodisiakum genutzt wurde und tödlich wirken kann.",
+      "Bei heißem Wetter treten die Käfer manchmal massenhaft an Eschen und Fliederbüschen auf."
+    ]
   },
   {
     "id": "curculio_nucum",
@@ -813,7 +1063,12 @@
     "stat2_value": "Extrem langer Rüssel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Hecken / Haselnuss",
-    "image": "./beetles/curculio_nucum.jpg"
+    "image": "./beetles/curculio_nucum.jpg",
+    "facts": [
+      "Der extrem lange Rüssel kann bei den Weibchen länger sein als der gesamte restliche Körper.",
+      "Mit winzigen Kiefern an der Rüsselspitze bohrt das Weibchen ein Loch in eine noch weiche Haselnuss und legt ein Ei hinein.",
+      "Das typische kreisrunde Loch in reifen Haselnüssen ist der Ausgang, durch den die ausgewachsene Larve die Nuss verlässt."
+    ]
   },
   {
     "id": "rhynchophorus_ferrugineus",
@@ -829,7 +1084,12 @@
     "stat2_value": "Auffällig großer Rüssel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Palmen / Küsten",
-    "image": "./beetles/rhynchophorus_ferrugineus.jpg"
+    "image": "./beetles/rhynchophorus_ferrugineus.jpg",
+    "facts": [
+      "Seine Larven fressen sich tief in den Stamm von Palmen und können ganze Palmenalleen im Mittelmeerraum zum Absterben bringen.",
+      "Trotz seiner Größe von bis zu 4 cm ist er ein erstaunlich guter Flieger und legt mehrere Kilometer am Tag zurück.",
+      "In Teilen Südostasiens gelten die fettreichen Larven des Palmenrüsslers als traditionelle Delikatesse."
+    ]
   },
   {
     "id": "chrysolina_fastuosa",
@@ -845,7 +1105,12 @@
     "stat2_value": "Regenbogen-Streifen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Wiesen",
-    "image": "./beetles/chrysolina_fastuosa.jpg"
+    "image": "./beetles/chrysolina_fastuosa.jpg",
+    "facts": [
+      "Sein metallisches Streifenmuster aus Gold, Grün, Rot und Blau macht ihn zu einem der farbenprächtigsten Käfer Europas.",
+      "Er ist auf Lippenblütler wie Taubnesseln spezialisiert und ernährt sich von deren Blättern.",
+      "Bei Berührung lässt er sich sofort fallen und stellt sich auf dem Boden tot (Thanatose)."
+    ]
   },
   {
     "id": "cassida_viridis",
@@ -861,7 +1126,12 @@
     "stat2_value": "Blattgrüner Schild",
     "stat3_label": "Lebensraum",
     "stat3_value": "Feuchtwiesen",
-    "image": "./beetles/cassida_viridis.jpg"
+    "image": "./beetles/cassida_viridis.jpg",
+    "facts": [
+      "Sein breiter, flacher und blattgrüner Rückenschild tarnt ihn nahezu perfekt auf den Blättern von Minze und Melisse.",
+      "Dank dieser Schildform kann er sich bei Gefahr flach an das Blatt pressen, sodass Räuber keinen Angriffspunkt finden.",
+      "Seine Larven fressen charakteristische Fenster in die Blätter ihrer Wirtspflanzen."
+    ]
   },
   {
     "id": "clytra_quadripunctata",
@@ -877,7 +1147,12 @@
     "stat2_value": "Lebt bei Waldameisen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder",
-    "image": "./beetles/clytra_quadripunctata.jpg"
+    "image": "./beetles/clytra_quadripunctata.jpg",
+    "facts": [
+      "Das Weibchen umhüllt jedes Ei mit einem eigenen Kot-Panzer und lässt es einfach in der Nähe eines Waldameisenhaufens fallen.",
+      "Die Ameisen schleppen das Ei in ihren Bau, wo die geschlüpfte Larve in ihrer schützenden Kot-Röhre von Abfällen lebt.",
+      "Seine rotbraune Färbung mit den vier schwarzen Punkten dient als Warnfarbe gegen Vögel."
+    ]
   },
   {
     "id": "agapanthia_villosoviridescens",
@@ -893,7 +1168,12 @@
     "stat2_value": "Geringelte lange Fühler",
     "stat3_label": "Lebensraum",
     "stat3_value": "Brennnesselfluren",
-    "image": "./beetles/agapanthia_villosoviridescens.jpg"
+    "image": "./beetles/agapanthia_villosoviridescens.jpg",
+    "facts": [
+      "Seine extrem langen, abwechselnd schwarz und hellblau-grau geringelten Fühler sind ein sicheres Erkennungsmerkmal.",
+      "Sein Körper ist von feinen, goldgelben bis olivgrünen Härchen bedeckt, die ihm ein samtiges Aussehen geben.",
+      "Er lebt nicht in Holz, sondern seine Larven entwickeln sich im Mark der Stängel von Brennnesseln und Disteln."
+    ]
   },
   {
     "id": "staphylinus_caesareus",
@@ -909,7 +1189,12 @@
     "stat2_value": "Skorpionartige Drohhaltung",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./beetles/staphylinus_caesareus.jpg"
+    "image": "./beetles/staphylinus_caesareus.jpg",
+    "facts": [
+      "Bei Bedrohung biegt der Große Moderkäfer seinen Hinterleib wie ein Skorpion drohend nach oben.",
+      "Zudem besitzt er kräftige Mandibeln und kann bei Berührung schmerzhaft zwicken sowie ein übelriechendes Sekret abgeben.",
+      "Er ist ein sehr nützlicher Jäger im Garten und frisst Schnecken, Raupen und andere kleine Schädlinge."
+    ]
   },
   {
     "id": "carabus_nemoralis",
@@ -925,7 +1210,12 @@
     "stat2_value": "Bronzefarbener Glanz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Parks",
-    "image": "./beetles/carabus_nemoralis.jpg"
+    "image": "./beetles/carabus_nemoralis.jpg",
+    "facts": [
+      "Er ist einer der häufigsten Großlaufkäfer in Mitteleuropa und oft schon zeitig im Frühjahr in Parks aktiv.",
+      "Sein Name „nemoralis“ bedeutet „im Wald lebend“, er kommt aber auch wunderbar in städtischen Gärten zurecht.",
+      "Nachts jagt er vor allem Nacktschnecken, Würmer und Insektenlarven."
+    ]
   },
   {
     "id": "anthaxia_hungarica",
@@ -941,7 +1231,12 @@
     "stat2_value": "Gold-grüner Glanz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockenhänge",
-    "image": "./beetles/anthaxia_hungarica.jpg"
+    "image": "./beetles/anthaxia_hungarica.jpg",
+    "facts": [
+      "Die Männchen erstrahlen in intensivem Smaragdgrün, während die Weibchen rötlich-golden gezeichnet sind.",
+      "Er ist extrem wärmeliebend und fast nur bei strahlendem Sonnenschein auf gelben Blüten zu beobachten.",
+      "Seine Larven entwickeln sich im Holz von Eichenbäumen auf sonnigen Trockenhängen."
+    ]
   },
   {
     "id": "coccinella_septempunctata",
@@ -957,7 +1252,12 @@
     "stat2_value": "7 schwarze Punkte",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Wiesen",
-    "image": "./beetles/coccinella_septempunctata.jpg"
+    "image": "./beetles/coccinella_septempunctata.jpg",
+    "facts": [
+      "Die Anzahl der Punkte verrät nicht das Alter des Käfers – sie ist eine feste Art-Eigenschaft.",
+      "Bei Gefahr sondert er aus den Beingelenken ein bitteres gelbes Sekret ab („Reflexbluten“), um Vögel abzuschrecken.",
+      "Ein einziger Siebenpunkt-Marienkäfer kann in seinem Leben mehrere Tausend Blattläuse vertilgen."
+    ]
   },
   {
     "id": "harmonia_axyridis",
@@ -973,7 +1273,12 @@
     "stat2_value": "Stark variable Färbung",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Städte",
-    "image": "./beetles/harmonia_axyridis.jpg"
+    "image": "./beetles/harmonia_axyridis.jpg",
+    "facts": [
+      "Der Asiatische Marienkäfer wurde ursprünglich zur biologischen Schädlingsbekämpfung in Gewächshäusern nach Europa gebracht.",
+      "Seine Färbung variiert extrem stark: von gelb-orange mit 19 Punkten bis hin zu tiefschwarz mit zwei roten Flecken.",
+      "Im Herbst sucht er oft in großen Massen nach warmen Überwinterungsplätzen an Hausfassaden und Fensterrahmen."
+    ]
   },
   {
     "id": "subcoccinella_24punctata",
@@ -989,7 +1294,12 @@
     "stat2_value": "Bis zu 24 Punkte",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen",
-    "image": "./beetles/subcoccinella_24punctata.jpg"
+    "image": "./beetles/subcoccinella_24punctata.jpg",
+    "facts": [
+      "Im Gegensatz zu fast allen anderen Marienkäfern frisst er keine Blattläuse, sondern ist ein reiner Pflanzenfresser.",
+      "Seine Flügeldecken sind fein behaart und wirken dadurch nicht glänzend, sondern leicht samtig-matt.",
+      "Die Anzahl der schwarzen Punkte variiert stark und kann zwischen null und 24 liegen."
+    ]
   },
   {
     "id": "melolontha_melolontha",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Gefächerte Fühler",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./beetles/melolontha_melolontha.jpg"
+    "image": "./beetles/melolontha_melolontha.jpg",
+    "facts": [
+      "Die Männchen haben an den Fühlern 7 große Lamellen (Fächer), die Weibchen nur 6 deutlich kleinere.",
+      "Seine Larven (Engerlinge) fressen 3 bis 4 Jahre lang unterirdisch an Pflanzenwurzeln, bevor der fertige Käfer schlüpft.",
+      "Die Flugjahre folgen regional oft einem festen 4-Jahres-Rhythmus mit massenhaftem Auftreten."
+    ]
   },
   {
     "id": "amphimallon_solstitiale",
@@ -1021,7 +1336,12 @@
     "stat2_value": "Fliegt in der Dämmerung",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Parks",
-    "image": "./beetles/amphimallon_solstitiale.jpg"
+    "image": "./beetles/amphimallon_solstitiale.jpg",
+    "facts": [
+      "Sein wissenschaftlicher Name „solstitiale“ bezieht sich auf die Sommersonnenwende, rund um die er schwärmt.",
+      "In warmen Juni- und Julinächten fliegen die Männchen in der Dämmerung oft laut brummend um Baumkronen.",
+      "Im Vergleich zum Maikäfer ist er kleiner, heller und stark gelblich-braun behaart."
+    ]
   },
   {
     "id": "phyllopertha_horticola",
@@ -1037,7 +1357,12 @@
     "stat2_value": "Grün-braun glänzend",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Gärten",
-    "image": "./beetles/phyllopertha_horticola.jpg"
+    "image": "./beetles/phyllopertha_horticola.jpg",
+    "facts": [
+      "Er ist tagsüber bei Sonnenschein aktiv und fliegt mit einem charakteristischen Summen über Wiesen und Rosenbüsche.",
+      "Seine Larven können auf gepflegten Rasenflächen erhebliche Schäden anrichten, indem sie die Graswurzeln abfressen.",
+      "Er besitzt einen metallisch grünen Kopf und Halsschild sowie hellbraune Flügeldecken."
+    ]
   },
   {
     "id": "cantharis_fusca",
@@ -1053,7 +1378,12 @@
     "stat2_value": "Soldatenkäfer",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Hecken",
-    "image": "./beetles/cantharis_fusca.jpg"
+    "image": "./beetles/cantharis_fusca.jpg",
+    "facts": [
+      "Wegen seiner weichen, biegsamen Flügeldecken wird er „Weichkäfer“ genannt – ein typischer Räuber auf Blüten.",
+      "Im Volksmund heißt er auch „Soldatenkäfer“, wegen seiner leuchtend roten und schwarzen Färbung.",
+      "Seine samtig behaarten Larven sind sogar bei milden Wintertemperaturen auf Schnee aktiv („Schneewürmer“)."
+    ]
   },
   {
     "id": "rhagonycha_fulva",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Auf Doldenblüten",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen",
-    "image": "./beetles/rhagonycha_fulva.jpg"
+    "image": "./beetles/rhagonycha_fulva.jpg",
+    "facts": [
+      "Im Hochsommer ist er einer der häufigsten Käfer auf Doldenblüten wie Wiesenkerbel oder Wilder Möhre.",
+      "Auf den Blüten lauert er vor allem auf kleine Insekten und frisst nebenbei Pollen und Nektar.",
+      "Er ist an seiner einheitlich gelbroten Farbe mit den schwarzen Spitzen der Flügeldecken leicht zu erkennen."
+    ]
   },
   {
     "id": "leptinotarsa_decemlineata",
@@ -1085,7 +1420,12 @@
     "stat2_value": "10 schwarze Streifen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felder / Gärten",
-    "image": "./beetles/leptinotarsa_decemlineata.jpg"
+    "image": "./beetles/leptinotarsa_decemlineata.jpg",
+    "facts": [
+      "Der Kartoffelkäfer stammt ursprünglich aus Nordamerika und breitete sich im 19. und 20. Jahrhundert über ganz Europa aus.",
+      "Er hat eine bemerkenswerte Fähigkeit entwickelt, schnell Resistenzen gegen viele gängige Insektizide aufzubauen.",
+      "Seine typischen zehn schwarzen Längsstreifen gaben ihm den wissenschaftlichen Namen „decemlineata“."
+    ]
   },
   {
     "id": "chrysomela_populi",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Rote Flügeldecken",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder",
-    "image": "./beetles/chrysomela_populi.jpg"
+    "image": "./beetles/chrysomela_populi.jpg",
+    "facts": [
+      "Seine leuchtend roten Flügeldecken mit den kleinen schwarzen Spitzen dienen als Warnfarbe vor Fressfeinden.",
+      "Bei Gefahr geben seine Larven ein stark nach Bittermandel riechendes Wehrsekret ab.",
+      "Er ist fast ausschließlich auf jungen Pappel- und Weidenblättern an Gewässerufern zu finden."
+    ]
   },
   {
     "id": "agelas_tica_alni",
@@ -1117,7 +1462,12 @@
     "stat2_value": "Metallisch blau",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder / Ufer",
-    "image": "./beetles/agelas_tica_alni.jpg"
+    "image": "./beetles/agelas_tica_alni.jpg",
+    "facts": [
+      "Der Blaue Erlenblattkäfer kann in manchen Jahren so zahlreich auftreten, dass er ganze Erlen kahlfrisst.",
+      "Sein dunkelblauer, metallisch glänzender Körper schimmert im Sonnenlicht fast violett.",
+      "Die Käfer überwintern als ausgewachsene Tiere unter Laub oder Rindenstücken am Fuß der Bäume."
+    ]
   },
   {
     "id": "otiorhynchus_sulcatus",
@@ -1133,7 +1483,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Hecken",
-    "image": "./beetles/otiorhynchus_sulcatus.jpg"
+    "image": "./beetles/otiorhynchus_sulcatus.jpg",
+    "facts": [
+      "Es gibt von dieser Art in Mitteleuropa fast nur Weibchen, die sich ohne Befruchtung (Parthenogenese) vermehren.",
+      "Er ist flugunfähig und frisst nachts den charakteristischen „Buchtenfraß“ in die Ränder von Rhododendron- und Efeublättern.",
+      "Bei der geringsten Erschütterung lässt er sich sofort zu Boden fallen und ist dort perfekt getarnt."
+    ]
   },
   {
     "id": "pterostichus_melanarius",
@@ -1149,7 +1504,12 @@
     "stat2_value": "Nützling im Garten",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felder / Gärten",
-    "image": "./beetles/pterostichus_melanarius.jpg"
+    "image": "./beetles/pterostichus_melanarius.jpg",
+    "facts": [
+      "Er ist ein extrem effektiver, nachtaktiver Nützling in der Landwirtschaft und vernichtet Unmengen an Schnecken und Blattläusen.",
+      "Obwohl er schwarz und unscheinbar wirkt, gehört er zu den artenreichsten und wichtigsten Laufkäfern unserer Felder.",
+      "Er besitzt kräftige Mandibeln, mit denen er sogar die zähe Haut kleiner Nacktschnecken durchbeißen kann."
+    ]
   },
   {
     "id": "dermistes_lardarius",
@@ -1165,7 +1525,12 @@
     "stat2_value": "Graues Band auf Flügeln",
     "stat3_label": "Lebensraum",
     "stat3_value": "Trockenes Material",
-    "image": "./beetles/dermistes_lardarius.jpg"
+    "image": "./beetles/dermistes_lardarius.jpg",
+    "facts": [
+      "Speckkäfer ernähren sich von trockenen tierischen Materialien wie Fellen, Federn, Trockenfleisch oder toten Insekten.",
+      "Das helle, graue Querband mit den sechs dunklen Punkten auf den Flügeldecken ist sein eindeutiges Erkennungsmerkmal.",
+      "Nahe verwandte Arten werden in naturkundlichen Museen gezielt eingesetzt, um Tierskelette sauber abzufressen."
+    ]
   },
   {
     "id": "tenebrio_molitor",
@@ -1181,7 +1546,12 @@
     "stat2_value": "Larve = Mehlwurm",
     "stat3_label": "Lebensraum",
     "stat3_value": "Mühlen / Lager",
-    "image": "./beetles/tenebrio_molitor.jpg"
+    "image": "./beetles/tenebrio_molitor.jpg",
+    "facts": [
+      "Die als „Mehlwürmer“ bekannten Larven sind gar keine Würmer, sondern die Jugendstadien dieses Schwarzkäfers.",
+      "Mehlwürmer sind heute weltweit als extrem proteinreiche und nachhaltige Nutzinsekten für Tier- und Menschennahrung zugelassen.",
+      "In freier Natur leben die Käfer meist in morschen Bäumen oder verlassenen Vogelnestern."
+    ]
   },
   {
     "id": "sitophilus_granarius",
@@ -1197,7 +1567,12 @@
     "stat2_value": "Flugunfähig",
     "stat3_label": "Lebensraum",
     "stat3_value": "Getreidelager",
-    "image": "./beetles/sitophilus_granarius.jpg"
+    "image": "./beetles/sitophilus_granarius.jpg",
+    "facts": [
+      "Der Kornkäfer ist flugunfähig und kann sich fast ausschließlich durch Getreidetransporte des Menschen verbreiten.",
+      "Das Weibchen bohrt ein winziges Loch in ein Getreidekorn, legt ein Ei hinein und verschließt es wieder unsichtbar.",
+      "Aus einem einzigen befallenen Kornvorrat können sich innerhalb weniger Monate Millionen von Nachkommen entwickeln."
+    ]
   },
   {
     "id": "agriotes_lineatus",
@@ -1213,7 +1588,12 @@
     "stat2_value": "Kann sich hochkatapultieren",
     "stat3_label": "Lebensraum",
     "stat3_value": "Felder / Wiesen",
-    "image": "./beetles/agriotes_lineatus.jpg"
+    "image": "./beetles/agriotes_lineatus.jpg",
+    "facts": [
+      "Liegt er auf dem Rücken, kann er sich durch einen speziellen Brust-Einrastmechanismus mit einem lauten Klick in die Luft schnippen.",
+      "Seine harten, gelbbraunen Larven werden wegen ihrer drahtigen Form und Stabilität „Drahtwürmer“ genannt.",
+      "Sie fressen im Boden an Wurzeln und Knollen und können unter anderem Kartoffeln durchlöchern."
+    ]
   },
   {
     "id": "byturus_tomentosus",
@@ -1229,7 +1609,12 @@
     "stat2_value": "Behaarter Körper",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten / Waldrand",
-    "image": "./beetles/byturus_tomentosus.jpg"
+    "image": "./beetles/byturus_tomentosus.jpg",
+    "facts": [
+      "Seine winzigen, blassgelben Larven sind die bekannten „Himbeermaden“, die man manchmal in frischen Beeren findet.",
+      "Der ausgewachsene, fein behaarte Käfer ist harmlos und ernährt sich von Pollen und Nektar der Himbeerblüten.",
+      "Nach der Fütterungszeit verlässt die Larve die Beere, um sich im Erdboden unter dem Strauch zu verpuppen."
+    ]
   },
   {
     "id": "lilium_lilioceris",
@@ -1245,7 +1630,12 @@
     "stat2_value": "Leuchtend scharlachrot",
     "stat3_label": "Lebensraum",
     "stat3_value": "Gärten",
-    "image": "./beetles/lilium_lilioceris.jpg"
+    "image": "./beetles/lilium_lilioceris.jpg",
+    "facts": [
+      "Sowohl die knallroten Käfer als auch die Larven sind auf Lilien und Kaiserkronen spezialisiert.",
+      "Die Larven tarnen sich extrem unappetitlich, indem sie ihren gesamten Rücken mit ihrem eigenen dunklen Kot bedecken.",
+      "Bei Bedrohung kann der Käfer durch Reiben des Hinterleibs ein deutliches, zirpendes Warngeräusch erzeugen."
+    ]
   },
   {
     "id": "anobium_punctatum",
@@ -1261,6 +1651,11 @@
     "stat2_value": "Klopfgeräusch im Holz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Altholz / Wälder",
-    "image": "./beetles/anobium_punctatum.jpg"
+    "image": "./beetles/anobium_punctatum.jpg",
+    "facts": [
+      "In der Paarungszeit klopfen die Käfer rhythmisch mit dem Kopf gegen die Holzwand – das brachte ihnen den Namen „Totenuhr“ ein.",
+      "Die kleinen, runden „Holzwurmlöcher“ im alten Möbelstück entstehen erst, wenn der fertige Käfer das Holz verlässt.",
+      "Er befällt bevorzugt älteres, lufttrockenes Bau- und Möbelholz in nicht zu stark beheizten Räumen."
+    ]
   }
 ]

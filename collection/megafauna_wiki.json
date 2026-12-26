@@ -13,7 +13,12 @@
     "stat2_value": "Bergjäger",
     "stat3_label": "Merkmal",
     "stat3_value": "Dichter Pelz & langer Schwanz",
-    "image": "./megafauna/snow_leopard.jpg"
+    "image": "./megafauna/snow_leopard.jpg",
+    "facts": [
+      "Schneeleoparden können nicht brüllen, da ihnen der dafür notwendige elastische Stimmbandapparat anderer Großkatzen fehlt.",
+      "Ihr extrem dichter, bis zu einen Meter langer Schwanz dient sowohl als Balancierstange im Steilfels als auch als wärmende Decke im Schlaf.",
+      "Sie können aus dem Stand bis zu 15 Meter weit springen."
+    ]
   },
   {
     "id": "siberian_tiger",
@@ -29,7 +34,12 @@
     "stat2_value": "Größte Katze",
     "stat3_label": "Merkmal",
     "stat3_value": "Einzelgänger in Taiga",
-    "image": "./megafauna/siberian_tiger.jpg"
+    "image": "./megafauna/siberian_tiger.jpg",
+    "facts": [
+      "Die Haut unter dem gestreiften Fell weist exakt dasselbe Streifenmuster auf – jeder Tiger ist so individuell wie ein Fingerabdruck.",
+      "Männliche Amurtiger benötigen im rauen russischen Fernen Osten Reviere von bis zu 1.000 Quadratkilometern.",
+      "Im Vergleich zu anderen Tiger-Unterarten besitzen sie eine dickere Fettschicht am Bauch, um Temperaturen unter minus 30 °C zu trotzen."
+    ]
   },
   {
     "id": "african_lion",
@@ -45,7 +55,12 @@
     "stat2_value": "Rudeljäger",
     "stat3_label": "Merkmal",
     "stat3_value": "Mähne beim Männchen",
-    "image": "./megafauna/african_lion.jpg"
+    "image": "./megafauna/african_lion.jpg",
+    "facts": [
+      "Löwen sind die einzigen Katzenarten, die dauerhaft in echten sozialen Familienverbänden (Rudeln) leben.",
+      "Das Brüllen eines erwachsenen Männchens ist unter günstigen Bedingungen bis zu 8 Kilometer weit zu hören.",
+      "Die Weibchen erledigen rund 85 bis 90 Prozent der Jagdarbeit im Rudel."
+    ]
   },
   {
     "id": "jaguar",
@@ -61,7 +76,12 @@
     "stat2_value": "Stärkster Biss",
     "stat3_label": "Merkmal",
     "stat3_value": "Beißt Panzer durch",
-    "image": "./megafauna/jaguar.jpg"
+    "image": "./megafauna/jaguar.jpg",
+    "facts": [
+      "Der Jaguar hat im Verhältnis zu seiner Körpergröße die stärkste Beißkraft aller Großkatzen.",
+      "Statt Beutetiere wie andere Katzen zu ersticken, durchbeißt er oft direkt den Schädel oder den harten Panzer von Schildkröten.",
+      "Im Gegensatz zu den meisten Katzen sind Jaguare ausgezeichnete Schwimmer und jagen sogar Kaimane im Wasser."
+    ]
   },
   {
     "id": "clouded_leopard",
@@ -77,7 +97,12 @@
     "stat2_value": "Baumkletterer",
     "stat3_label": "Merkmal",
     "stat3_value": "Längste Eckzähne im Verhältnis",
-    "image": "./megafauna/clouded_leopard.jpg"
+    "image": "./megafauna/clouded_leopard.jpg",
+    "facts": [
+      "Im Verhältnis zur Körpergröße besitzen Nebelparder die längsten oberen Eckzähne aller heute lebenden Katzenarten.",
+      "Dank extrem flexibler Sprunggelenke können sie kopfüber an Baumstämmen hinunterklettern.",
+      "Sie werden wegen ihres wolkigen Fellmusters und ihres urtümlichen Schädels oft als evolutionäres Bindeglied zwischen Groß- und Kleinkatzen bezeichnet."
+    ]
   },
   {
     "id": "african_elephant",
@@ -93,7 +118,12 @@
     "stat2_value": "Größtes Landtier",
     "stat3_label": "Merkmal",
     "stat3_value": "Stoßzähne & große Ohren",
-    "image": "./megafauna/african_elephant.jpg"
+    "image": "./megafauna/african_elephant.jpg",
+    "facts": [
+      "Der Rüssel enthält rund 40.000 einzelne Muskeln und kann sowohl schwere Baumstämme heben als auch einzelne Grashalme greifen.",
+      "Die riesigen Ohren wirken wie natürliche Kühler, indem Blut durch feine Gefäße geleitet und über den Fahrtwind abgekühlt wird.",
+      "Mit rund 22 Monaten haben Elefanten die längste Tragzeit aller bekannten Landsäugetiere."
+    ]
   },
   {
     "id": "polar_bear",
@@ -109,7 +139,12 @@
     "stat2_value": "Spitzenräuber",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarze Haut, klares Fell",
-    "image": "./megafauna/polar_bear.jpg"
+    "image": "./megafauna/polar_bear.jpg",
+    "facts": [
+      "Ihr Fell ist eigentlich gar nicht weiß, sondern besteht aus transparenten, hohlen Haaren, die das Sonnenlicht streuen und reflektieren.",
+      "Unter dem Fell besitzen Eisbären eine tiefschwarze Haut, die die wärmende Sonnenstrahlung optimal speichert.",
+      "Sie sind exzellente Schwimmer und können ohne Pause über 100 Kilometer im eiskalten Wasser zurücklegen."
+    ]
   },
   {
     "id": "white_rhinoceros",
@@ -125,7 +160,12 @@
     "stat2_value": "Pflanzenfresser",
     "stat3_label": "Merkmal",
     "stat3_value": "Zwei Keratin-Hörner",
-    "image": "./megafauna/white_rhinoceros.jpg"
+    "image": "./megafauna/white_rhinoceros.jpg",
+    "facts": [
+      "Der englische Name „White Rhino“ beruht vermutlich auf einem Missverständnis des niederländischen Wortes „wijd“ (breit) für die breite Maulform.",
+      "Das Horn besteht nicht aus Knochen, sondern aus dicht gepresstem Keratin – dem gleichen Material wie menschliche Fingernägel.",
+      "Es ist nach den Elefanten das zweitgrößte an Land lebende Säugetier der Erde."
+    ]
   },
   {
     "id": "orca",
@@ -141,7 +181,12 @@
     "stat2_value": "Spitzenräuber",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-weiß, Sozialintelligenz",
-    "image": "./megafauna/orca.jpg"
+    "image": "./megafauna/orca.jpg",
+    "facts": [
+      "Trotz des deutschen Namens „Schwertwal“ ist der Orca biologisch gesehen das größte Mitglied der Familie der Delfine.",
+      "Verschiedene Populationen entwickeln eigene Jagdtechniken und „Dialekte“, die über Generationen innerhalb der Mutterlinie weitergegeben werden.",
+      "Weibliche Orcas gehören zu den wenigen Säugetieren neben dem Menschen, die eine echte Menopause durchlaufen."
+    ]
   },
   {
     "id": "bengal_tiger",
@@ -157,7 +202,12 @@
     "stat2_value": "Einzelgänger",
     "stat3_label": "Merkmal",
     "stat3_value": "Orange mit schwarzen Streifen",
-    "image": "./megafauna/bengal_tiger.jpg"
+    "image": "./megafauna/bengal_tiger.jpg",
+    "facts": [
+      "Königstiger verbringen große Teile heißer Tage badend in Flüssen oder Tümpeln, um ihre Körpertemperatur zu senken.",
+      "In den Mangrovenwäldern der Sundarbans haben sich einige Populationen zu wahren Meisterschwimmern zwischen den Inseln entwickelt.",
+      "Ein ausgewachsener Tiger kann bei einer einzigen Mahlzeit über 30 Kilogramm Fleisch verschlingen."
+    ]
   },
   {
     "id": "african_leopard",
@@ -173,7 +223,12 @@
     "stat2_value": "Zieht Beute auf Bäume",
     "stat3_label": "Merkmal",
     "stat3_value": "Rosetten-Muster",
-    "image": "./megafauna/african_leopard.jpg"
+    "image": "./megafauna/african_leopard.jpg",
+    "facts": [
+      "Leoparden ziehen erlegte Beutetiere, die schwerer sind als sie selbst, senkrecht auf Bäume, um sie vor Löwen und Hyänen zu schützen.",
+      "Sie sind die anpassungsfähigsten Großkatzen der Welt und überleben sowohl in Regenwäldern als auch in Savannen und Bergregionen.",
+      "Im Gegensatz zum Gepard fehlt dem Leoparden die schwarze „Tränenlinie“ im Gesicht."
+    ]
   },
   {
     "id": "cheetah",
@@ -189,7 +244,12 @@
     "stat2_value": "Schnellstes Landtier",
     "stat3_label": "Merkmal",
     "stat3_value": "Bis 110 km/h Sprint",
-    "image": "./megafauna/cheetah.jpg"
+    "image": "./megafauna/cheetah.jpg",
+    "facts": [
+      "Der Gepard beschleunigt in rund drei Sekunden von 0 auf 100 km/h – schneller als viele moderne Sportwagen.",
+      "Seine Krallen sind nur teilweise einziehbar und wirken beim Sprint wie die Stollen eines Fußballschuhs.",
+      "Ein Hochgeschwindigkeitssprint dauert meist nur 20 bis 30 Sekunden, da der Körper sonst gefährlich überhitzt."
+    ]
   },
   {
     "id": "cougar",
@@ -205,7 +265,12 @@
     "stat2_value": "Sprungkraft",
     "stat3_label": "Merkmal",
     "stat3_value": "Keine Brüllkatze (schnurrt)",
-    "image": "./megafauna/cougar.jpg"
+    "image": "./megafauna/cougar.jpg",
+    "facts": [
+      "Trotz seiner beeindruckenden Größe gehört der Puma evolutionär zu den Kleinkatzen – er kann nicht brüllen, sondern schnurrt und schreit.",
+      "Er besitzt das größte Verbreitungsgebiet aller wilden Landsäugetiere Amerikas – vom Yukon bis nach Patagonien.",
+      "Aus dem Stand kann ein Puma über 5 Meter hoch in Bäume springen."
+    ]
   },
   {
     "id": "sumatran_tiger",
@@ -221,7 +286,12 @@
     "stat2_value": "Dichtere Streifen",
     "stat3_label": "Merkmal",
     "stat3_value": "Kleinster lebender Tiger",
-    "image": "./megafauna/sumatran_tiger.jpg"
+    "image": "./megafauna/sumatran_tiger.jpg",
+    "facts": [
+      "Er ist der kleinste aller heute lebenden Tiger und besitzt als einzige Unterart noch einen ausgeprägten Backenbart.",
+      "Zwischen den Zehen befinden sich ausgeprägte Schwimmhäute, die ihn zu einem flinken Schwimmer in Sumpflandschaften machen.",
+      "Die besonders engen Streifen bieten in den dichten tropischen Regenwäldern Sumatras eine perfekte Tarnung."
+    ]
   },
   {
     "id": "black_panther",
@@ -237,7 +307,12 @@
     "stat2_value": "Melanismus",
     "stat3_label": "Merkmal",
     "stat3_value": "Versteckte Rosetten im Fell",
-    "image": "./megafauna/black_panther.jpg"
+    "image": "./megafauna/black_panther.jpg",
+    "facts": [
+      "Der „Schwarze Panther“ ist keine eigene Tierart, sondern eine melanistische (schwarz gefärbte) Variante von Leoparden oder Jaguaren.",
+      "Bei direktem Sonnenlicht sind die charakteristischen dunklen Rosettenmuster im tiefschwarzen Fell meist noch deutlich zu erkennen.",
+      "Die dunkle Färbung entsteht durch eine Überproduktion des Farbstoffs Melanin."
+    ]
   },
   {
     "id": "ocelot",
@@ -253,7 +328,12 @@
     "stat2_value": "Nachtaktiv",
     "stat3_label": "Merkmal",
     "stat3_value": "Kontrastreiche Streifen",
-    "image": "./megafauna/ocelot.jpg"
+    "image": "./megafauna/ocelot.jpg",
+    "facts": [
+      "Das Fellmuster jedes Ozelots ist einzigartig und verläuft in schrägen Bändern und Flecken – ideal für das Licht-und-Schatten-Spiel im Dschungel.",
+      "Ozelots sind überwiegend dämmerungs- und nachtaktiv und legen bei ihren Streifzügen oft mehrere Kilometer pro Nacht zurück.",
+      "In den 1970er-Jahren wurden sie wegen ihres Fells stark bejagt, heute sind sie streng geschützt."
+    ]
   },
   {
     "id": "serval",
@@ -269,7 +349,12 @@
     "stat2_value": "Hochspringer",
     "stat3_label": "Merkmal",
     "stat3_value": "Extrem lange Beine & Ohren",
-    "image": "./megafauna/serval.jpg"
+    "image": "./megafauna/serval.jpg",
+    "facts": [
+      "Der Serval hat im Verhältnis zu seiner Körpergröße die längsten Beine aller Katzenarten.",
+      "Seine überdimensionalen Ohren können selbst das leise Rascheln von Nagetieren tief unter der Grasnarbe orten.",
+      "Um fliegende Vögel oder Insekten zu fangen, springt er aus dem Stand bis zu drei Meter senkrecht in die Luft."
+    ]
   },
   {
     "id": "caracal",
@@ -285,7 +370,12 @@
     "stat2_value": "Fängt Vögel im Flug",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarze Ohrpinsel",
-    "image": "./megafauna/caracal.jpg"
+    "image": "./megafauna/caracal.jpg",
+    "facts": [
+      "Der Name stammt vom türkischen Wort „karakulak“, was wörtlich „schwarzes Ohr“ bedeutet.",
+      "Mithilfe seiner extrem kräftigen Hinterbeine kann der Karakal Vögel direkt aus dem Flug schlagen.",
+      "Wie der Luchs trägt er auffällige schwarze Haarpinsel an den Ohrspitzen, die vermutlich der Kommunikation dienen."
+    ]
   },
   {
     "id": "eurasian_lynx",
@@ -301,7 +391,12 @@
     "stat2_value": "Schneeschuh-Pfoten",
     "stat3_label": "Merkmal",
     "stat3_value": "Stummel-Schwanz",
-    "image": "./megafauna/eurasian_lynx.jpg"
+    "image": "./megafauna/eurasian_lynx.jpg",
+    "facts": [
+      "Im Winter entwickeln sich dichte Haarbüschel an den großen Pfoten, die wie natürliche Schneeschuhe wirken.",
+      "Die Pinsel an den Ohren bündeln Schallwellen und verstärken das ohnehin extrem feine Gehör des Luchses.",
+      "Nach seiner Ausrottung im 19. Jahrhundert kehrt er heute durch Auswilderungsprojekte langsam in deutsche Wälder zurück."
+    ]
   },
   {
     "id": "iberian_lynx",
@@ -317,7 +412,12 @@
     "stat2_value": "Stark gefährdet",
     "stat3_label": "Merkmal",
     "stat3_value": "Kaninchen-Spezialist",
-    "image": "./megafauna/iberian_lynx.jpg"
+    "image": "./megafauna/iberian_lynx.jpg",
+    "facts": [
+      "Der Iberische Luchs ist fast vollständig auf Wildkaninchen als Nahrung spezialisiert, die rund 90 Prozent seiner Beute ausmachen.",
+      "Um das Jahr 2002 galten weniger als 100 Tiere in freier Wildbahn als überlebend – heute zählt man dank Schutzprogrammen wieder über 2.000.",
+      "Er gilt als die seltenste und einst am stärksten bedrohte Katzenart Europas."
+    ]
   },
   {
     "id": "grizzly_bear",
@@ -333,7 +433,12 @@
     "stat2_value": "Allesfresser",
     "stat3_label": "Merkmal",
     "stat3_value": "Lachsjäger in Alaska",
-    "image": "./megafauna/grizzly_bear.jpg"
+    "image": "./megafauna/grizzly_bear.jpg",
+    "facts": [
+      "Der charakteristische Buckel auf den Schultern besteht aus reiner Muskelmasse und verleiht ihm enorme Kraft beim Graben.",
+      "Während der Lachswanderung in Alaska versammeln sich dutzende Grizzlys dicht nebeneinander an Wasserfällen, um springende Fische aus der Luft zu fangen.",
+      "Während des mehrmonatigen Winterschlafs fressen, trinken und koten sie nicht; ihr Herzschlag sinkt auf etwa 8 Schläge pro Minute."
+    ]
   },
   {
     "id": "kodiak_bear",
@@ -349,7 +454,12 @@
     "stat2_value": "Größter Braunbär",
     "stat3_label": "Merkmal",
     "stat3_value": "Insel-Population",
-    "image": "./megafauna/kodiak_bear.jpg"
+    "image": "./megafauna/kodiak_bear.jpg",
+    "facts": [
+      "Der Kodiakbär ist eine isolierte Unterart des Braunbären und lebt ausschließlich auf dem Kodiak-Archipel vor Alaska.",
+      "Durch das extrem nährstoffreiche Angebot an Lachsen und Beeren erreichen die Männchen ein Gewicht von bis zu 680 Kilogramm.",
+      "Er ist neben dem Eisbären das größte an Land lebende Raubtier der Erde."
+    ]
   },
   {
     "id": "asian_elephant",
@@ -365,7 +475,12 @@
     "stat2_value": "Herdentier",
     "stat3_label": "Merkmal",
     "stat3_value": "Kleine Ohren, gewölbter Rücken",
-    "image": "./megafauna/asian_elephant.jpg"
+    "image": "./megafauna/asian_elephant.jpg",
+    "facts": [
+      "Im Gegensatz zum afrikanischen Verwandten besitzen beim Asiatischen Elefanten meist nur die Männchen große Stoßzähne.",
+      "Seine Rüsselspitze hat nur einen einzelnen beweglichen „Greiffinger“, während der afrikanische Elefant zwei besitzt.",
+      "Asiatische Elefanten sind seit über 4.000 Jahren kulturell eng mit dem Menschen verbunden."
+    ]
   },
   {
     "id": "hippopotamus",
@@ -381,7 +496,12 @@
     "stat2_value": "Halbaquatisch",
     "stat3_label": "Merkmal",
     "stat3_value": "Gefährlichstes Tier Afrikas",
-    "image": "./megafauna/hippopotamus.jpg"
+    "image": "./megafauna/hippopotamus.jpg",
+    "facts": [
+      "Obwohl sie schwerfällig wirken, erreichen Flusspferde an Land kurzzeitig Geschwindigkeiten von bis zu 30 km/h.",
+      "Ihre Haut sondert ein rötliches, öliges Sekret ab, das gleichzeitig als natürlicher Sonnenschutz und antibakterielles Mittel dient.",
+      "Im Wasser bewegen sie sich nicht schwimmend fort, sondern laufen wie in Zeitlupe über den Flussgrund."
+    ]
   },
   {
     "id": "black_rhinoceros",
@@ -397,7 +517,12 @@
     "stat2_value": "Greiflippe",
     "stat3_label": "Merkmal",
     "stat3_value": "Einzelgänger",
-    "image": "./megafauna/black_rhinoceros.jpg"
+    "image": "./megafauna/black_rhinoceros.jpg",
+    "facts": [
+      "Die spitze, greiffähige Oberlippe ist ideal angepasst, um Blätter und Zweige von Büschen zu pflücken.",
+      "Trotz seines Namens ist es nicht schwarz, sondern grau – die Farbe wirkt je nach dem Schlamm des Suhlplatzes dunkler.",
+      "Die Tiere haben ein schlechtes Sehvermögen, dafür aber einen extrem feinen Geruchs- und Gehörsinn."
+    ]
   },
   {
     "id": "indian_rhinoceros",
@@ -413,7 +538,12 @@
     "stat2_value": "Falten wie Panzer",
     "stat3_label": "Merkmal",
     "stat3_value": "Ein Horn",
-    "image": "./megafauna/indian_rhinoceros.jpg"
+    "image": "./megafauna/indian_rhinoceros.jpg",
+    "facts": [
+      "Die extrem dicken, gefalteten Hautplatten wirken wie eine mittelalterliche Ritterrüstung gegen Bisse und Raubtiere.",
+      "Anders als seine afrikanischen Verwandten besitzt das Panzernashorn nur ein einzelnes Horn.",
+      "Es liebt das Wasser und verbringt heiße Nachmittage oft vollständig untergetaucht in Sümpfen und Seen."
+    ]
   },
   {
     "id": "giraffe",
@@ -429,7 +559,12 @@
     "stat2_value": "Höchstes Landtier",
     "stat3_label": "Merkmal",
     "stat3_value": "Bis 5,5 m hoch",
-    "image": "./megafauna/giraffe.jpg"
+    "image": "./megafauna/giraffe.jpg",
+    "facts": [
+      "Trotz ihres extrem langen Halses besitzt die Giraffe genau wie der Mensch nur sieben Halswirbel – jeder davon kann aber über 25 Zentimeter lang sein.",
+      "Ihre blauschwarze Zunge ist bis zu 50 Zentimeter lang und stark verhornt, um Dornen von Akazien unbeschadet abzustreifen.",
+      "Das Herz einer Giraffe wiegt rund 11 Kilogramm, um das Blut bis hoch in den Kopf zu pumpen."
+    ]
   },
   {
     "id": "mountain_gorilla",
@@ -445,7 +580,12 @@
     "stat2_value": "Silberrücken",
     "stat3_label": "Merkmal",
     "stat3_value": "Pflanzenfresser in Nebelwäldern",
-    "image": "./megafauna/mountain_gorilla.jpg"
+    "image": "./megafauna/mountain_gorilla.jpg",
+    "facts": [
+      "Ab einem Alter von rund 12 Jahren färbt sich das Rückenfell erwachsener Männchen silbrig – sie werden dann als Silberrücken bezeichnet.",
+      "Jeder Gorilla hat einen völlig individuellen Nasenabdruck, der Forschern zur Identifikation dient wie beim Menschen ein Fingerabdruck.",
+      "Die Tiere bauen sich für jede einzelne Nacht ein frisches Nest aus Ästen und Blättern."
+    ]
   },
   {
     "id": "cape_buffalo",
@@ -461,7 +601,12 @@
     "stat2_value": "Big Five",
     "stat3_label": "Merkmal",
     "stat3_value": "Verwachsene Hornbasis",
-    "image": "./megafauna/cape_buffalo.jpg"
+    "image": "./megafauna/cape_buffalo.jpg",
+    "facts": [
+      "Bei erwachsenen Bullen verschmelzen die beiden Hornbasen über der Stirn zu einem knochenharten Schild, dem sogenannten „Boss“.",
+      "Büffel gelten unter Großwildjägern und Rangern als eines der unberechenbarsten und gefährlichsten Tiere Afrikas.",
+      "Innerhalb der Herde zeigen sie ein ausgeprägtes Sozialverhalten und verteidigen Kälber und verletzte Mitglieder gemeinsam gegen Löwen."
+    ]
   },
   {
     "id": "bison",
@@ -477,7 +622,12 @@
     "stat2_value": "Herdentier",
     "stat3_label": "Merkmal",
     "stat3_value": "Massiver Schulterbuckel",
-    "image": "./megafauna/bison.jpg"
+    "image": "./megafauna/bison.jpg",
+    "facts": [
+      "Im 19. Jahrhundert wurde der Bestand von schätzungsweise 30 bis 60 Millionen Tieren durch gezielte Bejagung auf wenige Hundert dezimiert.",
+      "Trotz eines Gewichts von bis zu einer Tonne können Bisons bis zu 55 km/h schnell rennen.",
+      "Im tiefen Winter nutzen sie ihren massiven Kopf und Schulterbuckel wie einen Schneepflug, um Gras freizuschaufeln."
+    ]
   },
   {
     "id": "bobcat",
@@ -493,7 +643,12 @@
     "stat2_value": "Gepunktetes Fell",
     "stat3_label": "Merkmal",
     "stat3_value": "Kurzer Schwanz",
-    "image": "./megafauna/bobcat.jpg"
+    "image": "./megafauna/bobcat.jpg",
+    "facts": [
+      "Sein englischer Name leitet sich vom kurzen, wie abgeschnitten wirkenden Stummelschwanz („bobbed tail“) ab.",
+      "Rotluchse sind echte Anpassungskünstler und kommen heute auch in Vororten und Stadtrandgebieten Nordamerikas vor.",
+      "Sie können das ganze Jahr über jagen und erlegen manchmal sogar Beute, die doppelt so schwer ist wie sie selbst."
+    ]
   },
   {
     "id": "canada_lynx",
@@ -509,7 +664,12 @@
     "stat2_value": "Schneeschuhhasen-Jäger",
     "stat3_label": "Merkmal",
     "stat3_value": "Breite Pfoten",
-    "image": "./megafauna/canada_lynx.jpg"
+    "image": "./megafauna/canada_lynx.jpg",
+    "facts": [
+      "Seine Populationsgröße folgt in fast lehrbuchmäßiger Präzision dem 10-Jahres-Zyklus seines Hauptbeutetiers, des Schneeschuhhasen.",
+      "Seine riesigen Pfoten wirken bei tiefem Neuschnee als perfekte Schneeschuhe und verteilen das Körpergewicht.",
+      "Die dichte Unterwolle isoliert so effektiv, dass der Luchs auch bei extremen Minusgraden im Freien schläft."
+    ]
   },
   {
     "id": "pallas_cat",
@@ -525,7 +685,12 @@
     "stat2_value": "Extrem dichtes Fell",
     "stat3_label": "Merkmal",
     "stat3_value": "Runde Pupillen",
-    "image": "./megafauna/pallas_cat.jpg"
+    "image": "./megafauna/pallas_cat.jpg",
+    "facts": [
+      "Im Gegensatz zu den meisten anderen Kleinkatzen bleiben die Pupillen des Manul auch bei hellem Licht rund statt schlitzförmig.",
+      "Er besitzt das dichteste Fell aller Katzenarten – an manchen Stellen wachsen bis zu 9.000 Haare pro Quadratzentimeter.",
+      "Seine weit unten am Kopf sitzenden Ohren ermöglichen es ihm, unentdeckt über Felsen hinwegzuspähen."
+    ]
   },
   {
     "id": "fishing_cat",
@@ -541,7 +706,12 @@
     "stat2_value": "Schwimmhäute",
     "stat3_label": "Merkmal",
     "stat3_value": "Taucht nach Fischen",
-    "image": "./megafauna/fishing_cat.jpg"
+    "image": "./megafauna/fishing_cat.jpg",
+    "facts": [
+      "Fischkatzen besitzen ausgeprägte Schwimmhäute zwischen den Zehen und ein wasserabweisendes Fell.",
+      "Sie tauchen komplett unter Wasser, um Fische zu erbeuten, und fangen sie teils direkt mit den Pfoten von der Wasseroberfläche.",
+      "Anders als viele andere Katzen meiden sie Wasser nie, sondern leben fast ausschließlich in Feuchtgebieten."
+    ]
   },
   {
     "id": "sand_cat",
@@ -557,7 +727,12 @@
     "stat2_value": "Ohne Wasser überleben",
     "stat3_label": "Merkmal",
     "stat3_value": "Behaarte Sohlen gegen Hitze",
-    "image": "./megafauna/sand_cat.jpg"
+    "image": "./megafauna/sand_cat.jpg",
+    "facts": [
+      "Die Fußsohlen sind mit dichten, verfilzten Haaren bedeckt, die sie vor glühend heißem Wüstensand schützen und kaum Spuren hinterlassen.",
+      "Sandkatzen müssen in ihrem Leben kaum trinken – ihren gesamten Flüssigkeitsbedarf decken sie über ihre Beute.",
+      "Ihr lauter, bellender Paarungsruf erinnert eher an einen kleinen Hund als an eine Katze."
+    ]
   },
   {
     "id": "jaguarundi",
@@ -573,7 +748,12 @@
     "stat2_value": "Marderartige Form",
     "stat3_label": "Merkmal",
     "stat3_value": "Tagaktiv",
-    "image": "./megafauna/jaguarundi.jpg"
+    "image": "./megafauna/jaguarundi.jpg",
+    "facts": [
+      "Mit seinem langen Körper, kurzen Beinen und dem runden Kopf erinnert der Jaguarundi eher an einen Marder oder Fischotter als an eine Katze.",
+      "Im Gegensatz zu den meisten anderen Wildkatzen ist er überwiegend tagaktiv.",
+      "Genetisch ist er überraschend eng mit dem deutlich größeren Puma verwandt."
+    ]
   },
   {
     "id": "margay",
@@ -589,7 +769,12 @@
     "stat2_value": "Drehbare Sprunggelenke",
     "stat3_label": "Merkmal",
     "stat3_value": "Klettert kopfüber",
-    "image": "./megafauna/margay.jpg"
+    "image": "./megafauna/margay.jpg",
+    "facts": [
+      "Der Margay kann seine Hinterfüße um 180 Grad drehen und wie ein Eichhörnchen kopfüber einen Baumstamm hinablaufen.",
+      "Er verbringt fast sein gesamtes Leben hoch in den Baumkronen des Regenwaldes.",
+      "Beobachtungen zeigen, dass er sogar die Laute von Affenbabys nachahmen kann, um Beutetiere anzulocken."
+    ]
   },
   {
     "id": "wildcat_european",
@@ -605,7 +790,12 @@
     "stat2_value": "Buschiger Ringelschwanz",
     "stat3_label": "Merkmal",
     "stat3_value": "Waldbewohner",
-    "image": "./megafauna/wildcat_european.jpg"
+    "image": "./megafauna/wildcat_european.jpg",
+    "facts": [
+      "Sie ist nicht der Vorfahre unserer Hauskatze – Hauskatzen stammen von der afrikanischen Falbkatze ab.",
+      "Das sicherste Unterscheidungsmerkmal zur Hauskatze ist der dicke, stumpf endende Schwanz mit klar abgegrenzten schwarzen Ringen.",
+      "Verpaarungen mit verwilderten Hauskatzen stellen heute eine der größten Gefahren für ihre genetische Reinheit dar."
+    ]
   },
   {
     "id": "gray_wolf",
@@ -621,7 +811,12 @@
     "stat2_value": "Rudeljäger",
     "stat3_label": "Merkmal",
     "stat3_value": "Hohe Ausdauer",
-    "image": "./megafauna/gray_wolf.jpg"
+    "image": "./megafauna/gray_wolf.jpg",
+    "facts": [
+      "Wölfe können auf der Verfolgung von Beute an einem einzigen Tag bis zu 50 Kilometer zurücklegen.",
+      "Das gemeinsame Heulen dient nicht der Jagd, sondern stärkt den Zusammenhalt des Rudels und markiert das eigene Revier.",
+      "Ein Wolfsrudel besteht in der freien Wildbahn fast immer aus einer Elternfamilie und deren Nachkommen aus ein bis zwei Jahrgängen."
+    ]
   },
   {
     "id": "spotted_hyena",
@@ -637,7 +832,12 @@
     "stat2_value": "Knochenbrecher-Biss",
     "stat3_label": "Merkmal",
     "stat3_value": "Matriarchat",
-    "image": "./megafauna/spotted_hyena.jpg"
+    "image": "./megafauna/spotted_hyena.jpg",
+    "facts": [
+      "Entgegen dem Klischee sind Tüpfelhyänen keine reinen Aasfresser, sondern jagen rund 70 Prozent ihrer Beute selbst.",
+      "Die Gruppen werden streng matriarchalisch geführt – selbst die rangniedrigsten Weibchen stehen über dem stärksten Männchen.",
+      "Ihr Gebiss und ihre Verdauung sind so extrem stark, dass sie sogar dicke Knochen mühelos zermalmen und verwerten können."
+    ]
   },
   {
     "id": "african_wild_dog",
@@ -653,7 +853,12 @@
     "stat2_value": "Beste Jagderfolgsquote",
     "stat3_label": "Merkmal",
     "stat3_value": "Große runde Ohren",
-    "image": "./megafauna/african_wild_dog.jpg"
+    "image": "./megafauna/african_wild_dog.jpg",
+    "facts": [
+      "Dank perfekter Teamarbeit im Rudel liegt ihre Jagderfolgsquote bei über 70 bis 80 Prozent – deutlich höher als bei Löwen.",
+      "Im Gegensatz zu anderen Hundeartigen besitzen Afrikanische Wildhunde an jeder Pfote nur vier statt fünf Zehen.",
+      "Vor der Jagd stimmen sie gemeinsam ab: Das Rudel bricht erst auf, wenn genügend Tiere deutlich „niesen“."
+    ]
   },
   {
     "id": "moose",
@@ -669,7 +874,12 @@
     "stat2_value": "Größter Hirsch",
     "stat3_label": "Merkmal",
     "stat3_value": "Schaufelgeweih",
-    "image": "./megafauna/moose.jpg"
+    "image": "./megafauna/moose.jpg",
+    "facts": [
+      "Das gewaltige Schaufelgeweih männlicher Elche kann bis zu 20 Kilogramm wiegen und wird jeden Winter komplett abgeworfen.",
+      "Elche sind exzellente Schwimmer und tauchen sogar mehrere Meter tief, um Wasserpflanzen vom Grund zu fressen.",
+      "Durch ihre langen Beine waten sie mühelos durch tiefen Schnee und unwegsame Sümpfe."
+    ]
   },
   {
     "id": "muskox",
@@ -685,7 +895,12 @@
     "stat2_value": "Wagenburg-Verteidigung",
     "stat3_label": "Merkmal",
     "stat3_value": "Extrem lange Unterwolle",
-    "image": "./megafauna/muskox.jpg"
+    "image": "./megafauna/muskox.jpg",
+    "facts": [
+      "Bei Gefahr durch Wölfe bilden Moschusochsen eine dichte „Wagenburg“: Die Erwachsenen stehen im Kreis mit den Hörnern nach außen und schützen die Kälber in der Mitte.",
+      "Ihre Unterwolle (Qiviut) gilt als eine der wärmsten Naturfasern der Welt – achtmal wärmer als Schafwolle.",
+      "Trotz ihres Namens und Äußeren sind sie genetisch näher mit Ziegen und Schafen als mit echten Rindern verwandt."
+    ]
   },
   {
     "id": "yak",
@@ -701,7 +916,12 @@
     "stat2_value": "Höhenbewohner",
     "stat3_label": "Merkmal",
     "stat3_value": "Zotteliges Fell",
-    "image": "./megafauna/yak.jpg"
+    "image": "./megafauna/yak.jpg",
+    "facts": [
+      "Das dichte, bodenlange Fell und überdurchschnittlich große Lungen ermöglichen das Überleben in Höhen über 5.000 Metern.",
+      "Das Blut des Yaks kann aufgrund einer speziellen Anpassung besonders viel Sauerstoff bei niedrigem Luftdruck binden.",
+      "Während der gezähmte Yak millionenfach als Nutztier dient, gilt der deutlich größere Wildyak heute als gefährdet."
+    ]
   },
   {
     "id": "gaur",
@@ -717,7 +937,12 @@
     "stat2_value": "Größtes Wildrind",
     "stat3_label": "Merkmal",
     "stat3_value": "Weiße „Socken“",
-    "image": "./megafauna/gaur.jpg"
+    "image": "./megafauna/gaur.jpg",
+    "facts": [
+      "Mit einer Schulterhöhe von bis zu 2,2 Metern ist der Gaur die größte wildlebende Rinderart der Erde.",
+      "Ein markantes Erkennungsmerkmal sind die hellen, gelblich-weißen Unterbeine, die wie „Socken“ wirken.",
+      "Ausgewachsene Bullen haben außer dem Menschen und großen Königstigern kaum natürliche Feinde."
+    ]
   },
   {
     "id": "okapi",
@@ -733,7 +958,12 @@
     "stat2_value": "Zebra-Beine",
     "stat3_label": "Merkmal",
     "stat3_value": "Lebendes Fossil",
-    "image": "./megafauna/okapi.jpg"
+    "image": "./megafauna/okapi.jpg",
+    "facts": [
+      "Obwohl die gestreiften Beine stark an ein Zebra erinnern, ist die Giraffe der einzige lebende Verwandte des Okapis.",
+      "In der westlichen Wissenschaft wurde diese scheue Regenwaldart erst im Jahr 1901 offiziell entdeckt.",
+      "Mit ihrer langen, blauschwarzen Zunge können Okapis sich sogar ihre eigenen Augenlider und Ohren säubern."
+    ]
   },
   {
     "id": "giant_panda",
@@ -749,7 +979,12 @@
     "stat2_value": "Bambusfresser",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-weiße Zeichnung",
-    "image": "./megafauna/giant_panda.jpg"
+    "image": "./megafauna/giant_panda.jpg",
+    "facts": [
+      "Obwohl Pandas biologisch zu den Raubtieren gehören und einen kurzen Fleischfresser-Darm haben, ernähren sie sich fast ausschließlich von Bambus.",
+      "Sie besitzen einen verlängerten Handwurzelknochen, der als „sechster Finger“ (Pseudodaumen) zum Greifen der Bambushalme dient.",
+      "Um genügend Energie aufzunehmen, fressen sie täglich bis zu 12 Stunden und rund 15 bis 30 Kilogramm Bambus."
+    ]
   },
   {
     "id": "sun_bear",
@@ -765,7 +1000,12 @@
     "stat2_value": "Kleinster Bär",
     "stat3_label": "Merkmal",
     "stat3_value": "Lange Zunge für Honig",
-    "image": "./megafauna/sun_bear.jpg"
+    "image": "./megafauna/sun_bear.jpg",
+    "facts": [
+      "Mit einer Körperlänge von rund 1,2 bis 1,5 Metern ist er die kleinste Bärenart der Welt.",
+      "Seine Zunge ist bis zu 25 Zentimeter lang – ideal, um Honig und Termiten aus engen Baumhöhlen zu lecken.",
+      "Die lockere Haut am Rücken ermöglicht es ihm, sich im Griff eines Räubers umzudrehen und zurückzubeißen."
+    ]
   },
   {
     "id": "american_black_bear",
@@ -781,7 +1021,12 @@
     "stat2_value": "Guter Kletterer",
     "stat3_label": "Merkmal",
     "stat3_value": "Häufigster Bär",
-    "image": "./megafauna/american_black_bear.jpg"
+    "image": "./megafauna/american_black_bear.jpg",
+    "facts": [
+      "Trotz seines Namens kann sein Fell je nach Region auch zimtbraun, blond oder sogar bläulich-grau sein.",
+      "Dank gebogener, kurzer Krallen sind Schwarzbären exzellente Kletterer und flüchten bei Gefahr oft rasend schnell auf Bäume.",
+      "Er ist mit Abstand die häufigste Bärenart Nordamerikas und lebt meist als friedlicher Einzelgänger."
+    ]
   },
   {
     "id": "spectacled_bear",
@@ -797,7 +1042,12 @@
     "stat2_value": "Baumbewohner",
     "stat3_label": "Merkmal",
     "stat3_value": "Helle Augenringe",
-    "image": "./megafauna/spectacled_bear.jpg"
+    "image": "./megafauna/spectacled_bear.jpg",
+    "facts": [
+      "Der Brillenbär ist die einzige in Südamerika heimische Bärenart und gilt als direkter Nachfahre der ausgestorbenen Kurznasenbären.",
+      "Er ernährt sich vorwiegend vegetarisch von Früchten, Bromelien und Palmenherzen.",
+      "Die hellen Fellringe rund um die Augen verleihen ihm seinen Namen und sind bei jedem Individuum einzigartig geformt."
+    ]
   },
   {
     "id": "tapir",
@@ -813,7 +1063,12 @@
     "stat2_value": "Kurzer Rüssel",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-weißer Sattel",
-    "image": "./megafauna/tapir.jpg"
+    "image": "./megafauna/tapir.jpg",
+    "facts": [
+      "Jungtiere kommen mit einem bräunlichen, hell gefleckten und gestreiften Tarnkleid zur Welt, das erst nach einigen Monaten verschwindet.",
+      "Sein kurzer, beweglicher Rüssel entsteht durch das Zusammenwachsen von Nase und Oberlippe.",
+      "Die kontrastreiche Schwarz-Weiß-Zeichnung erwachsener Schabrackentapire löst die Körperkontur im Mondlicht des Regenwaldes optisch auf."
+    ]
   },
   {
     "id": "zebra_plains",
@@ -829,7 +1084,12 @@
     "stat2_value": "Streifen-Tarnung",
     "stat3_label": "Merkmal",
     "stat3_value": "Herdentier",
-    "image": "./megafauna/zebra_plains.jpg"
+    "image": "./megafauna/zebra_plains.jpg",
+    "facts": [
+      "Die genauen Streifenmuster jedes Zebras sind so individuell wie menschliche Fingerabdrücke.",
+      "Neuere Studien deuten darauf hin, dass die schwarz-weißen Streifen vor allem lästige und krankheitsübertragende Bremsen und Tsetsefliegen verwirren.",
+      "Zebras schlafen meist im Stehen und nur dann, wenn mindestens ein Gruppenmitglied Wache hält."
+    ]
   },
   {
     "id": "blue_wildebeest",
@@ -845,7 +1105,12 @@
     "stat2_value": "Große Migration",
     "stat3_label": "Merkmal",
     "stat3_value": "Millionen-Herden",
-    "image": "./megafauna/blue_wildebeest.jpg"
+    "image": "./megafauna/blue_wildebeest.jpg",
+    "facts": [
+      "Bei der „Großen Migration“ in der Serengeti wandern jährlich über 1,5 Millionen Gnus gemeinsam mit Zebras über hunderte Kilometer dem Regen hinterher.",
+      "Gnu-Kälber können bereits wenige Minuten nach der Geburt aufstehen und mit der Herde mitlaufen.",
+      "Die gefährlichen Flussüberquerungen über den Mara-Fluss gehören zu den spektakulärsten Naturschauspielen der Welt."
+    ]
   },
   {
     "id": "greater_kudu",
@@ -861,7 +1126,12 @@
     "stat2_value": "Gedrehte Hörner",
     "stat3_label": "Merkmal",
     "stat3_value": "Weiße Körperstreifen",
-    "image": "./megafauna/greater_kudu.jpg"
+    "image": "./megafauna/greater_kudu.jpg",
+    "facts": [
+      "Die bis zu 1,2 Meter langen, schraubenförmig gedrehten Hörner tragen nur die männlichen Tiere.",
+      "Kudus sind erstaunlich leichtfüßige Springer und überwinden im Bedarfsfall Zäune von über 2,5 Metern Höhe.",
+      "Die weißen senkrechten Streifen an den Flanken dienen als optische Tarnung im trockenen Buschland."
+    ]
   },
   {
     "id": "eland",
@@ -877,7 +1147,12 @@
     "stat2_value": "Größte Antilope",
     "stat3_label": "Merkmal",
     "stat3_value": "Wamme am Hals",
-    "image": "./megafauna/eland.jpg"
+    "image": "./megafauna/eland.jpg",
+    "facts": [
+      "Die Elenantilope ist die größte und schwerste Antilopenart der Welt und kann fast eine Tonne wiegen.",
+      "Beim Gehen geben ihre Vorderbeine oft ein markantes Klickgeräusch von sich – ein Phänomen, dessen genauer Grund noch erforscht wird.",
+      "Trotz ihrer gewaltigen Masse können sie aus dem Stand bis zu 2 Meter hoch springen."
+    ]
   },
   {
     "id": "red_deer",
@@ -893,7 +1168,12 @@
     "stat2_value": "Röhrende Brunft",
     "stat3_label": "Merkmal",
     "stat3_value": "Großes Geweih",
-    "image": "./megafauna/red_deer.jpg"
+    "image": "./megafauna/red_deer.jpg",
+    "facts": [
+      "Die lauten Röhrufe der Hirsche während der Herbstbrunft schallen kilometerweit durch den Wald und markieren Rangordnung und Revier.",
+      "Das Geweih wächst pro Tag bis zu einem Zentimeter, während es von einer durchbluteten Basthaut umgeben ist.",
+      "Männliche und weibliche Rothirsche leben die meiste Zeit des Jahres in getrennten Rudeln."
+    ]
   },
   {
     "id": "roe_deer",
@@ -909,7 +1189,12 @@
     "stat2_value": "Kleinster Hirsch DE",
     "stat3_label": "Merkmal",
     "stat3_value": "Wald & Feld",
-    "image": "./megafauna/roe_deer.jpg"
+    "image": "./megafauna/roe_deer.jpg",
+    "facts": [
+      "Nach der Paarung im Sommer ruht die befruchtete Eizelle rund fünf Monate lang (Keimruhe), bevor sie im Winter zu wachsen beginnt.",
+      "Bei Gefahr stoßen Rehe ein lautes, bellendes „Schrecken“ aus, um andere Tiere im Umfeld zu warnen.",
+      "Der weiße Fellfleck am Hinterteil (der „Spiegel“) dient als optisches Signal beim Folgen durch den Wald."
+    ]
   },
   {
     "id": "fallow_deer",
@@ -925,7 +1210,12 @@
     "stat2_value": "Schaufelgeweih",
     "stat3_label": "Merkmal",
     "stat3_value": "Oft gefleckt",
-    "image": "./megafauna/fallow_deer.jpg"
+    "image": "./megafauna/fallow_deer.jpg",
+    "facts": [
+      "Die markanten Schaufeln des Geweihs unterscheiden den Damhirsch sofort vom stangenförmigen Geweih des Rothirsches.",
+      "Sie wurden bereits in der Antike von den Römern über weite Teile Europas in Jagdgattern und Parks verbreitet.",
+      "Je nach Jahreszeit wechselt das Fell von rotbraun mit weißen Flecken zu einem schlichteren Dunkelbraun im Winter."
+    ]
   },
   {
     "id": "wild_boar",
@@ -941,7 +1231,12 @@
     "stat2_value": "Hauer (Keiler)",
     "stat3_label": "Merkmal",
     "stat3_value": "Allesfresser",
-    "image": "./megafauna/wild_boar.jpg"
+    "image": "./megafauna/wild_boar.jpg",
+    "facts": [
+      "Der Geruchssinn von Wildschweinen ist so extrem gut entwickelt, dass sie Nahrung noch bis zu 30 Zentimeter tief unter dem Boden erschnüffeln.",
+      "Die nach oben gebogenen unteren Eckzähne der Keiler (Hauer) schleifen sich an den oberen Zähnen von selbst messerscharf.",
+      "Sie können bis zu 40 km/h schnell rennen und sind ausgezeichnete Schwimmer."
+    ]
   },
   {
     "id": "alpine_ibex",
@@ -957,7 +1252,12 @@
     "stat2_value": "Kletterkünstler",
     "stat3_label": "Merkmal",
     "stat3_value": "Knotige Hörner",
-    "image": "./megafauna/alpine_ibex.jpg"
+    "image": "./megafauna/alpine_ibex.jpg",
+    "facts": [
+      "Spezielle gummiartige Ballen an den gespaltenen Hufen geben ihnen Halt auf fast senkrechten Felswänden und Staumauern.",
+      "Im 19. Jahrhundert war der Alpensteinbock fast vollständig ausgerottet; alle heutigen Bestände gehen auf rund 100 Tiere im Gran-Paradiso-Gebiet zurück.",
+      "Die dicken, bis zu einem Meter langen Hörner wachsen lebenslang und bilden deutliche Jahresringe."
+    ]
   },
   {
     "id": "chamois",
@@ -973,7 +1273,12 @@
     "stat2_value": "Steilhänge",
     "stat3_label": "Merkmal",
     "stat3_value": "Gekrümmte Krucken",
-    "image": "./megafauna/chamois.jpg"
+    "image": "./megafauna/chamois.jpg",
+    "facts": [
+      "Ihr Herz ist im Verhältnis zum Körper außergewöhnlich groß und versorgt die Muskeln auch in dünner Gebirgsluft optimal mit Sauerstoff.",
+      "Die nach hinten gebogenen Hörner (Krucken) werden sowohl von Männchen als auch von Weibchen getragen.",
+      "Auf der Flucht können Gämsen steile Geröllfelder in atemberaubendem Tempo bergab queren."
+    ]
   },
   {
     "id": "red_fox",
@@ -989,7 +1294,12 @@
     "stat2_value": "Kulturfolger",
     "stat3_label": "Merkmal",
     "stat3_value": "Weißer Schwanzspitz",
-    "image": "./megafauna/red_fox.jpg"
+    "image": "./megafauna/red_fox.jpg",
+    "facts": [
+      "Zur Jagd auf Mäuse unter geschlossenem Schnee nutzt der Rotfuchs vermutlich das Erdmagnetfeld der Erde als Peilhilfe.",
+      "Seine Rute (Schwanz) dient sowohl als Steuer bei schnellen Sprüngen als auch als isolierende Wärmequelle im Schlaf.",
+      "Rotfüchse sind die am weitesten verbreiteten wildlebenden Raubtiere der Welt."
+    ]
   },
   {
     "id": "eurasian_badger",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Schwarz-weiße Maske",
     "stat3_label": "Merkmal",
     "stat3_value": "Gräbt riesige Baue",
-    "image": "./megafauna/eurasian_badger.jpg"
+    "image": "./megafauna/eurasian_badger.jpg",
+    "facts": [
+      "Dachsfamilien bewohnen riesige unterirdische Bausysteme, die oft über Jahrhunderte von Generation zu Generation weitervererbt und ausgebaut werden.",
+      "An einem einzelnen Bau können mehrere Eingänge, Wohnkessel und sogar separate „Toiletten“ (Latrinen) liegen.",
+      "Im Gegensatz zu anderen Mardern sind Dachse friedliche Allesfresser mit einer Vorliebe für Regenwürmer."
+    ]
   },
   {
     "id": "racoon",
@@ -1021,7 +1336,12 @@
     "stat2_value": "Geschickte Pfoten",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarze Gesichtsmaske",
-    "image": "./megafauna/racoon.jpg"
+    "image": "./megafauna/racoon.jpg",
+    "facts": [
+      "Waschbären waschen ihre Nahrung gar nicht sauber – das Eintauchen ins Wasser weicht die empfindlichen Nervenenden an den Pfoten auf und verbessert ihren Tastsinn.",
+      "Ihre Vorderpfoten sind extrem geschickt und können sogar einfache Riegel, Knoten und Drehverschlüsse öffnen.",
+      "Sie wurden im 20. Jahrhundert aus Nordamerika in Europa ausgesetzt und gelten heute als extrem erfolgreiche invasive Art."
+    ]
   },
   {
     "id": "impala",
@@ -1037,7 +1357,12 @@
     "stat2_value": "Weite Sprünge",
     "stat3_label": "Merkmal",
     "stat3_value": "Lyraförmige Hörner",
-    "image": "./megafauna/impala.jpg"
+    "image": "./megafauna/impala.jpg",
+    "facts": [
+      "Auf der Flucht vor Raubtieren können Impalas über 10 Meter weit und rund 3 Meter hoch springen.",
+      "An den Hinterläufen befinden sich schwarze Fellbüschel mit Duftdrüsen, deren Sekret vermutlich hilft, in Panik zusammenzubleiben.",
+      "Die eleganten, lyraförmigen Hörner tragen ausschließlich die männlichen Tiere."
+    ]
   },
   {
     "id": "springbok",
@@ -1053,7 +1378,12 @@
     "stat2_value": "Pronking-Sprünge",
     "stat3_label": "Merkmal",
     "stat3_value": "Nationaltier Südafrikas",
-    "image": "./megafauna/springbok.jpg"
+    "image": "./megafauna/springbok.jpg",
+    "facts": [
+      "Bei Gefahr vollführen Springböcke das typische „Pronking“: Sie springen mit steifen Beinen und gekrümmtem Rücken bis zu zwei Meter hoch in die Luft.",
+      "Auf dem Rücken befindet sich eine weiße Haarfalte, die bei Erregung oder Flucht fächerartig aufgestellt wird.",
+      "Mit bis zu 88 km/h zählt der Springbock zu den schnellsten Landsäugetieren der Welt."
+    ]
   },
   {
     "id": "warthog",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Kniet beim Grasen",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwanz hoch beim Laufen",
-    "image": "./megafauna/warthog.jpg"
+    "image": "./megafauna/warthog.jpg",
+    "facts": [
+      "Beim Fressen knien Warzenschweine oft auf ihren gepolsterten Vordergelenken, um mit dem kurzen Hals bequemer an das Gras zu gelangen.",
+      "Bei der Flucht tragen sie ihren Schwanz kerzengerade nach oben gestreckt wie eine kleine Antenne.",
+      "Zum Schlafen nutzen sie meist verlassene Erdferkelbaue und schlüpfen rückwärts hinein, um den Eingang mit ihren Hauern zu sichern."
+    ]
   },
   {
     "id": "meerkat",
@@ -1085,7 +1420,12 @@
     "stat2_value": "Wächter-System",
     "stat3_label": "Merkmal",
     "stat3_value": "Kolonien in Wüste",
-    "image": "./megafauna/meerkat.jpg"
+    "image": "./megafauna/meerkat.jpg",
+    "facts": [
+      "Ein Tier der Gruppe übernimmt stets die Rolle des Wächters und hält erhöht Ausschau, während die anderen ungestört nach Insekten graben.",
+      "Sie sind weitgehend immun gegen das Gift bestimmter Skorpione und Giftschlangen.",
+      "Die dunklen Augenringe wirken wie natürliche Sonnenbrillen und reduzieren die Blendung durch die grelle Wüstensonne."
+    ]
   },
   {
     "id": "capybara",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Größtes Nagetier",
     "stat3_label": "Merkmal",
     "stat3_value": "Friedliches Gruppenleben",
-    "image": "./megafauna/capybara.jpg"
+    "image": "./megafauna/capybara.jpg",
+    "facts": [
+      "Als größtes lebendes Nagetier der Erde kann das Capybara die Größe eines großen Hundes erreichen.",
+      "Es verbringt große Teile des Tages im Wasser und kann bis zu fünf Minuten am Stück die Luft anhalten.",
+      "Capybaras sind für ihr extrem ruhiges Gemüt bekannt und tolerieren oft Vögel, Affen oder sogar Schildkröten auf ihrem Rücken."
+    ]
   },
   {
     "id": "kangaroo",
@@ -1117,6 +1462,11 @@
     "stat2_value": "Größtes Beuteltier",
     "stat3_label": "Merkmal",
     "stat3_value": "Springt bis 55 km/h",
-    "image": "./megafauna/kangaroo.jpg"
+    "image": "./megafauna/kangaroo.jpg",
+    "facts": [
+      "Die elastischen Sehnen in den Hinterbeinen speichern bei jedem Sprung Energie wie eine Sprungfeder und machen das Hüpfen extrem sparsam.",
+      "Ein weibliches Känguru kann gleichzeitig drei verschiedene Entwicklungsstadien von Nachwuchs versorgen: ein halbwüchsiges Junges, eines im Beutel und einen ruhenden Embryo.",
+      "Aufgrund ihrer Körpermechanik können Kängurus nicht rückwärts gehen."
+    ]
   }
 ]

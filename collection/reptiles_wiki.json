@@ -13,7 +13,12 @@
     "stat2_value": "Giftbiss / Biss",
     "stat3_label": "Merkmal",
     "stat3_value": "Größte Echse",
-    "image": "./reptiles/komodo_dragon.jpg"
+    "image": "./reptiles/komodo_dragon.jpg",
+    "facts": [
+      "Giftdrüsen im Unterkiefer geben gerinnungshemmende Proteine ab, die Blutungen verstärken und Kreislaufkollaps begünstigen.",
+      "Kann Beute bis zu 80 % des eigenen Körpergewichts verschlingen und den Magen extrem dehnen.",
+      "Nimmt über die gespaltene Zunge Geruchspartikel auf und kann Aas aus mehreren Kilometern Entfernung orten."
+    ]
   },
   {
     "id": "blue_poison_dart_frog",
@@ -29,7 +34,12 @@
     "stat2_value": "Hautgift",
     "stat3_label": "Merkmal",
     "stat3_value": "Neonblau",
-    "image": "./reptiles/blue_poison_dart_frog.jpg"
+    "image": "./reptiles/blue_poison_dart_frog.jpg",
+    "facts": [
+      "Gewinnt seine Alkaloide über die Nahrung (insbesondere Ameisen und Milben); in Terrarienhaltung verliert er die Giftigkeit.",
+      "Die leuchtend blaue Färbung wirkt als Aposematismus und warnt Fressfeinde vor dem Hautgift.",
+      "Männchen bewachen die Gelege und transportieren geschlüpfte Kaulquappen auf dem Rücken ins Wasser."
+    ]
   },
   {
     "id": "panther_chameleon",
@@ -45,7 +55,12 @@
     "stat2_value": "Farbwechsel",
     "stat3_label": "Merkmal",
     "stat3_value": "Schillernde Muster",
-    "image": "./reptiles/panther_chameleon.jpg"
+    "image": "./reptiles/panther_chameleon.jpg",
+    "facts": [
+      "Farbwechsel entsteht primär durch Verschiebung von Nanokristallen in den Iridophoren-Zellen, nicht nur durch Pigmente.",
+      "Die Zunge kann in Millisekunden auf rund das Doppelte der Körperlänge herausgeschossen werden.",
+      "Unabhängig voneinander bewegliche Augen ermöglichen ein fast 360-Grad-Sichtfeld mit räumlichem Fokus."
+    ]
   },
   {
     "id": "gaboon_viper",
@@ -61,7 +76,12 @@
     "stat2_value": "Längste Giftzähne",
     "stat3_label": "Merkmal",
     "stat3_value": "Tarnmuster",
-    "image": "./reptiles/gaboon_viper.jpg"
+    "image": "./reptiles/gaboon_viper.jpg",
+    "facts": [
+      "Besitzt die längsten Giftzähne aller Schlangen (bis ca. 5 cm), die im Ruhezustand eingeklappt liegen.",
+      "Das Blatt- und Rindenmuster löst die Körperkonturen im Waldboden fast vollständig auf.",
+      "Gehört zu den schwersten Vipern Afrikas und jagt als extrem geduldiger Lauerjäger."
+    ]
   },
   {
     "id": "axolotl",
@@ -77,7 +97,12 @@
     "stat2_value": "Regeneration",
     "stat3_label": "Merkmal",
     "stat3_value": "Dauerlarve / Kiemen",
-    "image": "./reptiles/axolotl.jpg"
+    "image": "./reptiles/axolotl.jpg",
+    "facts": [
+      "Zeigt Neotenie: Bleibt zeitlebens im Larvenstadium mit äußeren Kiemen und wird geschlechtsreif.",
+      "Kann Gliedmaßen, Rückenmark, Herzgewebe und Teile des Gehirns narbenfrei regenerieren.",
+      "Ist in freier Wildbahn stark gefährdet und fast nur noch im Xochimilco-System bei Mexiko-Stadt heimisch."
+    ]
   },
   {
     "id": "king_cobra",
@@ -93,7 +118,12 @@
     "stat2_value": "Hochgiftig",
     "stat3_label": "Merkmal",
     "stat3_value": "Größte Giftschlange",
-    "image": "./reptiles/king_cobra.jpg"
+    "image": "./reptiles/king_cobra.jpg",
+    "facts": [
+      "Ist die längste Giftschlange der Welt und ernährt sich überwiegend von anderen Schlangen (ophiophag).",
+      "Kann bei Bedrohung bis zu einem Drittel des Körpers aufrichten und den Nackenschild spreizen.",
+      "Baut als eine der wenigen Schlangen ein Nest aus Laub für das Gelege und bewacht es aktiv."
+    ]
   },
   {
     "id": "leatherback_turtle",
@@ -109,7 +139,12 @@
     "stat2_value": "Tieftaucher",
     "stat3_label": "Merkmal",
     "stat3_value": "Größte Schildkröte",
-    "image": "./reptiles/leatherback_turtle.jpg"
+    "image": "./reptiles/leatherback_turtle.jpg",
+    "facts": [
+      "Besitzt keinen verknöcherten Schalenpanzer, sondern einen lederartigen, rippenverstärkten Rückenschild.",
+      "Taucht über 1.000 Meter tief und hält Körpertemperatur durch Gegenstrom-Wärmetauscher über dem Meerwasser.",
+      "Wandert tausende Kilometer zwischen Brutstränden und Quallen-Jagdgebieten."
+    ]
   },
   {
     "id": "black_mamba",
@@ -125,7 +160,12 @@
     "stat2_value": "Sehr schnell",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarzes Maul",
-    "image": "./reptiles/black_mamba.jpg"
+    "image": "./reptiles/black_mamba.jpg",
+    "facts": [
+      "Erreicht auf kurzen Distanzen Spitzengeschwindigkeiten von rund 16–20 km/h.",
+      "Der Name stammt von der tiefschwarzen Maulschleimhaut, die bei Drohgebärden gezeigt wird.",
+      "Besitzt ein hochwirksames neurotoxisches Gift und gibt bei Abwehrbissen oft mehrere Bisse in Folge ab."
+    ]
   },
   {
     "id": "thorny_devil",
@@ -141,7 +181,12 @@
     "stat2_value": "Stacheln",
     "stat3_label": "Merkmal",
     "stat3_value": "Trinkt über Haut",
-    "image": "./reptiles/thorny_devil.jpg"
+    "image": "./reptiles/thorny_devil.jpg",
+    "facts": [
+      "Kapillarkanäle zwischen den Schuppen leiten Tau- und Regenwasser gezielt zum Maul.",
+      "Die falsche Kopfmasse im Nacken dient als Ablenkung gegen Fressfeinde.",
+      "Spezialisiert sich auf kleine Ameisen und kann tausende Tiere an einem Tag aufnehmen."
+    ]
   },
   {
     "id": "galapagos_tortoise",
@@ -157,7 +202,12 @@
     "stat2_value": "150+ Jahre",
     "stat3_label": "Merkmal",
     "stat3_value": "Legendärer Panzer",
-    "image": "./reptiles/galapagos_tortoise.jpg"
+    "image": "./reptiles/galapagos_tortoise.jpg",
+    "facts": [
+      "Langsamere Stoffwechselrate und hohe Panzerkapazität ermöglichen über ein Jahr ohne Wasser oder Nahrung.",
+      "Je nach Inselform unterscheidet sich der Panzer (Kuppel- vs. Sattelform) passend zur Vegetation.",
+      "Einzelne Individuen erreichen nachweislich ein Alter von deutlich über 150 Jahren."
+    ]
   },
   {
     "id": "green_anaconda",
@@ -173,7 +223,12 @@
     "stat2_value": "Würgeschlange",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwerste Schlange",
-    "image": "./reptiles/green_anaconda.jpg"
+    "image": "./reptiles/green_anaconda.jpg",
+    "facts": [
+      "Erreicht zwar selten die Maximallänge des Netzpythons, ist aber durch Masse und Umfang die schwerste Schlange.",
+      "Augen und Nasenlöcher liegen weit oben am Kopf, sodass sie fast vollständig untergetaucht lauern kann.",
+      "Bringt lebende Jungtiere zur Welt (ovovivipar) statt Eier zu legen."
+    ]
   },
   {
     "id": "reticulated_python",
@@ -189,7 +244,12 @@
     "stat2_value": "Würgeschlange",
     "stat3_label": "Merkmal",
     "stat3_value": "Längste Schlange",
-    "image": "./reptiles/reticulated_python.jpg"
+    "image": "./reptiles/reticulated_python.jpg",
+    "facts": [
+      "Hält mit über 6–8 Metern dokumentierter Maximallänge den Längenrekord unter Schlangen.",
+      "Schillert im Sonnenlicht durch Mikrostrukturen der Schuppen in Regenbogenfarben.",
+      "Ist ein ausgezeichneter Schwimmer und nutzt seine Muskelkraft für blitzschnelle Umschlingung."
+    ]
   },
   {
     "id": "saltwater_crocodile",
@@ -205,7 +265,12 @@
     "stat2_value": "Stärkster Biss",
     "stat3_label": "Merkmal",
     "stat3_value": "Größtes Reptil",
-    "image": "./reptiles/saltwater_crocodile.jpg"
+    "image": "./reptiles/saltwater_crocodile.jpg",
+    "facts": [
+      "Erzeugt mit über 16.000 Newton eine der höchsten gemessenen Bisskräfte im Tierreich.",
+      "Salzdrüsen auf der Zunge erlauben Aufenthalte im Meer und weite Küstenwanderungen.",
+      "Kann als größtes lebendes Reptil über 6 Meter lang und über eine Tonne schwer werden."
+    ]
   },
   {
     "id": "gharial",
@@ -221,7 +286,12 @@
     "stat2_value": "Fischjäger",
     "stat3_label": "Merkmal",
     "stat3_value": "Extrem schmale Schnauze",
-    "image": "./reptiles/gharial.jpg"
+    "image": "./reptiles/gharial.jpg",
+    "facts": [
+      "Die extrem schmale, lange Schnauze reduziert den Wasserwiderstand beim Zuschnappen auf Fische.",
+      "Männchen entwickeln an der Nasenspitze ein fleischiges Organ („Ghara“), das Laute moduliert.",
+      "Ist stark bedroht und auf saubere, tiefe Flusssysteme in Südasien angewiesen."
+    ]
   },
   {
     "id": "gila_monster",
@@ -237,7 +307,12 @@
     "stat2_value": "Giftige Echse",
     "stat3_label": "Merkmal",
     "stat3_value": "Orange-schwarz",
-    "image": "./reptiles/gila_monster.jpg"
+    "image": "./reptiles/gila_monster.jpg",
+    "facts": [
+      "Speichert Fett im dicken Schwanz und kommt mit wenigen großen Mahlzeiten pro Jahr aus.",
+      "Giftdrüsen sitzen im Unterkiefer; das Gift wird durch Kauen in die Wunde eingebracht.",
+      "Verbringt den Großteil des Jahres in unterirdischen Bauen zum Schutz vor Hitze und Trockenheit."
+    ]
   },
   {
     "id": "frilled_lizard",
@@ -253,7 +328,12 @@
     "stat2_value": "Halskragen",
     "stat3_label": "Merkmal",
     "stat3_value": "Läuft auf Hinterbeinen",
-    "image": "./reptiles/frilled_lizard.jpg"
+    "image": "./reptiles/frilled_lizard.jpg",
+    "facts": [
+      "Der Hautkragen wird von verlängerten Zungenbein-Knorpeln aufgespannt, um größer zu wirken.",
+      "Bei Flucht richtet sie den Rumpf auf und sprintet zweibeinig über den Boden.",
+      "Nutzt den Kragen zusätzlich zur Wärmeregulation und Imponierkommunikation."
+    ]
   },
   {
     "id": "green_tree_python",
@@ -269,7 +349,12 @@
     "stat2_value": "Astschläfer",
     "stat3_label": "Merkmal",
     "stat3_value": "Smaragdgrün",
-    "image": "./reptiles/green_tree_python.jpg"
+    "image": "./reptiles/green_tree_python.jpg",
+    "facts": [
+      "Jungtiere sind oft leuchtend gelb oder rot und wechseln erst im ersten Lebensjahr ins Grün.",
+      "Ruht charakteristisch in Schlingen über Ästen gehängt, mit dem Kopf in der Mitte.",
+      "Besitzt Wärmesinnesgruben an den Lippenrändern zur Jagd in der Dunkelheit."
+    ]
   },
   {
     "id": "emerald_tree_boa",
@@ -285,7 +370,12 @@
     "stat2_value": "Grün mit weißen Bändern",
     "stat3_label": "Merkmal",
     "stat3_value": "Wärme-Gruben",
-    "image": "./reptiles/emerald_tree_boa.jpg"
+    "image": "./reptiles/emerald_tree_boa.jpg",
+    "facts": [
+      "Besitzt stark vergrößerte Vorderzähne, um befiederte oder behaarte Beute im Geäst festzuhalten.",
+      "Zeigt eine konvergente Entwicklung zum Grünen Baumpython bei Körperbau und Ruhehaltung.",
+      "Gebiert lebende Jungtiere, die zunächst rötlich-braun bis orange gefärbt sind."
+    ]
   },
   {
     "id": "red_eyed_tree_frog",
@@ -301,7 +391,12 @@
     "stat2_value": "Schreckfärbung",
     "stat3_label": "Merkmal",
     "stat3_value": "Leuchtend rote Augen",
-    "image": "./reptiles/red_eyed_tree_frog.jpg"
+    "image": "./reptiles/red_eyed_tree_frog.jpg",
+    "facts": [
+      "Verdeckt tagsüber beim Schlafen die roten Augen mit halbtransparenten Lidern zur Tarnung.",
+      "Das plötzliche Öffnen der leuchtend roten Augen irritiert Räuber im Bruchteil einer Sekunde.",
+      "Legt Eier an Blätter über Wasser; bei Gefahr durch Schlangen schlüpfen Larven verfrüht."
+    ]
   },
   {
     "id": "golden_poison_frog",
@@ -317,7 +412,12 @@
     "stat2_value": "Extrem giftig",
     "stat3_label": "Merkmal",
     "stat3_value": "Knallgelb",
-    "image": "./reptiles/golden_poison_frog.jpg"
+    "image": "./reptiles/golden_poison_frog.jpg",
+    "facts": [
+      "Gehört zu den giftigsten Wirbeltieren der Erde; Batrachotoxin blockiert Natriumkanäle in Nerven.",
+      "Hat ein extrem kleines Verbreitungsgebiet im feuchten Regenwald Westkolumbiens.",
+      "Zeigt im Gegensatz zu vielen anderen Pfeilgiftfröschen ein ausgeprägtes Sozialverhalten in Gruppen."
+    ]
   },
   {
     "id": "japanese_giant_salamander",
@@ -333,7 +433,12 @@
     "stat2_value": "Flussbewohner",
     "stat3_label": "Merkmal",
     "stat3_value": "Bis 50+ Jahre",
-    "image": "./reptiles/japanese_giant_salamander.jpg"
+    "image": "./reptiles/japanese_giant_salamander.jpg",
+    "facts": [
+      "Ist nach dem Chinesischen Riesensalamander einer der größten Amphibien der Welt.",
+      "Atmet mangels Lungenbläschen-Effizienz vor allem über die stark gefaltete Haut.",
+      "Bewohnt kalte, sauerstoffreiche Bergbäche und wird oft über 50 Jahre alt."
+    ]
   },
   {
     "id": "matamata",
@@ -349,7 +454,12 @@
     "stat2_value": "Saug-Schnapper",
     "stat3_label": "Merkmal",
     "stat3_value": "Tarnung wie Laub",
-    "image": "./reptiles/matamata.jpg"
+    "image": "./reptiles/matamata.jpg",
+    "facts": [
+      "Erzeugt durch plötzliches Öffnen des Rachens einen Unterdruck, der Fische samt Wasser einsaugt.",
+      "Hautlappen und veralgter Panzer lassen sie wie verrottendes Laub oder Totholz wirken.",
+      "Bewegt sich unter Wasser kaum und wartet auf Beute, die in Reichweite treibt."
+    ]
   },
   {
     "id": "alligator_snapping_turtle",
@@ -365,7 +475,12 @@
     "stat2_value": "Wurm-Köderzunge",
     "stat3_label": "Merkmal",
     "stat3_value": "Urzeit-Optik",
-    "image": "./reptiles/alligator_snapping_turtle.jpg"
+    "image": "./reptiles/alligator_snapping_turtle.jpg",
+    "facts": [
+      "Eine wurmförmige Fortsatzstruktur auf der Zunge lockt Fische direkt ins Maul.",
+      "Der stark gekielte Panzer mit drei Längsrippen bietet Schutz im Flussbett.",
+      "Kann unter Wasser lange verharren und nutzt den kräftigen Schnabel als Verteidigung."
+    ]
   },
   {
     "id": "hawksbill_turtle",
@@ -381,7 +496,12 @@
     "stat2_value": "Riffbewohner",
     "stat3_label": "Merkmal",
     "stat3_value": "Habichtschnabel",
-    "image": "./reptiles/hawksbill_turtle.jpg"
+    "image": "./reptiles/hawksbill_turtle.jpg",
+    "facts": [
+      "Der schmale, raubvogelartige Schnabel erreicht Schwämme in Felsspalten und Korallenriffen.",
+      "Nimmt durch die Nahrung teils Toxine auf, die ihr Fleisch für Menschen ungenießbar machen.",
+      "Ihr Panzer lieferte historisch das begehrte Schildpatt, was zu starkem Bestandsrückgang führte."
+    ]
   },
   {
     "id": "coral_snake",
@@ -397,7 +517,12 @@
     "stat2_value": "Warnfärbung",
     "stat3_label": "Merkmal",
     "stat3_value": "Rot-Gelb-Schwarz",
-    "image": "./reptiles/coral_snake.jpg"
+    "image": "./reptiles/coral_snake.jpg",
+    "facts": [
+      "Besitzt ein stark neurotoxisches Gift, das die Atemmuskulatur lähmen kann.",
+      "In Amerika existieren zahlreiche harmlose Nachahmer (Mimikry) mit ähnlichen Ringmustern.",
+      "Lebt meist versteckt in der Bodenstreu, unter Steinen oder im lockeren Substrat."
+    ]
   },
   {
     "id": "eyelash_viper",
@@ -413,7 +538,12 @@
     "stat2_value": "Wimpern-Schuppen",
     "stat3_label": "Merkmal",
     "stat3_value": "Oft knallgelb",
-    "image": "./reptiles/eyelash_viper.jpg"
+    "image": "./reptiles/eyelash_viper.jpg",
+    "facts": [
+      "Über den Augen sitzende Schuppen bilden „Wimpern“, die vermutlich Licht brechen und tarnen.",
+      "Der Greifschwanz erlaubt sicheres Halten in Baumkronen und Bromelien.",
+      "Tritt in vielen Farbvarianten auf, von Gelb und Grün bis Rotbraun."
+    ]
   },
   {
     "id": "tokay_gecko",
@@ -429,7 +559,12 @@
     "stat2_value": "Lauter Ruf",
     "stat3_label": "Merkmal",
     "stat3_value": "Blau mit roten Punkten",
-    "image": "./reptiles/tokay_gecko.jpg"
+    "image": "./reptiles/tokay_gecko.jpg",
+    "facts": [
+      "Der namensgebende „Tokeh“-Ruf dient Revierverteidigung und Partnerwahl und ist weithin hörbar.",
+      "Haftlamellen an den Zehen ermöglichen das Laufen an glatten Glas- und Deckenflächen.",
+      "Kann bei Gefahr kräftig zubeißen und lässt den Schwanz als Ablenkung abwerfen."
+    ]
   },
   {
     "id": "leaf_tailed_gecko",
@@ -445,7 +580,12 @@
     "stat2_value": "Perfekte Tarnung",
     "stat3_label": "Merkmal",
     "stat3_value": "Sieht aus wie Blatt",
-    "image": "./reptiles/leaf_tailed_gecko.jpg"
+    "image": "./reptiles/leaf_tailed_gecko.jpg",
+    "facts": [
+      "Ausgefranste Hautsäume an Körper und Schwanz verhindern Schattenwurf auf Baumrinde.",
+      "Einige Arten können den Schwanz wie ein trockenes, angefressenes Blatt formen.",
+      "Sind strikt nachtaktive Baumbewohner mit großen, lichtempfindlichen Augen."
+    ]
   },
   {
     "id": "veiled_chameleon",
@@ -461,7 +601,12 @@
     "stat2_value": "Helm auf Kopf",
     "stat3_label": "Merkmal",
     "stat3_value": "Schleuderzunge",
-    "image": "./reptiles/veiled_chameleon.jpg"
+    "image": "./reptiles/veiled_chameleon.jpg",
+    "facts": [
+      "Der Helm („Casque“) auf dem Kopf hilft beim Sammeln von Kondenswasser und als Signalmerkmal.",
+      "Kann den Körper farblich an Temperatur und Stress anpassen, nicht nur an den Hintergrund.",
+      "Zygodaktyle Greifzehen bieten extrem sicheren Halt auf dünnen Zweigen."
+    ]
   },
   {
     "id": "tuatara",
@@ -477,7 +622,12 @@
     "stat2_value": "Lebendes Fossil",
     "stat3_label": "Merkmal",
     "stat3_value": "Drittes Auge",
-    "image": "./reptiles/tuatara.jpg"
+    "image": "./reptiles/tuatara.jpg",
+    "facts": [
+      "Ist der einzige lebende Vertreter der Ordnung Rhynchocephalia, die vor über 200 Millionen Jahren entstand.",
+      "Das Scheitelauge („drittes Auge“) ist bei Jungtieren sichtbar und hilft bei Licht- und Tag-Nacht-Erkennung.",
+      "Bevorzugt kühle Temperaturen (oft unter 15–20 °C) und wächst sowie altert extrem langsam."
+    ]
   },
   {
     "id": "fire_salamander",
@@ -493,7 +643,12 @@
     "stat2_value": "Hautgift",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-gelb",
-    "image": "./reptiles/fire_salamander.jpg"
+    "image": "./reptiles/fire_salamander.jpg",
+    "facts": [
+      "Ohrspeicheldrüsen (Parotiden) sondieren bei Bedrohung das Alkaloid Samandarin ab.",
+      "Ist überwiegend nacht- und regenaktiv und verbringt den Tag in feuchten Verstecken.",
+      "In Mitteleuropa ist die Art durch den Hautpilz *Bsal* stark bedroht."
+    ]
   },
   {
     "id": "bearded_dragon",
@@ -509,7 +664,12 @@
     "stat2_value": "Dunkler Bart",
     "stat3_label": "Merkmal",
     "stat3_value": "Beliebtes Terrarientier",
-    "image": "./reptiles/bearded_dragon.jpg"
+    "image": "./reptiles/bearded_dragon.jpg",
+    "facts": [
+      "Bläht bei Drohung oder Thermoregulation den Kehlsack auf und färbt ihn tiefschwarz.",
+      "Winkende Vorderbeinbewegungen dienen als Beschwichtigungs- und Unterwerfungssignal.",
+      "Allesfresser mit hohem Anteil an Grünpflanzen im Erwachsenenalter."
+    ]
   },
   {
     "id": "leopard_gecko",
@@ -525,7 +685,12 @@
     "stat2_value": "Fettschwanz",
     "stat3_label": "Merkmal",
     "stat3_value": "Gelb mit Punkten",
-    "image": "./reptiles/leopard_gecko.jpg"
+    "image": "./reptiles/leopard_gecko.jpg",
+    "facts": [
+      "Im Gegensatz zu vielen Geckos fehlen Haftlamellen an den Zehen; er klettert primär am Boden.",
+      "Besitzt bewegliche Augenlider, die im Schlaf geschlossen werden können.",
+      "Der Schwanz dient als Fettspeicher und kann bei Gefahr abgeworfen werden."
+    ]
   },
   {
     "id": "crested_gecko",
@@ -541,7 +706,12 @@
     "stat2_value": "Wimpern-Kamm",
     "stat3_label": "Merkmal",
     "stat3_value": "Springt weit",
-    "image": "./reptiles/crested_gecko.jpg"
+    "image": "./reptiles/crested_gecko.jpg",
+    "facts": [
+      "Galt zeitweise als ausgestorben, bis er 1994 auf Neukaledonien wiederentdeckt wurde.",
+      "Der abgeworfene Schwanz wächst im Gegensatz zu vielen anderen Geckos nicht nach.",
+      "Kombiniert Haftzehen mit einem teilweise greiffähigen Schwanz für Sprünge im Gebüsch."
+    ]
   },
   {
     "id": "green_iguana",
@@ -557,7 +727,12 @@
     "stat2_value": "Pflanzenfresser",
     "stat3_label": "Merkmal",
     "stat3_value": "Rückenkamm",
-    "image": "./reptiles/green_iguana.jpg"
+    "image": "./reptiles/green_iguana.jpg",
+    "facts": [
+      "Ernährt sich als erwachsenes Tier fast ausschließlich pflanzlich und benötigt dafür lange Darmpassagen.",
+      "Nutzt den peitschenartigen Schwanz aktiv zur Verteidigung gegen Räuber.",
+      "Kann aus großer Höhe ins Wasser springen und dort geschickt tauchen."
+    ]
   },
   {
     "id": "marine_iguana",
@@ -573,7 +748,12 @@
     "stat2_value": "Taucht nach Algen",
     "stat3_label": "Merkmal",
     "stat3_value": "Salz-Niesen",
-    "image": "./reptiles/marine_iguana.jpg"
+    "image": "./reptiles/marine_iguana.jpg",
+    "facts": [
+      "Ist der einzige Leguan der Welt, der im Meer nach Algen taucht und frisst.",
+      "Scheidet überschüssiges Salz über Nasendrüsen durch kräftiges Niesen aus.",
+      "Kann bei Abkühlung die Körperlänge leicht verkürzen, indem das Skelett schrumpft."
+    ]
   },
   {
     "id": "corn_snake",
@@ -589,7 +769,12 @@
     "stat2_value": "Ungiftig",
     "stat3_label": "Merkmal",
     "stat3_value": "Orangerot gemustert",
-    "image": "./reptiles/corn_snake.jpg"
+    "image": "./reptiles/corn_snake.jpg",
+    "facts": [
+      "Ungiftige Würgeschlange, die wegen ihres ruhigen Wesens häufig in der Terraristik gehalten wird.",
+      "Die Bauchseite zeigt ein charakteristisches Schachbrettmuster aus Schwarz und Weiß.",
+      "Klettert hervorragend und nutzt Spalten zum Entkommen."
+    ]
   },
   {
     "id": "ball_python",
@@ -605,7 +790,12 @@
     "stat2_value": "Rollt sich ein",
     "stat3_label": "Merkmal",
     "stat3_value": "Ruhiger Würgeschlangentyp",
-    "image": "./reptiles/ball_python.jpg"
+    "image": "./reptiles/ball_python.jpg",
+    "facts": [
+      "Rollt sich bei Stress zu einer dichten Kugel zusammen und schützt den Kopf im Inneren.",
+      "Besitzt ausgeprägte Wärmesinnesgruben entlang der Ober- und Unterlippe.",
+      "Zeigt in der Natur und Haltung oft saisonale Fresspausen."
+    ]
   },
   {
     "id": "boa_constrictor",
@@ -621,7 +811,12 @@
     "stat2_value": "Würgeschlange",
     "stat3_label": "Merkmal",
     "stat3_value": "Lebendgebärend",
-    "image": "./reptiles/boa_constrictor.jpg"
+    "image": "./reptiles/boa_constrictor.jpg",
+    "facts": [
+      "Passt den Würgedruck dynamisch an den Herzschlag der Beute an.",
+      "Besitzt im Gegensatz zu Pythons keine Wärmegruben an den Lippen, sondern nur kleine Sinnesfelder.",
+      "Gebiert lebende Jungtiere und zeigt eine große geografische Farbvielfalt."
+    ]
   },
   {
     "id": "viper_adder",
@@ -637,7 +832,12 @@
     "stat2_value": "Zickzack-Band",
     "stat3_label": "Merkmal",
     "stat3_value": "Giftig, scheu",
-    "image": "./reptiles/viper_adder.jpg"
+    "image": "./reptiles/viper_adder.jpg",
+    "facts": [
+      "Ist die am weitesten nördlich verbreitete Schlangenart und kommt bis jenseits des Polarkreises vor.",
+      "Das dunkle Zickzackband auf dem Rücken variiert stark und fehlt bei schwarzen Exemplaren.",
+      "Überwintert oft in Gemeinschaftslagern in Frosttiefe."
+    ]
   },
   {
     "id": "nile_crocodile",
@@ -653,7 +853,12 @@
     "stat2_value": "Flussräuber",
     "stat3_label": "Merkmal",
     "stat3_value": "Panzerhaut",
-    "image": "./reptiles/nile_crocodile.jpg"
+    "image": "./reptiles/nile_crocodile.jpg",
+    "facts": [
+      "Beteiligt sich an der Brutpflege, indem Weibchen Jungtiere im Maul zum Wasser tragen.",
+      "Kann durch seitliche Schwanzschläge kurzzeitig blitzschnell zuschlagen und Beute unter Wasser ziehen.",
+      "Besitzt eine sekundäre Gaumenplatte, die das Atmen bei geöffnetem Maul unter Wasser erlaubt."
+    ]
   },
   {
     "id": "american_alligator",
@@ -669,7 +874,12 @@
     "stat2_value": "Breite Schnauze",
     "stat3_label": "Merkmal",
     "stat3_value": "Sümpfe / Florida",
-    "image": "./reptiles/american_alligator.jpg"
+    "image": "./reptiles/american_alligator.jpg",
+    "facts": [
+      "Gräbt im Trockenfall „Gator Holes“, die in Dürreperioden als Lebensraum für viele Arten dienen.",
+      "Im Gegensatz zu Krokodilen ist bei geschlossenem Maul der untere Eckzahn meist verdeckt.",
+      "Erzeugt zur Reviermarkierung tiefe, durch Wasserresonanz sichtbare Brummtöne."
+    ]
   },
   {
     "id": "spectacled_caiman",
@@ -685,7 +895,12 @@
     "stat2_value": "Knochenleiste",
     "stat3_label": "Merkmal",
     "stat3_value": "Nachtaktiv",
-    "image": "./reptiles/spectacled_caiman.jpg"
+    "image": "./reptiles/spectacled_caiman.jpg",
+    "facts": [
+      "Der Name rührt von einer knöchernen Leiste zwischen den Augen her, die einer Brille ähnelt.",
+      "Passt sich gut an gestörte Gewässer an und ist in Teilen Südamerikas weit verbreitet.",
+      "Verträgt im Vergleich zu anderen Krokodilen relativ schwankende Wasserstände."
+    ]
   },
   {
     "id": "red_eared_slider",
@@ -701,7 +916,12 @@
     "stat2_value": "Rote Streifen",
     "stat3_label": "Merkmal",
     "stat3_value": "Süßwasser",
-    "image": "./reptiles/red_eared_slider.jpg"
+    "image": "./reptiles/red_eared_slider.jpg",
+    "facts": [
+      "Gehört zu den weltweit häufigsten invasiven Neozooen, wenn Tiere ausgesetzt werden.",
+      "Verdrängt in Europa oft heimische Sumpfschildkröten durch Konkurrenz um Sonnenplätze.",
+      "Jungtiere fressen überwiegend tierisch, ältere Tiere zunehmend Wasserpflanzen."
+    ]
   },
   {
     "id": "glass_frog",
@@ -717,7 +937,12 @@
     "stat2_value": "Durchsichtiger Bauch",
     "stat3_label": "Merkmal",
     "stat3_value": "Man sieht Organe",
-    "image": "./reptiles/glass_frog.jpg"
+    "image": "./reptiles/glass_frog.jpg",
+    "facts": [
+      "Die transparente Bauchhaut macht Herz, Leber und Verdauungstrakt sichtbar.",
+      "Versteckt im Schlaf rote Blutkörperchen in der Leber, um die Transparenz weiter zu erhöhen.",
+      "Männchen vieler Arten bewachen Eier an Blättern über Bächen."
+    ]
   },
   {
     "id": "tomato_frog",
@@ -733,7 +958,12 @@
     "stat2_value": "Giftiger Schleim",
     "stat3_label": "Merkmal",
     "stat3_value": "Kugelrund & rot",
-    "image": "./reptiles/tomato_frog.jpg"
+    "image": "./reptiles/tomato_frog.jpg",
+    "facts": [
+      "Bläht sich bei Bedrohung auf und sondert ein klebriges, reizendes Sekret ab.",
+      "Die Signalfarbe warnt Fressfeinde vor der Abwehrreaktion.",
+      "Lebt meist verborgen im Boden und kommt nach Regen zur Fortpflanzung hervor."
+    ]
   },
   {
     "id": "pacman_frog",
@@ -749,7 +979,12 @@
     "stat2_value": "Riesiges Maul",
     "stat3_label": "Merkmal",
     "stat3_value": "Lauerjäger",
-    "image": "./reptiles/pacman_frog.jpg"
+    "image": "./reptiles/pacman_frog.jpg",
+    "facts": [
+      "Besitzt ein extrem breites Maul und verschlingt Beute oft in einem Stück.",
+      "Vergräbt sich bis auf die Augen im Substrat und wartet auf Erschütterungen.",
+      "Kann bei Störung laut quaken und kräftig zubeißen."
+    ]
   },
   {
     "id": "american_bullfrog",
@@ -765,7 +1000,12 @@
     "stat2_value": "Lauter Ruf",
     "stat3_label": "Merkmal",
     "stat3_value": "Frisst auch Kleintiere",
-    "image": "./reptiles/american_bullfrog.jpg"
+    "image": "./reptiles/american_bullfrog.jpg",
+    "facts": [
+      "Der tiefe Paarungsruf erinnert an das Brüllen eines Stiers und trägt über weite Strecken.",
+      "Kann als invasive Art Amphibienbestände und Jungfische stark dezimieren.",
+      "Kaulquappen benötigen je nach Klima ein bis drei Jahre bis zur Metamorphose."
+    ]
   },
   {
     "id": "alpine_newt",
@@ -781,7 +1021,12 @@
     "stat2_value": "Oranger Bauch",
     "stat3_label": "Merkmal",
     "stat3_value": "Wasser- & Landphase",
-    "image": "./reptiles/alpine_newt.jpg"
+    "image": "./reptiles/alpine_newt.jpg",
+    "facts": [
+      "Männchen tragen zur Paarungszeit ein leuchtend blaues Flankenband und einen niedrigen Kamm.",
+      "Kommt von Tieflagen bis in hochalpine Gebirgsseen über 2.500 Meter vor.",
+      "Überwintert meist an Land unter Wurzeln, Steinen oder Laub."
+    ]
   },
   {
     "id": "great_crested_newt",
@@ -797,7 +1042,12 @@
     "stat2_value": "Zackiger Kamm",
     "stat3_label": "Merkmal",
     "stat3_value": "Streng geschützt",
-    "image": "./reptiles/great_crested_newt.jpg"
+    "image": "./reptiles/great_crested_newt.jpg",
+    "facts": [
+      "Die Bauchseite ist gelb-orange mit unregelmäßigen schwarzen Flecken, die als Individualmuster dienen.",
+      "Männchen entwickeln im Wasser einen stark gezackten Rückenkamm und Silberstreifen am Schwanz.",
+      "Ist europaweit durch FFH-Richtlinie streng geschützt."
+    ]
   },
   {
     "id": "blue_tongued_skink",
@@ -813,7 +1063,12 @@
     "stat2_value": "Blaue Zunge",
     "stat3_label": "Merkmal",
     "stat3_value": "Warnung an Feinde",
-    "image": "./reptiles/blue_tongued_skink.jpg"
+    "image": "./reptiles/blue_tongued_skink.jpg",
+    "facts": [
+      "Streckt bei Bedrohung die leuchtend blaue Zunge heraus und faucht laut.",
+      "Trotz gedrungener Körperform kann er kurze Strecken überraschend flink zurücklegen.",
+      "Gebiert lebende Jungtiere und ernährt sich als Allesfresser."
+    ]
   },
   {
     "id": "sand_lizard",
@@ -829,7 +1084,12 @@
     "stat2_value": "Männchen grün",
     "stat3_label": "Merkmal",
     "stat3_value": "Heimischer Garten",
-    "image": "./reptiles/sand_lizard.jpg"
+    "image": "./reptiles/sand_lizard.jpg",
+    "facts": [
+      "Männchen färben sich zur Paarungszeit an den Flanken intensiv smaragdgrün.",
+      "Vergräbt Eier in sonnenexponierten Sand- oder Lockerbodenstellen.",
+      "Bevorzugt strukturreiche Heiden, Dünen, Bahndämme und naturnahe Gärten."
+    ]
   },
   {
     "id": "slow_worm",
@@ -845,7 +1105,12 @@
     "stat2_value": "Beinlose Echse",
     "stat3_label": "Merkmal",
     "stat3_value": "Nicht eine Schlange",
-    "image": "./reptiles/slow_worm.jpg"
+    "image": "./reptiles/slow_worm.jpg",
+    "facts": [
+      "Ist eine beinlose Echse (Schleiche), keine Schlange – erkennbar an beweglichen Lidern und fehlender Zungengabelung.",
+      "Kann bei Gefahr den Schwanz abwerfen (Autotomie), der jedoch nur begrenzt nachwächst.",
+      "Ernährt sich bevorzugt von Nacktschnecken, Würmern und weichen Insekten."
+    ]
   },
   {
     "id": "emerald_lizard",
@@ -861,7 +1126,12 @@
     "stat2_value": "Blaue Kehle",
     "stat3_label": "Merkmal",
     "stat3_value": "Sonnenanbeter",
-    "image": "./reptiles/emerald_lizard.jpg"
+    "image": "./reptiles/emerald_lizard.jpg",
+    "facts": [
+      "Männchen zeigen zur Paarungszeit eine auffällige blaue Kehlfärbung.",
+      "Gehört zu den größten heimischen Eidechsen Europas und sonnt sich gern auf Sträuchern.",
+      "Jagd flink Heuschrecken, Käfer und andere Gliederfüßer."
+    ]
   },
   {
     "id": "flying_draco",
@@ -877,7 +1147,12 @@
     "stat2_value": "Gleitflughaut",
     "stat3_label": "Merkmal",
     "stat3_value": "Von Baum zu Baum",
-    "image": "./reptiles/flying_draco.jpg"
+    "image": "./reptiles/flying_draco.jpg",
+    "facts": [
+      "Verlängerte Rippen spannen Flughäute auf, mit denen sie über 20–30 Meter weit gleiten können.",
+      "Der Kehllappen dient zur Revierabgrenzung und Balz.",
+      "Verbringt fast das gesamte Leben in Baumkronen und kommt nur zur Eiablage herab."
+    ]
   },
   {
     "id": "common_wall_lizard",
@@ -893,7 +1168,12 @@
     "stat2_value": "Kletterkünstler",
     "stat3_label": "Merkmal",
     "stat3_value": "Trockenmauern",
-    "image": "./reptiles/common_wall_lizard.jpg"
+    "image": "./reptiles/common_wall_lizard.jpg",
+    "facts": [
+      "Flacher Körperbau erlaubt das Hineinschlüpfen in schmale Stein- und Mauerfugen.",
+      "Nutzt anthropogene Strukturen wie Trockenmauern und Gleisanlagen als Wärmeinseln.",
+      "Ist in vielen Regionen Süd- und Mitteleuropas sehr standorttreu."
+    ]
   },
   {
     "id": "viviparous_lizard",
@@ -909,7 +1189,12 @@
     "stat2_value": "Lebendgebärend",
     "stat3_label": "Merkmal",
     "stat3_value": "Feuchte Wiesen",
-    "image": "./reptiles/viviparous_lizard.jpg"
+    "image": "./reptiles/viviparous_lizard.jpg",
+    "facts": [
+      "Entwickelt Jungtiere in Eihüllen im Mutterleib, die bei oder kurz nach der Geburt platzen.",
+      "Kommt in kühleren Regionen und Mooren weiter nördlich vor als viele andere Eidechsen.",
+      "Zeigt eine hohe Anpassungsfähigkeit an Feucht- und Hochlagenhabitate."
+    ]
   },
   {
     "id": "grass_snake",
@@ -925,7 +1210,12 @@
     "stat2_value": "Ungiftig",
     "stat3_label": "Merkmal",
     "stat3_value": "Gelbe Mondflecken",
-    "image": "./reptiles/grass_snake.jpg"
+    "image": "./reptiles/grass_snake.jpg",
+    "facts": [
+      "Kann bei Bedrohung Totstellen vortäuschen und ein übelriechendes Kloakensekret abgeben.",
+      "Schwimmt hervorragend und jagt bevorzugt Amphibien sowie kleine Fische.",
+      "Nutzt oft Komposthaufen, Mulch oder verrottendes Holz als Brutplatz."
+    ]
   },
   {
     "id": "smooth_snake",
@@ -941,7 +1231,12 @@
     "stat2_value": "Würgt Eidechsen",
     "stat3_label": "Merkmal",
     "stat3_value": "Sehr scheu",
-    "image": "./reptiles/smooth_snake.jpg"
+    "image": "./reptiles/smooth_snake.jpg",
+    "facts": [
+      "Verwechselt man leicht mit der Kreuzotter, hat aber glatte Schuppen und meist kein durchgehendes Zickzackband.",
+      "Erwürgt Beute (vor allem Eidechsen) und ist streng geschützt.",
+      "Bevorzugt trockene, sonnige Steinriegel, Heiden und Waldränder."
+    ]
   },
   {
     "id": "common_toad",
@@ -957,7 +1252,12 @@
     "stat2_value": "Warzige Haut",
     "stat3_label": "Merkmal",
     "stat3_value": "Krötenwanderung",
-    "image": "./reptiles/common_toad.jpg"
+    "image": "./reptiles/common_toad.jpg",
+    "facts": [
+      "Kehrt zur Laichzeit oft über viele Jahre exakt an dasselbe Laichgewässer zurück.",
+      "Sekrete aus den Ohrdrüsen enthalten Bufotoxine, die Fressfeinde abschrecken.",
+      "Ist überwiegend dämmerungs- und nachtaktiv und jagt Schnecken, Käfer und Würmer."
+    ]
   },
   {
     "id": "common_frog",
@@ -973,7 +1273,12 @@
     "stat2_value": "Braune Flecken",
     "stat3_label": "Merkmal",
     "stat3_value": "Häufigster Frosch",
-    "image": "./reptiles/common_frog.jpg"
+    "image": "./reptiles/common_frog.jpg",
+    "facts": [
+      "Laicht früh im Frühjahr in Ballen statt in Schnüren wie die Erdkröte.",
+      "Überwintert teils im Schlamm von Gewässern, aber auch an Land.",
+      "Zeigt eine große Bandbreite an Grundfarben von Braun über Oliv bis Rötlich."
+    ]
   },
   {
     "id": "edible_frog",
@@ -989,7 +1294,12 @@
     "stat2_value": "Grünes Konzert",
     "stat3_label": "Merkmal",
     "stat3_value": "Wasserbewohner",
-    "image": "./reptiles/edible_frog.jpg"
+    "image": "./reptiles/edible_frog.jpg",
+    "facts": [
+      "Ist eine fertile Hybride aus Kleinem Wasserfrosch und Seefrosch (Klepton).",
+      "Verbringt einen Großteil des Jahres direkt am oder im Wasser und sonnt sich am Ufer.",
+      "Schallblasen an den Mundwinkeln verstärken die Rufe im Frühsommer."
+    ]
   },
   {
     "id": "european_tree_frog",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Haftscheiben",
     "stat3_label": "Merkmal",
     "stat3_value": "Knallgrün",
-    "image": "./reptiles/european_tree_frog.jpg"
+    "image": "./reptiles/european_tree_frog.jpg",
+    "facts": [
+      "Haftscheiben an den Zehenspitzen ermöglichen das Klettern in Sträuchern und Schilf.",
+      "Die Kehlschallblase bläht sich beim Rufen größer als der Kopf auf.",
+      "Benötigt sonnige, fischfreie Kleingewässer mit dichter Ufervegetation."
+    ]
   },
   {
     "id": "smooth_newt",
@@ -1021,7 +1336,12 @@
     "stat2_value": "Wellenkamm",
     "stat3_label": "Merkmal",
     "stat3_value": "Gartenteiche",
-    "image": "./reptiles/smooth_newt.jpg"
+    "image": "./reptiles/smooth_newt.jpg",
+    "facts": [
+      "Männchen tragen zur Paarungszeit einen geschwungenen, ununterbrochenen Hautkamm.",
+      "Nutzt im Siedlungsbereich häufig Garten- und Zierteiche als Laichhabitat.",
+      "Ist im Vergleich zum Kammmolch deutlich häufiger und anpassungsfähiger."
+    ]
   },
   {
     "id": "green_anole",
@@ -1037,7 +1357,12 @@
     "stat2_value": "Rote Kehlwamme",
     "stat3_label": "Merkmal",
     "stat3_value": "Wechselt Grün/Braun",
-    "image": "./reptiles/green_anole.jpg"
+    "image": "./reptiles/green_anole.jpg",
+    "facts": [
+      "Männchen zeigen mit der roten Kehlwamme Revier- und Balzsignale.",
+      "Kann die Färbung innerhalb von Minuten zwischen Blattgrün und Braun wechseln.",
+      "Ist in den Südstaaten der USA heimisch und auf Inseln teils invasiv."
+    ]
   },
   {
     "id": "house_gecko",
@@ -1053,7 +1378,12 @@
     "stat2_value": "Nachtaktiv an Wänden",
     "stat3_label": "Merkmal",
     "stat3_value": "Frisst Insekten",
-    "image": "./reptiles/house_gecko.jpg"
+    "image": "./reptiles/house_gecko.jpg",
+    "facts": [
+      "Sammelt sich abends oft in Lichtkegeln an Hauswänden, wo Nachtfalter angezogen werden.",
+      "Hat sich durch Schiffsverkehr weltweit in tropischen und subtropischen Regionen ausgebreitet.",
+      "Hilft im Siedlungsraum bei der natürlichen Reduktion von Insekten."
+    ]
   },
   {
     "id": "garter_snake",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Längsstreifen",
     "stat3_label": "Merkmal",
     "stat3_value": "Oft in Gärten",
-    "image": "./reptiles/garter_snake.jpg"
+    "image": "./reptiles/garter_snake.jpg",
+    "facts": [
+      "Einige Populationen können Beutetiere mit milden Giften (z. B. Molchen) tolerieren.",
+      "Bringt oft Dutzende lebende Jungtiere auf einmal zur Welt.",
+      "Bildet in kälteren Regionen teils große Überwinterungsgemeinschaften."
+    ]
   },
   {
     "id": "painted_turtle",
@@ -1085,7 +1420,12 @@
     "stat2_value": "Bunter Rand",
     "stat3_label": "Merkmal",
     "stat3_value": "Sonnt sich auf Holz",
-    "image": "./reptiles/painted_turtle.jpg"
+    "image": "./reptiles/painted_turtle.jpg",
+    "facts": [
+      "Ist die am weitesten verbreitete Schildkrötenart Nordamerikas.",
+      "Jungtiere können im Eispanzer gefrorener Gewässer monatelang überleben.",
+      "Sonnt sich oft in Gruppen auf Baumstämmen zur Wärmeregulation."
+    ]
   },
   {
     "id": "fire_bellied_toad",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Warnbauch",
     "stat3_label": "Merkmal",
     "stat3_value": "Kahnstellung",
-    "image": "./reptiles/fire_bellied_toad.jpg"
+    "image": "./reptiles/fire_bellied_toad.jpg",
+    "facts": [
+      "Bei Gefahr krümmt sie den Körper („Unkenreflex“), um den rot-schwarz gemusterten Bauch zu zeigen.",
+      "Verbringt fast das gesamte aktive Leben im Wasser.",
+      "Rufe klingen wie ein melodiöses, wiederholtes „unk–unk“."
+    ]
   },
   {
     "id": "spadefoot_toad",
@@ -1117,6 +1462,11 @@
     "stat2_value": "Gräbt rückwärts",
     "stat3_label": "Merkmal",
     "stat3_value": "Geruch bei Gefahr",
-    "image": "./reptiles/spadefoot_toad.jpg"
+    "image": "./reptiles/spadefoot_toad.jpg",
+    "facts": [
+      "Verhornte Fersenhöcker („Schaufeln“) erlauben schnelles Rückwärtseingraben in Sand- und Lehmböden.",
+      "Sondert bei Berührung einen knoblauchartigen Abwehrgeruch ab.",
+      "Ist durch den Verlust offener, sandiger Böden stark gefährdet."
+    ]
   }
 ]

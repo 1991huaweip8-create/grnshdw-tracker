@@ -13,7 +13,12 @@
     "stat2_value": "Historismus",
     "stat3_label": "Lage",
     "stat3_value": "Alpenvorland",
-    "image": "./castles/neuschwanstein_castle.jpg"
+    "image": "./castles/neuschwanstein_castle.jpg",
+    "facts": [
+      "Wurde von König Ludwig II. als mittelalterliches Idealbild erbaut, verfügte aber über modernste Technik wie Zentralheizung, fließendes Wasser und eine elektrische Klingelanlage.",
+      "Der Thronsaal ist zwar prunkvoll im byzantinischen Stil gestaltet, enthält aber keinen Thron, da der König starb, bevor er fertiggestellt wurde.",
+      "Diente Walt Disney als direktes architektonisches Vorbild für das Dornröschen-Schloss in seinen Themenparks."
+    ]
   },
   {
     "id": "eltz_castle",
@@ -29,7 +34,12 @@
     "stat2_value": "Mittelalter / Gotik",
     "stat3_label": "Lage",
     "stat3_value": "Eltzbachtal",
-    "image": "./castles/eltz_castle.jpg"
+    "image": "./castles/eltz_castle.jpg",
+    "facts": [
+      "Sie ist eine der wenigen Burgen in Deutschland, die seit ihrer Erbauung im 12. Jahrhundert niemals erobert oder gewaltsam zerstört wurde.",
+      "Die Burg befindet sich seit über 850 Jahren im ununterbrochenen Privatbesitz derselben Adelsfamilie (heute in der 33. Generation).",
+      "Es handelt sich um eine sogenannte Ganerbenburg, die sich drei Zweige der Familie Eltz jahrhundertelang teilten."
+    ]
   },
   {
     "id": "mont_saint_michel",
@@ -45,7 +55,12 @@
     "stat2_value": "Gotik / Romanik",
     "stat3_label": "Lage",
     "stat3_value": "Gezeiteninsel",
-    "image": "./castles/mont_saint_michel.jpg"
+    "image": "./castles/mont_saint_michel.jpg",
+    "facts": [
+      "Die Bucht von Mont-Saint-Michel weist einen der größten Tidenhübe Europas auf: Der Wasserspiegel kann zwischen Ebbe und Flut um bis zu 15 Meter steigen.",
+      "Die Abtei thront auf einem Felsen, der über Jahrhunderte nur bei Ebbe über einen Wattweg erreichbar war und heute durch eine Stelzenbrücke verbunden ist.",
+      "Während der Französischen Revolution und unter Napoleon diente die ehemalige Klosterburg als gefürchtetes Staatsgefängnis."
+    ]
   },
   {
     "id": "himeji_castle",
@@ -61,7 +76,12 @@
     "stat2_value": "Japanische Burg",
     "stat3_label": "Lage",
     "stat3_value": "Flachlandhügel",
-    "image": "./castles/himeji_castle.jpg"
+    "image": "./castles/himeji_castle.jpg",
+    "facts": [
+      "Wegen ihrer strahlend weißen Putzfassade und der geschwungenen Dächer trägt sie den Beinamen 'Burg des weißen Reihers' (Shirasagi-jō).",
+      "Ist eine der ganz wenigen original erhaltenen japanischen Burgen, die weder durch Erdbeben noch durch Brände oder die Bomben des Zweiten Weltkriegs zerstört wurde.",
+      "Das verwinkelte Wegesystem mit Sackgassen und steilen Toren war darauf ausgelegt, angreifende Armeen in ein Labyrinth zu locken."
+    ]
   },
   {
     "id": "alhambra",
@@ -77,7 +97,12 @@
     "stat2_value": "Maurische Architektur",
     "stat3_label": "Lage",
     "stat3_value": "Sabika-Hügel",
-    "image": "./castles/alhambra.jpg"
+    "image": "./castles/alhambra.jpg",
+    "facts": [
+      "Der Name leitet sich vom arabischen 'al-Hamra' (die Rote) ab, was auf die rötliche Farbe des verwendeten Lehms und Ziegelsteins zurückgeht.",
+      "Die Palastanlage ist ein Meisterwerk der islamischen Architektur mit kunstvollen Stuckarbeiten (Muqarnas), geometrischen Kachelmosaiken und ausgeklügelten Wasserspielen.",
+      "Die Mauern bedecken ein riesiges Plateau oberhalb von Granada und umfassen neben den Palästen auch die Zitadelle Alcazaba und die Gärten des Generalife."
+    ]
   },
   {
     "id": "hohenzollern_castle",
@@ -93,7 +118,12 @@
     "stat2_value": "Neugotik",
     "stat3_label": "Lage",
     "stat3_value": "Schwäbische Alb",
-    "image": "./castles/hohenzollern_castle.jpg"
+    "image": "./castles/hohenzollern_castle.jpg",
+    "facts": [
+      "Die heutige Anlage ist bereits die dritte Burg an dieser Stelle; die ersten beiden wurden 1423 zerstört beziehungsweise verfielen zur Ruine.",
+      "Obwohl sie mittelalterlich wirkt, wurde sie Mitte des 19. Jahrhunderts als repräsentatives Denkmal der Dynastie Hohenzollern neu errichtet.",
+      "In der Schatzkammer der Burg befindet sich unter anderem die Krone der preußischen Könige."
+    ]
   },
   {
     "id": "lichtenstein_castle",
@@ -109,7 +139,12 @@
     "stat2_value": "Neugotik",
     "stat3_label": "Lage",
     "stat3_value": "Felsklippe",
-    "image": "./castles/lichtenstein_castle.jpg"
+    "image": "./castles/lichtenstein_castle.jpg",
+    "facts": [
+      "Wird wegen ihrer dramatischen Lage auf einer steilen Felsklippe auch als das 'Märchenschloss Württembergs' bezeichnet.",
+      "Inspiriert wurde der Bau vom historischen Roman 'Lichtenstein' von Wilhelm Hauff aus dem Jahr 1826.",
+      "Die Burg ist bis heute im Privatbesitz der Familie der Herzöge von Urach."
+    ]
   },
   {
     "id": "peles_castle",
@@ -125,7 +160,12 @@
     "stat2_value": "Neorenaissance",
     "stat3_label": "Lage",
     "stat3_value": "Karpaten",
-    "image": "./castles/peles_castle.jpg"
+    "image": "./castles/peles_castle.jpg",
+    "facts": [
+      "War das erste Schloss in Europa, das von Anfang an vollständig mit elektrischem Strom versorgt wurde, gespeist durch ein eigenes Kraftwerk.",
+      "Verfügt über mehr als 160 prunkvoll ausgestattete Räume, eine Zentralheizung und sogar ein verschiebbares Glasdach im Empfangssaal.",
+      "Wurde von König Karl I. von Rumänien (einem gebürtigen Hohenzollern) als Sommerresidenz in den Karpaten erbaut."
+    ]
   },
   {
     "id": "chateau_de_chambord",
@@ -141,7 +181,12 @@
     "stat2_value": "Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Loiretal",
-    "image": "./castles/chateau_de_chambord.jpg"
+    "image": "./castles/chateau_de_chambord.jpg",
+    "facts": [
+      "Das berühmteste Baudetail ist die von Leonardo da Vinci inspirierte Doppelhelix-Treppe: Zwei Personen können gleichzeitig hinauf- und hinabgehen, ohne sich je zu begegnen.",
+      "Mit 440 Zimmern, 282 Kaminen und über 80 Treppen ist es das größte aller Schlösser im Loiretal.",
+      "König Franz I., der das gewaltige Jagdschloss erbauen ließ, verbrachte in seinem gesamten Leben insgesamt nur 72 Tage dort."
+    ]
   },
   {
     "id": "pena_palace",
@@ -157,7 +202,12 @@
     "stat2_value": "Romantik / Historismus",
     "stat3_label": "Lage",
     "stat3_value": "Sintra-Gebirge",
-    "image": "./castles/pena_palace.jpg"
+    "image": "./castles/pena_palace.jpg",
+    "facts": [
+      "Die grellen Farben (Knallrot, Gelb, Violett) und die wilde Mischung aus Neugotik, Neorenaissance und maurischen Elementen machen es zum Inbegriff der Romantik.",
+      "An klaren Tagen ist das auf einem Gipfel des Sintra-Gebirges thronende Schloss selbst vom rund 30 Kilometer entfernten Lissabon aus sichtbar.",
+      "Wurde von Ferdinand II. auf den Ruinen eines durch das große Erdbeben von 1755 zerstörten Klosters errichtet."
+    ]
   },
   {
     "id": "bran_castle",
@@ -173,7 +223,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Karpatenpass",
-    "image": "./castles/bran_castle.jpg"
+    "image": "./castles/bran_castle.jpg",
+    "facts": [
+      "Die Burg wird weltweit als 'Dracula-Burg' vermarktet, obwohl der historische Vorbildgeber Vlad III. Țepeș vermutlich nie dort wohnte.",
+      "Wurde ursprünglich im 14. Jahrhundert von den Siebenbürger Sachsen als strategische Zoll- und Verteidigungsburg gegen das Osmanische Reich errichtet.",
+      "Im 20. Jahrhundert diente sie der rumänischen Königin Maria als beliebte Sommerresidenz."
+    ]
   },
   {
     "id": "hohenwerfen_castle",
@@ -189,7 +244,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Salzachtal",
-    "image": "./castles/hohenwerfen_castle.jpg"
+    "image": "./castles/hohenwerfen_castle.jpg",
+    "facts": [
+      "Thront auf einem 155 Meter hohen Felskegel hoch über dem Salzachtal und ist eine Schwesterburg der Festung Hohensalzburg.",
+      "Sie beherbergt heute ein bekanntes Falknereimuseum mit täglichen Greifvogel-Flugvorführungen.",
+      "Die markante Felsenburg diente als Hauptdrehort für den berühmten Agentenfilm 'Agenten sterben einsam' (1968)."
+    ]
   },
   {
     "id": "hohensalzburg_fortress",
@@ -205,7 +265,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Festungsberg",
-    "image": "./castles/hohensalzburg_fortress.jpg"
+    "image": "./castles/hohensalzburg_fortress.jpg",
+    "facts": [
+      "Mit über 7.000 Quadratmetern bebauter Fläche ist sie eine der größten vollständig erhaltenen Burganlagen Mitteleuropas.",
+      "Sie wurde während ihrer fast 1.000-jährigen Geschichte niemals von feindlichen Truppen eingenommen.",
+      "Die hölzerne Standseilbahn 'Reißzug' aus dem Jahr 1495 gilt als die älteste noch betriebene Seilbahn der Welt."
+    ]
   },
   {
     "id": "eilean_donan",
@@ -221,7 +286,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Loch Duich",
-    "image": "./castles/eilean_donan.jpg"
+    "image": "./castles/eilean_donan.jpg",
+    "facts": [
+      "Liegt extrem malerisch auf einer kleinen Gezeiteninsel am Zusammenfluss dreier Meeresarme (Loch Duich, Loch Long und Loch Alsh).",
+      "Die mittelalterliche Burg wurde 1719 von britischen Kriegsschiffen zerstört und erst zwischen 1912 und 1932 komplett rekonstruiert.",
+      "Ist eine der am häufigsten fotografierten Burgen Schottlands und diente als Drehort für Filme wie 'Highlander' und 'James Bond – Die Welt ist nicht genug'."
+    ]
   },
   {
     "id": "edinburgh_castle",
@@ -237,7 +307,12 @@
     "stat2_value": "Mittelalter / Barock",
     "stat3_label": "Lage",
     "stat3_value": "Castle Rock",
-    "image": "./castles/edinburgh_castle.jpg"
+    "image": "./castles/edinburgh_castle.jpg",
+    "facts": [
+      "Erhebt sich auf dem Castle Rock, einem gewaltigen Basaltpfropfen eines erloschenen Vulkans, der vor rund 350 Millionen Jahren entstand.",
+      "Beherbergt die schottischen Kronjuwelen ('Honours of Scotland') sowie den historischen Krönungsstein von Scone.",
+      "Jeden Tag um exakt 13:00 Uhr (außer sonntags) wird von den Mauern der Burg die traditionelle 'One O'Clock Gun' abgefeuert."
+    ]
   },
   {
     "id": "windsor_castle",
@@ -253,7 +328,12 @@
     "stat2_value": "Gotik / Barock",
     "stat3_label": "Lage",
     "stat3_value": "Themse",
-    "image": "./castles/windsor_castle.jpg"
+    "image": "./castles/windsor_castle.jpg",
+    "facts": [
+      "Gilt als das älteste und größte durchgehend bewohnte Schloss der Welt.",
+      "Wurde ursprünglich ab 1070 von Wilhelm dem Eroberer als strategische Holzfestung zur Sicherung Londons errichtet.",
+      "In der St George's Chapel auf dem Burggelände liegen zahlreiche britische Monarchen begraben, darunter Königin Elisabeth II."
+    ]
   },
   {
     "id": "dunnottar_castle",
@@ -269,7 +349,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Nordseeküste",
-    "image": "./castles/dunnottar_castle.jpg"
+    "image": "./castles/dunnottar_castle.jpg",
+    "facts": [
+      "Die dramatische Ruine steht auf einem steil ins Meer abfallenden Felsplateau und ist nur über einen schmalen, leicht zu verteidigenden Pfad erreichbar.",
+      "Während des Englischen Bürgerkriegs im 17. Jahrhundert wurden die schottischen Kronjuwelen hier erfolgreich vor den Truppen Oliver Cromwells versteckt.",
+      "Die Festung diente als direkte Inspiration für die Burg der Familie in dem Pixar-Animationsfilm 'Merida – Legende der Highlands'."
+    ]
   },
   {
     "id": "matsumoto_castle",
@@ -285,7 +370,12 @@
     "stat2_value": "Japanische Burg",
     "stat3_label": "Lage",
     "stat3_value": "Ebene von Matsumoto",
-    "image": "./castles/matsumoto_castle.jpg"
+    "image": "./castles/matsumoto_castle.jpg",
+    "facts": [
+      "Wird aufgrund ihrer tiefschwarzen Holzverkleidung im Volksmund 'Krähenburg' (Karasu-jō) genannt.",
+      "Der fünfstöckige Hauptturm besitzt im Inneren ein verstecktes sechstes Stockwerk, das für geheime Waffenlager und Truppen genutzt wurde.",
+      "Sie ist eine typische Flachlandburg (Hirajiro), die nicht durch einen Berg, sondern durch ein komplexes System breiter Wassergräben geschützt wurde."
+    ]
   },
   {
     "id": "osaka_castle",
@@ -301,7 +391,12 @@
     "stat2_value": "Japanische Burg",
     "stat3_label": "Lage",
     "stat3_value": "Stadtzentrum",
-    "image": "./castles/osaka_castle.jpg"
+    "image": "./castles/osaka_castle.jpg",
+    "facts": [
+      "War bei ihrer Errichtung im Jahr 1583 durch den Feldherrn Toyotomi Hideyoshi die größte und prachtvollste Burg Japans.",
+      "Der heutige Hauptturm ist eine Rekonstruktion aus dem Jahr 1931 aus Stahlbeton und verfügt im Inneren über einen modernen Aufzug.",
+      "Die Außenmauern bestehen aus gigantischen Granitblöcken; der größte Stein ('Takoishi') wiegt schätzungsweise über 100 Tonnen."
+    ]
   },
   {
     "id": "chateau_de_chenonceau",
@@ -317,7 +412,12 @@
     "stat2_value": "Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Fluss Cher",
-    "image": "./castles/chateau_de_chenonceau.jpg"
+    "image": "./castles/chateau_de_chenonceau.jpg",
+    "facts": [
+      "Trägt den Beinamen 'Schloss der Damen', da seine Geschichte über Jahrhunderte hinweg von mächtigen Frauen wie Diane de Poitiers und Katharina von Medici geprägt wurde.",
+      "Die weltberühmte Galerie des Schlosses spannt sich wie eine Brücke direkt über den Fluss Cher.",
+      "Im Zweiten Weltkrieg lag das Schloss exakt auf der Demarkationslinie: Durch die Galerie über den Fluss schmuggelte die Résistance Menschen ins freie Vichy-Frankreich."
+    ]
   },
   {
     "id": "palace_of_versailles",
@@ -333,7 +433,12 @@
     "stat2_value": "Barock / Klassizismus",
     "stat3_label": "Lage",
     "stat3_value": "Île-de-France",
-    "image": "./castles/palace_of_versailles.jpg"
+    "image": "./castles/palace_of_versailles.jpg",
+    "facts": [
+      "Unter Ludwig XIV. ('Sonnenkönig') wurde das ehemalige Jagdschloss zum prunkvollsten Zentrum des europäischen Absolutismus ausgebaut.",
+      "Der berühmte Spiegelsaal ist 73 Meter lang und besteht aus genau 357 einzelnen Spiegeln, was zu jener Zeit unermesslich teuer war.",
+      "Die gigantischen Schlossgärten umfassen über 800 Hektar mit hunderten Brunnen, deren ausgeklügeltes Wassersystem noch immer teils aus dem 17. Jahrhundert stammt."
+    ]
   },
   {
     "id": "schonbrunn_palace",
@@ -349,7 +454,12 @@
     "stat2_value": "Barock",
     "stat3_label": "Lage",
     "stat3_value": "Wien",
-    "image": "./castles/schonbrunn_palace.jpg"
+    "image": "./castles/schonbrunn_palace.jpg",
+    "facts": [
+      "Das barocke Schloss war die bevorzugte Sommerresidenz der Habsburger und verfügt über insgesamt 1.441 Räume.",
+      "Der Name leitet sich von der Legende ab, dass Kaiser Matthias auf der Jagd eine Quelle fand und ausrief: 'Welch' schöner Brunn!'.",
+      "Im Schlossgarten befindet sich der Tiergarten Schönbrunn, der 1752 gegründet wurde und als ältester noch bestehender Zoo der Welt gilt."
+    ]
   },
   {
     "id": "alcazar_of_segovia",
@@ -365,7 +475,12 @@
     "stat2_value": "Gotik / Mudéjar",
     "stat3_label": "Lage",
     "stat3_value": "Felszunge",
-    "image": "./castles/alcazar_of_segovia.jpg"
+    "image": "./castles/alcazar_of_segovia.jpg",
+    "facts": [
+      "Durch seine spitze, schmale Bauform auf einem steilen Felsen erinnert die Burg aus der Ferne an den Bug eines großen Schiffes.",
+      "Über die Jahrhunderte diente die Festung als Königspalast, Staatsgefängnis, Königliche Artillerieschule und Militärarchiv.",
+      "Auch der Alcázar diente Walt Disney als eine der Inspirationsquellen für das Märchenschloss in 'Schneewittchen'."
+    ]
   },
   {
     "id": "chillon_castle",
@@ -381,7 +496,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Genfersee",
-    "image": "./castles/chillon_castle.jpg"
+    "image": "./castles/chillon_castle.jpg",
+    "facts": [
+      "Die malerische Wasserburg steht auf einem kleinen Felsen direkt am Ufer des Genfersees und war über Jahrhunderte eine wichtige Zollstation.",
+      "Sie ist das meistbesuchte historische Denkmal der Schweiz.",
+      "Der britische Dichter Lord Byron verewigte die unterirdischen Verliese der Burg in seinem berühmten Gedicht 'Der Gefangene von Chillon'."
+    ]
   },
   {
     "id": "malbork_castle",
@@ -397,7 +517,12 @@
     "stat2_value": "Backsteingotik",
     "stat3_label": "Lage",
     "stat3_value": "Fluss Nogat",
-    "image": "./castles/malbork_castle.jpg"
+    "image": "./castles/malbork_castle.jpg",
+    "facts": [
+      "Die vom Deutschen Orden erbaute Marienburg ist flächenmäßig die größte Burg der Welt und das größte Backsteinbauwerk Europas.",
+      "Sie erstreckt sich über ein Areal von rund 21 Hektar (etwa 30 Fußballfelder).",
+      "Nach schweren Zerstörungen im Zweiten Weltkrieg wurde die gesamte Anlage über Jahrzehnte hinweg detailgetreu wiederaufgebaut."
+    ]
   },
   {
     "id": "prague_castle",
@@ -413,7 +538,12 @@
     "stat2_value": "Gotik / Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Hradschin",
-    "image": "./castles/prague_castle.jpg"
+    "image": "./castles/prague_castle.jpg",
+    "facts": [
+      "Laut Guinness-Buch der Rekorde ist sie mit einer Fläche von rund 70.000 Quadratmetern das größte geschlossene Burgareal der Welt.",
+      "Sie bildet seit über 1.000 Jahren das politische und kulturelle Zentrum Böhmens und ist heute der offizielle Sitz des tschechischen Präsidenten.",
+      "Innerhalb der Burgmauern erhebt sich der monumentale, gotische Veitsdom."
+    ]
   },
   {
     "id": "heidelberg_castle",
@@ -429,7 +559,12 @@
     "stat2_value": "Renaissance / Gotik",
     "stat3_label": "Lage",
     "stat3_value": "Königstuhl",
-    "image": "./castles/heidelberg_castle.jpg"
+    "image": "./castles/heidelberg_castle.jpg",
+    "facts": [
+      "Gilt als eine der berühmtesten Schlossruinen der Welt und ist das Wahrzeichen der Stadt Heidelberg.",
+      "Im Schlosskeller befindet sich das legendäre 'Große Fass', das ein Fassungsvermögen von rund 220.000 Litern Wein hat.",
+      "Nach schweren Zerstörungen im Pfälzischen Erbfolgekrieg (1689/1693) und zwei Blitzeinschlägen wurde das Schloss nie wieder vollständig aufgebaut."
+    ]
   },
   {
     "id": "wartburg",
@@ -445,7 +580,12 @@
     "stat2_value": "Romanik",
     "stat3_label": "Lage",
     "stat3_value": "Eisenach",
-    "image": "./castles/wartburg.jpg"
+    "image": "./castles/wartburg.jpg",
+    "facts": [
+      "Ist seit 1999 UNESCO-Weltkulturerbe und gilt als Paradebeispiel für deutsche Burgenarchitektur der Romanik.",
+      "Hier übersetzte der Reformator Martin Luther unter dem Decknamen 'Junker Jörg' in nur elf Wochen das Neue Testament aus dem Griechischen ins Deutsche.",
+      "Der berühmte Legende nach soll Luther hier aus Wut über den Teufel ein Tintenfass an die Wand geworfen haben."
+    ]
   },
   {
     "id": "marksburg",
@@ -461,7 +601,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Mittelrheintal",
-    "image": "./castles/marksburg.jpg"
+    "image": "./castles/marksburg.jpg",
+    "facts": [
+      "Sie ist die einzige Höhenburg am Mittelrhein, die im Laufe der Jahrhunderte niemals zerstört oder zur Ruine verfiel.",
+      "Die Burg thront auf einem steilen Schieferkegel 160 Meter über dem Rhein und ist heute der Sitz der Deutschen Burgenvereinigung.",
+      "Besonders berühmt ist ihr mittelalterlicher Kräutergarten mit über 150 historischen Nutz- und Heilpflanzen."
+    ]
   },
   {
     "id": "cochem_castle",
@@ -477,7 +622,12 @@
     "stat2_value": "Neugotik",
     "stat3_label": "Lage",
     "stat3_value": "Moseltal",
-    "image": "./castles/cochem_castle.jpg"
+    "image": "./castles/cochem_castle.jpg",
+    "facts": [
+      "Die mittelalterliche Burg wurde 1689 von französischen Truppen zerstört und blieb fast 200 Jahre lang eine malerische Ruine.",
+      "Ein wohlhabender Berliner Geschäftsmann (Louis Ravené) kaufte die Ruine 1868 und baute sie im romantischen Stil der Neugotik wieder auf.",
+      "Sie erhebt sich markant auf einem 100 Meter hohen Weinbergfelsen über der Mosel."
+    ]
   },
   {
     "id": "schwerin_castle",
@@ -493,7 +643,12 @@
     "stat2_value": "Historismus",
     "stat3_label": "Lage",
     "stat3_value": "Schweriner See",
-    "image": "./castles/schwerin_castle.jpg"
+    "image": "./castles/schwerin_castle.jpg",
+    "facts": [
+      "Das auf einer Insel im Schweriner See gelegene Schloss beherbergt heute den Landtag von Mecklenburg-Vorpommern.",
+      "Es trägt den Beinamen 'Neuschwanstein des Nordens' und wurde im 19. Jahrhundert nach dem Vorbild französischer Renaissanceschlösser umgebaut.",
+      "Der Legende nach spukt im Schloss das freundliche 'Petermännchen', ein kleiner Schlossgeist mit Schlüsselbund."
+    ]
   },
   {
     "id": "burg_hohenschwangau",
@@ -509,7 +664,12 @@
     "stat2_value": "Neugotik",
     "stat3_label": "Lage",
     "stat3_value": "Alpsee",
-    "image": "./castles/burg_hohenschwangau.jpg"
+    "image": "./castles/burg_hohenschwangau.jpg",
+    "facts": [
+      "Das Schloss liegt nur wenige hundert Meter von Schloss Neuschwanstein entfernt und war die eigentliche Sommerresidenz von König Ludwig II. in seiner Kindheit.",
+      "Es wurde von Ludwigs Vater, König Maximilian II., auf den Ruinen einer alten Ritterburg im neugotischen Stil wiederaufgebaut.",
+      "Die Wände der Säle sind überreich mit Fresken aus deutschen Heldensagen (wie dem Schwanenritter Lohengrin) bemalt."
+    ]
   },
   {
     "id": "schloss_sanssouci",
@@ -525,7 +685,12 @@
     "stat2_value": "Rokoko",
     "stat3_label": "Lage",
     "stat3_value": "Potsdam",
-    "image": "./castles/schloss_sanssouci.jpg"
+    "image": "./castles/schloss_sanssouci.jpg",
+    "facts": [
+      "Der Name ist französisch und bedeutet 'ohne Sorge' – es sollte König Friedrich dem Großen als privater Rückzugsort ohne höfisches Protokoll dienen.",
+      "Es ist ein Hauptwerk des sogenannten Friderizianischen Rokoko und berühmt für seine sechs vorgelagerten Weinbergterrassen.",
+      "Nach seinem Tod wurde Friedrich der Große seinem letzten Wunsch entsprechend direkt neben dem Schloss in einer schlichten Gruft begraben."
+    ]
   },
   {
     "id": "schloss_moritzburg",
@@ -541,7 +706,12 @@
     "stat2_value": "Barock",
     "stat3_label": "Lage",
     "stat3_value": "Teichinsel",
-    "image": "./castles/schloss_moritzburg.jpg"
+    "image": "./castles/schloss_moritzburg.jpg",
+    "facts": [
+      "Das barocke Jagdschloss von August dem Starken liegt symmetrisch auf einer künstlichen Insel inmitten eines großen Schlossteichs.",
+      "International berühmt ist es als Drehort des Kult-Weihnachtsfilms 'Drei Haselnüsse für Aschenbrödel' (1973).",
+      "Es beherbergt eine der bedeutendsten Sammlungen von historischen Hirschgeweihen Europas, darunter ein über 270 Jahre altes 66-Ender-Geweih."
+    ]
   },
   {
     "id": "schloss_drachenburg",
@@ -557,7 +727,12 @@
     "stat2_value": "Historismus",
     "stat3_label": "Lage",
     "stat3_value": "Siebengebirge",
-    "image": "./castles/schloss_drachenburg.jpg"
+    "image": "./castles/schloss_drachenburg.jpg",
+    "facts": [
+      "Obwohl es wie eine mittelalterliche Burg wirkt, wurde es in nur zwei Jahren (1882–1884) als private Villa für einen reichen Börsenspekulanten erbaut.",
+      "Es liegt hoch am Drachenfels im Siebengebirge und bietet einen weiten Blick über das Rheintal bis nach Köln.",
+      "Über die Jahrhunderte wurde es unterschiedlich genutzt, unter anderem als christliches Jungeninternat und als Eisenbahnerschule."
+    ]
   },
   {
     "id": "burg_siegmundskron",
@@ -573,7 +748,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Bozen",
-    "image": "./castles/burg_siegmundskron.jpg"
+    "image": "./castles/burg_siegmundskron.jpg",
+    "facts": [
+      "Ist eine der ältesten Burgen Südtirols und spielt eine zentrale Rolle in der Geschichte des Landes: Hier fand 1957 eine historische Großkundgebung für die Autonomie Südtirols statt.",
+      "Heute beherbergt die riesige Anlage das 'Messner Mountain Museum Firmian', das sich mit dem Verhältnis von Mensch und Berg beschäftigt.",
+      "Aufgrund ihrer gewaltigen Ausdehnung wurde sie im Mittelalter häufig als unbezwingbar angesehen."
+    ]
   },
   {
     "id": "castel_del_monte",
@@ -589,7 +769,12 @@
     "stat2_value": "Stauferzeit / Gotik",
     "stat3_label": "Lage",
     "stat3_value": "Hügelkuppe",
-    "image": "./castles/castel_del_monte.jpg"
+    "image": "./castles/castel_del_monte.jpg",
+    "facts": [
+      "Ist weltberühmt für seinen streng geometrischen, achteckigen Grundriss mit acht achteckigen Türmen an jeder Ecke.",
+      "Die exakte ursprüngliche Funktion des von Stauferkaiser Friedrich II. erbauten Schlosses ist bis heute ein Rätsel (es fehlen typische Wehranlagen wie ein Burggraben).",
+      "Ziert die Rückseite der italienischen 1-Cent-Euromünze."
+    ]
   },
   {
     "id": "chateau_de_pierrefonds",
@@ -605,7 +790,12 @@
     "stat2_value": "Neugotik",
     "stat3_label": "Lage",
     "stat3_value": "Compiègne",
-    "image": "./castles/chateau_de_pierrefonds.jpg"
+    "image": "./castles/chateau_de_pierrefonds.jpg",
+    "facts": [
+      "Wurde im 17. Jahrhundert unter Ludwig XIII. geschleift und lag über 200 Jahre als Ruine, bevor Napoleon III. den berühmten Architekten Viollet-le-Duc mit dem Neubau beauftragte.",
+      "Die Burg verbindet historisches Aussehen mit fantastischen Elementen der Neugotik und riesigen, vergoldeten Sälen.",
+      "Diente unter anderem als Hauptdrehort für die britische Fantasy-Serie 'Merlin – Die neuen Abenteuer'."
+    ]
   },
   {
     "id": "carcassonne",
@@ -621,7 +811,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Okzitanien",
-    "image": "./castles/carcassonne.jpg"
+    "image": "./castles/carcassonne.jpg",
+    "facts": [
+      "Die Cité de Carcassonne ist die größte erhaltene mittelalterliche Festungsstadt Europas mit einem doppelten Mauerring von insgesamt rund 3 km Länge.",
+      "Die Anlage verfügt über exakt 52 markante Wehrtürme.",
+      "Nach jahrhundertelangem Verfall wurde sie im 19. Jahrhundert vollständig und stilgerecht restauriert."
+    ]
   },
   {
     "id": "tower_of_london",
@@ -637,7 +832,12 @@
     "stat2_value": "Normannisch",
     "stat3_label": "Lage",
     "stat3_value": "Themse",
-    "image": "./castles/tower_of_london.jpg"
+    "image": "./castles/tower_of_london.jpg",
+    "facts": [
+      "Diente im Laufe seiner fast 1.000-jährigen Geschichte als königlicher Palast, Münzprägeanstalt, Waffenkammer, Zoo und berüchtigtes Gefängnis.",
+      "Hier werden die unschätzbar wertvollen britischen Kronjuwelen aufbewahrt.",
+      "Einer alten Legende nach wird das britische Königreich untergehen, wenn jemals alle Raben den Tower verlassen."
+    ]
   },
   {
     "id": "alnick_castle",
@@ -653,7 +853,12 @@
     "stat2_value": "Mittelalter / Gotik",
     "stat3_label": "Lage",
     "stat3_value": "Northumberland",
-    "image": "./castles/alnick_castle.jpg"
+    "image": "./castles/alnick_castle.jpg",
+    "facts": [
+      "Ist der zweitgrößte bewohnte Adelssitz in England (nach Windsor Castle) und seit über 700 Jahren im Besitz der Familie Percy (Herzöge von Northumberland).",
+      "Wurde weltweit berühmt, weil sein Innenhof als Drehort für die Zauberschule Hogwarts in den ersten beiden 'Harry Potter'-Filmen diente.",
+      "Auch Teile der Serie 'Downton Abbey' und des Films 'Robin Hood – König der Diebe' wurden hier gedreht."
+    ]
   },
   {
     "id": "conwy_castle",
@@ -669,7 +874,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Küste",
-    "image": "./castles/conwy_castle.jpg"
+    "image": "./castles/conwy_castle.jpg",
+    "facts": [
+      "Wurde Ende des 13. Jahrhunderts von König Eduard I. innerhalb von nur vier Jahren zur Unterwerfung von Wales erbaut.",
+      "Die extrem massiven, 15 Meter hohen Mauern werden von acht gewaltigen Rundtürmen verstärkt.",
+      "Zählt zum 'Eisernen Ring' aus walisischen Burgen und ist seit 1986 UNESCO-Weltkulturerbe."
+    ]
   },
   {
     "id": "caernarfon_castle",
@@ -685,7 +895,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Menai-Straße",
-    "image": "./castles/caernarfon_castle.jpg"
+    "image": "./castles/caernarfon_castle.jpg",
+    "facts": [
+      "Die ungewöhnlich geformten, vieleckigen Türme und die horizontalen Steinbänder erinnern bewusst an die berühmte Theodosianische Mauer von Konstantinopel.",
+      "Wurde als prachtvoller Verwaltungssitz und königliche Residenz von König Eduard I. errichtet.",
+      "Im Jahr 1969 fand hier die feierliche Investitur von Prinz Charles zum 'Prince of Wales' statt."
+    ]
   },
   {
     "id": "kilchurn_castle",
@@ -701,7 +916,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Loch Awe",
-    "image": "./castles/kilchurn_castle.jpg"
+    "image": "./castles/kilchurn_castle.jpg",
+    "facts": [
+      "Liegt malerisch auf einer felsigen Landzunge am Nordufer des Sees Loch Awe in den schottischen Highlands.",
+      "Bei Hochwasser verwandelt sich die Landzunge oft in eine kleine Insel.",
+      "Die Burg wurde Mitte des 15. Jahrhunderts vom Clan Campbell erbaut und im 18. Jahrhundert nach einem Blitzeinschlag verlassen."
+    ]
   },
   {
     "id": "ballycarbery_castle",
@@ -717,7 +937,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Fluss Suir",
-    "image": "./castles/ballycarbery_castle.jpg"
+    "image": "./castles/ballycarbery_castle.jpg",
+    "facts": [
+      "Cahir Castle steht auf einer Felseninsel im Fluss Suir und galt im Mittelalter als eine der größten und am schwersten einzunehmenden Burgen Irlands.",
+      "1599 wurde die Burg von den Truppen des Earl of Essex erstmals durch den Einsatz schwerer Kanonen bezwungen.",
+      "Ihre extrem gut erhaltene Bausubstanz machte sie zum Drehort für Filme wie 'Excalibur' und 'Braveheart'."
+    ]
   },
   {
     "id": "blarney_castle",
@@ -733,7 +958,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "County Cork",
-    "image": "./castles/blarney_castle.jpg"
+    "image": "./castles/blarney_castle.jpg",
+    "facts": [
+      "Berühmt für den legendären 'Blarney Stone' (Stein der Sprachgewandtheit) hoch oben in der Zinne der Burgmauer.",
+      "Der Legende nach erhält jeder, der den Stein kopfüber hängend küsst, die Gabe der unendlichen Redegewandtheit.",
+      "Die heutige Ruine ist der dritte Bau an dieser Stelle und stammt aus dem Jahr 1446."
+    ]
   },
   {
     "id": "corvin_castle",
@@ -749,7 +979,12 @@
     "stat2_value": "Gotik / Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Siebenbürgen",
-    "image": "./castles/corvin_castle.jpg"
+    "image": "./castles/corvin_castle.jpg",
+    "facts": [
+      "Die gotische Höhenburg gilt als eine der größten und eindrucksvollsten Burgen Rumäniens und ganz Osteuropas.",
+      "Der Legende nach soll der walachische Fürst Vlad III. Țepeș ('Dracula') hier sieben Jahre lang im Kerker gefangen gehalten worden sein.",
+      "Die Zugangsbrücke wird von mächtigen Steinpfeilern getragen und führt direkt über eine tiefe Schlucht."
+    ]
   },
   {
     "id": "bojnice_castle",
@@ -765,7 +1000,12 @@
     "stat2_value": "Neugotik",
     "stat3_label": "Lage",
     "stat3_value": "Neutra",
-    "image": "./castles/bojnice_castle.jpg"
+    "image": "./castles/bojnice_castle.jpg",
+    "facts": [
+      "Gilt als das romantischste Schloss der Slowakei und war Ende des 19. Jahrhunderts nach dem Vorbild französischer Loireschlösser umgestaltet worden.",
+      "Unter der Burg befindet sich eine natürliche Travertinhöhle mit zwei kleinen Seen, die direkt mit dem Schloss verbunden ist.",
+      "Hier findet jedes Jahr das größte internationale Geister- und Gespensterfestival der Welt statt."
+    ]
   },
   {
     "id": "spis_castle",
@@ -781,7 +1021,12 @@
     "stat2_value": "Romanik / Gotik",
     "stat3_label": "Lage",
     "stat3_value": "Zips",
-    "image": "./castles/spis_castle.jpg"
+    "image": "./castles/spis_castle.jpg",
+    "facts": [
+      "Mit einer Fläche von rund vier Hektar gehört die Ruine der Zipser Burg zu den größten Burganlagen Mitteleuropas.",
+      "Sie liegt weithin sichtbar auf einem weißen Travertinfelsen, der rund 200 Meter über die umliegende Landschaft aufragt.",
+      "Diente als Drehort für bekannte Mittelalterfilme wie 'Dragonheart' und 'Die letzte Legion'."
+    ]
   },
   {
     "id": "predjama_castle",
@@ -797,7 +1042,12 @@
     "stat2_value": "Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Felswand",
-    "image": "./castles/predjama_castle.jpg"
+    "image": "./castles/predjama_castle.jpg",
+    "facts": [
+      "Ist im Guinness-Buch der Rekorde als die größte Höhlenburg der Welt verzeichnet.",
+      "Sie wurde im 13. Jahrhundert buchstäblich in die Öffnung einer 123 Meter hohen, senkrechten Felswand hineingebaut.",
+      "Der legendäre Raubritter Erasmus Lueger nutzte geheime Höhlengänge hinter der Burg, um während einer einjährigen Belagerung unbemerkt frische Vorräte einzuschmuggeln."
+    ]
   },
   {
     "id": "bled_castle",
@@ -813,7 +1063,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Bleder See",
-    "image": "./castles/bled_castle.jpg"
+    "image": "./castles/bled_castle.jpg",
+    "facts": [
+      "Thront auf einem senkrecht abfallenden, 130 Meter hohen Felsen direkt über dem malerischen Bleder See.",
+      "Wird im Jahr 1011 erstmals urkundlich erwähnt und gilt damit als die älteste Burg Sloweniens.",
+      "Beheimatet heute eine historische Druckerei mit Nachbau der Gutenberg-Presse sowie einen traditionellen Weinkeller."
+    ]
   },
   {
     "id": "trakai_castle",
@@ -829,7 +1084,12 @@
     "stat2_value": "Backsteingotik",
     "stat3_label": "Lage",
     "stat3_value": "Galvė-See",
-    "image": "./castles/trakai_castle.jpg"
+    "image": "./castles/trakai_castle.jpg",
+    "facts": [
+      "Ist die einzige Inselburg ganz Osteuropas und liegt auf einer kleinen Insel mitten im Galvė-See.",
+      "Wurde im 14. und 15. Jahrhundert aus roten Backsteinen im Stil der Backsteingotik als Residenz der litauischen Großfürsten errichtet.",
+      "Im 20. Jahrhundert war die Burg fast vollständig zur Ruine verfallen, bevor sie ab den 1950er Jahren komplett neu aufgebaut wurde."
+    ]
   },
   {
     "id": "frederiksborg_castle",
@@ -845,7 +1105,12 @@
     "stat2_value": "Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Hillerød",
-    "image": "./castles/frederiksborg_castle.jpg"
+    "image": "./castles/frederiksborg_castle.jpg",
+    "facts": [
+      "Ist der größte Renaissance-Palast Skandinaviens und erstreckt sich malerisch über drei kleine Inseln im Schlossteich von Hillerød.",
+      "Wurde von König Christian IV. im Stil der niederländischen Renaissance erbaut.",
+      "Beherbergt seit 1878 das Dänische Nationalhistorische Museum."
+    ]
   },
   {
     "id": "kronborg",
@@ -861,7 +1126,12 @@
     "stat2_value": "Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Öresund",
-    "image": "./castles/kronborg.jpg"
+    "image": "./castles/kronborg.jpg",
+    "facts": [
+      "Das markante Renaissanceschloss an der engsten Stelle des Öresunds diente jahrhundertelang der Eintreibung des lukrativen Sundzolls.",
+      "Weltberühmt wurde es als 'Schloss Helsingør', der fiktive Schauplatz von William Shakespeares Tragödie 'Hamlet'.",
+      "Im tiefen Kasematten-Gewölbe sitzt der legendäre schlafende Riese Holger Danske, der der Sage nach erwacht, wenn Dänemark in höchster Gefahr ist."
+    ]
   },
   {
     "id": "griphsholm_castle",
@@ -877,7 +1147,12 @@
     "stat2_value": "Renaissance",
     "stat3_label": "Lage",
     "stat3_value": "Mälaren",
-    "image": "./castles/griphsholm_castle.jpg"
+    "image": "./castles/griphsholm_castle.jpg",
+    "facts": [
+      "Die leuchtend rote Wasserburg mit ihren vier wuchtigen Rundtürmen liegt auf einer kleinen Insel im See Mälaren.",
+      "Sie beherbergt die staatliche schwedische Porträtsammlung, eine der ältesten und größten der Welt.",
+      "Bekannt in Deutschland durch Kurt Tucholskys Roman 'Schloß Gripsholm' aus dem Jahr 1931."
+    ]
   },
   {
     "id": "nijo_castle",
@@ -893,7 +1168,12 @@
     "stat2_value": "Edo-Zeit",
     "stat3_label": "Lage",
     "stat3_value": "Kyōto",
-    "image": "./castles/nijo_castle.jpg"
+    "image": "./castles/nijo_castle.jpg",
+    "facts": [
+      "Berühmt für seine sogenannten 'Nachtigallenböden' (Uguisubari): Spezielle Holzdielen, die bei jedem Schritt leise quietschen und zwitschern, um Attentäter sofort zu verraten.",
+      "Diente den Tokugawa-Shogunen als prachtvolle Residenz in Kyōto, wenn sie den Kaiser besuchten.",
+      "Im Jahr 1867 verkündete hier der letzte Shogun das Ende des Feudalismus und gab die Macht an den Kaiser zurück."
+    ]
   },
   {
     "id": "inuyama_castle",
@@ -909,7 +1189,12 @@
     "stat2_value": "Japanische Burg",
     "stat3_label": "Lage",
     "stat3_value": "Kiso-Fluss",
-    "image": "./castles/inuyama_castle.jpg"
+    "image": "./castles/inuyama_castle.jpg",
+    "facts": [
+      "Gilt als eine der ältesten noch original erhaltenen Holzburgen Japans; der Hauptturm stammt aus dem frühen 17. Jahrhundert.",
+      "Die Burg war bis ins Jahr 2004 über Jahrhunderte hinweg im ununterbrochenen Privatbesitz der Familie Naruse.",
+      "Von der obersten Etage des Holzturms hat man einen spektakulären Panoramablick über den Kiso-Fluss."
+    ]
   },
   {
     "id": "amber_fort",
@@ -925,7 +1210,12 @@
     "stat2_value": "Rajput / Mogul",
     "stat3_label": "Lage",
     "stat3_value": "Jaipur",
-    "image": "./castles/amber_fort.jpg"
+    "image": "./castles/amber_fort.jpg",
+    "facts": [
+      "Die riesige Palastanlage aus rotem Sandstein und weißem Marmor thront hoch über dem Maota-See in der Nähe von Jaipur.",
+      "Berühmt ist der 'Sheesh Mahal' (Spiegelpalast), dessen Wände mit tausenden winzigen Spiegeln besetzt sind – eine einzige Kerze genügt, um den gesamten Raum funkeln zu lassen.",
+      "Verfügt über ein ausgeklügeltes historisches Kühlungssystem, das Wasser durch kleine Kanäle in den Palast leitete."
+    ]
   },
   {
     "id": "mehrangarh_fort",
@@ -941,7 +1231,12 @@
     "stat2_value": "Rajput-Architektur",
     "stat3_label": "Lage",
     "stat3_value": "Felsplateau",
-    "image": "./castles/mehrangarh_fort.jpg"
+    "image": "./castles/mehrangarh_fort.jpg",
+    "facts": [
+      "Erhebt sich auf einem 125 Meter hohen, senkrechten Felsplateau über der 'Blauen Stadt' Jodhpur.",
+      "Die riesigen Außenmauern sind bis zu 36 Meter hoch und über 21 Meter dick.",
+      "Die Tore der Festung tragen noch heute die sichtbaren Spuren von Kanonenkugeln aus vergangenen Belagerungen."
+    ]
   },
   {
     "id": "burg_guttenberg",
@@ -957,7 +1252,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Neckartal",
-    "image": "./castles/burg_guttenberg.jpg"
+    "image": "./castles/burg_guttenberg.jpg",
+    "facts": [
+      "Sie ist eine der ganz wenigen unzerstörten Stauferburgen in Deutschland und thront hoch über dem Neckartal.",
+      "Seit über 550 Jahren befindet sich die Anlage im Privatbesitz der Familie von Gemmingen-Guttenberg.",
+      "Auf der Burg ist die Deutsche Greifenwarte mit beeindruckenden Flugvorführungen von Adlern, Geiern und Falken beheimatet."
+    ]
   },
   {
     "id": "burg_hornberg",
@@ -973,7 +1273,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Neckartal",
-    "image": "./castles/burg_hornberg.jpg"
+    "image": "./castles/burg_hornberg.jpg",
+    "facts": [
+      "Ist die größte und älteste Burganlage im gesamten Neckartal und wurde erstmals 1184 urkundlich erwähnt.",
+      "Der berühmte Reichsritter Götz von Berlichingen ('Ritter mit der eisernen Hand') kaufte die Burg 1517 und verbrachte dort seine letzten 45 Lebensjahre.",
+      "An den sonnigen Hängen direkt unterhalb der Burgmauern wird bis heute Wein angebaut."
+    ]
   },
   {
     "id": "schloss_ludwigsburg",
@@ -989,7 +1294,12 @@
     "stat2_value": "Barock",
     "stat3_label": "Lage",
     "stat3_value": "Ludwigsburg",
-    "image": "./castles/schloss_ludwigsburg.jpg"
+    "image": "./castles/schloss_ludwigsburg.jpg",
+    "facts": [
+      "Mit insgesamt 452 Zimmern in 18 Gebäuden ist es eine der größten im Original erhaltenen Barockschlossanlagen Europas.",
+      "Es trägt den Beinamen 'Schwäbisches Versailles' und war die Residenz der württembergischen Herzöge und Könige.",
+      "Die umgebende Gartenanlage 'Blühendes Barock' beherbergt den ältesten Märchengarten Deutschlands."
+    ]
   },
   {
     "id": "burg_stahleck",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Bacharach",
-    "image": "./castles/burg_stahleck.jpg"
+    "image": "./castles/burg_stahleck.jpg",
+    "facts": [
+      "Erhebt sich über der Stadt Bacharach im Oberen Mittelrheintal und bietet einen der besten Ausblicke auf das Rheintal.",
+      "Wurde im 17. Jahrhundert zerstört und im frühen 20. Jahrhundert stilgerecht wieder aufgebaut.",
+      "Heute beherbergt die mittelalterliche Anlage eine der bekanntesten und meistbesuchten Jugendherbergen Deutschlands."
+    ]
   },
   {
     "id": "burg_katz",
@@ -1021,7 +1336,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "Sankt Goarshausen",
-    "image": "./castles/burg_katz.jpg"
+    "image": "./castles/burg_katz.jpg",
+    "facts": [
+      "Hieß ursprünglich Burg Neukatzenelnbogen und wurde als Trutzburg gegenüber der benachbarten Burg Maus errichtet.",
+      "Liegt spektakulär auf einem Schieferfelsen direkt oberhalb des Loreleyfelsens im Mittelrheintal.",
+      "Befindet sich heute in japanischem Privatbesitz und ist für die Öffentlichkeit nicht zugänglich."
+    ]
   },
   {
     "id": "pfalzgrafenstein",
@@ -1037,7 +1357,12 @@
     "stat2_value": "Gotik",
     "stat3_label": "Lage",
     "stat3_value": "Rheininsel",
-    "image": "./castles/pfalzgrafenstein.jpg"
+    "image": "./castles/pfalzgrafenstein.jpg",
+    "facts": [
+      "Die außergewöhnliche Zollburg steht mitten im Rhein auf einer schmalen Felseninsel und ähnelt in ihrem Grundriss einem großen Steinschiff.",
+      "Sie wurde nie zerstört und diente über Jahrhunderte als 'Rhein-Mautstation' zur Eintreibung von Schiffszöllen.",
+      "Besonders berühmt wurde sie, als Feldmarschall Blücher hier in der Neujahrsnacht 1813/14 den Rhein mit seiner Armee gegen Napoleon überquerte."
+    ]
   },
   {
     "id": "albrechtsburg",
@@ -1053,7 +1378,12 @@
     "stat2_value": "Spätgotik",
     "stat3_label": "Lage",
     "stat3_value": "Elbe",
-    "image": "./castles/albrechtsburg.jpg"
+    "image": "./castles/albrechtsburg.jpg",
+    "facts": [
+      "Gilt als das erste echte Schloss Deutschlands, da sie nicht primär zur Verteidigung, sondern als repräsentativer Wohnsitz geplant war.",
+      "Von 1710 bis 1863 beherbergte die Albrechtsburg die berühmte Porzellanmanufaktur Meißen – die erste Porzellanfabrik Europas.",
+      "Architektonisch berühmt für ihr kunstvolles, spätgotisches Zellengewölbe."
+    ]
   },
   {
     "id": "burg_kreuzenstein",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Historismus",
     "stat3_label": "Lage",
     "stat3_value": "Korneuburg",
-    "image": "./castles/burg_kreuzenstein.jpg"
+    "image": "./castles/burg_kreuzenstein.jpg",
+    "facts": [
+      "Die heutige Schau- und Museumsburg wurde ab 1874 im romantischen Stil aus echten mittelalterlichen Bauteilen aus ganz Europa zusammengesetzt.",
+      "Hier wurden zahlreiche bekannte Filme gedreht, darunter 'Der letzte Tempelritter' mit Nicolas Cage.",
+      "Die Anlage beherbergt eine der größten und bedeutendsten privaten Waffensammlungen Österreichs."
+    ]
   },
   {
     "id": "bodiam_castle",
@@ -1085,7 +1420,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "East Sussex",
-    "image": "./castles/bodiam_castle.jpg"
+    "image": "./castles/bodiam_castle.jpg",
+    "facts": [
+      "Gilt als Inbegriff der romantischen englischen Wasserburg und liegt vollständig umgeben von einem breiten Wassergraben.",
+      "Wurde 1385 von einem ehemaligen Ritter zur Abwehr einer erwarteten französischen Invasion im Hundertjährigen Krieg erbaut.",
+      "Obwohl die Außenmauern fast völlig intakt sind, ist die Burg im Inneren eine offene Ruine."
+    ]
   },
   {
     "id": "warwick_castle",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Mittelalter",
     "stat3_label": "Lage",
     "stat3_value": "River Avon",
-    "image": "./castles/warwick_castle.jpg"
+    "image": "./castles/warwick_castle.jpg",
+    "facts": [
+      "Ging aus einer hölzernen Festung hervor, die Wilhelm der Eroberer 1068 direkt am Ufer des Flusses Avon errichten ließ.",
+      "Wurde in eine der eindrucksvollsten mittelalterlichen Steinburgen Englands umgebaut und wird heute als historischer Erlebnispark betrieben.",
+      "Auf dem Burggelände steht eines der größten funktionstüchtigen mittelalterlichen Belagerungsgeschütze (Trebuchet) der Welt."
+    ]
   },
   {
     "id": "chateau_de_blois",
@@ -1117,7 +1462,12 @@
     "stat2_value": "Renaissance / Gotik",
     "stat3_label": "Lage",
     "stat3_value": "Loiretal",
-    "image": "./castles/chateau_de_blois.jpg"
+    "image": "./castles/chateau_de_blois.jpg",
+    "facts": [
+      "Vereint an vier Flügeln rund um den Innenhof vier verschiedene Baustile (Gotik, Flamboyant-Gotik, Renaissance und Klassizismus) in einem einzigen Bauwerk.",
+      "Das bekannteste Merkmal ist die reich verzierte, freistehende Wendeltreppe von König Franz I. im Innenhof.",
+      "In den Gemächern des Schlosses fand 1588 der berühmte politische Mord am Herzog von Guise statt."
+    ]
   },
   {
     "id": "schloss_nymphenburg",
@@ -1133,6 +1483,11 @@
     "stat2_value": "Barock",
     "stat3_label": "Lage",
     "stat3_value": "München",
-    "image": "./castles/schloss_nymphenburg.jpg"
+    "image": "./castles/schloss_nymphenburg.jpg",
+    "facts": [
+      "Diente den bayerischen Kurfürsten und Königen der Wittelsbacher als prachtvolle Sommerresidenz in München.",
+      "Mit einer Breite von rund 632 Metern ist die Hauptfassade sogar breiter als die des berühmten Schlosses von Versailles.",
+      "In einem Seitenflügel befindet sich die weltberühmte 'Schönheitengalerie' von König Ludwig I. mit 36 Porträts von Frauen."
+    ]
   }
 ]

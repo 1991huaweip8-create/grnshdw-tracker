@@ -13,7 +13,12 @@
     "stat2_value": "1818",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/wanderer_above_the_sea_of_fog.jpg"
+    "image": "./art/wanderer_above_the_sea_of_fog.jpg",
+    "facts": [
+      "Das Gemälde entstand nicht vor Ort, sondern als Collage aus Skizzen verschiedener Felsen der Sächsischen Schweiz.",
+      "Es gilt als eines der bekanntesten Beispiele für die Rückenfigur, die den Betrachter direkt in die Szene hineinzieht.",
+      "Hängt heute in der Hamburger Kunsthalle."
+    ]
   },
   {
     "id": "the_starry_night",
@@ -29,7 +34,12 @@
     "stat2_value": "1889",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/the_starry_night.jpg"
+    "image": "./art/the_starry_night.jpg",
+    "facts": [
+      "Entstand während Van Goghs Aufenthalt in der Nervenheilanstalt Saint-Rémy-de-Provence und zeigt den Ausblick seines Fensters.",
+      "Das Dorf im Vordergrund existiert so nicht in Südfrankreich, sondern basiert auf Erinnerungen an seine niederländische Heimat.",
+      "Physiker entdeckten, dass die Wirbel im Himmel überraschend genau mathematischen Modellen von Turbulenzen entsprechen."
+    ]
   },
   {
     "id": "great_wave_off_kanagawa",
@@ -45,7 +55,12 @@
     "stat2_value": "1831",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Ukiyo-e",
-    "image": "./art/great_wave_off_kanagawa.jpg"
+    "image": "./art/great_wave_off_kanagawa.jpg",
+    "facts": [
+      "Kein Gemälde, sondern ein Farbholzschnitt, von dem ursprünglich tausende Abzüge hergestellt wurden.",
+      "Nutzt das damals brandneue, aus Europa importierte synthetische Pigment Preußischblau.",
+      "Erster Druck aus Hokusais berühmter Serie '36 Ansichten des Berges Fuji'."
+    ]
   },
   {
     "id": "mona_lisa",
@@ -61,7 +76,12 @@
     "stat2_value": "1503–1519",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Hochrenaissance",
-    "image": "./art/mona_lisa.jpg"
+    "image": "./art/mona_lisa.jpg",
+    "facts": [
+      "Auf Pappelholz gemalt, nicht auf Leinwand – weshalb sie extrem empfindlich gegenüber Luftfeuchtigkeit ist.",
+      "Ihr mysteriöser Ruhm explodierte erst 1911, als sie von einem italienischen Handwerker aus dem Louvre gestohlen wurde.",
+      "Nutzt die Sfumato-Technik (weiche, rauchige Übergänge ohne harte Linien) für das berühmte Lächeln."
+    ]
   },
   {
     "id": "creation_of_adam",
@@ -77,7 +97,12 @@
     "stat2_value": "1511",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Hochrenaissance",
-    "image": "./art/creation_of_adam.jpg"
+    "image": "./art/creation_of_adam.jpg",
+    "facts": [
+      "Teil eines monumentalen Deckenfreskos in der Sixtinischen Kapelle, das Michelangelo größtenteils im Stehen auf einem Gerüst malte.",
+      "Einige Medizinhistoriker vermuten, dass das rote Tuch hinter Gott exakt die Form eines menschlichen Gehirns nachbildet.",
+      "Die Finger von Gott und Adam berühren sich nicht – die minimale Lücke erzeugt die zentrale Bildspannung."
+    ]
   },
   {
     "id": "girl_with_a_pearl_earring",
@@ -93,7 +118,12 @@
     "stat2_value": "1665",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/girl_with_a_pearl_earring.jpg"
+    "image": "./art/girl_with_a_pearl_earring.jpg",
+    "facts": [
+      "Kein klassisches Porträt einer realen Person, sondern eine sogenannte 'Tronie' – eine Charakterstudie eines idealisierten Gesichts.",
+      "Die riesige Perle ist physikalisch unmöglich und besteht auf der Leinwand lediglich aus zwei kleinen weißen Pinselstrichen.",
+      "Für den leuchtend blauen Turban nutzte Vermeer teures Ultramarin aus gemahlenem Lapislazuli."
+    ]
   },
   {
     "id": "the_scream",
@@ -109,7 +139,12 @@
     "stat2_value": "1893",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Expressionismus",
-    "image": "./art/the_scream.jpg"
+    "image": "./art/the_scream.jpg",
+    "facts": [
+      "Munch fertigte insgesamt vier Versionen an (zwei Gemälde, zwei Pastelle) sowie eine Lithografie.",
+      "Die Figur schreit laut Munch nicht selbst, sondern hält sich die Ohren zu, um einen 'Schrei der Natur' zu ertragen.",
+      "Der blutrote Himmel wurde vermutlich durch den Ausbruch des Vulkans Krakatau 1883 in Indonesien inspiriert."
+    ]
   },
   {
     "id": "monk_by_the_sea",
@@ -125,7 +160,12 @@
     "stat2_value": "1808–1810",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/monk_by_the_sea.jpg"
+    "image": "./art/monk_by_the_sea.jpg",
+    "facts": [
+      "Brach radikal mit der damaligen Landschaftsmalerei: Über vier Fünftel des Bildes bestehen nur aus leerem Himmel.",
+      "Die winzige Mönchsfigur war ursprünglich deutlich größer, wurde von Friedrich aber mehrfach übermalt.",
+      "Hängt zusammen mit seinem Gegenstück 'Abtei im Eichwald' in der Alten Nationalgalerie in Berlin."
+    ]
   },
   {
     "id": "the_sea_of_ice",
@@ -141,7 +181,12 @@
     "stat2_value": "1823–1824",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/the_sea_of_ice.jpg"
+    "image": "./art/the_sea_of_ice.jpg",
+    "facts": [
+      "Wird auch als 'Die gescheiterte Hoffnung' bezeichnet, nach einem tatsächlich verschollenen früheren Gemälde Friedrichs.",
+      "Inspiriert von William Edward Parrys Polarexpedition 1819/20, die im Packeis eingeschlossen wurde.",
+      "Die Eisschollen im Vordergrund malte Friedrich nach Studien der zugefrorenen Elbe bei Dresden."
+    ]
   },
   {
     "id": "the_night_watch",
@@ -157,7 +202,12 @@
     "stat2_value": "1642",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/the_night_watch.jpg"
+    "image": "./art/the_night_watch.jpg",
+    "facts": [
+      "Der Titel ist historisch falsch: Das Bild zeigt eine Tagszene, die über Jahrhunderte durch Schmutz und dunklen Firnis nachdunkelte.",
+      "Wurde 1715 an allen vier Seiten beschnitten, damit es im Amsterdamer Rathaus zwischen zwei Türen passte.",
+      "Misst heute noch gewaltige 3,63 × 4,37 Meter und gilt als Hauptwerk des Goldenen Zeitalters der Niederlande."
+    ]
   },
   {
     "id": "the_kiss_klimt",
@@ -173,7 +223,12 @@
     "stat2_value": "1907–1908",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Jugendstil",
-    "image": "./art/the_kiss_klimt.jpg"
+    "image": "./art/the_kiss_klimt.jpg",
+    "facts": [
+      "Enthält echtes Blattgold und Blattsilber, was dem Werk einen ikonischen, flächigen Schimmer verleiht.",
+      "Teil von Klimts sogenannter 'Goldener Periode', inspiriert von byzantinischen Mosaiken in Ravenna.",
+      "Der österreichische Staat kaufte das Bild 1908 direkt aus der Ausstellung, noch bevor es überhaupt fertiggestellt war."
+    ]
   },
   {
     "id": "persistence_of_memory",
@@ -189,7 +244,12 @@
     "stat2_value": "1931",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Surrealismus",
-    "image": "./art/persistence_of_memory.jpg"
+    "image": "./art/persistence_of_memory.jpg",
+    "facts": [
+      "Trotz seines weltweiten Ruhms ist das Original überraschend winzig: Es misst nur 24 × 33 Zentimeter.",
+      "Die schmelzenden Uhren sollen laut Dalí von einem weichen Camembert-Käse in der Sonne inspiriert worden sein.",
+      "Die Landschaft im Hintergrund zeigt die Küste von Port Lligat in Katalonien, Dalís Heimat."
+    ]
   },
   {
     "id": "chalk_cliffs_on_ruegen",
@@ -205,7 +265,12 @@
     "stat2_value": "1818",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/chalk_cliffs_on_ruegen.jpg"
+    "image": "./art/chalk_cliffs_on_ruegen.jpg",
+    "facts": [
+      "Entstand kurz nach Friedrichs Hochzeit und wird oft als allegorische Darstellung der drei christlichen Tugenden gedeutet.",
+      "Die Komposition kombiniert reale Studien der Wissower Klinken auf Rügen mit frei erfundenen Bildausschnitten.",
+      "Hängt heute im Museum Oskar Reinhart in Winterthur (Schweiz)."
+    ]
   },
   {
     "id": "abbey_in_the_oakwood",
@@ -221,7 +286,12 @@
     "stat2_value": "1809–1810",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/abbey_in_the_oakwood.jpg"
+    "image": "./art/abbey_in_the_oakwood.jpg",
+    "facts": [
+      "Zeigt einen Trauerzug von Mönchen, die einen Sarg in die Ruine der gotischen Abtei Eldena bei Greifswald tragen.",
+      "Entstand als direktes Gegenstück zu 'Der Mönch am Meer' und wurde von König Friedrich Wilhelm III. von Preußen gekauft.",
+      "Die kahlen Eichen symbolisieren Tod und Vergänglichkeit, während die Mondsichel am Himmel Hoffnung andeutet."
+    ]
   },
   {
     "id": "the_stages_of_life",
@@ -237,7 +307,12 @@
     "stat2_value": "1835",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/the_stages_of_life.jpg"
+    "image": "./art/the_stages_of_life.jpg",
+    "facts": [
+      "Die fünf Schiffe im Meer entsprechen exakt den fünf Personen am Strand in den verschiedenen Lebensaltern.",
+      "Die beiden Kinder halten eine schwedische Flagge – Friedrichs Geburtsstadt Greifswald gehörte bis 1815 zu Schweden.",
+      "Gilt als das persönliche Vermächtnis des Künstlers, der wenige Jahre nach der Fertigstellung starb."
+    ]
   },
   {
     "id": "impression_sunrise",
@@ -253,7 +328,12 @@
     "stat2_value": "1872",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/impression_sunrise.jpg"
+    "image": "./art/impression_sunrise.jpg",
+    "facts": [
+      "Gab der gesamten Kunstbewegung des Impressionismus ihren Namen – ursprünglich als spöttische Kritik eines Journalisten.",
+      "Zeigt den Hafen von Le Havre, Monet malte die Szene an einem nebligen Morgen direkt aus seinem Hotelzimmer.",
+      "Die orangefarbene Sonne hat dieselbe Helligkeit wie der graue Himmel daneben, was ihr einen pulsierenden Effekt verleiht."
+    ]
   },
   {
     "id": "water_lilies_monet",
@@ -269,7 +349,12 @@
     "stat2_value": "1897–1926",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/water_lilies_monet.jpg"
+    "image": "./art/water_lilies_monet.jpg",
+    "facts": [
+      "Umfasst rund 250 Ölgemälde, die Monet in den letzten 30 Jahren seines Lebens in seinem eigenen Garten in Giverny malte.",
+      "Durch einen fortschreitenden Grauen Star veränderte sich Monets Farbwahrnehmung, sodass späte Werke oft rötlicher wirken.",
+      "Viele der Großformate sind heute in der Pariser Orangerie in zwei ovalen Räumen rundum ausgestellt."
+    ]
   },
   {
     "id": "starry_night_over_the_rhone",
@@ -285,7 +370,12 @@
     "stat2_value": "1888",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/starry_night_over_the_rhone.jpg"
+    "image": "./art/starry_night_over_the_rhone.jpg",
+    "facts": [
+      "Van Gogh malte das Bild tatsächlich nachts direkt am Flussufer, beleuchtet nur durch das Licht der Gaslaternen.",
+      "Der Große Wagen am Himmel ist anatomisch nicht ganz korrekt ausgerichtet, sondern künstlerisch platziert.",
+      "Wurde ein Jahr vor der noch berühmteren 'Sternennacht' in Saint-Rémy fertiggestellt."
+    ]
   },
   {
     "id": "cafe_terrace_at_night",
@@ -301,7 +391,12 @@
     "stat2_value": "1888",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/cafe_terrace_at_night.jpg"
+    "image": "./art/cafe_terrace_at_night.jpg",
+    "facts": [
+      "Das erste Werk, in dem Van Gogh einen sternenklaren Nachthimmel mit leuchtenden Farben malte.",
+      "Verwendet keinerlei schwarze Farbe – selbst der tiefe Nachthimmel besteht aus Schichten von Blau, Violett und Grün.",
+      "Das Café in Arles existiert bis heute und wurde später in 'Café Van Gogh' umbenannt."
+    ]
   },
   {
     "id": "the_hay_wain",
@@ -317,7 +412,12 @@
     "stat2_value": "1821",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/the_hay_wain.jpg"
+    "image": "./art/the_hay_wain.jpg",
+    "facts": [
+      "Zeigt eine reale Mühle am Fluss Stour in Suffolk, die heute noch steht und als 'Flatford Mill' bekannt ist.",
+      "Brach mit der Tradition, weil Constable das Alltägliche und Ländliche genauso monumental malte wie historische Schlachten.",
+      "Gewann 1824 beim Pariser Salon eine Goldmedaille und beeinflusste französische Maler wie Delacroix massiv."
+    ]
   },
   {
     "id": "fighting_temeraire",
@@ -333,7 +433,12 @@
     "stat2_value": "1839",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/fighting_temeraire.jpg"
+    "image": "./art/fighting_temeraire.jpg",
+    "facts": [
+      "Die HMS Temeraire spielte eine heldenhafte Rolle in der Schlacht von Trafalgar (1805), wurde hier aber zum Abwracken geschleppt.",
+      "Symbolisiert den Übergang von der Ära der stolzen Segelschiffe zur neuen, rauchigen Dampfschifffahrt.",
+      "Wurde 2005 in einer großen BBC-Umfrage zum beliebtesten Gemälde Großbritanniens gewählt."
+    ]
   },
   {
     "id": "rain_steam_and_speed",
@@ -349,7 +454,12 @@
     "stat2_value": "1844",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/rain_steam_and_speed.jpg"
+    "image": "./art/rain_steam_and_speed.jpg",
+    "facts": [
+      "Eines der ersten bedeutenden Kunstwerke, das die Industrialisierung und eine Eisenbahn dynamisch in Szene setzt.",
+      "Rechts neben der Brücke ist ein kleiner Hase zu erkennen, der vor dem herannahenden Zug davonrennt.",
+      "Turner soll während eines echten Unwetters seinen Kopf aus dem Zugfenster gehalten haben, um die Atmosphäre einzufangen."
+    ]
   },
   {
     "id": "isle_of_the_dead",
@@ -365,7 +475,12 @@
     "stat2_value": "1880–1886",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Symbolismus",
-    "image": "./art/isle_of_the_dead.jpg"
+    "image": "./art/isle_of_the_dead.jpg",
+    "facts": [
+      "Böcklin malte zwischen 1880 und 1886 insgesamt fünf verschiedene Versionen dieses Motivs.",
+      "Wurde im frühen 20. Jahrhundert extrem populär und hing als Kunstdruck in unzähligen deutschen Wohnzimmern.",
+      "Inspirierte Sergei Rachmaninow zu seiner gleichnamigen sinfonischen Dichtung aus dem Jahr 1909."
+    ]
   },
   {
     "id": "the_oxbow",
@@ -381,7 +496,12 @@
     "stat2_value": "1836",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Hudson River School",
-    "image": "./art/the_oxbow.jpg"
+    "image": "./art/the_oxbow.jpg",
+    "facts": [
+      "Teilt die Leinwand diagonal in zwei Welten: links eine wilde, stürmische Natur, rechts kultiviertes Farmland.",
+      "Ein kleines Selbstporträt von Thomas Cole mit Staffelei und Sonnenschirm ist im unteren Vordergrund versteckt.",
+      "Der Name beschreibt die charakteristische U-förmige Flussschleife des Connecticut River in Massachusetts."
+    ]
   },
   {
     "id": "course_of_empire_destruction",
@@ -397,7 +517,12 @@
     "stat2_value": "1836",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/course_of_empire_destruction.jpg"
+    "image": "./art/course_of_empire_destruction.jpg",
+    "facts": [
+      "Das vierte von insgesamt fünf Gemälden, die den Aufstieg und Fall einer fiktiven Zivilisation darstellen.",
+      "Der exakt gleiche markante Felsen im Hintergrund dient in allen fünf Bildern als Orientierungspunkt.",
+      "Wird oft als Warnung vor imperialer Überheblichkeit und der Dekadenz großer Städte interpretiert."
+    ]
   },
   {
     "id": "among_the_sierra_nevada",
@@ -413,7 +538,12 @@
     "stat2_value": "1868",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Hudson River School",
-    "image": "./art/among_the_sierra_nevada.jpg"
+    "image": "./art/among_the_sierra_nevada.jpg",
+    "facts": [
+      "Obwohl es Kalifornien zeigt, malte Bierstadt das gigantische Werk (1,8 × 3 m) komplett in seinem Atelier in Rom.",
+      "Nutzt dramatisches Licht (Luminismus), um den amerikanischen Westen als unberührtes, gelobtes Land zu inszenieren.",
+      "Sollte in Europa gezielt reiche Käufer und Auswanderer für die Schönheit Amerikas begeistern."
+    ]
   },
   {
     "id": "der_watzmann",
@@ -429,7 +559,12 @@
     "stat2_value": "1824–1825",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/der_watzmann.jpg"
+    "image": "./art/der_watzmann.jpg",
+    "facts": [
+      "Friedrich war selbst nie in den Alpen – er stützte sich auf eine Aquarellskizze eines befreundeten Schülers.",
+      "Für den Vordergrund nutzte er Felsstudien aus dem deutlich niedrigeren Harz in Norddeutschland.",
+      "Gilt als Paradebeispiel für das romantische Gefühl des 'Erhabenen' angesichts unüberwindbarer Naturgewalten."
+    ]
   },
   {
     "id": "the_ninth_wave",
@@ -445,7 +580,12 @@
     "stat2_value": "1850",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/the_ninth_wave.jpg"
+    "image": "./art/the_ninth_wave.jpg",
+    "facts": [
+      "Bezieht sich auf eine alte Seefahrerlegende, wonach in einem Sturm immer die neunte Welle die größte und tödlichste ist.",
+      "Aiwasowski war berühmt dafür, Wellen und Lichtbrechung extrem realistisch aus dem Gedächtnis zu malen.",
+      "Eines der bekanntesten Gemälde im Staatlichen Russischen Museum in Sankt Petersburg."
+    ]
   },
   {
     "id": "school_of_athens",
@@ -461,7 +601,12 @@
     "stat2_value": "1509–1511",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Hochrenaissance",
-    "image": "./art/school_of_athens.jpg"
+    "image": "./art/school_of_athens.jpg",
+    "facts": [
+      "In der Bildmitte stehen Platon (zeigt nach oben zur Ideenwelt) und Aristoteles (zeigt zur Erde zur Empirie).",
+      "Raffael verewigte sich selbst als jungen Mann mit schwarzer Kappe ganz rechts im Bild, der direkt den Betrachter ansieht.",
+      "Leonardo da Vinci soll als Vorbild für das Gesicht von Platon gedient haben, Michelangelo für Heraklit."
+    ]
   },
   {
     "id": "liberty_leading_the_people",
@@ -477,7 +622,12 @@
     "stat2_value": "1830",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/liberty_leading_the_people.jpg"
+    "image": "./art/liberty_leading_the_people.jpg",
+    "facts": [
+      "Erinnert an die Julirevolution von 1830 in Paris, nicht an die größere Französische Revolution von 1789.",
+      "Die Personifikation der Freiheit (Marianne) trägt die phrygische Mütze als Symbol der Befreiung von Sklaverei.",
+      "Der französische Staat kaufte das Bild, entfernte es aber bald wieder aus Angst vor neuen Aufständen aus der Öffentlichkeit."
+    ]
   },
   {
     "id": "raft_of_the_medusa",
@@ -493,7 +643,12 @@
     "stat2_value": "1818–1819",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/raft_of_the_medusa.jpg"
+    "image": "./art/raft_of_the_medusa.jpg",
+    "facts": [
+      "Basiert auf einem realen Schiffsunglück 1816, bei dem 147 Menschen auf einem provisorischen Floß trieben; nur 15 überlebten.",
+      "Um die Leichen und Verzweifelten authentisch zu malen, besuchte Géricault Leichenschauhäuser und ließ sich das Floß nachbauen.",
+      "Der Bildaufbau bildet zwei Pyramiden: eine der Hoffnung (rechts zum Horizont) und eine der Verzweiflung (links)."
+    ]
   },
   {
     "id": "birth_of_venus",
@@ -509,7 +664,12 @@
     "stat2_value": "1485",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Frührenaissance",
-    "image": "./art/birth_of_venus.jpg"
+    "image": "./art/birth_of_venus.jpg",
+    "facts": [
+      "Eines der ersten monumentalen Gemälde seit der Antike, das einen weiblichen Akt ohne religiösen Hintergrund zeigt.",
+      "Gemalt mit Tempera auf Leinwand – im Florenz des 15. Jahrhunderts wurde sonst fast ausschließlich auf Holz gemalt.",
+      "Die Anatomie der Venus ist bewusst stilisiert: Ihr linker Arm ist unnatürlich lang und die Schulter stark abfallend."
+    ]
   },
   {
     "id": "las_meninas",
@@ -525,7 +685,12 @@
     "stat2_value": "1656",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/las_meninas.jpg"
+    "image": "./art/las_meninas.jpg",
+    "facts": [
+      "Zeigt den Maler Velázquez selbst bei der Arbeit an einem riesigen Bild – der König und die Königin sind nur im Spiegel hinten zu sehen.",
+      "Durch diesen raffinierten Perspektivtrick steht der Betrachter exakt an der Position des spanischen Königspaares.",
+      "Das rote Kreuz auf Velázquez' Brust (Santiagoorden) wurde erst Jahre später nach seiner Ernennung ergänzt."
+    ]
   },
   {
     "id": "the_tower_of_babel",
@@ -541,7 +706,12 @@
     "stat2_value": "1563",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Renaissance",
-    "image": "./art/the_tower_of_babel.jpg"
+    "image": "./art/the_tower_of_babel.jpg",
+    "facts": [
+      "Bruegel malte mindestens drei Versionen dieses Motivs; diese Wiener Fassung ist die größte und bekannteste.",
+      "Die Architektur erinnert stark an das römische Kolosseum, das Bruegel auf seiner Italienreise selbst gesehen hatte.",
+      "Bei genauem Hinsehen erkennt man bereits erste Einstürze an den unteren Etagen durch mangelnde Baukunst."
+    ]
   },
   {
     "id": "hunters_in_the_snow",
@@ -557,7 +727,12 @@
     "stat2_value": "1565",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Renaissance",
-    "image": "./art/hunters_in_the_snow.jpg"
+    "image": "./art/hunters_in_the_snow.jpg",
+    "facts": [
+      "Gehört zu einer Serie von sechs Monatsbildern, die das ländliche Leben im Jahresverlauf zeigten.",
+      "Die Rückkehr der Jäger mit nur einem einzigen Fuchs symbolisiert einen kargen, harten Winter.",
+      "Vorbild für unzählige spätere Winterlandschaften und sogar Szenen in Filmen von Andrei Tarkowski."
+    ]
   },
   {
     "id": "the_garden_of_earthly_delights",
@@ -573,7 +748,12 @@
     "stat2_value": "1490–1510",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Renaissance",
-    "image": "./art/the_garden_of_earthly_delights.jpg"
+    "image": "./art/the_garden_of_earthly_delights.jpg",
+    "facts": [
+      "Ein Triptychon (dreiteiliger Altar): Geschlossen zeigt es die Erschaffung der Welt, geöffnet Paradies, sündiges Leben und Hölle.",
+      "Der rechte Flügel (die Hölle) ist voller bizarrer Folterinstrumente, darunter riesige Musikinstrumente und ein menschenfressender Vogel.",
+      "Die genaue Bedeutung der hunderten surrealen Figuren und riesigen Früchte ist bis heute unter Kunsthistorikern umstritten."
+    ]
   },
   {
     "id": "guernica",
@@ -589,7 +769,12 @@
     "stat2_value": "1937",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Kubismus",
-    "image": "./art/guernica.jpg"
+    "image": "./art/guernica.jpg",
+    "facts": [
+      "Reaktion auf die Zerstörung der baskischen Stadt Guernica durch deutsche und italienische Bomber am 26. April 1937.",
+      "Picasso verfügte, dass das Gemälde erst nach dem Ende der Franco-Diktatur und der Rückkehr der Demokratie nach Spanien kommen darf.",
+      "Bewusst in Schwarz, Weiß und Grautönen gehalten, um an die nüchternen Zeitungsfotos jener Zeit zu erinnern."
+    ]
   },
   {
     "id": "two_men_contemplating_the_moon",
@@ -605,7 +790,12 @@
     "stat2_value": "1819–1820",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/two_men_contemplating_the_moon.jpg"
+    "image": "./art/two_men_contemplating_the_moon.jpg",
+    "facts": [
+      "Friedrich malte insgesamt drei Versionen dieses Motivs; bei der letzten ersetzte er einen Mann durch seine Frau.",
+      "Die Männer tragen altdeutsche Tracht, die damals als politisches Zeichen für nationale Freiheit und gegen die Restauration verboten war.",
+      "Die knorrige Eiche und der Felsen im Vordergrund symbolisieren Festigkeit und Ewigkeit."
+    ]
   },
   {
     "id": "evening_landscape_with_two_men",
@@ -621,7 +811,12 @@
     "stat2_value": "1818",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/evening_landscape_with_two_men.jpg"
+    "image": "./art/evening_landscape_with_two_men.jpg",
+    "facts": [
+      "Obwohl der englische Titel 'Sonnenaufgang' nennt, ist bis heute umstritten, ob die Sonne auf- oder untergeht.",
+      "Zeigt vermutlich Friedrichs Frau Caroline als einsame Rückenfigur in der Natur.",
+      "Typisch für Friedrichs strenge Symmetrie: Die Silhouette der Frau teilt das Bild exakt im Goldenen Schnitt."
+    ]
   },
   {
     "id": "cross_in_the_mountains",
@@ -637,7 +832,12 @@
     "stat2_value": "1808",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/cross_in_the_mountains.jpg"
+    "image": "./art/cross_in_the_mountains.jpg",
+    "facts": [
+      "Löste 1808 einen großen Kunstskandal aus (den 'Ramdohr-Streit'), weil erstmals eine Landschaft als Altarbild genutzt wurde.",
+      "Den vergoldeten Holzrahmen mit christlichen Symbolen entwarf Caspar David Friedrich höchstpersönlich.",
+      "Die fünf von unten nach oben leuchtenden Sonnenstrahlen sollen die Hoffnung im Angesicht des Todes darstellen."
+    ]
   },
   {
     "id": "wheatfield_with_crows",
@@ -653,7 +853,12 @@
     "stat2_value": "1890",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/wheatfield_with_crows.jpg"
+    "image": "./art/wheatfield_with_crows.jpg",
+    "facts": [
+      "Gilt fälschlicherweise oft als Van Goghs letztes Gemälde – er malte danach jedoch noch einige weitere Werke.",
+      "Der gewaltsame Kontrast zwischen dem dunklen Himmel und dem leuchtenden Gelb spiegelt seine innere Zerrissenheit wider.",
+      "Die drei Wege im Feld führen scheinbar ins Nichts oder werden von der Leinwand abgeschnitten."
+    ]
   },
   {
     "id": "wheatfield_with_cypresses",
@@ -669,7 +874,12 @@
     "stat2_value": "1889",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/wheatfield_with_cypresses.jpg"
+    "image": "./art/wheatfield_with_cypresses.jpg",
+    "facts": [
+      "Die markante Zypresse auf der rechten Seite faszinierte Van Gogh so sehr, dass er sie als 'dunklen Fleck in einer sonnigen Landschaft' bezeichnete.",
+      "Entstand im September 1889 nach mehreren Wochen in seiner Zelle in der Anstalt von Saint-Rémy.",
+      "Es existieren drei fast identische Ölfassungen dieses Motivs."
+    ]
   },
   {
     "id": "san_giorgio_maggiore_at_dusk",
@@ -685,7 +895,12 @@
     "stat2_value": "1908",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/san_giorgio_maggiore_at_dusk.jpg"
+    "image": "./art/san_giorgio_maggiore_at_dusk.jpg",
+    "facts": [
+      "Entstand 1908 während Monets einziger Reise nach Venedig, die eigentlich nur als Urlaub geplant war.",
+      "Die Kirche scheint beinahe schwerelos zwischen dem glühenden Himmel und dem spiegelnden Wasser zu schweben.",
+      "Wurde später in zahlreichen Romanen und Filmen als Inbegriff der romantischen Venedig-Ansicht zitiert."
+    ]
   },
   {
     "id": "snow_storm_hannibal",
@@ -701,7 +916,12 @@
     "stat2_value": "1812",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/snow_storm_hannibal.jpg"
+    "image": "./art/snow_storm_hannibal.jpg",
+    "facts": [
+      "Der gebogene dunkle Wirbelsturm erdrückt die winzigen Figuren von Hannibals Armee und den Elefanten im Vordergrund.",
+      "Turner ließ sich von einem echten Schneesturm inspirieren, den er 1810 in Yorkshire erlebte.",
+      "Begleitete das Bild mit einem selbst geschriebenen Gedicht, das den Untergang des Feldherrn beschreibt."
+    ]
   },
   {
     "id": "norham_castle_sunrise",
@@ -717,7 +937,12 @@
     "stat2_value": "1845",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/norham_castle_sunrise.jpg"
+    "image": "./art/norham_castle_sunrise.jpg",
+    "facts": [
+      "Eines von Turners spätesten Werken, das so abstrakt ist, dass die Formen der Burg kaum noch erkennbar sind.",
+      "Die blauen und gelben Farbflächen gelten als direkter Vorläufer des Impressionismus und der abstrakten Malerei.",
+      "Das Gemälde war bei Turners Tod noch unvollendet und hing in seinem Londoner Atelier."
+    ]
   },
   {
     "id": "view_of_toledo",
@@ -733,7 +958,12 @@
     "stat2_value": "1596–1600",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Manierismus",
-    "image": "./art/view_of_toledo.jpg"
+    "image": "./art/view_of_toledo.jpg",
+    "facts": [
+      "Eines der wenigen reinen Landschaftsgemälde der spanischen Renaissance.",
+      "El Greco veränderte die reale Geografie Toledos bewusst, indem er die Kathedrale an eine andere Stelle verschob.",
+      "Der dramatische, fast übernatürliche Gewitterhimmel gilt als typisches Merkmal des Manierismus."
+    ]
   },
   {
     "id": "view_of_delft",
@@ -749,7 +979,12 @@
     "stat2_value": "1660–1661",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/view_of_delft.jpg"
+    "image": "./art/view_of_delft.jpg",
+    "facts": [
+      "Berühmt für seine extrem detaillierte Lichtstimmung und die feinen, perlenartigen Glanzlichter auf dem Wasser.",
+      "Vermeer veränderte die tatsächlichen Proportionen und Abstände der Gebäude, um eine harmonischere Komposition zu erzielen.",
+      "Schriftsteller Marcel Proust bezeichnete das kleine Stück gelbe Mauer rechts als das schönste Detail der gesamten Malerei."
+    ]
   },
   {
     "id": "the_mill_ruisdael",
@@ -765,7 +1000,12 @@
     "stat2_value": "1670",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/the_mill_ruisdael.jpg"
+    "image": "./art/the_mill_ruisdael.jpg",
+    "facts": [
+      "Die gewaltige Windmühle ragt wie ein Denkmal gegen die schweren, heranziehenden Gewitterwolken auf.",
+      "Die dargestellte Mühle wurde später abgerissen; heute steht etwas weiter entfernt ein Nachbau namens 'De Rijn en Lek'.",
+      "Ein Meisterwerk des niederländischen Goldenen Zeitalters in der Kunst der Wolken- und Lichtmalerei."
+    ]
   },
   {
     "id": "landscape_with_the_fall_of_icarus",
@@ -781,7 +1021,12 @@
     "stat2_value": "1558",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Renaissance",
-    "image": "./art/landscape_with_the_fall_of_icarus.jpg"
+    "image": "./art/landscape_with_the_fall_of_icarus.jpg",
+    "facts": [
+      "Der eigentliche Titelheld ist kaum zu finden: Nur Ikarus' zwei winzige Beine ragen rechts unten noch aus dem Meer.",
+      "Alle anderen Figuren (Pflüger, Hirte, Angler) ignorieren das Unglück völlig und gehen ihrer Arbeit nach.",
+      "Heute gehen viele Experten davon aus, dass es sich um eine sehr gute Kopie nach einem verlorenen Original Bruegels handelt."
+    ]
   },
   {
     "id": "barge_haulers_on_the_volga",
@@ -797,7 +1042,12 @@
     "stat2_value": "1870–1873",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Realismus",
-    "image": "./art/barge_haulers_on_the_volga.jpg"
+    "image": "./art/barge_haulers_on_the_volga.jpg",
+    "facts": [
+      "Kritisiert die harte körperliche Arbeit der sogenannten Burlaken, die schwere Schiffe gegen die Strömung zogen.",
+      "Repin reiste eigens an die Wolga, um die Männer aus dem Volk realistisch zu skizzieren und ihre Gesichter zu studieren.",
+      "Der junge Mann in der Mitte richtet sich als einziger auf und schaut nach vorne – ein Symbol der Hoffnung auf Veränderung."
+    ]
   },
   {
     "id": "the_third_of_may_1808",
@@ -813,7 +1063,12 @@
     "stat2_value": "1814",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/the_third_of_may_1808.jpg"
+    "image": "./art/the_third_of_may_1808.jpg",
+    "facts": [
+      "Zeigt die Hinrichtung spanischer Aufständischer durch Napoleons Truppen als Vergeltung für einen Aufstand in Madrid.",
+      "Die weiße Kleidung und die ausgebreiteten Arme des Opfers zitieren bewusst die Kreuzigung Jesu.",
+      "Brach mit der verherrlichenden Schlachtenmalerei und gilt als eines der ersten modernen Antikriegsbilder."
+    ]
   },
   {
     "id": "napoleon_crossing_the_alps",
@@ -829,7 +1084,12 @@
     "stat2_value": "1801",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Klassizismus",
-    "image": "./art/napoleon_crossing_the_alps.jpg"
+    "image": "./art/napoleon_crossing_the_alps.jpg",
+    "facts": [
+      "Reine Propaganda: In Wirklichkeit überquerte Napoleon den Großen St. Bernhard auf einem ruhigen Maultier bei normalem Wetter.",
+      "David malte insgesamt fünf fast identische Versionen dieses Reiterporträts für verschiedene Paläste.",
+      "In die Felsen unten links sind die Namen von Hannibal, Karl dem Großen und Bonaparte eingemeißelt."
+    ]
   },
   {
     "id": "washington_crossing_the_delaware",
@@ -845,7 +1105,12 @@
     "stat2_value": "1851",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/washington_crossing_the_delaware.jpg"
+    "image": "./art/washington_crossing_the_delaware.jpg",
+    "facts": [
+      "Gemalt wurde das amerikanische Nationaldenkmal ausgerechnet in Deutschland – von Emanuel Leutze in Düsseldorf.",
+      "Historisch ungenau: Die Überquerung fand nachts im Dunkeln statt, und Washington stand sicher nicht in einem kleinen Ruderboot.",
+      "Der Rhein bei Düsseldorf diente als Vorbild für den vereisten Fluss Delaware."
+    ]
   },
   {
     "id": "oath_of_the_horatii",
@@ -861,7 +1126,12 @@
     "stat2_value": "1784",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Klassizismus",
-    "image": "./art/oath_of_the_horatii.jpg"
+    "image": "./art/oath_of_the_horatii.jpg",
+    "facts": [
+      "Gilt als Manifest des Klassizismus: Klare Geometrie, strenge Linien und ein kühles, dramatisches Licht.",
+      "Stellt die Pflicht gegenüber dem Staat über die familiäre Liebe – die Männer schwören, die Frauen trauern.",
+      "Das Werk wurde in Frankreich zum inoffiziellen Symbol der beginnenden Französischen Revolution."
+    ]
   },
   {
     "id": "storm_on_the_sea_of_galilee",
@@ -877,7 +1147,12 @@
     "stat2_value": "1633",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/storm_on_the_sea_of_galilee.jpg"
+    "image": "./art/storm_on_the_sea_of_galilee.jpg",
+    "facts": [
+      "Rembrandts einziges bekanntes Seestück (Marinemalerei) – und bis heute spurlos verschwunden.",
+      "Wurde 1990 beim größten Kunstraub der US-Geschichte aus dem Isabella Stewart Gardner Museum in Boston gestohlen.",
+      "Im Boot sind 14 Personen zu sehen statt der biblischen 13: Rembrandt malte sich selbst als einen der Seeleute hinein."
+    ]
   },
   {
     "id": "sunday_afternoon_on_la_grande_jatte",
@@ -893,7 +1168,12 @@
     "stat2_value": "1884–1886",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Pointillismus",
-    "image": "./art/sunday_afternoon_on_la_grande_jatte.jpg"
+    "image": "./art/sunday_afternoon_on_la_grande_jatte.jpg",
+    "facts": [
+      "Seurat setzte das Bild aus Millionen winziger reiner Farbpunkte zusammen (Pointillismus), die sich erst im Auge des Betrachters mischen.",
+      "Der Maler arbeitete über zwei Jahre an diesem Werk und fertigte mehr als 60 Öl- und Zeichnungsstudien an.",
+      "Der breite gepunktete Rahmen ist Teil des Kunstwerks und wurde von Seurat selbst bemalt."
+    ]
   },
   {
     "id": "american_gothic",
@@ -909,7 +1189,12 @@
     "stat2_value": "1930",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Regionalismus",
-    "image": "./art/american_gothic.jpg"
+    "image": "./art/american_gothic.jpg",
+    "facts": [
+      "Die beiden Modelle waren weder Bauern noch ein Ehepaar: Es sind die Schwester des Malers und sein Zahnarzt.",
+      "Das Haus im Hintergrund steht wirklich in Eldon, Iowa, und wurde wegen eines einzigen gotischen Fensters ausgewählt.",
+      "Eines der am häufigsten parodierten Gemälde der gesamten Kunstgeschichte."
+    ]
   },
   {
     "id": "nighthawks",
@@ -925,7 +1210,12 @@
     "stat2_value": "1942",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Realismus",
-    "image": "./art/nighthawks.jpg"
+    "image": "./art/nighthawks.jpg",
+    "facts": [
+      "Zeigt ein fiktives Diner in Greenwich Village, New York – inspiriert von einem realen Lokal, das es heute nicht mehr gibt.",
+      "Es ist auffällig, dass das Diner auf dem Bild keine erkennbare Eingangstür nach außen besitzt.",
+      "Die grelle Leuchtstoffröhre war 1942 eine brandneue Erfindung und verstärkt das Gefühl urbaner Isolation."
+    ]
   },
   {
     "id": "the_sleeping_gypsy",
@@ -941,7 +1231,12 @@
     "stat2_value": "1897",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Naive Kunst",
-    "image": "./art/the_sleeping_gypsy.jpg"
+    "image": "./art/the_sleeping_gypsy.jpg",
+    "facts": [
+      "Henri Rousseau war Autodidakt (Zollbeamter) und wurde von Zeitgenossen zunächst wegen seines naiven Stils verspottet.",
+      "Der Löwe greift die Schlafende nicht an, was dem Bild eine traumhafte, zeitlose Ruhe verleiht.",
+      "Später feierten Künstler wie Picasso und die Surrealisten das Werk als Wegbereiter der Moderne."
+    ]
   },
   {
     "id": "boulevard_montmartre_night",
@@ -957,7 +1252,12 @@
     "stat2_value": "1897",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/boulevard_montmartre_night.jpg"
+    "image": "./art/boulevard_montmartre_night.jpg",
+    "facts": [
+      "Teil einer Serie von 14 Ansichten derselben Pariser Straße zu verschiedenen Tages- und Jahreszeiten.",
+      "Das einzige Nachtbild der Serie – Pissarro malte es direkt aus dem Fenster des Grand Hôtel de Russie.",
+      "Wurde erst 1923 berühmt, als es zum ersten Mal öffentlich ausgestellt wurde."
+    ]
   },
   {
     "id": "the_gleaners",
@@ -973,7 +1273,12 @@
     "stat2_value": "1857",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Realismus",
-    "image": "./art/the_gleaners.jpg"
+    "image": "./art/the_gleaners.jpg",
+    "facts": [
+      "Zeigt drei arme Bäuerinnen, die nach der eigentlichen Ernte die übrig gebliebenen Ähren vom Feld aufsammeln.",
+      "Löste bei der Pariser Oberschicht 1857 Empörung aus, weil arme Landarbeiter so groß und würdevoll dargestellt wurden.",
+      "Heute ein Hauptwerk des französischen Realismus im Pariser Musée d'Orsay."
+    ]
   },
   {
     "id": "morning_in_a_pine_forest",
@@ -989,7 +1294,12 @@
     "stat2_value": "1889",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Realismus",
-    "image": "./art/morning_in_a_pine_forest.jpg"
+    "image": "./art/morning_in_a_pine_forest.jpg",
+    "facts": [
+      "Die berühmten Bären wurden nicht von Schischkin selbst gemalt, sondern von seinem Künstlerkollegen Konstantin Sawizki.",
+      "Der Sammler Pawel Tretjakow ließ Sawizkis Signatur später entfernen, da der Stil des Bildes komplett nach Schischkin aussah.",
+      "In Russland ziert das Motiv seit über einem Jahrhundert eine der beliebtesten Schokoladenverpackungen ('Mischka Kosolapy')."
+    ]
   },
   {
     "id": "rye_field_shishkin",
@@ -1005,7 +1315,12 @@
     "stat2_value": "1878",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Realismus",
-    "image": "./art/rye_field_shishkin.jpg"
+    "image": "./art/rye_field_shishkin.jpg",
+    "facts": [
+      "Die mächtigen Kiefern im Weizenfeld symbolisieren in der russischen Malerei Beständigkeit und Heimat.",
+      "Schischkin wurde wegen seiner botanischen Präzision oft als 'Zar des Waldes' bezeichnet.",
+      "Das Bild hängt heute in der Staatlichen Tretjakow-Galerie in Moskau."
+    ]
   },
   {
     "id": "red_fuji",
@@ -1021,7 +1336,12 @@
     "stat2_value": "1830–1832",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Ukiyo-e",
-    "image": "./art/red_fuji.jpg"
+    "image": "./art/red_fuji.jpg",
+    "facts": [
+      "Teil derselben Serie wie 'Die große Welle vor Kanagawa' (36 Ansichten des Berges Fuji).",
+      "Zeigt den Vulkan im Spätsommer, wenn die aufgehende Sonne seine Flanken kurzzeitig tiefrot färbt.",
+      "Gilt durch seine extrem reduzierte, fast abstrakte Formensprache als eines der modernsten Werke der Edo-Zeit."
+    ]
   },
   {
     "id": "heart_of_the_andes",
@@ -1037,7 +1357,12 @@
     "stat2_value": "1859",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Hudson River School",
-    "image": "./art/heart_of_the_andes.jpg"
+    "image": "./art/heart_of_the_andes.jpg",
+    "facts": [
+      "Über drei Meter breit: Bei der Erstausstellung 1859 bekamen Besucher Operngläser, um die mikroskopischen Details zu betrachten.",
+      "Church kombinierte Landschaften aus Ecuador, Kolumbien und Peru zu einer einzigen idealisierten Ideallandschaft.",
+      "Einmalig wurde das Bild in einem riesigen, wie ein Fenster gestalteten Rahmen aus dunklem Holz präsentiert."
+    ]
   },
   {
     "id": "poppy_field_monet",
@@ -1053,7 +1378,12 @@
     "stat2_value": "1873",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/poppy_field_monet.jpg"
+    "image": "./art/poppy_field_monet.jpg",
+    "facts": [
+      "Zeigt Monets Frau Camille und seinen Sohn Jean beim Spaziergang durch die blühenden Felder nahe Argenteuil.",
+      "Die leuchtenden roten Mohnblumen stehen im gezielten Komplementärkontrast zu den kühlen Grüntönen der Wiese.",
+      "Wurde bei der allerersten Impressionisten-Ausstellung 1874 in Paris gezeigt."
+    ]
   },
   {
     "id": "woman_with_a_parasol",
@@ -1069,7 +1399,12 @@
     "stat2_value": "1875",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/woman_with_a_parasol.jpg"
+    "image": "./art/woman_with_a_parasol.jpg",
+    "facts": [
+      "Aus extremer Froschperspektive gemalt, sodass Camille und der Sonnenschirm monumental vor den Wolken aufragen.",
+      "Die raschen, sichtbaren Pinselstriche im Gras und im Kleid vermitteln das Gefühl eines windigen Sommertages.",
+      "Monet fertigte das Gemälde innerhalb weniger Stunden direkt im Freien (en plein air) an."
+    ]
   },
   {
     "id": "the_japanese_footbridge",
@@ -1085,7 +1420,12 @@
     "stat2_value": "1899",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/the_japanese_footbridge.jpg"
+    "image": "./art/the_japanese_footbridge.jpg",
+    "facts": [
+      "Die von Monet selbst entworfene Brücke über seinem Seerosenteich in Giverny existiert bis heute.",
+      "Er malte die Brücke über 15 Mal bei unterschiedlichem Licht – später fast nur noch in abstrakten Rot- und Brauntönen.",
+      "Inspirierte ihn nach eigenen Angaben durch japanische Ukiyo-e-Holzschnitte, die er leidenschaftlich sammelte."
+    ]
   },
   {
     "id": "bedroom_in_arles",
@@ -1101,7 +1441,12 @@
     "stat2_value": "1888",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/bedroom_in_arles.jpg"
+    "image": "./art/bedroom_in_arles.jpg",
+    "facts": [
+      "Van Gogh malte sein einfaches Zimmer in drei fast identischen Versionen, nachdem die erste durch einen Wasserschaden litt.",
+      "Die schiefen Wände entsprechen der tatsächlichen Architektur des Hauses, da der Grundriss trapezförmig war.",
+      "Die ursprünglich violetten Wände sind über die Jahrzehnte durch chemische Alterung der Pigmente hellblau geworden."
+    ]
   },
   {
     "id": "sunflowers_van_gogh",
@@ -1117,7 +1462,12 @@
     "stat2_value": "1888",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/sunflowers_van_gogh.jpg"
+    "image": "./art/sunflowers_van_gogh.jpg",
+    "facts": [
+      "Teil einer Serie von elf Stillleben, die Van Gogh für das Gästezimmer seines Freundes Paul Gauguin malte.",
+      "Er setzte auf das damals neue, instabile Chromgelb, das über die Jahre langsam nachdunkelt.",
+      "Ein Gemälde der Serie erzielte 1987 bei einer Auktion den damaligen Rekordpreis von fast 40 Millionen Dollar."
+    ]
   },
   {
     "id": "mont_sainte_victoire",
@@ -1133,7 +1483,12 @@
     "stat2_value": "1902–1904",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Post-Impressionismus",
-    "image": "./art/mont_sainte_victoire.jpg"
+    "image": "./art/mont_sainte_victoire.jpg",
+    "facts": [
+      "Cézanne malte diesen markanten Kalksteinberg nahe seiner Heimatstadt Aix-en-Provence über 80 Mal.",
+      "In seinen späten Werken löste er die Natur zunehmend in geometrische Würfel und Flächen auf.",
+      "Gilt als direkter Wegbereiter für den Kubismus von Pablo Picasso und Georges Braque."
+    ]
   },
   {
     "id": "the_harvesters_bruegel",
@@ -1149,7 +1504,12 @@
     "stat2_value": "1565",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Renaissance",
-    "image": "./art/the_harvesters_bruegel.jpg"
+    "image": "./art/the_harvesters_bruegel.jpg",
+    "facts": [
+      "Eines der fünf erhaltenen Gemälde aus Bruegels berühmter Jahreszeiten-Serie.",
+      "Zeigt Bauern beim Ausruhen unter einem Birnbaum – ein frühes Beispiel für die ungeschönte Darstellung einfacher Arbeit.",
+      "Die weite, flache Landschaft im Hintergrund vermittelt ein Gefühl von sommerlicher Hitze und Tiefe."
+    ]
   },
   {
     "id": "haystacks_monet",
@@ -1165,7 +1525,12 @@
     "stat2_value": "1890–1891",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Impressionismus",
-    "image": "./art/haystacks_monet.jpg"
+    "image": "./art/haystacks_monet.jpg",
+    "facts": [
+      "Umfasst 25 Bilder derselben Getreideschober direkt vor Monets Haus, gemalt zu völlig unterschiedlichen Tageszeiten.",
+      "Ihm ging es nicht um die Heuhaufen selbst, sondern um die sich ständig verändernde Luft und Lichtstimmung.",
+      "Eines der Werke wurde 2019 für über 110 Millionen Dollar versteigert – ein Rekord für ein Gemälde von Monet."
+    ]
   },
   {
     "id": "dedham_vale",
@@ -1181,7 +1546,12 @@
     "stat2_value": "1802",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/dedham_vale.jpg"
+    "image": "./art/dedham_vale.jpg",
+    "facts": [
+      "Zeigt die ländliche Umgebung von Suffolk, die heute wegen ihm offiziell 'Constable Country' genannt wird.",
+      "Entstand als frühe Ölskizze im Freien, was zu Beginn des 19. Jahrhunderts noch höchst ungewöhnlich war.",
+      "Die Kirchturmspitze im Hintergrund gehört zur St Mary's Church in Dedham."
+    ]
   },
   {
     "id": "autumn_gold_friedrich",
@@ -1197,7 +1567,12 @@
     "stat2_value": "1822",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Romantik",
-    "image": "./art/autumn_gold_friedrich.jpg"
+    "image": "./art/autumn_gold_friedrich.jpg",
+    "facts": [
+      "Die einsame, teilweise abgestorbene Eiche in der Bildmitte symbolisiert Stärke, Vergänglichkeit und Standhaftigkeit.",
+      "Hinter den fernen Bergen ist das schlesische Riesengebirge zu erkennen.",
+      "Hängt heute in der Alten Nationalgalerie in Berlin."
+    ]
   },
   {
     "id": "the_milkmaid_vermeer",
@@ -1213,7 +1588,12 @@
     "stat2_value": "1658–1660",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/the_milkmaid_vermeer.jpg"
+    "image": "./art/the_milkmaid_vermeer.jpg",
+    "facts": [
+      "Vermeer veränderte die Wand im Hintergrund mehrfach: Röntgenaufnahmen zeigen eine übermalte Landkarte und einen Korb.",
+      "Der warme Lichteinfall von links betont die rauen, alltäglichen Texturen von Brot, Krug und Kleidung.",
+      "Gilt als eines der wertvollsten und beliebtesten Exponate des Rijksmuseums in Amsterdam."
+    ]
   },
   {
     "id": "arnolfini_portrait",
@@ -1229,7 +1609,12 @@
     "stat2_value": "1434",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Nordische Renaissance",
-    "image": "./art/arnolfini_portrait.jpg"
+    "image": "./art/arnolfini_portrait.jpg",
+    "facts": [
+      "In dem kleinen konvexen Spiegel an der Rückwand spiegeln sich zwei weitere Personen im Raum – eine davon vermutlich der Maler selbst.",
+      "Über dem Spiegel steht in aufwendiger Schrift auf Latein: 'Johannes van Eyck war hier 1434' – eine Art notarielle Signatur.",
+      "Entgegen einem populären Mythos ist die Frau nicht schwanger, sondern rafft lediglich den schweren Stoff ihres Gewandes."
+    ]
   },
   {
     "id": "the_swing_fragonard",
@@ -1245,7 +1630,12 @@
     "stat2_value": "1767",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Rokoko",
-    "image": "./art/the_swing_fragonard.jpg"
+    "image": "./art/the_swing_fragonard.jpg",
+    "facts": [
+      "Inbegriff des verspielten, galanten Rokoko: Ein versteckter Liebhaber blickt von unten unter das Kleid der Dame.",
+      "Ursprünglich sollte ein anderer Maler den Auftrag annehmen, lehnte ihn aber aus moralischen Bedenken ab.",
+      "Der fliegende Schuh symbolisiert nach damaliger Bildsprache den Verlust der Unschuld."
+    ]
   },
   {
     "id": "the_blue_boy",
@@ -1261,7 +1651,12 @@
     "stat2_value": "1770",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Rokoko",
-    "image": "./art/the_blue_boy.jpg"
+    "image": "./art/the_blue_boy.jpg",
+    "facts": [
+      "Die Identität des Jungen ist nicht abschließend geklärt; vermutlich handelt es sich um Jonathan Buttall, den Sohn eines Eisenwarenhändlers.",
+      "Das Bild ist eine bewusste Antwort auf den Rivalen Joshua Reynolds, der Blau für eine ungeeignete Hauptfarbe hielt.",
+      "Wurde 1921 an einen US-Sammler verkauft und löste in Großbritannien einen großen öffentlichen Aufschrei aus."
+    ]
   },
   {
     "id": "landscape_with_apollo_claude",
@@ -1277,6 +1672,11 @@
     "stat2_value": "1664",
     "stat3_label": "Epoche / Stil",
     "stat3_value": "Barock",
-    "image": "./art/landscape_with_apollo_claude.jpg"
+    "image": "./art/landscape_with_apollo_claude.jpg",
+    "facts": [
+      "Claude Lorrain gilt als der Großmeister der idealisierten Landschaftsmalerei des 17. Jahrhunderts.",
+      "Das Gemälde erzählt die antike Sage von Psyche, die das verzauberte Schloss ihres geliebten Amor betrachtet.",
+      "Die weiche, goldene Lichtstimmung wurde jahrhundertelang von englischen Landschaftsmalern und Gartengestaltern kopiert."
+    ]
   }
 ]

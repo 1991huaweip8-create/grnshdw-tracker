@@ -13,7 +13,12 @@
     "stat2_value": "2.737 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Art-déco-Stahl",
-    "image": "./landmarks/golden_gate_bridge.jpg"
+    "image": "./landmarks/golden_gate_bridge.jpg",
+    "facts": [
+      "Der berühmte Anstrich „International Orange“ diente ursprünglich nur als Grundierung, wurde aber wegen der guten Sichtbarkeit im Nebel beibehalten.",
+      "Ihre beiden Hauptkabel bestehen aus jeweils 27.572 einzelnen Stahldrähten mit einer Gesamtlänge von rund 129.000 Kilometern.",
+      "Bei starkem Wind kann sich die Brückenfahrbahn bis zu 8 Meter zur Seite bewegen."
+    ]
   },
   {
     "id": "viaduc_de_millau",
@@ -29,7 +34,12 @@
     "stat2_value": "2.460 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Höchster Pfeiler 343 m",
-    "image": "./landmarks/viaduc_de_millau.jpg"
+    "image": "./landmarks/viaduc_de_millau.jpg",
+    "facts": [
+      "Mit einer maximalen Pfeilerhöhe von 343 Metern ist die Brücke höher als der Eiffelturm.",
+      "Die Stahlfahrbahn wurde an beiden Talseiten vormontiert und millimetergenau über die Pfeiler geschoben.",
+      "Sie verkürzt die Reisezeit zwischen Paris und dem Mittelmeer auf der A75 erheblich."
+    ]
   },
   {
     "id": "akashi_kaikyo_bridge",
@@ -45,7 +55,12 @@
     "stat2_value": "3.911 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Spannweite 1.991 m",
-    "image": "./landmarks/akashi_kaikyo_bridge.jpg"
+    "image": "./landmarks/akashi_kaikyo_bridge.jpg",
+    "facts": [
+      "Das Kōbe-Erdbeben von 1995 verschob den südlichen Pylon während des Baus um fast einen Meter, weshalb die Konstruktion nachträglich verlängert wurde.",
+      "Ihre 1.991 Meter lange Hauptspannweite war von 1998 bis 2022 die längste der Welt.",
+      "Die Fahrbahn ist so ausgelegt, dass sie Windgeschwindigkeiten von bis zu 286 km/h standhält."
+    ]
   },
   {
     "id": "rakotzbrucke",
@@ -61,7 +76,12 @@
     "stat2_value": "35 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Perfekter Vollkreis-Spiegel",
-    "image": "./landmarks/rakotzbrucke.jpg"
+    "image": "./landmarks/rakotzbrucke.jpg",
+    "facts": [
+      "Die Brücke wurde Mitte des 19. Jahrhunderts von Friedrich Hermann Rötschke als reine Zierbrücke im Azaleen- und Rhododendronpark Kromlau errichtet.",
+      "Durch den exakt halbkreisförmigen Bogen entsteht bei Windstille im Wasser der optische Eindruck eines geschlossenen Kreises.",
+      "Das Betreten der Brücke ist zum Schutz der historischen Basaltkonstruktion streng verboten."
+    ]
   },
   {
     "id": "phare_de_la_jument",
@@ -77,7 +97,12 @@
     "stat2_value": "47 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Sturmwelle im Atlantik",
-    "image": "./landmarks/phare_de_la_jument.jpg"
+    "image": "./landmarks/phare_de_la_jument.jpg",
+    "facts": [
+      "Der Leuchtturm wurde weltberühmt durch ein Foto von Jean Guichard aus dem Jahr 1989, auf dem eine riesige Welle den Turm direkt hinter dem Leuchtturmwärter umschließt.",
+      "Der Turm steht auf einem extrem exponierten Felsriff vor der Insel Ouessant, wo Strömungen bis zu 10 Knoten erreichen.",
+      "Seit 1991 arbeitet das Leuchtfeuer vollautomatisch und ist nicht mehr bemannt."
+    ]
   },
   {
     "id": "tower_bridge",
@@ -93,7 +118,12 @@
     "stat2_value": "244 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Neugotik / Themse",
-    "image": "./landmarks/tower_bridge.jpg"
+    "image": "./landmarks/tower_bridge.jpg",
+    "facts": [
+      "Die beiden Klappflügel (Bascules) wiegen jeweils über 1.000 Tonnen und wurden früher mit Dampfkraft, seit 1976 elektrisch-hydraulisch bewegt.",
+      "Das viktorianische Steinkleid dient nur der Optik und verbirgt eine massive Stahlskelettkonstruktion.",
+      "Die oberen Fußgängerstege wurden 1910 wegen geringer Nutzung geschlossen und 1982 als Aussichtsplattform wiedereröffnet."
+    ]
   },
   {
     "id": "ponte_vecchio",
@@ -109,7 +139,12 @@
     "stat2_value": "84 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Bebaut mit Goldschmieden",
-    "image": "./landmarks/ponte_vecchio.jpg"
+    "image": "./landmarks/ponte_vecchio.jpg",
+    "facts": [
+      "Über den Geschäften verläuft der Vasari-Korridor, ein geheimer Privatgang der Medici-Familie zwischen Palazzo Vecchio und Palazzo Pitti.",
+      "Im Zweiten Weltkrieg blieb sie als einzige Brücke von Florenz von der Sprengung durch deutsche Truppen verschont.",
+      "Ursprünglich waren hier Metzger angesiedelt; erst 1593 wurden sie auf Befehl der Medici durch Goldschmiede ersetzt."
+    ]
   },
   {
     "id": "kapellbrucke",
@@ -125,7 +160,12 @@
     "stat2_value": "205 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Wasserturm & Giebelbilder",
-    "image": "./landmarks/kapellbrucke.jpg"
+    "image": "./landmarks/kapellbrucke.jpg",
+    "facts": [
+      "Die gedeckte Holzbrücke gilt als die älteste erhaltene Fachwerkbrücke Europas.",
+      "Im August 1993 zerstörte ein verheerender Brand rund zwei Drittel der Brücke und der historischen dreieckigen Giebelbilder.",
+      "Der angrenzende achteckige Wasserturm ist sogar noch rund 30 Jahre älter als die Brücke und diente früher als Archiv und Gefängnis."
+    ]
   },
   {
     "id": "sydney_harbour_bridge",
@@ -141,7 +181,12 @@
     "stat2_value": "1.149 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Kleiderbügel-Silhouette",
-    "image": "./landmarks/sydney_harbour_bridge.jpg"
+    "image": "./landmarks/sydney_harbour_bridge.jpg",
+    "facts": [
+      "Wegen ihrer charakteristischen Stahlbogenform wird sie von Einheimischen liebevoll „The Coathanger“ (der Kleiderbügel) genannt.",
+      "Die rund 53.000 Tonnen schwere Stahlkonstruktion wird von über 6 Millionen handgesetzten Nieten zusammengehalten.",
+      "An heißen Sommertagen dehnt sich der Stahlbogen so stark aus, dass er sich in der Mitte um bis zu 18 Zentimeter hebt."
+    ]
   },
   {
     "id": "tower_of_hercules",
@@ -157,7 +202,12 @@
     "stat2_value": "55 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Ältester aktiver Leuchtturm",
-    "image": "./landmarks/tower_of_hercules.jpg"
+    "image": "./landmarks/tower_of_hercules.jpg",
+    "facts": [
+      "Der Turm wurde im späten 1. oder frühen 2. Jahrhundert n. Chr. unter den Römern erbaut und ist der älteste noch aktive Leuchtturm der Welt.",
+      "Seine heutige klassizistische Steinfassade erhielt er erst bei einer umfassenden Restaurierung im Jahr 1791.",
+      "Seit 2009 gehört der 55 Meter hohe Turm zum UNESCO-Weltkulturerbe."
+    ]
   },
   {
     "id": "charles_bridge",
@@ -173,7 +223,12 @@
     "stat2_value": "516 m",
     "stat3_label": "Merkmal",
     "stat3_value": "30 Barockstatuen",
-    "image": "./landmarks/charles_bridge.jpg"
+    "image": "./landmarks/charles_bridge.jpg",
+    "facts": [
+      "Der Legende nach ließ Kaiser Karl IV. dem Mörtel rohe Eier beimischen, um die Brücke extrem widerstandsfähig zu machen.",
+      "Der Grundstein wurde am 9. Juli 1357 exakt um 5:31 Uhr gelegt – eine astrologisch gewählte Palindrom-Zahlenreihe (1-3-5-7-9-7-5-3-1).",
+      "Die meisten der 30 Barockstatuen auf den Brückenbrüstungen sind heute Kopien; die Originale stehen im Prager Nationalmuseum."
+    ]
   },
   {
     "id": "brooklyn_bridge",
@@ -189,7 +244,12 @@
     "stat2_value": "1.825 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Gotische Granittürme",
-    "image": "./landmarks/brooklyn_bridge.jpg"
+    "image": "./landmarks/brooklyn_bridge.jpg",
+    "facts": [
+      "Bei ihrer Eröffnung 1883 war sie die erste Hängebrücke der Welt, die mit Stahlkabeln statt Eisenkabeln gebaut wurde.",
+      "Um die Stabilität zu beweisen, führte der Zirkusdirektor P. T. Barnum 1884 eine Herde von 21 Elefanten über die Brücke.",
+      "Ihre Pfeiler ruhen auf hölzernen Senkkästen (Caissons), bei deren Bau zahlreiche Arbeiter an der damals kaum erforschten Taucherkrankheit erkrankten."
+    ]
   },
   {
     "id": "ponte_dom_luis",
@@ -205,7 +265,12 @@
     "stat2_value": "385 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Zwei Ebenen über Douro",
-    "image": "./landmarks/ponte_dom_luis.jpg"
+    "image": "./landmarks/ponte_dom_luis.jpg",
+    "facts": [
+      "Der Entwurf stammt von Théophile Seyrig, einem langjährigen Geschäftspartner und Schüler von Gustave Eiffel.",
+      "Auf der oberen Ebene verkehrt heute die Stadtbahn Metro do Porto, während die untere Ebene dem Auto- und Fußgängerverkehr dient.",
+      "Mit 172 Metern Spannweite besaß der Bogen bei der Fertigstellung 1886 die größte eiserne Bogenweite der Welt."
+    ]
   },
   {
     "id": "glenfinnan_viaduct",
@@ -221,7 +286,12 @@
     "stat2_value": "380 m",
     "stat3_label": "Merkmal",
     "stat3_value": "21 Bögen, Zugstrecke",
-    "image": "./landmarks/glenfinnan_viaduct.jpg"
+    "image": "./landmarks/glenfinnan_viaduct.jpg",
+    "facts": [
+      "Das Bauwerk ist eines der ersten großen Viadukte Großbritanniens, das vollständig aus Stampfbeton ohne Stahlbewehrung errichtet wurde.",
+      "Weltweite Bekanntheit erlangte es als Kulisse für den Hogwarts-Express in den Harry-Potter-Filmen.",
+      "Die 21 halbkreisförmigen Bögen beschreiben in einer Kurve einen Radius von rund 240 Metern."
+    ]
   },
   {
     "id": "landwasser_viaduct",
@@ -237,7 +307,12 @@
     "stat2_value": "136 m",
     "stat3_label": "Merkmal",
     "stat3_value": "65 m hoch in Felswand",
-    "image": "./landmarks/landwasser_viaduct.jpg"
+    "image": "./landmarks/landwasser_viaduct.jpg",
+    "facts": [
+      "Der nördliche Brückenbogen mündet unmittelbar in eine senkrechte Felswand und direkt in das Portal des Landwassertunnels.",
+      "Die sechs schlanken Kalksteinpfeiler wurden 1901/02 ohne klassisches Holzgerüst mithilfe von Kränen in den Pfeilerkernen hochgezogen.",
+      "Das Viadukt ist ein zentrales Wahrzeichen der Albulabahn und gehört zum UNESCO-Welterbe."
+    ]
   },
   {
     "id": "basteibrucke",
@@ -253,7 +328,12 @@
     "stat2_value": "76,5 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Elbsandsteingebirge",
-    "image": "./landmarks/basteibrucke.jpg"
+    "image": "./landmarks/basteibrucke.jpg",
+    "facts": [
+      "Sie ersetzte 1851 eine hölzerne Vorgängerbrücke und wurde eigens für den aufkommenden Tourismus im Elbsandsteingebirge errichtet.",
+      "Die sieben Bögen spannen sich 40 Meter tief über die Mardertelle und verbinden die Felsformationen mit der ehemaligen Felsenburg Neurathen.",
+      "Das Bauwerk zählt jährlich über eine Million Besucher und ist eines der beliebtesten Fotomotive Deutschlands."
+    ]
   },
   {
     "id": "stari_most",
@@ -269,7 +349,12 @@
     "stat2_value": "28,7 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Osmanische Baukunst",
-    "image": "./landmarks/stari_most.jpg"
+    "image": "./landmarks/stari_most.jpg",
+    "facts": [
+      "Die osmanische Einbogenbrücke aus dem Jahr 1566 wurde im Bosnienkrieg im November 1993 zerstört und 2004 originalgetreu rekonstruiert.",
+      "Traditionell stürzen sich junge Männer der Stadt aus über 20 Metern Höhe in die eiskalte Neretva, um ihren Mut zu beweisen.",
+      "Für den Wiederaufbau wurden Taucher eingesetzt, um originale Steine aus dem Flussbett zu bergen."
+    ]
   },
   {
     "id": "pont_du_gard",
@@ -285,7 +370,12 @@
     "stat2_value": "275 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Römisches Bauwerk, 3 Ebenen",
-    "image": "./landmarks/pont_du_gard.jpg"
+    "image": "./landmarks/pont_du_gard.jpg",
+    "facts": [
+      "Das dreistöckige Aquädukt war Teil einer 50 Kilometer langen römischen Wasserleitung, die täglich bis zu 40.000 Kubikmeter Wasser nach Nîmes leitete.",
+      "Die bis zu 6 Tonnen schweren Kalksteinquader wurden ganz ohne Mörtel allein durch ihr Eigengewicht und exakte Passform zusammengefügt.",
+      "Das Bauwerk hat ein außergewöhnlich geringes Gefälle von im Schnitt nur etwa 34 Zentimetern pro Kilometer."
+    ]
   },
   {
     "id": "kramerbrucke",
@@ -301,7 +391,12 @@
     "stat2_value": "120 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Längste bebaute Brücke",
-    "image": "./landmarks/kramerbrucke.jpg"
+    "image": "./landmarks/kramerbrucke.jpg",
+    "facts": [
+      "Sie ist die längste durchgehend mit Häusern bebaute und bewohnte Brücke Europas.",
+      "Die beiden Häuserzeilen bestehen aus insgesamt 32 Fachwerkhäusern, in denen heute Kunsthandwerker, Galerien und Läden sitzen.",
+      "Da die Häuser eng beieinander stehen, bemerken viele Besucher erst beim Blick durch die schmalen Seitenlücken, dass sie über einen Fluss gehen."
+    ]
   },
   {
     "id": "chain_bridge_budapest",
@@ -317,7 +412,12 @@
     "stat2_value": "375 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Löwenstatuen an Donau",
-    "image": "./landmarks/chain_bridge_budapest.jpg"
+    "image": "./landmarks/chain_bridge_budapest.jpg",
+    "facts": [
+      "Bei ihrer Einweihung 1849 war sie die erste feste Brücke zwischen den damals noch getrennten Städten Buda und Pest.",
+      "Entgegen einer verbreiteten Legende besitzen die steinernen Löwen an den Brückenköpfen durchaus Zungen – man sieht sie nur von oben.",
+      "Im Zweiten Weltkrieg wurde sie gesprengt und 1949, exakt 100 Jahre nach ihrer ersten Eröffnung, wieder eingeweiht."
+    ]
   },
   {
     "id": "forth_bridge",
@@ -333,7 +433,12 @@
     "stat2_value": "2.467 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Rote Stahlkonstruktion",
-    "image": "./landmarks/forth_bridge.jpg"
+    "image": "./landmarks/forth_bridge.jpg",
+    "facts": [
+      "Die gigantische Auslegerbrücke aus dem Jahr 1890 besteht aus über 54.000 Tonnen Stahl und wird von rund 6,5 Millionen Nieten gehalten.",
+      "Wegen der endlosen Instandhaltung entstand die Redewendung „painting the Forth Bridge“ für eine Arbeit, die niemals fertig wird.",
+      "Eine moderne Spezialbeschichtung verlängerte die Wartungsintervalle des charakteristischen oxidroten Anstrichs auf rund 25 Jahre."
+    ]
   },
   {
     "id": "oresund_bridge",
@@ -349,7 +454,12 @@
     "stat2_value": "7.845 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Wechsel in Tunnel",
-    "image": "./landmarks/oresund_bridge.jpg"
+    "image": "./landmarks/oresund_bridge.jpg",
+    "facts": [
+      "Um den Flugverkehr des nahen Flughafens Kopenhagen-Kastrup nicht zu gefährden, endet die Brücke auf der künstlichen Insel Peberholm in einem 4 km langen Tunnel.",
+      "Auf der Insel Peberholm entwickelte sich ohne menschliches Zutun eine völlig eigene Flora und Fauna mit über 500 Pflanzenarten.",
+      "Sie ist die längste kombinierte Straßen- und Eisenbahn-Schrägseilbrücke der Welt."
+    ]
   },
   {
     "id": "bixby_creek_bridge",
@@ -365,7 +475,12 @@
     "stat2_value": "218 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Highway 1 Pazifikküste",
-    "image": "./landmarks/bixby_creek_bridge.jpg"
+    "image": "./landmarks/bixby_creek_bridge.jpg",
+    "facts": [
+      "Die Stahlbeton-Bogenbrücke war bei ihrer Fertigstellung 1932 eine der höchsten Einbogenbrücken ihrer Art weltweit.",
+      "Vor ihrem Bau waren die Bewohner der Region Big Sur im Winter oft wochenlang von der Außenwelt abgeschnitten.",
+      "Für den Bau des Lehrgerüsts wurden rund 700.000 Meter Bauholz verwendet."
+    ]
   },
   {
     "id": "helix_bridge",
@@ -381,7 +496,12 @@
     "stat2_value": "280 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Doppelhelix-DNA-Design",
-    "image": "./landmarks/helix_bridge.jpg"
+    "image": "./landmarks/helix_bridge.jpg",
+    "facts": [
+      "Die weltweit erste Fußgängerbrücke in Form einer doppelten Helix wurde von der Struktur menschlicher DNA inspiriert.",
+      "In den gebogenen Stahlröhren sind farbige LED-Leuchten integriert, die nachts die Basenpaare (C, G, A, T) symbolisieren.",
+      "Fünf auskragende Aussichtsplattformen bieten freie Sicht auf die Skyline von Marina Bay."
+    ]
   },
   {
     "id": "rialtto_bridge",
@@ -397,7 +517,12 @@
     "stat2_value": "48 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Canal Grande",
-    "image": "./landmarks/rialtto_bridge.jpg"
+    "image": "./landmarks/rialtto_bridge.jpg",
+    "facts": [
+      "Nach dem Einsturz mehrerer Holzbrücken entwarf Antonio da Ponte die heutige Steinbrücke – gegen Entwürfe von Größen wie Michelangelo.",
+      "Sie war fast 300 Jahre lang die einzige Fußgängerüberquerung über den Canal Grande in Venedig.",
+      "Das massive Bauwerk ruht auf rund 12.000 tief in den sumpfigen Lagunenboden gerammten Erlenpfählen."
+    ]
   },
   {
     "id": "eddystone_lighthouse",
@@ -413,7 +538,12 @@
     "stat2_value": "49 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Auf offenem Felsriff",
-    "image": "./landmarks/eddystone_lighthouse.jpg"
+    "image": "./landmarks/eddystone_lighthouse.jpg",
+    "facts": [
+      "Der heutige Turm von 1882 ist bereits der vierte Leuchtturm auf diesem gefährlichen Felsriff vor Plymouth.",
+      "Sein Vorgänger, der von John Smeaton gebaute Turm, diente als architektonisches Vorbild für fast alle modernen Wellenbrecher-Leuchttürme.",
+      "Smeatons Turmstumpf steht heute als Denkmal abgebaut und neu errichtet auf dem Festland in Plymouth Hoe."
+    ]
   },
   {
     "id": "phare_du_creach",
@@ -429,7 +559,12 @@
     "stat2_value": "55 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-weiß gestreift",
-    "image": "./landmarks/phare_du_creach.jpg"
+    "image": "./landmarks/phare_du_creach.jpg",
+    "facts": [
+      "Der Leuchtturm auf der Insel Ouessant gilt als eines der lichtstärksten Leuchtfeuer Europas und markiert den Eingang in den Ärmelkanal.",
+      "Im ehemaligen Maschinenhaus des Turms befindet sich heute das französische Museum für Leuchttürme und Seezeichen.",
+      "Seine markante schwarz-weiße Bänderung dient bei Tag und Nebel als unverwechselbares Erkennungsmerkmal."
+    ]
   },
   {
     "id": "bell_rock_lighthouse",
@@ -445,7 +580,12 @@
     "stat2_value": "35 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Ältester Riff-Leuchtturm",
-    "image": "./landmarks/bell_rock_lighthouse.jpg"
+    "image": "./landmarks/bell_rock_lighthouse.jpg",
+    "facts": [
+      "Der Turm gilt als der älteste erhaltene auf einem nur bei Ebbe trockenfallenden Riff erbaute Leuchtturm der Welt.",
+      "Die Bauarbeiten unter Robert Stevenson konnten anfangs nur wenige Stunden am Tag während des Niedrigwassers stattfinden.",
+      "Das Rifffundament ist so stabil, dass die Außenstruktur seit 1811 keine einzige größere Reparatur benötigte."
+    ]
   },
   {
     "id": "rubjerg_knude",
@@ -461,7 +601,12 @@
     "stat2_value": "23 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Wanderdüne, 2019 verschoben",
-    "image": "./landmarks/rubjerg_knude.jpg"
+    "image": "./landmarks/rubjerg_knude.jpg",
+    "facts": [
+      "Um den Turm vor dem Absturz in die erodierende Nordsee-Steilküste zu retten, wurde er im Oktober 2019 in einem Stück auf Schienen um 70 Meter landeinwärts verschoben.",
+      "Der 720 Tonnen schwere Ziegelbau bewegte sich bei der Verschiebung mit einer Geschwindigkeit von rund 12 Metern pro Stunde.",
+      "Eine riesige Wanderdüne hatte das ehemalige Leuchtfeuer ab 1968 so weit verschüttet, dass die Nebengebäude aufgegeben werden mussten."
+    ]
   },
   {
     "id": "pilsum_lighthouse",
@@ -477,7 +622,12 @@
     "stat2_value": "11 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Gelb-rot-gelb geringelt",
-    "image": "./landmarks/pilsum_lighthouse.jpg"
+    "image": "./landmarks/pilsum_lighthouse.jpg",
+    "facts": [
+      "Seinen heutigen Kultstatus erlangte der nur 11 Meter hohe Turm durch den Kinofilm „Otto – Der Außerfriesische“ von 1989.",
+      "Er war nur von 1891 bis 1915 aktiv und wurde danach außer Dienst gestellt, weil sich das Fahrwasser der Ems verlagert hatte.",
+      "Heute dient der markante gelb-rot-gelb geringelte Turm als beliebtes Standesamt der Gemeinde Krummhörn."
+    ]
   },
   {
     "id": "westerheversand",
@@ -493,7 +643,12 @@
     "stat2_value": "40 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Rot-weiß auf Warft",
-    "image": "./landmarks/westerheversand.jpg"
+    "image": "./landmarks/westerheversand.jpg",
+    "facts": [
+      "Der Turm steht zusammen mit zwei ehemaligen Leuchtturmwärterhäusern auf einer 4 Meter hohen künstlichen Warft mitten in den Salzwiesen.",
+      "Sein Stahlmantel besteht aus rund 1.500 vorgefertigten Gusseisenplatten, die mit über 15.000 Schrauben verbunden wurden.",
+      "Er ist eines der bekanntesten Wahrzeichen Norddeutschlands und seit Jahrzehnten beliebtes Postkarten- und Werbemotiv."
+    ]
   },
   {
     "id": "roter_sand",
@@ -509,7 +664,12 @@
     "stat2_value": "30,7 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Tiefsee-Gründung",
-    "image": "./landmarks/roter_sand.jpg"
+    "image": "./landmarks/roter_sand.jpg",
+    "facts": [
+      "Der 1885 errichtete Turm war das weltweit erste Bauwerk, das auf dem offenen Meeresgrund in rund 22 Metern Tiefe per Senkkasten (Caisson) gegründet wurde.",
+      "Stark korrodierte Stahlplatten erforderten 1987 eine aufwendige Ummantelung mit einem Stahlkorsett, um den Einsturz zu verhindern.",
+      "Er steht 30 Seemeilen vor Bremerhaven in der Wesermündung und wurde 1986 außer Dienst gestellt."
+    ]
   },
   {
     "id": "kampen_lighthouse",
@@ -525,7 +685,12 @@
     "stat2_value": "38 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-weißer Turm",
-    "image": "./landmarks/kampen_lighthouse.jpg"
+    "image": "./landmarks/kampen_lighthouse.jpg",
+    "facts": [
+      "Der älteste noch aktive Leuchtturm auf Sylt trägt seinen auffälligen schwarz-weißen Anstrich erst seit 1953 als bessere Tagesmarke.",
+      "Während des Baus 1855/56 bestand sein Licht noch aus einem mehrdochtigen Rübölbrenner mit Fresnel-Linse.",
+      "Mit 38 Metern Höhe überragt er die Heide- und Dünenlandschaft im Herzen der Insel."
+    ]
   },
   {
     "id": "kap_arkona",
@@ -541,7 +706,12 @@
     "stat2_value": "19 m / 35 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Schinkelturm & Ziegelturm",
-    "image": "./landmarks/kap_arkona.jpg"
+    "image": "./landmarks/kap_arkona.jpg",
+    "facts": [
+      "An der Nordspitze Rügens stehen zwei Leuchttürme direkt nebeneinander: der kleinere, 1827 von Karl Friedrich Schinkel entworfene Backsteinturm und der größere Ziegelturm von 1902.",
+      "Der Schinkelturm ist der zweitälteste erhaltene Leuchtturm an der deutschen Ostseeküste.",
+      "Wegen der fortschreitenden Küstenerosion an der Steilküste wird der alte Turm heute als Standesamt und Museum genutzt."
+    ]
   },
   {
     "id": "neuwerk_lighthouse",
@@ -557,7 +727,12 @@
     "stat2_value": "39 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Ältestes Bauwerk Hamburgs",
-    "image": "./landmarks/neuwerk_lighthouse.jpg"
+    "image": "./landmarks/neuwerk_lighthouse.jpg",
+    "facts": [
+      "Der 1310 fertiggestellte Backstein-Wehrturm ist das älteste erhaltene Bauwerk der Freien und Hansestadt Hamburg.",
+      "Ursprünglich diente er dem Schutz der Elbmündung vor Seeräubern; erst 1814 wurde er offiziell zu einem Leuchtturm umfunktioniert.",
+      "Die Außenwände im Erdgeschoss sind rund 2,4 Meter dick und trotzen seit über 700 Jahren den Nordseestürmen."
+    ]
   },
   {
     "id": "keregoren_lighthouse",
@@ -573,7 +748,12 @@
     "stat2_value": "48 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Eichen-Parkett im Inneren",
-    "image": "./landmarks/keregoren_lighthouse.jpg"
+    "image": "./landmarks/keregoren_lighthouse.jpg",
+    "facts": [
+      "Der zwischen 1907 und 1916 erbaute Leuchtturm gilt als der letzte auf dem offenen Meer errichtete „Palast-Leuchtturm“ Frankreichs.",
+      "Sein Inneres ist außergewöhnlich luxuriös mit einer aufwendigen Windrose aus Eichen-, Mahagoni- und Ebenholzparkett ausgestattet.",
+      "Erst 2004 wurde der Turm als letzter französischer Hochsee-Leuchtturm vollständig automatisiert."
+    ]
   },
   {
     "id": "phare_de_chassiron",
@@ -589,7 +769,12 @@
     "stat2_value": "46 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-weiße Streifen",
-    "image": "./landmarks/phare_de_chassiron.jpg"
+    "image": "./landmarks/phare_de_chassiron.jpg",
+    "facts": [
+      "Die charakteristischen drei schwarzen Ringe wurden 1926 auf den weißen Turm gemalt, um ihn besser von anderen Leuchttürmen der Küste unterscheiden zu können.",
+      "Nach dem Erklimmen der 224 Stufen bietet sich ein Rundumblick auf die Biskaya und das berühmte Fort Boyard.",
+      "Der umgebende Park ist in Form einer gigantischen Windrose angelegt."
+    ]
   },
   {
     "id": "neist_point",
@@ -605,7 +790,12 @@
     "stat2_value": "19 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Steilklippe am Atlantik",
-    "image": "./landmarks/neist_point.jpg"
+    "image": "./landmarks/neist_point.jpg",
+    "facts": [
+      "Der Turm markiert den westlichsten Punkt der Insel Skye und thront auf einer dramatischen Basaltklippe.",
+      "Er wurde von David Alan Stevenson entworfen, einem Cousin des berühmten Schriftstellers Robert Louis Stevenson.",
+      "Da es früher keine Straße gab, wurden alle Vorräte per Seilbahn vom Meer die Klippe hinaufbefördert."
+    ]
   },
   {
     "id": "fastnet_rock",
@@ -621,7 +811,12 @@
     "stat2_value": "54 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Südlichster Punkt Irlands",
-    "image": "./landmarks/fastnet_rock.jpg"
+    "image": "./landmarks/fastnet_rock.jpg",
+    "facts": [
+      "Für viele irische Auswanderer im 19. und 20. Jahrhundert war dieser Turm das letzte Stück Heimat, das sie auf dem Weg nach Amerika sahen – daher der Beiname „Tränentropfen Irlands“.",
+      "Der heutige Turm aus dem Jahr 1904 besteht aus über 2.000 präzise ineinander verzahnten Granitblöcken.",
+      "Bei schweren Winterstürmen schlagen Wellen regelmäßig bis über die 54 Meter hohe Spitze."
+    ]
   },
   {
     "id": "peggys_cove",
@@ -637,7 +832,12 @@
     "stat2_value": "15 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Auf Granitfelsen",
-    "image": "./landmarks/peggys_cove.jpg"
+    "image": "./landmarks/peggys_cove.jpg",
+    "facts": [
+      "Das kleine Leuchtfeuer auf den glattgeschliffenen Granitfelsen von Nova Scotia zählt zu den meistfotografierten Leuchttürmen Nordamerikas.",
+      "Bis zum Jahr 2009 beherbergte der Turm im Erdgeschoss eine kleine kanadische Postfiliale.",
+      "Das umliegende Fischerdorf Peggy’s Cove besitzt noch immer seinen ursprünglichen maritimen Charakter."
+    ]
   },
   {
     "id": "cape_hatteras",
@@ -653,7 +853,12 @@
     "stat2_value": "64 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Schwarz-weiße Spirale",
-    "image": "./landmarks/cape_hatteras.jpg"
+    "image": "./landmarks/cape_hatteras.jpg",
+    "facts": [
+      "Mit 64 Metern ist er der höchste Ziegel-Leuchtturm in den Vereinigten Staaten.",
+      "1999 wurde der gesamte 4.800 Tonnen schwere Turm wegen der starken Küstenerosion um rund 880 Meter landeinwärts verschoben.",
+      "Seine spiraligen schwarz-weißen Streifen dienen als eindeutige Tagessignatur an den berüchtigten „Graveyard of the Atlantic“."
+    ]
   },
   {
     "id": "portland_head",
@@ -669,7 +874,12 @@
     "stat2_value": "24 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Ältester Turm in Maine",
-    "image": "./landmarks/portland_head.jpg"
+    "image": "./landmarks/portland_head.jpg",
+    "facts": [
+      "Der Bau des Turms wurde 1787 von George Washington persönlich in Auftrag gegeben und 1791 abgeschlossen.",
+      "Er ist der älteste Leuchtturm im US-Bundesstaat Maine und einer der ältesten durchgehend genutzten Amerikas.",
+      "Das ehemalige Haus der Leuchtturmwärter beherbergt heute ein maritimes Museum im Fort Williams Park."
+    ]
   },
   {
     "id": "lindau_lighthouse",
@@ -685,7 +895,12 @@
     "stat2_value": "33 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Hafeneinfahrt mit Löwe",
-    "image": "./landmarks/lindau_lighthouse.jpg"
+    "image": "./landmarks/lindau_lighthouse.jpg",
+    "facts": [
+      "Zusammen mit dem gegenüberliegenden sechs Meter hohen Bayerischen Löwen bildet er die einzige Leuchtturm-Hafeneinfahrt in Bayern.",
+      "Er ist der südlichste Leuchtturm Deutschlands und besitzt eine seltene eingebaute Bahnhofsuhr.",
+      "Die Besucherplattform in 33 Metern Höhe bietet einen weiten Blick über den Bodensee bis zu den Alpen."
+    ]
   },
   {
     "id": "roter_turm_bremerhaven",
@@ -701,7 +916,12 @@
     "stat2_value": "39,9 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Neugotischer Backstein",
-    "image": "./landmarks/roter_turm_bremerhaven.jpg"
+    "image": "./landmarks/roter_turm_bremerhaven.jpg",
+    "facts": [
+      "Wegen des Klangs seines ehemaligen Nebelhorns („Pingel“ im Takt) trägt er bei Einheimischen den Spitznamen „Pingelturm“.",
+      "Er ist der älteste noch betriebene Leuchtturm an der deutschen Nordseeküste.",
+      "Die auffällige neugotische Backsteinarchitektur ähnelt stark einem mittelalterlichen Kirchturm."
+    ]
   },
   {
     "id": "teufelsbrucke_schollen",
@@ -717,7 +937,12 @@
     "stat2_value": "65 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Granitschlucht",
-    "image": "./landmarks/teufelsbrucke_schollen.jpg"
+    "image": "./landmarks/teufelsbrucke_schollen.jpg",
+    "facts": [
+      "Der Legende nach half der Teufel beim Bau der ersten Brücke und verlangte dafür die Seele des ersten Überquerenden – die Einheimischen schickten einen Ziegenbock.",
+      "In der steilen Schöllenenschlucht wurde im 18. und 19. Jahrhundert mehrfach um den wichtigen Alpenpass über den Gotthard gekämpft.",
+      "Heute überspannen zwei Generationen von Stein- bzw. Betonbrücken die tosende Reuss parallel zueinander."
+    ]
   },
   {
     "id": "alte_brucke_heidelberg",
@@ -733,7 +958,12 @@
     "stat2_value": "200 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Brückentor & Neckar",
-    "image": "./landmarks/alte_brucke_heidelberg.jpg"
+    "image": "./landmarks/alte_brucke_heidelberg.jpg",
+    "facts": [
+      "Offiziell trägt sie den Namen Karl-Theodor-Brücke, benannt nach dem Kurfürsten, der sie 1788 aus rotem Neckartäler Sandstein erbauen ließ.",
+      "Das markante mittelalterliche Brückentor auf der Altstadtseite stammt noch aus dem Mittelalter und diente früher als Stadtbefestigung.",
+      "Die berühmte Bronze-Skulptur des „Heidelberger Brückenaffen“ neben dem Tor soll Glück bringen, wenn man den Spiegel berührt."
+    ]
   },
   {
     "id": "steinerne_brucke",
@@ -749,7 +979,12 @@
     "stat2_value": "336 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Älteste erhaltene Steinbrücke",
-    "image": "./landmarks/steinerne_brucke.jpg"
+    "image": "./landmarks/steinerne_brucke.jpg",
+    "facts": [
+      "Sie wurde zwischen 1135 und 1146 erbaut und diente jahrhundertelang als Vorbild für andere große Steinbrücken Europas, darunter die Prager Karlsbrücke.",
+      "Das kleine Relief des „Bruckmandls“ auf dem Brückengeländer symbolisiert der Sage nach den Baumeister im Wettstreit mit dem Dombaumeister.",
+      "Die 16 Bögen stehen auf massiven Pfeilern mit spitz zulaufenden Wellenbrechern gegen Eisgang und Hochwasser."
+    ]
   },
   {
     "id": "göltzschtalbrucke",
@@ -765,7 +1000,12 @@
     "stat2_value": "574 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Größte Ziegelbrücke der Welt",
-    "image": "./landmarks/göltzschtalbrucke.jpg"
+    "image": "./landmarks/göltzschtalbrucke.jpg",
+    "facts": [
+      "Für den Bau der größten Ziegelsteinbrücke der Welt wurden über 26 Millionen handgefertigte Ziegelsteine vermauert.",
+      "Die vier Etagen aus 98 Bögen überspannen das Tal auf einer Länge von 574 Metern und einer Höhe von 78 Metern.",
+      "Sie gilt als Meisterwerk der frühen deutschen Eisenbahnarchitektur und wird noch heute planmäßig von Zügen befahren."
+    ]
   },
   {
     "id": "mungstener_brucke",
@@ -781,7 +1021,12 @@
     "stat2_value": "465 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Höchste Eisenbahnbrücke DE",
-    "image": "./landmarks/mungstener_brucke.jpg"
+    "image": "./landmarks/mungstener_brucke.jpg",
+    "facts": [
+      "Mit 107 Metern Höhe über der Wupper ist sie die höchste Eisenbahnbrücke Deutschlands.",
+      "Die 5.000 Tonnen schwere Stahlkonstruktion wird von rund 950.000 Nieten zusammengehalten.",
+      "Vor der Eröffnung 1897 mussten die Bürger zwischen Solingen und Remscheid noch einen Umweg von rund 45 Kilometern in Kauf nehmen."
+    ]
   },
   {
     "id": "fehmarnsundbrucke",
@@ -797,7 +1042,12 @@
     "stat2_value": "963 m",
     "stat3_label": "Merkmal",
     "stat3_value": "„Kleiderbügel“ Ostsee",
-    "image": "./landmarks/fehmarnsundbrucke.jpg"
+    "image": "./landmarks/fehmarnsundbrucke.jpg",
+    "facts": [
+      "Wegen ihrer geschwungenen Bogenform mit den schräg verlaufenden Tragseilen wird sie oft liebevoll „Kleiderbügel“ genannt.",
+      "Die kombinierte Straßen- und Eisenbahnbrücke verbindet seit 1963 die Ostseeinsel Fehmarn mit dem Festland.",
+      "Mit dem geplanten Bau der festen Fehmarnbeltquerung soll sie künftig durch einen neuen Tunnel ergänzt bzw. entlastet werden."
+    ]
   },
   {
     "id": "kohlbrandbrucke",
@@ -813,7 +1063,12 @@
     "stat2_value": "3.618 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Wahrzeichen im Hafen",
-    "image": "./landmarks/kohlbrandbrucke.jpg"
+    "image": "./landmarks/kohlbrandbrucke.jpg",
+    "facts": [
+      "Seit 1974 prägt die elegante Schrägseilbrücke mit ihren 135 Meter hohen Pylonen die Silhouette des Hamburger Hafens.",
+      "Sie verbindet die Elbinsel Wilhelmsburg mit der Autobahn A7 und wird täglich von zehntausenden Lkw genutzt.",
+      "Da die Durchfahrtshöhe von 53 Metern für modernste Großcontainerschiffe zu niedrig ist, ist langfristig ein Neubau geplant."
+    ]
   },
   {
     "id": "ponte_dei_sospiri",
@@ -829,7 +1084,12 @@
     "stat2_value": "11 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Verbindet Dogenpalast & Kerker",
-    "image": "./landmarks/ponte_dei_sospiri.jpg"
+    "image": "./landmarks/ponte_dei_sospiri.jpg",
+    "facts": [
+      "Die geschlossene Brücke aus weißem Istrianischem Kalkstein verband die Gerichtsräume im Dogenpalast mit dem gegenüberliegenden Gefängnis.",
+      "Der Name geht auf die Legende zurück, dass Gefangene beim letzten Blick durch die kleinen Steingitter auf die Freiheit Venedigs seufzten.",
+      "Die bekannte Tradition, sich in einer Gondel bei Sonnenuntergang unter der Brücke zu küssen, stammt nicht aus dem Mittelalter, sondern aus dem Kino."
+    ]
   },
   {
     "id": "bridge_of_sighs_oxford",
@@ -845,7 +1105,12 @@
     "stat2_value": "15 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Barockstil",
-    "image": "./landmarks/bridge_of_sighs_oxford.jpg"
+    "image": "./landmarks/bridge_of_sighs_oxford.jpg",
+    "facts": [
+      "Obwohl sie oft mit der Seufzerbrücke in Venedig verglichen wird, ähnelt ihre geschwungene Bauweise architektonisch eher der Rialtobrücke.",
+      "Sie verbindet zwei Gebäudeteile des Hertford College über der New College Lane und ist ein Wahrzeichen der Universität Oxford.",
+      "Sie wurde 1914 nach Plänen des Architekten Thomas Graham Jackson fertiggestellt."
+    ]
   },
   {
     "id": "clifton_suspension",
@@ -861,7 +1126,12 @@
     "stat2_value": "412 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Avon Gorge",
-    "image": "./landmarks/clifton_suspension.jpg"
+    "image": "./landmarks/clifton_suspension.jpg",
+    "facts": [
+      "Der Entwurf stammt vom berühmten britischen Ingenieur Isambard Kingdom Brunel, der die Fertigstellung 1864 jedoch nicht mehr erlebte.",
+      "Anlässlich ihrer Eröffnung wurde die Kette der alten abgebauten Hungerford Bridge aus London wiederverwendet.",
+      "Die Brücke spannt sich in 75 Metern Höhe über die beeindruckende Kalksteinschlucht Avon Gorge."
+    ]
   },
   {
     "id": "vasco_da_gama_bridge",
@@ -877,7 +1147,12 @@
     "stat2_value": "12,3 km",
     "stat3_label": "Merkmal",
     "stat3_value": "Längste Brücke in der EU",
-    "image": "./landmarks/vasco_da_gama_bridge.jpg"
+    "image": "./landmarks/vasco_da_gama_bridge.jpg",
+    "facts": [
+      "Mit einer Gesamtlänge von 12,3 Kilometern (inklusive Rampen über 17 Kilometer) überquert sie die breite Mündung des Tejo bei Lissabon.",
+      "Sie ist so konstruiert, dass sie Windgeschwindigkeiten von bis zu 250 km/h und schweren Erdbeben standhält.",
+      "Sie wurde 1998 rechtzeitig zur Weltausstellung Expo 98 und zum 500. Jahrestag der Entdeckung des Seewegs nach Indien eröffnet."
+    ]
   },
   {
     "id": "oberbaumbrucke",
@@ -893,7 +1168,12 @@
     "stat2_value": "154 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Backstein-Doppeltürme",
-    "image": "./landmarks/oberbaumbrucke.jpg"
+    "image": "./landmarks/oberbaumbrucke.jpg",
+    "facts": [
+      "Die markante Doppelstockbrücke trägt auf der oberen Ebene die Berliner U-Bahn-Linien U1 und U3, unten Autos und Fußgänger.",
+      "Während der Teilung Berlins diente sie als Grenzübergang zwischen Ost- und West-Berlin ausschließlich für Fußgänger.",
+      "Heute verbindet sie die Szene-Bezirke Friedrichshain und Kreuzberg."
+    ]
   },
   {
     "id": "schwebefahre_rendsburg",
@@ -909,7 +1189,12 @@
     "stat2_value": "2.486 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Mit Schwebefähre",
-    "image": "./landmarks/schwebefahre_rendsburg.jpg"
+    "image": "./landmarks/schwebefahre_rendsburg.jpg",
+    "facts": [
+      "Unter der Eisenbahnbrücke hängt an Drahtseilen eine Gondel, die als Schwebefähre kostenlos Autos, Fahrräder und Fußgänger über den Nord-Ostsee-Kanal transportiert.",
+      "Sie ist eine von weltweit nur noch acht in Betrieb befindlichen Schwebefähren.",
+      "Um die notwendige Höhe von 42 Metern über dem Kanal zu erreichen, dreht die Bahnstrecke auf der Nordseite in einer gigantischen Kehrschleife."
+    ]
   },
   {
     "id": "deutsches_eck_brucke",
@@ -925,7 +1210,12 @@
     "stat2_value": "280 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Älteste Moselbrücke",
-    "image": "./landmarks/deutsches_eck_brucke.jpg"
+    "image": "./landmarks/deutsches_eck_brucke.jpg",
+    "facts": [
+      "Die von Kurfürst Balduin von Luxemburg begonnene Steinbogenbrücke ist die älteste erhaltene Brücke über die Mosel in Koblenz.",
+      "Sie besteht aus elf Steinbögen und wurde über die Jahrhunderte mehrfach verbreitert und umgebaut.",
+      "Die Brücke überstand sowohl die Hochwasser der Mosel als auch die schweren Zerstörungen im Zweiten Weltkrieg weitgehend."
+    ]
   },
   {
     "id": "hohenzollernbrucke",
@@ -941,7 +1231,12 @@
     "stat2_value": "409 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Liebesschlösser am Rhein",
-    "image": "./landmarks/hohenzollernbrucke.jpg"
+    "image": "./landmarks/hohenzollernbrucke.jpg",
+    "facts": [
+      "Sie ist mit über 1.200 Zugfahrten pro Tag die am stärksten befahrene Eisenbahnbrücke Deutschlands.",
+      "Seit 2008 haben Liebespaare hunderttausende bunte Vorhängeschlösser an den Gittern des Fußwegs befestigt.",
+      "Nach dem Zweiten Weltkrieg wurde sie nicht mehr für den Straßenverkehr, sondern nur noch als Bahn- und Fußgängerbrücke wiederaufgebaut."
+    ]
   },
   {
     "id": "nibelungenbrucke",
@@ -957,7 +1252,12 @@
     "stat2_value": "744 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Nibelungenturm",
-    "image": "./landmarks/nibelungenbrucke.jpg"
+    "image": "./landmarks/nibelungenbrucke.jpg",
+    "facts": [
+      "Die Brücke war bei ihrer Einweihung 1953 die erste in Deutschland im freien Vorbau errichtete Spannbetonbrücke.",
+      "Der markante neoromanische Nibelungenturm am Wormser Ufer stammt noch von der im Krieg gesprengten Vorgängerbrücke aus dem Jahr 1900.",
+      "Sie verbindet Rheinland-Pfalz (Worms) mit Hessen (Lampertheim) über den Rhein."
+    ]
   },
   {
     "id": "horn_lighthouse",
@@ -973,7 +1273,12 @@
     "stat2_value": "33,5 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Rot-weißes Band",
-    "image": "./landmarks/horn_lighthouse.jpg"
+    "image": "./landmarks/horn_lighthouse.jpg",
+    "facts": [
+      "Der rote Stahl-Leuchtturm mit weißem Band steht an der Südspitze von Sylt in den Dünen.",
+      "Er besteht aus verschraubten Gusseisensegmenten und wurde 1907 errichtet.",
+      "Jahrzehntelang diente er auch als Grundschule für die Kinder der Gemeinde Hörnum."
+    ]
   },
   {
     "id": "ammerland_lighthouse",
@@ -989,7 +1294,12 @@
     "stat2_value": "41,8 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Einer der höchsten DE",
-    "image": "./landmarks/ammerland_lighthouse.jpg"
+    "image": "./landmarks/ammerland_lighthouse.jpg",
+    "facts": [
+      "Mit 41,8 Metern Bauwerkshöhe und einer Feuerhöhe von 63 Metern auf einer Düne gehört er zu den höchsten Leuchtfeuern an der deutschen Nordsee.",
+      "Seine leuchtende rot-weiße Bänderung macht ihn schon aus großer Entfernung unverwechselbar.",
+      "Die Wendeltreppe im Inneren zählt 172 Stufen bis zur Aussichtsplattform."
+    ]
   },
   {
     "id": "borkum_new_lighthouse",
@@ -1005,7 +1315,12 @@
     "stat2_value": "60,3 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Roter Ziegelbau",
-    "image": "./landmarks/borkum_new_lighthouse.jpg"
+    "image": "./landmarks/borkum_new_lighthouse.jpg",
+    "facts": [
+      "Der 60,3 Meter hohe Backsteinbau wurde 1879 in nur sechs Monaten errichtet, nachdem der alte Leuchtturm abgebrannt war.",
+      "Die Lichtanlage strahlt bei guter Sicht bis zu 24 Seemeilen (über 44 Kilometer) weit über die Nordsee.",
+      "Die Besucherplattform in luftiger Höhe ist über 308 Stufen erreichbar."
+    ]
   },
   {
     "id": "warnemunde_lighthouse",
@@ -1021,7 +1336,12 @@
     "stat2_value": "36,9 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Neben Teepott",
-    "image": "./landmarks/warnemunde_lighthouse.jpg"
+    "image": "./landmarks/warnemunde_lighthouse.jpg",
+    "facts": [
+      "Zusammen mit dem danebenstehenden „Teepott“ bildet er das bekannteste architektonische Wahrzeichen des Ostseebads Warnemünde.",
+      "Der aus weißen Glasuren und grünen Kupferbändern gestaltete Turm ist 1898 in Betrieb gegangen.",
+      "Bis heute ist er ein beliebter Aussichtsturm über die Hafeneinfahrt der Warnow."
+    ]
   },
   {
     "id": "dornbusch_lighthouse",
@@ -1037,7 +1357,12 @@
     "stat2_value": "27,5 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Weiß auf Steilküste",
-    "image": "./landmarks/dornbusch_lighthouse.jpg"
+    "image": "./landmarks/dornbusch_lighthouse.jpg",
+    "facts": [
+      "Der Turm steht auf der 72 Meter hohen Steilküste der Insel Hiddensee und gilt als Wahrzeichen der gesamten Insel.",
+      "Aufgrund starker Stürme und abrutschender Klippen musste das Bauwerk in den letzten Jahrzehnten mehrfach aufwendig gesichert werden.",
+      "Die Aussichtsplattform liegt rund 95 Meter über dem Meeresspiegel."
+    ]
   },
   {
     "id": "list_ost_lighthouse",
@@ -1053,7 +1378,12 @@
     "stat2_value": "13 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Weiß-rot",
-    "image": "./landmarks/list_ost_lighthouse.jpg"
+    "image": "./landmarks/list_ost_lighthouse.jpg",
+    "facts": [
+      "Zusammen mit seinem Zwillingsbauwerk „List West“ bildet er das nördlichste Leuchtfeuer-Paar Deutschlands.",
+      "Die 1858 erbauten weißen Gusseisentürme mit roter Kappe markieren die gefährliche Einfahrt in das Lister Tief.",
+      "Wegen der Wanderdünen wurde das Fundament im Laufe der Zeit mehrfach angepasst."
+    ]
   },
   {
     "id": "eckernforde_lighthouse",
@@ -1069,7 +1399,12 @@
     "stat2_value": "25,6 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Ältester an Kieler Förde",
-    "image": "./landmarks/eckernforde_lighthouse.jpg"
+    "image": "./landmarks/eckernforde_lighthouse.jpg",
+    "facts": [
+      "Der Turm markiert die westliche Einfahrt in die Kieler Förde und ist der älteste aktive Leuchtturm dieser Region.",
+      "Er wurde 1865 aus Backstein errichtet und später mit seinem markanten schwarzen Band versehen.",
+      "Vom Umgang des Turms reicht der Blick bei klarem Wetter bis nach Dänemark."
+    ]
   },
   {
     "id": "travemunde_lighthouse",
@@ -1085,7 +1420,12 @@
     "stat2_value": "31 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Ältester an Ostsee DE",
-    "image": "./landmarks/travemunde_lighthouse.jpg"
+    "image": "./landmarks/travemunde_lighthouse.jpg",
+    "facts": [
+      "Er ist der älteste erhaltene Leuchtturm an der gesamten deutschen Ostseeküste – seine Geschichte reicht bis ins Jahr 1539 zurück.",
+      "1972 wurde er als aktives Leuchtfeuer durch ein moderneres Signal auf dem Dach des benachbarten Maritim-Hotels abgelöst.",
+      "Heute beherbergt der achtgeschossige Backsteinturm ein kleines maritimes Museum."
+    ]
   },
   {
     "id": "falkenstein_lighthouse",
@@ -1101,7 +1441,12 @@
     "stat2_value": "37,5 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Einziger besteigbarer Fehmarn",
-    "image": "./landmarks/falkenstein_lighthouse.jpg"
+    "image": "./landmarks/falkenstein_lighthouse.jpg",
+    "facts": [
+      "Der 1915 erbaute Ziegelturm an der Südwestküste Fehmarns ist der einzige besteigbare Leuchtturm der Insel.",
+      "Seine Wände sind durch ein typisch rot-weißes Blechkleid gegen das raue Seeklima geschützt.",
+      "Von der Plattform bietet sich ein weiter Blick bis zum Fehmarnsund und zur dänischen Insel Lolland."
+    ]
   },
   {
     "id": "pigeon_point",
@@ -1117,6 +1462,11 @@
     "stat2_value": "35 m",
     "stat3_label": "Merkmal",
     "stat3_value": "Weißer Ziegelturm",
-    "image": "./landmarks/pigeon_point.jpg"
+    "image": "./landmarks/pigeon_point.jpg",
+    "facts": [
+      "Mit 35 Metern ist er einer der höchsten historischen Leuchttürme an der Westküste der Vereinigten Staaten.",
+      "Er ist benannt nach dem Klipper „Carrier Pigeon“, der hier 1853 im dichten Nebel auflief und sank.",
+      "Die angrenzenden ehemaligen Wärterhäuser werden heute als eine der schönsten Jugendherbergen Kaliforniens genutzt."
+    ]
   }
 ]

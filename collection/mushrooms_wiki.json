@@ -13,7 +13,12 @@
     "stat2_value": "Spitzen-Netzwerk",
     "stat3_label": "Lebensraum",
     "stat3_value": "Tropenwald / Bambus",
-    "image": "./mushrooms/phallus_indusiatus.jpg"
+    "image": "./mushrooms/phallus_indusiatus.jpg",
+    "facts": [
+      "Innerhalb weniger Stunden entfaltet sich unter dem Hut ein delikates, weißes Spitzennetz (Indusium), das bis zum Boden reicht.",
+      "Die übelriechende Sporenmasse auf der Hutkappe lockt Fliegen an, die die Sporen anschließend im Regenwald verbreiten.",
+      "In der chinesischen Küche gilt die getrocknete Schleierdame (ohne Sporenmasse) als kostbare Delikatesse."
+    ]
   },
   {
     "id": "clathrus_archeri",
@@ -29,7 +34,12 @@
     "stat2_value": "Rote Tentakel-Arme",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Waldränder",
-    "image": "./mushrooms/clathrus_archeri.jpg"
+    "image": "./mushrooms/clathrus_archeri.jpg",
+    "facts": [
+      "Der Pilz schlüpft aus einem weißlichen „Hexenei“ und entfaltet dann vier bis sieben knallrote, tentakelartige Arme.",
+      "Er stammt ursprünglich aus Australien und Neuseeland und wurde erst um 1914 mit Wolltransporten nach Europa eingeschleppt.",
+      "Sein intensiver Aasgeruch lockt Schmeißfliegen an, die für die Verbreitung der Sporen sorgen."
+    ]
   },
   {
     "id": "mycena_interrupta",
@@ -45,7 +55,12 @@
     "stat2_value": "Leuchtend himmelblau",
     "stat3_label": "Lebensraum",
     "stat3_value": "Feuchte Regenwälder",
-    "image": "./mushrooms/mycena_interrupta.jpg"
+    "image": "./mushrooms/mycena_interrupta.jpg",
+    "facts": [
+      "Die winzigen, leuchtend himmelblauen Hüte sind selten größer als zwei Zentimeter im Durchmesser.",
+      "Bei feuchtem Wetter sind die Hüte schleimig und glänzen in den schattigen Regenwäldern Australiens und Neuseelands wie kleine Juwelen.",
+      "Trotz seines auffälligen Aussehens wächst er nur auf feuchtem, verrottendem Totholz."
+    ]
   },
   {
     "id": "lactarius_indigo",
@@ -61,7 +76,12 @@
     "stat2_value": "Tiefblaue Milch",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadel-/Laubwälder",
-    "image": "./mushrooms/lactarius_indigo.jpg"
+    "image": "./mushrooms/lactarius_indigo.jpg",
+    "facts": [
+      "Wird der Hut oder Stiel verletzt, tritt sofort eine tief indigoblaue Milch aus, die an der Luft langsam grünlich verfärbt.",
+      "Obwohl er wie ein hochgiftiger Alien-Pilz aussieht, ist er tatsächlich ein beliebter, essbarer Speisepilz.",
+      "Aufgrund seiner leuchtenden Farbe wird er in Nord- und Mittelamerika auf Märkten oft als „blauer Pilz“ verkauft."
+    ]
   },
   {
     "id": "hericium_erinaceus",
@@ -77,7 +97,12 @@
     "stat2_value": "Weiße Eiszapfen-Stränge",
     "stat3_label": "Lebensraum",
     "stat3_value": "Alte Laubhölzer",
-    "image": "./mushrooms/hericium_erinaceus.jpg"
+    "image": "./mushrooms/hericium_erinaceus.jpg",
+    "facts": [
+      "Statt klassischer Lamellen oder Röhren besitzt dieser Pilz lange, herabhängende weiße Stacheln, die an eine Löwenmähne oder Eiszapfen erinnern.",
+      "Sein Geschmack beim Braten erinnert leicht an Hummer oder Meeresfrüchte.",
+      "In der traditionellen chinesischen Medizin wird er als Vitalpilz zur Unterstützung von Nerven und Gedächtnis geschätzt."
+    ]
   },
   {
     "id": "clathrus_ruber",
@@ -93,7 +118,12 @@
     "stat2_value": "Hohles rotes Gitter",
     "stat3_label": "Lebensraum",
     "stat3_value": "Parks / Gärten",
-    "image": "./mushrooms/clathrus_ruber.jpg"
+    "image": "./mushrooms/clathrus_ruber.jpg",
+    "facts": [
+      "Der Fruchtkörper bildet ein hohles, gitterartiges rotes Netzwerk, das an eine bizarre Laterne oder ein Vogelnest erinnert.",
+      "Die Innenseite des Gitters ist mit einer dunklen, nach Aas riechenden Sporenmasse überzogen.",
+      "Er ist vor allem im Mittelmeerraum verbreitet, taucht aber durch milde Winter zunehmend auch in Mitteleuropa auf."
+    ]
   },
   {
     "id": "chorioactis_geaster",
@@ -109,7 +139,12 @@
     "stat2_value": "Sternförmiges Öffnen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Alte Eichen-/Ulmenwurzeln",
-    "image": "./mushrooms/chorioactis_geaster.jpg"
+    "image": "./mushrooms/chorioactis_geaster.jpg",
+    "facts": [
+      "Er ist einer der seltensten Pilze der Welt und kommt fast ausschließlich in Texas (USA) und in Japan vor.",
+      "Der geschlossene Fruchtkörper ähnelt einer dunklen Zigarre, platzt aber bei Reife sternförmig auf und stößt dabei Sporenwolken mit einem hörbaren Zischen aus.",
+      "Aufgrund dieses Phänomens trägt er in Texas den offiziellen Titel des „State Mushroom“."
+    ]
   },
   {
     "id": "hydnellum_peckii",
@@ -125,7 +160,12 @@
     "stat2_value": "Rote Tropfen auf Weiß",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadelwälder",
-    "image": "./mushrooms/hydnellum_peckii.jpg"
+    "image": "./mushrooms/hydnellum_peckii.jpg",
+    "facts": [
+      "Aus den Poren junger Fruchtkörper treten leuchtend rote Flüssigkeitstropfen aus, die wie frisches Blut auf weißem Grund aussehen.",
+      "Obwohl er extrem gefährlich wirkt, ist er nicht tödlich giftig – allerdings so bitter und zäh, dass er völlig ungenießbar ist.",
+      "Die roten Tropfen (Guttation) entstehen durch Wasserdruck im Pilzgeflecht und enthalten unter anderem gerinnungshemmende Stoffe."
+    ]
   },
   {
     "id": "rhodotus_palmatus",
@@ -141,7 +181,12 @@
     "stat2_value": "Rosa Netzstruktur",
     "stat3_label": "Lebensraum",
     "stat3_value": "Totes Ulmenholz",
-    "image": "./mushrooms/rhodotus_palmatus.jpg"
+    "image": "./mushrooms/rhodotus_palmatus.jpg",
+    "facts": [
+      "Seine lachsfarbene, gallertartige Haut wird von einem erhabenen Netz aus weißen Adern durchzogen.",
+      "Er wächst fast ausschließlich auf abgestorbenen Ulmenstämmen und ist in Europa durch das Ulmensterben selten geworden.",
+      "Reife Fruchtkörper scheiden wie der Blutende Zahnpilz oft kleine orangefarbene Tropfen aus."
+    ]
   },
   {
     "id": "leratiomyces_ceres",
@@ -157,7 +202,12 @@
     "stat2_value": "Knallroter Hut",
     "stat3_label": "Lebensraum",
     "stat3_value": "Holzhäcksel / Parks",
-    "image": "./mushrooms/leratiomyces_ceres.jpg"
+    "image": "./mushrooms/leratiomyces_ceres.jpg",
+    "facts": [
+      "Der Pilz breitet sich weltweit rasant über Holzhäcksel-Beete in Parks, Gärten und Vorgärten aus.",
+      "Sein knallroter, im Alter oft ausgeblichener Hut ist ein echter Blickfang auf dunklem Rindenmulch.",
+      "Da er als ungenießbar bis leicht giftig gilt, wird er nicht für die Küche gesammelt."
+    ]
   },
   {
     "id": "entoloma_hochstetteri",
@@ -173,7 +223,12 @@
     "stat2_value": "Komplett himmelblau",
     "stat3_label": "Lebensraum",
     "stat3_value": "Podokarpenwald",
-    "image": "./mushrooms/entoloma_hochstetteri.jpg"
+    "image": "./mushrooms/entoloma_hochstetteri.jpg",
+    "facts": [
+      "Die ungewöhnliche, durchgehend himmelblaue Farbe verdankt der Pilz drei speziellen Azulen-Pigmenten.",
+      "In Neuseeland ist dieser seltene Pilz so bekannt, dass er sogar auf der Rückseite des 50-Dollar-Scheins abgebildet ist.",
+      "Sein Speisewert ist nicht abschließend geklärt; verwandte Rötlinge sind jedoch teils stark giftig."
+    ]
   },
   {
     "id": "panellus_stipticus",
@@ -189,7 +244,12 @@
     "stat2_value": "Biolumineszenz (grün)",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholz / Totholz",
-    "image": "./mushrooms/panellus_stipticus.jpg"
+    "image": "./mushrooms/panellus_stipticus.jpg",
+    "facts": [
+      "Die nordamerikanischen Populationen dieses Pilzes leuchten im Dunkeln geheimnisvoll grün (Biolumineszenz).",
+      "Das schwache Licht entsteht durch eine chemische Reaktion (Luciferin-Luciferase) und dient vermutlich dazu, nachtaktive Insekten zur Sporenverbreitung anzulocken.",
+      "Europäische Vertreter derselben Art zeigen diese Leuchtkraft in der Regel nicht."
+    ]
   },
   {
     "id": "amanita_muscaria",
@@ -205,7 +265,12 @@
     "stat2_value": "Roter Hut, weiße Tupfen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Birken-/Nadelwälder",
-    "image": "./mushrooms/amanita_muscaria.jpg"
+    "image": "./mushrooms/amanita_muscaria.jpg",
+    "facts": [
+      "Der klassische Märchenpilz enthält unter anderem Ibotensäure und Muscimol, die starke Halluzinationen und Vergiftungen auslösen können.",
+      "Der Name stammt vermutlich daher, dass zerkleinerte Stücke früher in Milch eingelegt wurden, um Fliegen zu betäuben.",
+      "Er bildet eine feste Lebensgemeinschaft (Mykorrhiza) mit Birken und Fichten."
+    ]
   },
   {
     "id": "amanita_caesarea",
@@ -221,7 +286,12 @@
     "stat2_value": "Orange-goldener Hut",
     "stat3_label": "Lebensraum",
     "stat3_value": "Warme Eichenwälder",
-    "image": "./mushrooms/amanita_caesarea.jpg"
+    "image": "./mushrooms/amanita_caesarea.jpg",
+    "facts": [
+      "Schon im antiken Rom galt der Kaiserling als der edelste aller Speisepilze und war den Kaisern vorbehalten.",
+      "Anders als der giftige Fliegenpilz hat der Kaiserling goldgelbe Lamellen und einen gelben Stiel.",
+      "Er wächst bevorzugt in warmen Eichen- und Edelkastanienwäldern Südeuropas."
+    ]
   },
   {
     "id": "boletus_edulis",
@@ -237,7 +307,12 @@
     "stat2_value": "Bauchiger Netzstiel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadel-/Laubwälder",
-    "image": "./mushrooms/boletus_edulis.jpg"
+    "image": "./mushrooms/boletus_edulis.jpg",
+    "facts": [
+      "Der Steinpilz kann an einem einzigen Tag um mehrere Zentimeter wachsen und über ein Kilogramm schwer werden.",
+      "Im Gegensatz zu vielen anderen Röhrlingen verfärbt sich sein festes weißes Fleisch beim Anschneiden nicht blau.",
+      "Da er auf bestimmte lebende Bäume (meist Fichten oder Eichen) angewiesen ist, lässt er sich bis heute nicht kommerziell züchten."
+    ]
   },
   {
     "id": "morchella_esculenta",
@@ -253,7 +328,12 @@
     "stat2_value": "Wabenartiger Hut",
     "stat3_label": "Lebensraum",
     "stat3_value": "Auwälder / Streuobst",
-    "image": "./mushrooms/morchella_esculenta.jpg"
+    "image": "./mushrooms/morchella_esculenta.jpg",
+    "facts": [
+      "Der hohle, wabenartige Hut ist unverwechselbar und zählt zu den begehrtesten Frühjahrspilzen der Spitzengastronomie.",
+      "Roh sind Morcheln giftig – sie müssen immer gut erhitzt oder getrocknet und gekocht werden.",
+      "Sie tauchen oft in Auwäldern, Streuobstwiesen oder überraschend auf frischem Rindenmulch im Garten auf."
+    ]
   },
   {
     "id": "sparassis_crispa",
@@ -269,7 +349,12 @@
     "stat2_value": "Badeschwamm-Optik",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kiefernstümpfe",
-    "image": "./mushrooms/sparassis_crispa.jpg"
+    "image": "./mushrooms/sparassis_crispa.jpg",
+    "facts": [
+      "Ihr bizarres, gekräuseltes Äußeres erinnert stark an einen großen Badeschwamm oder Blumenkohl.",
+      "Sie wächst als Parasit oder Folgezersetzer an den Wurzeln und Stümpfen alter Kiefern und kann über zehn Kilogramm schwer werden.",
+      "Vor der Zubereitung muss sie gründlich gereinigt werden, da sich zwischen den Lappen oft Nadeln und Erde verstecken."
+    ]
   },
   {
     "id": "laetiporus_sulphureus",
@@ -285,7 +370,12 @@
     "stat2_value": "Knallgelbe Konsolen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubbäume / Eichen",
-    "image": "./mushrooms/laetiporus_sulphureus.jpg"
+    "image": "./mushrooms/laetiporus_sulphureus.jpg",
+    "facts": [
+      "Im englischsprachigen Raum heißt er „Chicken of the Woods“, weil das Fleisch junger Exemplare gegart tatsächlich nach Hähnchenbrust schmeckt.",
+      "Die leuchtend schwefelgelben, dachziegelartigen Konsolen wachsen meist an lebenden oder abgestorbenen Laubbäumen wie Eichen.",
+      "Ältere Fruchtkörper werden schnell zäh, bröckelig und ungenießbar."
+    ]
   },
   {
     "id": "coprinus_comatus",
@@ -301,7 +391,12 @@
     "stat2_value": "Zerfließt zu Tinte",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Wegränder",
-    "image": "./mushrooms/coprinus_comatus.jpg"
+    "image": "./mushrooms/coprinus_comatus.jpg",
+    "facts": [
+      "Nach der Ernte zerfließt der Pilz innerhalb weniger Stunden von den Lamellen her zu einer tiefschwarzen, tintenartigen Flüssigkeit.",
+      "Diese Selbstverdauung (Autolyse) dient dazu, die Sporen freizusetzen; im Mittelalter wurde die Flüssigkeit teils tatsächlich als Tinte genutzt.",
+      "Nur völlig junge, rein weiße Exemplare ohne dunkle Verfärbung sind essbar."
+    ]
   },
   {
     "id": "phallus_impudicus",
@@ -317,7 +412,12 @@
     "stat2_value": "Starker Aasgeruch",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-/Nadelwälder",
-    "image": "./mushrooms/phallus_impudicus.jpg"
+    "image": "./mushrooms/phallus_impudicus.jpg",
+    "facts": [
+      "Reife Fruchtkörper verströmen einen extrem intensiven Aasgeruch, den Menschen schon aus Dutzenden Metern Entfernung riechen.",
+      "Die noch geschlossene Jugendform (das „Hexenei“) ist geruchlos, essbar und erinnert geschmacklich leicht an rohes Radieschen.",
+      "Innerhalb weniger Stunden schießt der Stiel aus dem Hexenei hervor."
+    ]
   },
   {
     "id": "omphalotus_olearius",
@@ -333,7 +433,12 @@
     "stat2_value": "Leuchtet im Dunkeln",
     "stat3_label": "Lebensraum",
     "stat3_value": "Ölbäume / Eichen",
-    "image": "./mushrooms/omphalotus_olearius.jpg"
+    "image": "./mushrooms/omphalotus_olearius.jpg",
+    "facts": [
+      "Die Lamellen dieses stark giftigen Pilzes geben bei völliger Dunkelheit ein schwaches, grünliches Leuchten ab.",
+      "In Südeuropa wird er gelegentlich mit dem essbaren Pfifferling verwechselt, wächst aber büschelig direkt an Holz.",
+      "Sein Verzehr führt zu schweren Magen-Darm-Vergiftungen."
+    ]
   },
   {
     "id": "cyathus_striatus",
@@ -349,7 +454,12 @@
     "stat2_value": "Vogelnest mit Eiern",
     "stat3_label": "Lebensraum",
     "stat3_value": "Totholz / Mulch",
-    "image": "./mushrooms/cyathus_striatus.jpg"
+    "image": "./mushrooms/cyathus_striatus.jpg",
+    "facts": [
+      "Der winzige Pilz sieht exakt aus wie ein kleines Vogelnest voller glatter grauer Eier (Peridiolen).",
+      "Fällt ein Regentropfen in den Becher, werden die „Eier“ durch die Wucht des Wassers bis zu einen Meter weit herausgeschleudert.",
+      "So nutzt der Pilz die Energie des Regens, um seine Sporen zu verbreiten."
+    ]
   },
   {
     "id": "geastrum_triplex",
@@ -365,7 +475,12 @@
     "stat2_value": "Sternförmige Hülle",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder",
-    "image": "./mushrooms/geastrum_triplex.jpg"
+    "image": "./mushrooms/geastrum_triplex.jpg",
+    "facts": [
+      "Die äußere Hülle des jungen, kugelförmigen Pilzes reißt bei Reife sternförmig auf und biegt sich nach hinten zurück.",
+      "In der Mitte entsteht ein runder Sporenbeutel mit einer kleinen Öffnung an der Spitze.",
+      "Schon ein leichter Windstoß oder ein Regentropfen lässt daraus eine kleine Sporenwolke aufsteigen."
+    ]
   },
   {
     "id": "cordyceps_militaris",
@@ -381,7 +496,12 @@
     "stat2_value": "Orangefarbene Keulen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Wiesen",
-    "image": "./mushrooms/cordyceps_militaris.jpg"
+    "image": "./mushrooms/cordyceps_militaris.jpg",
+    "facts": [
+      "Im Gegensatz zu normalen Waldpilzen wächst die Puppen-Kernkeule als Parasit direkt auf vergrabenen Schmetterlingspuppen oder Raupen.",
+      "Die leuchtend orangefarbenen Keulen ragen meist nur wenige Zentimeter aus dem Moos oder Gras heraus.",
+      "Sie ist ein enger Verwandter des berühmten chinesischen Raupenpilzes (Yartsa Gunbu)."
+    ]
   },
   {
     "id": "ganoderma_lucidum",
@@ -397,7 +517,12 @@
     "stat2_value": "Wie lackiert glänzend",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholzstümpfe",
-    "image": "./mushrooms/ganoderma_lucidum.jpg"
+    "image": "./mushrooms/ganoderma_lucidum.jpg",
+    "facts": [
+      "Sein rötlich-brauner Hut glänzt so intensiv, als wäre er frisch mit Klarlack überzogen.",
+      "In Asien wird der „Reishi“ (Pilz der Unsterblichkeit) seit über 2.000 Jahren als Heilpilz genutzt.",
+      "Wegen seiner harten, holzigen Konsistenz wird er nicht gegessen, sondern als Tee oder Extrakt zubereitet."
+    ]
   },
   {
     "id": "calvatia_gigantea",
@@ -413,7 +538,12 @@
     "stat2_value": "Bis 50 cm groß",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nährstoffreiche Wiesen",
-    "image": "./mushrooms/calvatia_gigantea.jpg"
+    "image": "./mushrooms/calvatia_gigantea.jpg",
+    "facts": [
+      "Ausgewachsene Riesenboviste können einen Durchmesser von über 50 Zentimetern erreichen und mehr als 10 Kilogramm wiegen.",
+      "Ein einziger großer Fruchtkörper produziert geschätzte mehrere Billionen Sporen.",
+      "Solange das Innere noch rein weiß und fest ist, lässt er sich in Scheiben schneiden und wie ein Schnitzel panieren."
+    ]
   },
   {
     "id": "trametes_versicolor",
@@ -429,7 +559,12 @@
     "stat2_value": "Bunte Zonenringe",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-Totholz",
-    "image": "./mushrooms/trametes_versicolor.jpg"
+    "image": "./mushrooms/trametes_versicolor.jpg",
+    "facts": [
+      "Die dünnen, fächerförmigen Konsolen sind in auffälligen braunen, blauen, grauen und weißen Zonenringen gebändert.",
+      "In der traditionellen Medizin wird sie unter dem Namen „Turkey Tail“ zur Unterstützung des Immunsystems untersucht.",
+      "Sie ist einer der wichtigsten Zersetzer von Laub-Totholz auf der ganzen Welt."
+    ]
   },
   {
     "id": "mycena_leaiana",
@@ -445,7 +580,12 @@
     "stat2_value": "Leuchtend orange Büschel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholz / Totholz",
-    "image": "./mushrooms/mycena_leaiana.jpg"
+    "image": "./mushrooms/mycena_leaiana.jpg",
+    "facts": [
+      "Die leuchtend orangefarbenen Büschel wachsen direkt auf morschem Laubholz in nordamerikanischen Wäldern.",
+      "Drückt man die feuchten Hüte leicht an, färben sie die Finger mit einem orangefarbenen Schleim.",
+      "Die Ränder der Lamellen sind oft noch intensiver rotorange gefärbt als die Hutoberseite."
+    ]
   },
   {
     "id": "stropharia_aeruginosa",
@@ -461,7 +601,12 @@
     "stat2_value": "Türkis-grün schleimig",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Mulch",
-    "image": "./mushrooms/stropharia_aeruginosa.jpg"
+    "image": "./mushrooms/stropharia_aeruginosa.jpg",
+    "facts": [
+      "Der Hut ist im jungen Zustand mit einer dicken, leuchtend türkis- bis blaugrünen Schleimschicht überzogen.",
+      "Mit zunehmendem Alter und durch Regen verliert sich die Schleimschicht, und der Hut bleicht ockergelblich aus.",
+      "Trotz seines unappetitlichen Äußeren ist er ein wichtiger Zersetzer auf Wald- und Mulchböden."
+    ]
   },
   {
     "id": "chlorociboria_aeruginascens",
@@ -477,7 +622,12 @@
     "stat2_value": "Färbt Holz blaugrün",
     "stat3_label": "Lebensraum",
     "stat3_value": "Morsches Laubholz",
-    "image": "./mushrooms/chlorociboria_aeruginascens.jpg"
+    "image": "./mushrooms/chlorociboria_aeruginascens.jpg",
+    "facts": [
+      "Das Pilzgeflecht (Myzel) durchzieht morsches Laubholz und färbt es dauerhaft leuchtend blaugrün.",
+      "Selbst wenn keine Fruchtkörper sichtbar sind, erkennt man den Pilz sofort an dem türkisfarbenen Totholz.",
+      "In der Renaissance wurde dieses natürlich gefärbte Holz von Kunsttischlern gezielt für edle Einlegearbeiten (Intarsien) genutzt."
+    ]
   },
   {
     "id": "sarcoscypha_coccinea",
@@ -493,7 +643,12 @@
     "stat2_value": "Knallrote Schalen im Winter",
     "stat3_label": "Lebensraum",
     "stat3_value": "Äste im Laubwald",
-    "image": "./mushrooms/sarcoscypha_coccinea.jpg"
+    "image": "./mushrooms/sarcoscypha_coccinea.jpg",
+    "facts": [
+      "Die leuchtend scharlachroten Schalen erscheinen oft mitten im Winter oder zeitigen Frühjahr, manchmal sogar direkt im Schnee.",
+      "Sie wachsen meist an heruntergefallenen, moosbewachsenen Laubholzästen in feuchten Schluchtwäldern.",
+      "Die Innenseite des Bechers ist intensiv rot und glatt, während die Außenseite weißlich-filzig ist."
+    ]
   },
   {
     "id": "aleuria_aurantia",
@@ -509,7 +664,12 @@
     "stat2_value": "Leuchtend orange Trichter",
     "stat3_label": "Lebensraum",
     "stat3_value": "Lehmige Wegränder",
-    "image": "./mushrooms/aleuria_aurantia.jpg"
+    "image": "./mushrooms/aleuria_aurantia.jpg",
+    "facts": [
+      "Die leuchtend orangefarbenen Trichter sehen aus wie weggeworfene Orangenschalen auf lehmigen Wegrändern.",
+      "Sie erscheinen oft massenhaft auf frisch gestörten Böden, Baustellen oder unbefestigten Waldwegen.",
+      "Der Pilz ist essbar, schmeckt aber eher fade und wird meist nur als farbige Dekoration genutzt."
+    ]
   },
   {
     "id": "ramaria_botrytis",
@@ -525,7 +685,12 @@
     "stat2_value": "Rosa Spitzen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Buchen-/Eichenwälder",
-    "image": "./mushrooms/ramaria_botrytis.jpg"
+    "image": "./mushrooms/ramaria_botrytis.jpg",
+    "facts": [
+      "Aufgrund ihrer stark verzweigten Äste mit den blassrosa Spitzen erinnert sie an eine Koralle oder einen Blumenkohl.",
+      "Im Gegensatz zu vielen anderen, teils giftigen Korallenpilzen gilt der junge Hahnenkamm als guter Speisepilz.",
+      "Er wächst bevorzugt in älteren Buchen- und Eichenwäldern."
+    ]
   },
   {
     "id": "cantharellus_cibarius",
@@ -541,7 +706,12 @@
     "stat2_value": "Dottergelbe Leisten",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadel-/Laubwälder",
-    "image": "./mushrooms/cantharellus_cibarius.jpg"
+    "image": "./mushrooms/cantharellus_cibarius.jpg",
+    "facts": [
+      "Anstelle dünner Lamellen hat der Pfifferling dicke, gegabelte Leisten, die weit am Stiel herablaufen.",
+      "Er duftet charakteristisch fruchtig nach Aprikosen und schmeckt roh leicht pfeffrig.",
+      "Pfifferlinge sind kaum von Maden befallen und daher oft erstaunlich sauber."
+    ]
   },
   {
     "id": "macrolepiota_procera",
@@ -557,7 +727,12 @@
     "stat2_value": "Natterung am Stiel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Waldränder / Lichtungen",
-    "image": "./mushrooms/macrolepiota_procera.jpg"
+    "image": "./mushrooms/macrolepiota_procera.jpg",
+    "facts": [
+      "Sein Hut kann bis zu 30 Zentimeter breit werden; der lange Stiel trägt eine typische schlangenhautartige „Natterung“.",
+      "Der flauschige Ring am Stiel lässt sich beim echten Parasol leicht nach oben und unten verschieben.",
+      "Die großen Hüte werden in der Küche oft paniert und wie ein Wiener Schnitzel gebraten."
+    ]
   },
   {
     "id": "imleria_badia",
@@ -573,7 +748,12 @@
     "stat2_value": "Blaut auf Druck",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadelwälder",
-    "image": "./mushrooms/imleria_badia.jpg"
+    "image": "./mushrooms/imleria_badia.jpg",
+    "facts": [
+      "Die gelben Röhren an der Hutunterseite verfärben sich bei Fingerdruck sofort charakteristisch blaugrün.",
+      "Sein kastanienbrauner Hut ist bei feuchtem Wetter leicht klebrig und bei Trockenheit samtig matt.",
+      "Nach der Tschernobyl-Katastrophe speicherte die Marone besonders viel radioaktives Cäsium-137."
+    ]
   },
   {
     "id": "leccinum_scabrum",
@@ -589,7 +769,12 @@
     "stat2_value": "Schwarze Stielschuppen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Unter Birken",
-    "image": "./mushrooms/leccinum_scabrum.jpg"
+    "image": "./mushrooms/leccinum_scabrum.jpg",
+    "facts": [
+      "Sein sicherstes Erkennungsmerkmal sind die feinen, dunklen bis schwarzen Schuppen auf dem langen, schlanken Stiel.",
+      "Er ist streng an Birken gebunden und wächst sowohl im Wald als auch auf parkartigen Wiesen unter diesen Bäumen.",
+      "Im Alter wird der Hut schnell sehr weich und schwammig."
+    ]
   },
   {
     "id": "neoboletus_luridiformis",
@@ -605,7 +790,12 @@
     "stat2_value": "Rote Röhren, blaut stark",
     "stat3_label": "Lebensraum",
     "stat3_value": "Saure Wälder",
-    "image": "./mushrooms/neoboletus_luridiformis.jpg"
+    "image": "./mushrooms/neoboletus_luridiformis.jpg",
+    "facts": [
+      "Schneidet man diesen Pilz an, verfärbt sich das gelbe Fleisch innerhalb von Sekunden tief tintenblau.",
+      "Obwohl die leuchtend roten Röhren und das extreme Blauen gefährlich wirken, ist er gut durchgegart ein hervorragender Speisepilz.",
+      "Roh ist er jedoch stark giftig und verursacht heftige Magen-Darm-Beschwerden."
+    ]
   },
   {
     "id": "boletus_satanas",
@@ -621,7 +811,12 @@
     "stat2_value": "Weißer Hut, roter Stiel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kalk-Buchenwälder",
-    "image": "./mushrooms/boletus_satanas.jpg"
+    "image": "./mushrooms/boletus_satanas.jpg",
+    "facts": [
+      "Er ist der größte Röhrling Europas – seine schweren Fruchtkörper können über 30 Zentimeter Hutbreite erreichen.",
+      "Die Kombination aus kalkweißem Hut, blutrotem Stielnetz und unangenehmem Aasgeruch im Alter macht ihn unverwechselbar.",
+      "Er ist stark giftig und wächst fast ausschließlich auf wärmebegünstigten Kalkböden."
+    ]
   },
   {
     "id": "amanita_phalloides",
@@ -637,7 +832,12 @@
     "stat2_value": "Olivgrün, weiße Lamellen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder / Eichen",
-    "image": "./mushrooms/amanita_phalloides.jpg"
+    "image": "./mushrooms/amanita_phalloides.jpg",
+    "facts": [
+      "Der Grüne Knollenblätterpilz ist für rund 90 Prozent aller tödlichen Pilzvergiftungen in Europa verantwortlich.",
+      "Schon ein einziger Fruchtkörper enthält genügend Amatoxine, um einen erwachsenen Menschen tödlich zu vergiften.",
+      "Tückisch ist, dass die ersten Symptome oft erst 6 bis 24 Stunden nach dem Verzehr auftreten, wenn die Leber bereits geschädigt wird."
+    ]
   },
   {
     "id": "amanita_pantherina",
@@ -653,7 +853,12 @@
     "stat2_value": "Brauner Hut, geriefter Rand",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-/Nadelwälder",
-    "image": "./mushrooms/amanita_pantherina.jpg"
+    "image": "./mushrooms/amanita_pantherina.jpg",
+    "facts": [
+      "Er besitzt wie der Fliegenpilz weiße Tupfen auf dem Hut, ist aber braun statt rot und deutlich giftiger.",
+      "Der Hutrand ist bei reifen Exemplaren fein gerieft, und der Stiel trägt eine charakteristische glatte, ungeriefte Manschette.",
+      "Sein Verzehr führt zu schweren neurologischen Vergiftungen mit Krämpfen und Bewusstlosigkeit."
+    ]
   },
   {
     "id": "lactarius_deliciosus",
@@ -669,7 +874,12 @@
     "stat2_value": "Orange Milch, grüne Flecken",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kiefernwälder",
-    "image": "./mushrooms/lactarius_deliciosus.jpg"
+    "image": "./mushrooms/lactarius_deliciosus.jpg",
+    "facts": [
+      "Verletzt man den Pilz, tritt sofort eine leuchtend karottenorange Milch aus.",
+      "Mit der Zeit oder nach Druckstellen verfärbt sich das Fleisch und die Lamellen auffällig spanischgrün.",
+      "Er wächst ausschließlich in Symbiose mit Kiefern und gilt in vielen Ländern (z. B. Spanien) als große Delikatesse."
+    ]
   },
   {
     "id": "craterellus_cornucopioides",
@@ -685,7 +895,12 @@
     "stat2_value": "Schwarze Trichter",
     "stat3_label": "Lebensraum",
     "stat3_value": "Buchenwälder",
-    "image": "./mushrooms/craterellus_cornucopioides.jpg"
+    "image": "./mushrooms/craterellus_cornucopioides.jpg",
+    "facts": [
+      "Trotz ihres makabren Namens „Totentrompete“ ist sie ein hervorragender, aromatischer Speise- und Würzpilz.",
+      "Wegen ihrer dunklen, grauschwarzen Farbe ist sie auf dem herbstlichen Laubwaldboden extrem schwer zu entdecken.",
+      "Getrocknet und gemahlen ergibt sie ein erstklassiges Pilzpulver für Saucen und Suppen."
+    ]
   },
   {
     "id": "hydnum_repandum",
@@ -701,7 +916,12 @@
     "stat2_value": "Stacheln statt Lamellen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-/Nadelwälder",
-    "image": "./mushrooms/hydnum_repandum.jpg"
+    "image": "./mushrooms/hydnum_repandum.jpg",
+    "facts": [
+      "Auf der Hutunterseite trägt er keine Lamellen oder Röhren, sondern unzählige kleine, weiche, brüchige Stacheln.",
+      "Dadurch ist er selbst für Anfänger leicht zu erkennen und kaum mit giftigen Pilzen zu verwechseln.",
+      "Junge Exemplare haben ein angenehm festes Fleisch, ältere können leicht bitter schmecken."
+    ]
   },
   {
     "id": "laccaria_amethystina",
@@ -717,7 +937,12 @@
     "stat2_value": "Durchgehend violett",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-/Nadelwälder",
-    "image": "./mushrooms/laccaria_amethystina.jpg"
+    "image": "./mushrooms/laccaria_amethystina.jpg",
+    "facts": [
+      "Vom Hut über den Stiel bis hin zu den Lamellen ist dieser Pilz durchgehend intensiv violett gefärbt.",
+      "Bei trockenem Wetter bleicht er allerdings so stark aus, dass er fast weißlich-beige wirkt.",
+      "Er ist zwar essbar, reichert aber in belasteten Böden relativ leicht Schwermetalle und Arsen an."
+    ]
   },
   {
     "id": "pleurotus_ostreatus",
@@ -733,7 +958,12 @@
     "stat2_value": "Muschelförmig an Holz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholz im Winter",
-    "image": "./mushrooms/pleurotus_ostreatus.jpg"
+    "image": "./mushrooms/pleurotus_ostreatus.jpg",
+    "facts": [
+      "Der Austern-Seitling ist ein Winterpilz und bildet seine Fruchtkörper erst nach den ersten kräftigen Nachtfrösten.",
+      "Im Boden fängt sein Pilzgeflecht aktiv kleine Fadenwürmer (Nematoden) mit klebrigen Hyphen, um sich zusätzlichen Stickstoff zu beschaffen.",
+      "Er lässt sich extrem einfach kultivieren und ist heute einer der weltweit meistgezüchteten Speisepilze."
+    ]
   },
   {
     "id": "grifola_frondosa",
@@ -749,7 +979,12 @@
     "stat2_value": "Fächerförmige Rosette",
     "stat3_label": "Lebensraum",
     "stat3_value": "Alte Eichen",
-    "image": "./mushrooms/grifola_frondosa.jpg"
+    "image": "./mushrooms/grifola_frondosa.jpg",
+    "facts": [
+      "Ein einziger Fruchtkörper besteht aus Dutzenden fächerförmiger Einzelhüte und kann über zehn Kilogramm wiegen.",
+      "Er wächst oft Jahr für Jahr am selben Wurzelstock alter Eichen.",
+      "In Japan ist er unter dem Namen „Maitake“ (tanzender Pilz) als edler Speise- und Vitalpilz hoch begehrt."
+    ]
   },
   {
     "id": "fomes_fomentarius",
@@ -765,7 +1000,12 @@
     "stat2_value": "Pferdehuf-Form",
     "stat3_label": "Lebensraum",
     "stat3_value": "Buchen / Birken",
-    "image": "./mushrooms/fomes_fomentarius.jpg"
+    "image": "./mushrooms/fomes_fomentarius.jpg",
+    "facts": [
+      "Der mehrjährige Pilz wächst an Buchen und Birken und sieht aus wie ein grauer Pferdehuf.",
+      "Aus seiner faserigen Innenschicht wurde früher „Zunder“ hergestellt – ein leicht entflammbares Material zum Feuermachen.",
+      "Selbst „Ötzi“, die Gletschermumie aus den Ötztaler Alpen, trug vor über 5.000 Jahren Stücke des Zunderschwamms bei sich."
+    ]
   },
   {
     "id": "fomitopsis_pinicola",
@@ -781,7 +1021,12 @@
     "stat2_value": "Roter Zuwachsrand",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadelholz-Totholz",
-    "image": "./mushrooms/fomitopsis_pinicola.jpg"
+    "image": "./mushrooms/fomitopsis_pinicola.jpg",
+    "facts": [
+      "Er ist einer der häufigsten Baumpilze in unseren Nadelwäldern und an seinem leuchtend rot-orangefarbenen Zuwachsrand leicht zu erkennen.",
+      "In alten Exemplaren kann man oft klare Flüssigkeitstropfen an der Porenschicht hängen sehen.",
+      "Er zersetzt abgestorbenes Nadelholz (Braunfäule) und spielt eine Schlüsselrolle im Ökosystem Wald."
+    ]
   },
   {
     "id": "fistulina_hepatica",
@@ -797,7 +1042,12 @@
     "stat2_value": "Sieht aus wie rohes Fleisch",
     "stat3_label": "Lebensraum",
     "stat3_value": "Eichen / Kastanien",
-    "image": "./mushrooms/fistulina_hepatica.jpg"
+    "image": "./mushrooms/fistulina_hepatica.jpg",
+    "facts": [
+      "Schneidet man diesen Pilz auf, sieht das rot geäderte Fleisch täuschend echt aus wie ein Stück rohes Rindfleisch.",
+      "Aus verletzten Stellen tritt sogar eine rötliche Flüssigkeit aus, die an Fleischsaft erinnert.",
+      "Junge Exemplare sind essbar und schmecken angenehm säuerlich."
+    ]
   },
   {
     "id": "tremella_mesenterica",
@@ -813,7 +1063,12 @@
     "stat2_value": "Gelbe Gallertmasse",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholzäste",
-    "image": "./mushrooms/tremella_mesenterica.jpg"
+    "image": "./mushrooms/tremella_mesenterica.jpg",
+    "facts": [
+      "Die leuchtend goldgelbe, hirnartig gefaltete Gallertmasse wächst oft auf abgestorbenen Laubholzästen.",
+      "Bei Trockenheit schrumpft sie zu einer unscheinbaren orangefarbenen Kruste zusammen, quillt aber bei Regen sofort wieder auf.",
+      "Sie lebt parasitisch von anderen Holzpilzen, meist von Schichtpilzen."
+    ]
   },
   {
     "id": "auricularia_auricula_judae",
@@ -829,7 +1084,12 @@
     "stat2_value": "Ohrmuschel-Form",
     "stat3_label": "Lebensraum",
     "stat3_value": "Holunder-Äste",
-    "image": "./mushrooms/auricularia_auricula_judae.jpg"
+    "image": "./mushrooms/auricularia_auricula_judae.jpg",
+    "facts": [
+      "Sein deutscher Name rührt daher, dass der Pilz oft verblüffend genau wie eine menschliche Ohrmuschel geformt ist.",
+      "Er wächst mit Vorliebe an abgestorbenen oder geschwächten Holunderästen.",
+      "In der asiatischen Küche ist er als „Mu-Err“ (chinesische Morchel) bekannt und sorgt in Suppen für eine knackige Konsistenz."
+    ]
   },
   {
     "id": "calocera_viscosa",
@@ -845,7 +1105,12 @@
     "stat2_value": "Orange Korallenform",
     "stat3_label": "Lebensraum",
     "stat3_value": "Nadelholz-Stümpfe",
-    "image": "./mushrooms/calocera_viscosa.jpg"
+    "image": "./mushrooms/calocera_viscosa.jpg",
+    "facts": [
+      "Seine leuchtend dottergelben bis orangefarbenen, gegabelten Ästchen wirken wie kleine Korallen auf bemoosten Nadelholzstümpfen.",
+      "Im Gegensatz zu echten Korallenpilzen ist sein Fleisch gummiartig zäh und reißt nicht leicht.",
+      "Er ist ein reiner Totholzzersetzer und ungenießbar."
+    ]
   },
   {
     "id": "lycoperdon_perlatum",
@@ -861,7 +1126,12 @@
     "stat2_value": "Stößt Sporenwolken aus",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder",
-    "image": "./mushrooms/lycoperdon_perlatum.jpg"
+    "image": "./mushrooms/lycoperdon_perlatum.jpg",
+    "facts": [
+      "Die kleinen Warzen auf der Oberfläche lassen sich bei Berührung leicht abstreifen und hinterlassen ein feines Netzmuster.",
+      "Im Alter trocknet er zu einem braunen Sack ein; bei Druck oder Regentropfen stößt er eine dichte Wolke aus Millionen Sporen aus.",
+      "Solange das Innere noch rein weiß ist, gilt er als essbar."
+    ]
   },
   {
     "id": "xylaria_polymorpha",
@@ -877,7 +1147,12 @@
     "stat2_value": "Schwarze Finger",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholz-Stümpfe",
-    "image": "./mushrooms/xylaria_polymorpha.jpg"
+    "image": "./mushrooms/xylaria_polymorpha.jpg",
+    "facts": [
+      "Wegen seiner schwarzen, knolligen, aus dem Waldboden ragenden Keulen trägt er den makabren Spitznamen „Totenfinger“.",
+      "Die Fruchtkörper sind extrem hart und überdauern oft den ganzen Winter auf Laubholzstümpfen.",
+      "Er zersetzt abgestorbenes Buchen- und Eichenholz."
+    ]
   },
   {
     "id": "hygrocybe_punicea",
@@ -893,7 +1168,12 @@
     "stat2_value": "Blutroter wachsiger Hut",
     "stat3_label": "Lebensraum",
     "stat3_value": "Magerwiesen",
-    "image": "./mushrooms/hygrocybe_punicea.jpg"
+    "image": "./mushrooms/hygrocybe_punicea.jpg",
+    "facts": [
+      "Der Größte Saftling ist einer der eindrucksvollsten Pilze ungedüngter Magerwiesen mit einem blutroten, wachsartig glänzenden Hut.",
+      "Da immer mehr nährstoffarme Wiesen überdüngt werden, ist er heute in Mitteleuropa stark gefährdet und geschützt.",
+      "Er ist ein wichtiger Zeigerpilz für besonders artenreiche, alte Wiesenflächen."
+    ]
   },
   {
     "id": "russula_emetica",
@@ -909,7 +1189,12 @@
     "stat2_value": "Knallrot, weiße Lamellen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Saure Nadelwälder",
-    "image": "./mushrooms/russula_emetica.jpg"
+    "image": "./mushrooms/russula_emetica.jpg",
+    "facts": [
+      "Schon ein winziges Stück dieses knallroten Pilzes auf der Zunge verursacht ein extrem scharfes Brennen.",
+      "Sein deutscher Name rührt daher, dass sein Verzehr heftiges Erbrechen und Magenkrämpfe auslöst.",
+      "Er wächst bevorzugt in feuchten, sauren Nadelwäldern und Moorgebieten."
+    ]
   },
   {
     "id": "suillus_luteus",
@@ -925,7 +1210,12 @@
     "stat2_value": "Schleimige Huthaut",
     "stat3_label": "Lebensraum",
     "stat3_value": "Kiefernwälder",
-    "image": "./mushrooms/suillus_luteus.jpg"
+    "image": "./mushrooms/suillus_luteus.jpg",
+    "facts": [
+      "Bei nassem Wetter ist der braune Hut mit einer extrem schleimigen Schicht überzogen, die vor dem Kochen abgezogen werden sollte.",
+      "Der Stiel trägt einen auffälligen, violettbraunen Ring, der anfangs die gelben Röhren schützt.",
+      "Er ist ein treuer Begleiter von Kiefern und erscheint oft in großen Gruppen."
+    ]
   },
   {
     "id": "agaricus_bisporus",
@@ -941,7 +1231,12 @@
     "stat2_value": "Rosa-braune Lamellen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Kompost",
-    "image": "./mushrooms/agaricus_bisporus.jpg"
+    "image": "./mushrooms/agaricus_bisporus.jpg",
+    "facts": [
+      "Der weiße und der braune (Steinchampignon) Zucht-Champignon sind exakt dieselbe Pilzart – nur verschiedene Zuchtformen.",
+      "Es handelt sich um den weltweit am häufigsten angebauten Speisepilz.",
+      "Die Lamellen junger Exemplare sind zart rosa und verfärben sich im Alter durch die Sporen schokoladenbraun."
+    ]
   },
   {
     "id": "agaricus_campestris",
@@ -957,7 +1252,12 @@
     "stat2_value": "Freie Lamellen, kein Knoll",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Weiden",
-    "image": "./mushrooms/agaricus_campestris.jpg"
+    "image": "./mushrooms/agaricus_campestris.jpg",
+    "facts": [
+      "Der wilde Verwandte des Zucht-Champignons wächst bevorzugt auf sonnigen Wiesen, Weiden und Parkrasen.",
+      "Im Gegensatz zu den tödlich giftigen Knollenblätterpilzen besitzt er keine Knolle am Stielbasis und niemals rein weiße Lamellen.",
+      "Sein Ring am Stiel ist dünn, häutig und oft schnell vergänglich."
+    ]
   },
   {
     "id": "xerocomellus_chrysenteron",
@@ -973,7 +1273,12 @@
     "stat2_value": "Rissiger Hut, roter Stiel",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder",
-    "image": "./mushrooms/xerocomellus_chrysenteron.jpg"
+    "image": "./mushrooms/xerocomellus_chrysenteron.jpg",
+    "facts": [
+      "Die braune Huthaut reißt bei trockenem Wetter oft felderartig auf und gibt den Blick auf das rötliche Fleisch darunter frei.",
+      "Er ist einer der häufigsten Röhrlinge in deutschen Wäldern und wächst oft schon ab dem Frühsommer.",
+      "Im Alter wird er schnell weich und häufig vom weißen Goldschimmel befallen."
+    ]
   },
   {
     "id": "paxillus_involutus",
@@ -989,7 +1294,12 @@
     "stat2_value": "Eingerollter Hutrand",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-/Nadelwälder",
-    "image": "./mushrooms/paxillus_involutus.jpg"
+    "image": "./mushrooms/paxillus_involutus.jpg",
+    "facts": [
+      "Bis in die 1940er-Jahre galt er als essbarer Marktpilz – heute weiß man, dass er eine tödliche allergische Reaktion (Paxillus-Syndrom) auslösen kann.",
+      "Tückisch ist, dass die Vergiftung oft erst nach jahrelangem, beschwerdefreiem Verzehr plötzlich auftritt und rote Blutkörperchen zerstört.",
+      "Sein sicherstes Merkmal ist der deutlich eingerollte Hutrand."
+    ]
   },
   {
     "id": "armillaria_mellea",
@@ -1005,7 +1315,12 @@
     "stat2_value": "Riesige Büschel an Holz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-/Nadelholz",
-    "image": "./mushrooms/armillaria_mellea.jpg"
+    "image": "./mushrooms/armillaria_mellea.jpg",
+    "facts": [
+      "Ein einziges Pilzgeflecht (Myzel) einer verwandten Hallimasch-Art in Oregon (USA) gilt mit rund 9 Quadratkilometern als größtes Lebewesen der Erde.",
+      "Er wächst in dichten, honiggelben Büscheln an Baumstümpfen und schwächt auch lebende Bäume.",
+      "Roh ist er giftig; nur abgekocht und gut durcherhitzt ist er essbar."
+    ]
   },
   {
     "id": "hypholoma_fasciculare",
@@ -1021,7 +1336,12 @@
     "stat2_value": "Gelb-grüne Lamellen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Totholz-Stümpfe",
-    "image": "./mushrooms/hypholoma_fasciculare.jpg"
+    "image": "./mushrooms/hypholoma_fasciculare.jpg",
+    "facts": [
+      "Der extrem häufige Totholzpilz bildet riesige, dichte Büschel auf Laub- und Nadelholzstümpfen.",
+      "Sein sicherstes Erkennungsmerkmal sind die auffällig schwefelgelben bis grünlich-gelben Lamellen.",
+      "Er ist giftig und schmeckt extrem bitter."
+    ]
   },
   {
     "id": "kuehneromyces_mutabilis",
@@ -1037,7 +1357,12 @@
     "stat2_value": "Zweifarbiger Hut",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholzstümpfe",
-    "image": "./mushrooms/kuehneromyces_mutabilis.jpg"
+    "image": "./mushrooms/kuehneromyces_mutabilis.jpg",
+    "facts": [
+      "Sein Hut trocknet von der Mitte her aus und zeigt deshalb meist einen helleren Kern mit dunklerem, feuchtem Rand.",
+      "Als ausgezeichneter Speisepilz ist er jedoch nur für absolute Kenner geeignet, da er leicht mit dem tödlich giftigen Gifthäubling verwechselt werden kann.",
+      "Das sicherste Merkmal sind die kleinen Schüppchen am unteren Teil des Stiels."
+    ]
   },
   {
     "id": "maramius_oreades",
@@ -1053,7 +1378,12 @@
     "stat2_value": "Bildet Hexenringe",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wiesen / Rasen",
-    "image": "./mushrooms/maramius_oreades.jpg"
+    "image": "./mushrooms/maramius_oreades.jpg",
+    "facts": [
+      "Der kleine Wiesenpilz wächst oft in auffälligen Kreisen („Hexenringen“) im Rasen, in denen das Gras deutlich dunkler und höher wächst.",
+      "Sein dünner Stiel ist so zäh, dass er sich wie ein kleiner Strick drehen lässt, ohne sofort abzubrechen.",
+      "Bei Trockenheit schrumpft er stark ein, lebt aber beim nächsten Regen sofort wieder auf."
+    ]
   },
   {
     "id": "coprinellus_micaceus",
@@ -1069,7 +1399,12 @@
     "stat2_value": "Glimmer-Schüppchen",
     "stat3_label": "Lebensraum",
     "stat3_value": "An Baumstümpfen",
-    "image": "./mushrooms/coprinellus_micaceus.jpg"
+    "image": "./mushrooms/coprinellus_micaceus.jpg",
+    "facts": [
+      "Junge Hüte sind mit winzigen, weißen Körnchen bedeckt, die im Sonnenlicht wie kleine Glimmerkristalle funkeln.",
+      "Er wächst in dichten Büscheln an vergrabenen Baumwurzeln und morschen Stümpfen, oft auch mitten in der Stadt.",
+      "Im Alter zerfließen die Lamellen dunkelbraun bis schwarz."
+    ]
   },
   {
     "id": "psathyrella_candolleana",
@@ -1085,7 +1420,12 @@
     "stat2_value": "Velumreste am Hutrand",
     "stat3_label": "Lebensraum",
     "stat3_value": "Wälder / Gärten",
-    "image": "./mushrooms/psathyrella_candolleana.jpg"
+    "image": "./mushrooms/psathyrella_candolleana.jpg",
+    "facts": [
+      "Am Rand des dünnen, zerbrechlichen Hutes hängen oft kleine weiße Velumreste wie feine Zähnchen herab.",
+      "Er erscheint oft massenhaft nach warmen Sommerregen in Parks, Gärten und Wäldern.",
+      "Wegen seines extrem brüchigen Fleisches und des milden Geschmacks spielt er kulinarisch keine Rolle."
+    ]
   },
   {
     "id": "scleroderma_citrinum",
@@ -1101,7 +1441,12 @@
     "stat2_value": "Dicke Schale, innen schwarz",
     "stat3_label": "Lebensraum",
     "stat3_value": "Saure Wälder",
-    "image": "./mushrooms/scleroderma_citrinum.jpg"
+    "image": "./mushrooms/scleroderma_citrinum.jpg",
+    "facts": [
+      "Im Gegensatz zu essbaren Bovisten hat der Kartoffelbovist eine extrem dicke, zähe Schale und ist im Inneren schon jung schwarzviolett.",
+      "Er ist giftig und löst Magen-Darm-Beschwerden sowie Schweißausbrüche aus.",
+      "Oft dient er als Wirt für den seltenen, parasitischen Röhrling „Parasitischer Röhrling“."
+    ]
   },
   {
     "id": "stereum_hirsutum",
@@ -1117,7 +1462,12 @@
     "stat2_value": "Filzig, ockergelb",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubholzäste",
-    "image": "./mushrooms/stereum_hirsutum.jpg"
+    "image": "./mushrooms/stereum_hirsutum.jpg",
+    "facts": [
+      "Die zähen, welligen Fruchtkörper bedecken abgestorbene Laubholzäste oft in dichten, dachziegelartigen Reihen.",
+      "Die Oberseite ist filzig behaart und ockergelb, während die Unterseite völlig glatt ist (keine Lamellen oder Poren).",
+      "Er ist ein häufiger Wirts-Pilz für den Goldgelben Zitterling."
+    ]
   },
   {
     "id": "daedaleopsis_confragosa",
@@ -1133,7 +1483,12 @@
     "stat2_value": "Labyrinth-artige Poren",
     "stat3_label": "Lebensraum",
     "stat3_value": "Weiden / Birken",
-    "image": "./mushrooms/daedaleopsis_confragosa.jpg"
+    "image": "./mushrooms/daedaleopsis_confragosa.jpg",
+    "facts": [
+      "Die Porenschicht an der Unterseite ist nicht rund, sondern bildet auffällige, labyrinthartige Schlitze und Gänge.",
+      "Bei Druck oder Verletzung verfärbt sich die helle Unterseite langsam rosa bis bräunlichrot.",
+      "Er wächst bevorzugt an Weiden, Erlen und Birken in feuchten Gebieten."
+    ]
   },
   {
     "id": "bjerkandera_adusta",
@@ -1149,7 +1504,12 @@
     "stat2_value": "Rauchgraue Poren",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-Totholz",
-    "image": "./mushrooms/bjerkandera_adusta.jpg"
+    "image": "./mushrooms/bjerkandera_adusta.jpg",
+    "facts": [
+      "Die dünnen, graubraunen Fruchtkörper sehen am Rand oft so aus, als wären sie leicht angekohlt oder verbrannt.",
+      "Die feine Porenschicht auf der Unterseite ist rauchgrau und verfärbt sich bei Druck fast schwarz.",
+      "Er ist einer der häufigsten Holzzersetzer an abgestorbenem Laubholz."
+    ]
   },
   {
     "id": "russula_cyanoxantha",
@@ -1165,7 +1525,12 @@
     "stat2_value": "Biegsame speckige Lamellen",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laubwälder",
-    "image": "./mushrooms/russula_cyanoxantha.jpg"
+    "image": "./mushrooms/russula_cyanoxantha.jpg",
+    "facts": [
+      "Im Gegensatz zu fast allen anderen Täublingen, deren Lamellen bei Berührung splittern, sind die des Frauentäublings biegsam und fühlen sich speckig an.",
+      "Seine Hutfarbe ist extrem variabel – von tiefviolett über blaugrün bis fast grau.",
+      "Er zählt zu den besten und ergiebigsten Speisepilzen unserer Laubwälder."
+    ]
   },
   {
     "id": "amanita_rubescens",
@@ -1181,7 +1546,12 @@
     "stat2_value": "Rötet bei Verletzung",
     "stat3_label": "Lebensraum",
     "stat3_value": "Laub-/Nadelwälder",
-    "image": "./mushrooms/amanita_rubescens.jpg"
+    "image": "./mushrooms/amanita_rubescens.jpg",
+    "facts": [
+      "Bei Verletzungen, Fraßstellen oder im Schnitt verfärbt sich das weiße Fleisch langsam weinrot.",
+      "Die Manschette (Ring) am Stiel ist stets deutlich gerieft – ein wichtiges Unterscheidungsmerkmal zum giftigen Pantherpilz.",
+      "Roh ist der Perlpilz giftig; erst durch gründliches Erhitzen werden die Giftstoffe (Hämolysine) zerstört."
+    ]
   },
   {
     "id": "lactarius_torminosus",
@@ -1197,6 +1567,11 @@
     "stat2_value": "Zottig-wolliger Hutrand",
     "stat3_label": "Lebensraum",
     "stat3_value": "Unter Birken",
-    "image": "./mushrooms/lactarius_torminosus.jpg"
+    "image": "./mushrooms/lactarius_torminosus.jpg",
+    "facts": [
+      "Der Hutrand ist bei jungen Exemplaren auffällig stark behaart und eingerollt wie ein zottiger Pelzkragen.",
+      "Er wächst streng unter Birken und enthält eine weiße, brennend scharfe Milch.",
+      "In Mitteleuropa gilt er als giftig; in Skandinavien und Osteuropa wird er jedoch traditionell durch mehrfaches Abkochen entgiftet und eingelegt."
+    ]
   }
 ]
