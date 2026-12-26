@@ -547,9 +547,14 @@
                         <h3 class="text-sm sm:text-base font-bold text-white">⛰️ Höhenmeter (Walking Pad)</h3>
                         <p id="elevationSubText" class="text-xs text-slate-400">Berechnung: 3.500 Schritte = 2.730 m × 7% = 191 hm</p>
                     </div>
-                    <span id="totalElevationBadge" class="px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/50 text-purple-200 text-xs font-extrabold">
-                        0 hm
-                    </span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span id="wpStreakBadge" class="px-3 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-200 text-xs font-extrabold">
+                            🔥 0d WP-Streak
+                        </span>
+                        <span id="totalElevationBadge" class="px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/50 text-purple-200 text-xs font-extrabold">
+                            0 hm
+                        </span>
+                    </div>
                 </div>
                 <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 space-y-2">
                     <div class="flex items-center justify-between text-[11px] font-bold">
@@ -2061,6 +2066,37 @@
                     const iso = dateToIso(cursor);
                     if (activeSet.has(iso) || shieldedSet.has(iso)) {
                         if (activeSet.has(iso)) count += 1;
+                        cursor.setDate(cursor.getDate() - 1);
+                    } else {
+                        break;
+                    }
+                }
+                return count;
+            }
+
+            function computeWalkingPadStreak() {
+                const ms = gameData.claimedStepMilestones || {};
+                const wpDates = new Set();
+                Object.keys(ms).forEach(function (k) {
+                    if (!ms[k]) return;
+                    if (k.endsWith("_wp30") || k.endsWith("_wp60") || k.endsWith("_wp7")) {
+                        wpDates.add(k.slice(0, 10)); // YYYY-MM-DD
+                    }
+                });
+
+                const today = getTodayIso();
+                const cursor = new Date(today + "T12:00:00");
+                let count = 0;
+
+                // Erlaubt, dass der Streak auch dann steht, wenn heute noch keine Session war
+                if (!wpDates.has(today)) {
+                    cursor.setDate(cursor.getDate() - 1);
+                }
+
+                for (let i = 0; i < 400; i++) {
+                    const iso = dateToIso(cursor);
+                    if (wpDates.has(iso)) {
+                        count += 1;
                         cursor.setDate(cursor.getDate() - 1);
                     } else {
                         break;
@@ -5760,6 +5796,12 @@ if (r < 0.01 && surPool.length > 0) {
 
         function renderElevationStats() {
             const hm = Math.max(0, Math.round(Number(gameData && gameData.totalElevationHm) || 0));
+            const wpStreak = computeWalkingPadStreak();
+            const wpStreakEl = document.getElementById("wpStreakBadge");
+            if (wpStreakEl) {
+                wpStreakEl.textContent = "🔥 " + wpStreak + "d WP-Streak";
+            }
+
             const badge = document.getElementById("totalElevationBadge");
             if (badge) badge.textContent = (typeof formatNumberDe === "function" ? formatNumberDe(hm) : hm) + " hm";
 
