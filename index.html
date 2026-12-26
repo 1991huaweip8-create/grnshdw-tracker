@@ -166,44 +166,50 @@
                         LVL <span id="headerLevel">1</span>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400 mb-1">
-                            <span class="hidden sm:inline">Fortschritt</span>
-                            <span id="headerXpText" class="text-emerald-300 font-mono whitespace-nowrap">0 / 300 XP</span>
-                        </div>
-                        <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
-                            <div id="headerXpBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
-                    <div id="headerCompanionsBar" class="hidden sm:flex items-center gap-0.5 mr-0.5"></div>
-                    <button type="button" id="openAllPacksBtn" title="Alle offenen Packs gesammelt öffnen"
-                        class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-500/25 to-cyan-500/25 hover:from-amber-500/40 hover:to-cyan-500/40 border border-amber-400/60 text-amber-100 font-extrabold text-xs transition cursor-pointer">
-                        🎁 <span id="headerTotalPacksCount">0</span>
-                    </button>
-                    <button type="button" id="openBoosterBtn" title="Pokémon Booster-Pack öffnen"
-                        class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-extrabold text-xs transition cursor-pointer">
-                        🎴 <span id="headerBoosterCount">0</span>
-                    </button>
-                    <button type="button" id="headerAmiiboPacksBtn" title="Amiibo-Packs anzeigen"
-                        class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/60 text-rose-200 font-extrabold text-xs transition cursor-pointer">
-                        🎮 <span id="headerAmiiboCount">0</span>
-                    </button>
-                    <button type="button" id="headerShieldBadge" title="Streak-Schild → Zur Wochen-Bilanz"
-                        class="px-2 py-1 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs transition cursor-pointer">
-                        🛡️ 1/1
-                    </button>
-                    <button type="button" id="headerStreakBtn" title="Streak → Zur Wochen-Bilanz"
-                        class="px-2.5 py-1 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-500/30 text-orange-300 font-extrabold text-xs transition cursor-pointer">
-                        🔥 <span id="headerStreak">0</span>d
-                    </button>
-                    <button type="button" id="logoutBtn" title="Abmelden"
-                        class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition cursor-pointer">
-                        🚪
-                    </button>
-                </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div class="flex items-center gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <div class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs shrink-0">
+            LVL <span id="headerLevel">1</span>
+        </div>
+        <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400 mb-1">
+                <span>Fortschritt</span>
+                <span id="headerXpText" class="text-emerald-300 font-mono whitespace-nowrap">0 / 300 XP</span>
             </div>
+            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                <div id="headerXpBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0 justify-end">
+        <div id="headerCompanionsBar" class="flex items-center gap-0.5 mr-0.5"></div>
+        <button type="button" id="openAllPacksBtn" title="Alle offenen Packs gesammelt öffnen"
+            class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-500/25 to-cyan-500/25 hover:from-amber-500/40 hover:to-cyan-500/40 border border-amber-400/60 text-amber-100 font-extrabold text-xs transition cursor-pointer">
+            🎁 <span id="headerTotalPacksCount">0</span>
+        </button>
+        <button type="button" id="openBoosterBtn" title="Pokémon Booster-Pack öffnen"
+            class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-extrabold text-xs transition cursor-pointer">
+            🎴 <span id="headerBoosterCount">0</span>
+        </button>
+        <button type="button" id="headerAmiiboPacksBtn" title="Amiibo-Packs anzeigen"
+            class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/60 text-rose-200 font-extrabold text-xs transition cursor-pointer">
+            🎮 <span id="headerAmiiboCount">0</span>
+        </button>
+        <button type="button" id="headerShieldBadge" title="Streak-Schild → Zur Wochen-Bilanz"
+            class="px-2 py-1 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs transition cursor-pointer">
+            🛡️ 1/1
+        </button>
+        <button type="button" id="headerStreakBtn" title="Streak → Zur Wochen-Bilanz"
+            class="px-2.5 py-1 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-500/30 text-orange-300 font-extrabold text-xs transition cursor-pointer">
+            🔥 <span id="headerStreak">0</span>d
+        </button>
+        <button type="button" id="logoutBtn" title="Abmelden"
+            class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition cursor-pointer">
+            🚪
+        </button>
+    </div>
+</div>
 
             <!-- NAVIGATION (DESKTOP 8 TABS) -->
             <nav aria-label="Hauptmenü" class="hidden sm:grid sm:grid-cols-8 gap-1.5 pt-0.5">
