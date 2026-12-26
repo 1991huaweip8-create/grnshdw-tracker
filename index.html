@@ -92,12 +92,31 @@
             transition: transform 0.12s ease-out;
             transform-style: preserve-3d;
         }
+        .col-card.is-missing {
+            opacity: 0.72;
+            border-style: dashed;
+        }
+        .col-card.is-missing img {
+            filter: brightness(0) invert(1) opacity(0.16);
+        }
+        .amiibo-missing img {
+            filter: brightness(0) invert(1) opacity(0.16);
+        }
+        @keyframes companionCelebrate {
+            0%, 100% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-6px) scale(1.12); }
+            50% { transform: translateY(0) scale(1.06); }
+            75% { transform: translateY(-4px) scale(1.1); }
+        }
+        .companion-celebrate {
+            animation: companionCelebrate 1.1s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
     <!-- TOAST CONTAINER -->
-    <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+    <div id="toastContainer" class="fixed bottom-20 sm:bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
 
     <!-- AUTH SCREEN -->
     <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
@@ -137,7 +156,7 @@
     </div>
 
     <!-- MAIN APP -->
-    <div id="appContainer" class="hidden max-w-3xl mx-auto px-3 sm:px-5 pb-16 pt-3 sm:pt-5 space-y-5">
+    <div id="appContainer" class="hidden max-w-3xl mx-auto px-3 sm:px-5 pb-24 sm:pb-16 pt-3 sm:pt-5 space-y-5">
 
         <!-- TOP STICKY HEADER -->
         <header class="sticky top-2 z-30 bg-slate-900/95 backdrop-blur-md border border-slate-800/90 rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
@@ -157,22 +176,28 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+                    <div id="headerCompanionsBar" class="hidden sm:flex items-center gap-0.5 mr-0.5"></div>
+                    <button type="button" id="openAllPacksBtn" title="Alle offenen Packs gesammelt öffnen"
+                        class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-500/25 to-cyan-500/25 hover:from-amber-500/40 hover:to-cyan-500/40 border border-amber-400/60 text-amber-100 font-extrabold text-xs transition cursor-pointer">
+                        🎁 <span id="headerTotalPacksCount">0</span>
+                    </button>
                     <button type="button" id="openBoosterBtn" title="Pokémon Booster-Pack öffnen"
-                        class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-extrabold text-xs transition cursor-pointer">
+                        class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-extrabold text-xs transition cursor-pointer">
                         🎴 <span id="headerBoosterCount">0</span>
                     </button>
                     <button type="button" id="headerAmiiboPacksBtn" title="Amiibo-Packs anzeigen"
-                        class="px-2.5 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/60 text-rose-200 font-extrabold text-xs transition cursor-pointer">
+                        class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/60 text-rose-200 font-extrabold text-xs transition cursor-pointer">
                         🎮 <span id="headerAmiiboCount">0</span>
                     </button>
-                    <span id="headerShieldBadge" title="Streak-Schild (1x pro Woche verfügbar)"
-                        class="px-2 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs">
+                    <button type="button" id="headerShieldBadge" title="Streak-Schild → Zur Wochen-Bilanz"
+                        class="px-2 py-1 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs transition cursor-pointer">
                         🛡️ 1/1
-                    </span>
-                    <span class="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-300 font-extrabold text-xs">
+                    </button>
+                    <button type="button" id="headerStreakBtn" title="Streak → Zur Wochen-Bilanz"
+                        class="px-2.5 py-1 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-500/30 text-orange-300 font-extrabold text-xs transition cursor-pointer">
                         🔥 <span id="headerStreak">0</span>d
-                    </span>
+                    </button>
                     <button type="button" id="logoutBtn" title="Abmelden"
                         class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition cursor-pointer">
                         🚪
@@ -180,8 +205,8 @@
                 </div>
             </div>
 
-            <!-- NAVIGATION (8 TABS) -->
-            <nav aria-label="Hauptmenü" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 pt-0.5">
+            <!-- NAVIGATION (DESKTOP 8 TABS) -->
+            <nav aria-label="Hauptmenü" class="hidden sm:grid sm:grid-cols-8 gap-1.5 pt-0.5">
                 <button type="button" data-tab="tasks"
                     class="tab-btn min-h-[44px] px-1.5 py-1.5 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
                     <span class="text-sm leading-none">✅</span>
@@ -303,7 +328,7 @@
             </div>
 
             <!-- WOCHEN-ZIEL-KISTE & WOCHEN-BILANZ + STREAK-SCHILD -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-lg">
+            <div id="weeklySummaryCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <span id="weekLabelText" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">📦 Wochen-Bilanz (KW)</span>
@@ -763,6 +788,7 @@
                     <button type="button" data-album-filter="amiibo" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🎮 Amiibo</button>
                     <button type="button" data-album-filter="mind" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🧠 Fokus & Familie</button>
                     <button type="button" data-album-filter="secret" class="album-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🕵️ Level & Geheim</button>
+                    <button type="button" id="albumSortAlmostBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-emerald-300 border border-emerald-500/40 hover:border-emerald-400 transition cursor-pointer">📈 Fast geschafft</button>
                 </div>
             </div>
 
@@ -868,9 +894,12 @@
                             <h2 class="text-base sm:text-lg font-bold text-white">🎴 Pokémon TCG Album (IR &amp; SIR)</h2>
                             <p class="text-xs text-slate-400">IR, SIR, UR, SEC, HR, SR &amp; SUR • Packs via Level-Up, Wochen-Kiste, Triple-Ring &amp; 50k Schritte</p>
                         </div>
-                        <span id="cardsCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
-                            0 Karten
-                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="tcgDustBadge" class="px-2.5 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/50 text-fuchsia-200 text-xs font-extrabold">✨ 0 Staub</span>
+                            <span id="cardsCounterBadge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
+                                0 Karten
+                            </span>
+                        </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <input type="text" id="cardSearchInput" placeholder="Suche Karte oder Set..." class="flex-1 min-w-[160px] bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
@@ -884,14 +913,27 @@
                             <option value="Shiny Rare">Shiny Rare (SR)</option>
                             <option value="Shiny Ultra Rare">Shiny Ultra Rare (SUR)</option>
                         </select>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="cardTopPullsBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">
+                                ⭐ Top-Pulls
+                            </button>
+                            <button type="button" id="cardDupFilterBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer">
+                                ♻️ Duplikate
+                            </button>
                             <button type="button" id="sortCardsDexBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer">
                                 #️⃣ Nach Dex-Nr.
+                            </button>
+                            <button type="button" id="craftTcgPackBtn" title="50 Staub gegen 1 TCG-Booster tauschen" class="px-3 py-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/60 text-fuchsia-200 font-bold text-xs transition cursor-pointer">
+                                ✨ Craft (50)
                             </button>
                             <button type="button" id="openBoosterFromAlbumBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
                                 🎁 Öffnen (<span id="albumBoosterCount">0</span>)
                             </button>
                         </div>
+                    </div>
+                    <div id="tcgSetProgressWrap" class="hidden pt-2 border-t border-slate-800 space-y-1.5">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Top-Sets (gezogene Karten)</p>
+                        <div id="tcgSetProgressList" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
                 <div id="cardsAlbumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
@@ -909,9 +951,26 @@
                             0 / 897 Karten
                         </span>
                     </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <input type="text" id="metSearchInput" placeholder="Suche Name, Region..." class="flex-1 min-w-[140px] bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                        <select id="metRarityFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
+                            <option value="all">Alle Seltenheiten</option>
+                            <option value="common">Common</option>
+                            <option value="uncommon">Uncommon</option>
+                            <option value="rare">Rare</option>
+                            <option value="epic">Epic</option>
+                            <option value="legendary">Legendary</option>
+                        </select>
+                        <select id="metOwnedFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
+                            <option value="owned">✅ Besessen</option>
+                            <option value="all">Alle (inkl. Silhouetten)</option>
+                            <option value="missing">⬜ Nur fehlende</option>
+                            <option value="duplicates">♻️ Nur Duplikate</option>
+                        </select>
+                    </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[260px]">
+                            <select id="metCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[240px]">
                                 <option value="all">Alle Kategorien (0 / 897)</option>
                             </select>
                             <select id="metSortFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
@@ -946,9 +1005,17 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <select id="amiiboSeriesFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[240px]">
-                            <option value="all">Alle Serien</option>
-                        </select>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="amiiboSeriesFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none max-w-full sm:max-w-[200px]">
+                                <option value="all">Alle Serien</option>
+                            </select>
+                            <select id="amiiboOwnedFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
+                                <option value="owned">✅ Besessen</option>
+                                <option value="all">Alle (inkl. Silhouetten)</option>
+                                <option value="missing">⬜ Nur fehlende</option>
+                                <option value="duplicates">♻️ Nur Duplikate</option>
+                            </select>
+                        </div>
                         <button type="button" id="drawAmiiboBtn" disabled class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition cursor-pointer">
                             🔒 Packs (0)
                         </button>
@@ -967,6 +1034,23 @@
                         <span id="wpMuseumCounterBadge" class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">
                             0 / 120 Karten
                         </span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <input type="text" id="wpMuseumSearchInput" placeholder="Suche Berg, Weg, Land..." class="flex-1 min-w-[140px] bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                        <select id="wpMuseumRarityFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
+                            <option value="all">Alle Seltenheiten</option>
+                            <option value="common">Common</option>
+                            <option value="uncommon">Uncommon</option>
+                            <option value="rare">Rare</option>
+                            <option value="epic">Epic</option>
+                            <option value="legendary">Legendary</option>
+                        </select>
+                        <select id="wpMuseumOwnedFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none cursor-pointer">
+                            <option value="owned">✅ Besessen</option>
+                            <option value="all">Alle (inkl. Silhouetten)</option>
+                            <option value="missing">⬜ Nur fehlende</option>
+                            <option value="duplicates">♻️ Nur Duplikate</option>
+                        </select>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <select id="wpMuseumCategoryFilter" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none">
@@ -1246,6 +1330,9 @@
                 <button type="button" id="pokeViewPixelBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300 transition cursor-pointer">
                     👾 Pixel-Sprite
                 </button>
+                <button type="button" id="pokePinCompanionBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 border border-amber-400/50 text-amber-200 transition cursor-pointer">
+                    📌 Begleiter
+                </button>
             </div>
 
             <div id="pokeZoomTiltWrap" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center w-full h-64 sm:h-72 p-4">
@@ -1343,6 +1430,55 @@
         </div>
     </div>
 
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav id="mobileBottomNav" aria-label="Mobiles Hauptmenü" class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1">
+        <button type="button" data-mobile-tab="tasks" class="mobile-tab-btn py-1.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 text-slate-300 cursor-pointer">
+            <span class="text-base leading-none">✅</span><span>Aufgaben</span>
+        </button>
+        <button type="button" data-mobile-tab="steps" class="mobile-tab-btn py-1.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 text-slate-300 cursor-pointer">
+            <span class="text-base leading-none">👟</span><span>Schritte</span>
+        </button>
+        <button type="button" data-mobile-tab="pokedex" class="mobile-tab-btn py-1.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 text-slate-300 cursor-pointer">
+            <span class="text-base leading-none">📖</span><span>Sammlung</span>
+        </button>
+        <button type="button" data-mobile-tab="syncBackup" class="mobile-tab-btn py-1.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 text-slate-300 cursor-pointer">
+            <span class="text-base leading-none">☁️</span><span>Sync</span>
+        </button>
+        <button type="button" id="mobileMoreBtn" class="py-1.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 text-slate-300 cursor-pointer">
+            <span class="text-base leading-none">⋯</span><span>Mehr</span>
+        </button>
+    </nav>
+
+    <!-- MOBILE MORE MENU -->
+    <div id="mobileMoreMenu" class="hidden sm:hidden fixed bottom-16 right-3 z-50 w-48 bg-slate-900 border border-slate-700 rounded-2xl p-2 shadow-2xl space-y-1">
+        <button type="button" data-mobile-tab="journal" class="mobile-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer">🙏 Journal</button>
+        <button type="button" data-mobile-tab="vault" class="mobile-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer">🧠 Tresor</button>
+        <button type="button" data-mobile-tab="memories" class="mobile-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer">👧 Tochter</button>
+        <button type="button" data-mobile-tab="album" class="mobile-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer">🏆 Erfolge</button>
+    </div>
+
+    <!-- GLOBAL ALL-PACKS MODAL -->
+    <div id="allPacksModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-lg font-extrabold text-amber-300">🎁 Alle offenen Packs</h3>
+                    <p id="allPacksModalSub" class="text-xs text-slate-400">Öffne gesammelte Packs einzeln oder alle auf einmal</p>
+                </div>
+                <button type="button" id="closeAllPacksModalBtn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="allPacksSummaryGrid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+            <div id="allPacksResultsList" class="hidden max-h-56 overflow-y-auto bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-1 text-xs"></div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                <button type="button" id="closeAllPacksCancelBtn" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Schließen</button>
+                <button type="button" id="openAllPacksActionBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 hover:opacity-90 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                    ✨ Alle Packs öffnen
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== JAVASCRIPT ENGINE ==================== -->
     <script>
         (function () {
@@ -1371,6 +1507,7 @@
             let activeTab = "tasks";
             let taskCategoryFilter = "all";
             let albumFilter = "all";
+            let albumSortAlmostDone = false;
             let selectedModalBadgeId = null;
             let currentAnchorIndex = 0;
             let selectedJournalTags = ["Alltagskomfort"];
@@ -1471,7 +1608,16 @@
                 }
             }
 
-            function showToast(message, type) {
+            function escapeHtml(str) {
+                return String(str === undefined || str === null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function showToast(message, type, undoCallback) {
                 const container = byId("toastContainer");
                 if (!container) return;
                 const el = document.createElement("div");
@@ -1480,15 +1626,33 @@
                     : type === "info"
                         ? "bg-slate-900/95 border-blue-500/50 text-blue-100"
                         : "bg-slate-900/95 border-emerald-500/60 text-emerald-100";
-                el.className = "px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-semibold text-center transition-all duration-300 " + styleClass;
-                el.textContent = message;
+                el.className = "pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-semibold flex items-center justify-center gap-2.5 transition-all duration-300 " + styleClass;
+                const msgSpan = document.createElement("span");
+                msgSpan.textContent = message;
+                el.appendChild(msgSpan);
+                let removed = false;
+                if (typeof undoCallback === "function") {
+                    const undoBtn = document.createElement("button");
+                    undoBtn.type = "button";
+                    undoBtn.className = "px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-amber-200 font-extrabold text-[11px] shrink-0 cursor-pointer";
+                    undoBtn.textContent = "Rückgängig";
+                    undoBtn.addEventListener("click", function () {
+                        if (removed) return;
+                        removed = true;
+                        if (el.parentNode) el.parentNode.removeChild(el);
+                        undoCallback();
+                    });
+                    el.appendChild(undoBtn);
+                }
                 container.appendChild(el);
+                const delay = typeof undoCallback === "function" ? 5000 : 2800;
                 setTimeout(function () {
+                    if (removed) return;
                     el.style.opacity = "0";
                     setTimeout(function () {
                         if (el.parentNode) el.parentNode.removeChild(el);
                     }, 300);
-                }, 2800);
+                }, delay);
             }
 
             function getLevelFromXp(totalXp) {
@@ -1699,6 +1863,8 @@
                 totalElevationHm: 0,
                 wpMuseumCollection: [],
                 unopenedWpMuseumPacks: 0,
+                    duplicateDust: 0,
+                    pinnedCompanions: [],
                     xp: 0,
                     gold: 0,
                     streak: 0,
@@ -1794,6 +1960,8 @@
                     totalElevationHm: Math.max(0, Math.round(Number(raw.totalElevationHm) || 0)),
                     wpMuseumCollection: Array.isArray(raw.wpMuseumCollection) ? raw.wpMuseumCollection : [],
                     unopenedWpMuseumPacks: Math.max(0, Number(raw.unopenedWpMuseumPacks) || 0),
+                    duplicateDust: Math.max(0, Number(raw.duplicateDust) || 0),
+                    pinnedCompanions: Array.isArray(raw.pinnedCompanions) ? raw.pinnedCompanions.slice(0, 3) : [],
                     xp: Number(raw.xp) || 0,
                     gold: Number(raw.gold) || 0,
                     streak: Number(raw.streak) || 0,
@@ -2152,9 +2320,18 @@
             }
 
             function deleteTask(id) {
-                gameData.quests = gameData.quests.filter(function (q) { return q.id !== id; });
+                const idx = gameData.quests.findIndex(function (q) { return q.id === id; });
+                if (idx < 0) return;
+                const removed = gameData.quests[idx];
+                gameData.quests.splice(idx, 1);
                 renderAll();
                 scheduleCloudSave();
+                showToast("Aufgabe gelöscht.", "info", function () {
+                    gameData.quests.splice(Math.min(idx, gameData.quests.length), 0, removed);
+                    renderAll();
+                    scheduleCloudSave();
+                    showToast("Aufgabe wiederhergestellt!", "success");
+                });
             }
 
             const CATEGORY_META = {
@@ -2563,15 +2740,22 @@
             }
 
             function deleteStepLog(dateStr) {
-                const target = gameData.stepLogs.find(function (item) { return item.date === dateStr; });
-                if (target) {
-                    const lostXp = calcStepXp(target.steps);
-                    gameData.xp = Math.max(0, (gameData.xp || 0) - lostXp);
-                }
-                gameData.stepLogs = gameData.stepLogs.filter(function (item) { return item.date !== dateStr; });
+                const idx = gameData.stepLogs.findIndex(function (item) { return item.date === dateStr; });
+                if (idx < 0) return;
+                const removed = gameData.stepLogs[idx];
+                const lostXp = calcStepXp(removed.steps);
+                gameData.xp = Math.max(0, (gameData.xp || 0) - lostXp);
+                gameData.stepLogs.splice(idx, 1);
                 renderAll();
                 scheduleCloudSave();
-                showToast("Eintrag gelöscht.", "info");
+                showToast("Eintrag gelöscht.", "info", function () {
+                    gameData.stepLogs.splice(Math.min(idx, gameData.stepLogs.length), 0, removed);
+                    gameData.stepLogs.sort(function (a, b) { return b.date.localeCompare(a.date); });
+                    gameData.xp = (gameData.xp || 0) + lostXp;
+                    renderAll();
+                    scheduleCloudSave();
+                    showToast("Schritte wiederhergestellt!", "success");
+                });
             }
 
             function renderStepsPanel() {
@@ -2952,12 +3136,23 @@
                 if (!grid) return;
                 grid.innerHTML = "";
 
-                const visibleBadges = BADGE_CATALOG.filter(function (badge) {
+                let visibleBadges = BADGE_CATALOG.filter(function (badge) {
                     const isUnl = badge.current(gameData) >= badge.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[badge.id]);
                     if (albumFilter === "all") return true;
                     if (albumFilter === "unlocked") return isUnl;
                     return badge.cat === albumFilter;
                 });
+
+                if (albumSortAlmostDone) {
+                    visibleBadges = visibleBadges.slice().sort(function (a, b) {
+                        const aUnl = a.current(gameData) >= a.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[a.id]);
+                        const bUnl = b.current(gameData) >= b.target || Boolean(gameData.unlockedBadgeDates && gameData.unlockedBadgeDates[b.id]);
+                        if (aUnl !== bUnl) return aUnl ? 1 : -1;
+                        const aPct = a.secret && !aUnl ? 0 : Math.min(1, a.current(gameData) / a.target);
+                        const bPct = b.secret && !bUnl ? 0 : Math.min(1, b.current(gameData) / b.target);
+                        return bPct - aPct;
+                    });
+                }
 
                 if (visibleBadges.length === 0) {
                     grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Orden in dieser Ansicht.</p>';
@@ -3466,6 +3661,9 @@
             let tcgCardPoolCache = null;
             let cardRarityFilter = "all";
             let cardSortByDex = false;
+            let cardSearchQuery = "";
+            let cardTopPullsOnly = false;
+            let cardDuplicatesOnly = false;
             let activeDexSubTab = "dex";
             let cardsCurrentPage = 1;
             const CARDS_PER_PAGE = 24;
@@ -3646,6 +3844,7 @@ if (r < 0.01 && surPool.length > 0) {
                         if (existing) {
                             existing.count = (existing.count || 1) + 1;
                             dupXp += 25;
+                            gameData.duplicateDust = (Number(gameData.duplicateDust) || 0) + 10;
                         } else {
                             gameData.tcgCards.unshift({
                                 id: card.id,
@@ -3756,18 +3955,28 @@ if (r < 0.01 && surPool.length > 0) {
                     pagination.classList.add("hidden");
                 }
 
-                const visible = cards.filter(function (c) {
-                    return cardRarityFilter === "all" || c.rarity === cardRarityFilter;
-                }).slice();
-
-                if (cardSortByDex) {
-                    visible.sort(function (a, b) {
-                        const dexA = (a.dexNum && a.dexNum < 9999) ? Number(a.dexNum) : 9999;
-                        const dexB = (b.dexNum && b.dexNum < 9999) ? Number(b.dexNum) : 9999;
-                        if (dexA !== dexB) return dexA - dexB;
-                        return String(a.name || "").localeCompare(String(b.name || ""));
-                    });
+                if (byId("tcgDustBadge")) {
+                    byId("tcgDustBadge").textContent = "✨ " + (Number(gameData.duplicateDust) || 0) + " Staub";
                 }
+                const setCounts = {};
+                cards.forEach(function (c) {
+                    const sn = c.setName || "TCG";
+                    setCounts[sn] = (setCounts[sn] || 0) + 1;
+                });
+                const setWrap = byId("tcgSetProgressWrap");
+                const setList = byId("tcgSetProgressList");
+                if (setWrap && setList) {
+                    const topSets = Object.keys(setCounts).sort(function (a, b) { return setCounts[b] - setCounts[a]; }).slice(0, 6);
+                    if (topSets.length > 0) {
+                        setWrap.classList.remove("hidden");
+                        setList.innerHTML = topSets.map(function (sn) {
+                            return '<span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-bold text-slate-300">' + escapeHtml(sn) + ': <span class="text-amber-300">' + setCounts[sn] + '</span></span>';
+                        }).join("");
+                    } else {
+                        setWrap.classList.add("hidden");
+                    }
+                }
+                const visible = getVisibleTcgCards();
 
                 if (visible.length === 0) {
                     grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie. Öffne ein Booster-Pack!</p>';
@@ -3959,7 +4168,7 @@ if (r < 0.01 && surPool.length > 0) {
                             '<span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ' +
                             (q.completed ? "bg-emerald-500 text-slate-950" : "bg-slate-950 border border-slate-700 text-transparent") + '">✓</span>' +
                             '<div class="min-w-0 flex-1">' +
-                                '<p class="text-sm font-bold truncate ' + (q.completed ? "line-through text-slate-400" : "text-white") + '">' + q.title + "</p>" +
+                                '<p class="text-sm font-bold truncate ' + (q.completed ? "line-through text-slate-400" : "text-white") + '">' + escapeHtml(q.title) + "</p>" +
                                 '<div class="flex flex-wrap items-center gap-1.5 mt-0.5">' +
                                     '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ' + catMeta.badge + '">' + catMeta.label + "</span>" +
                                     '<span class="text-[11px] text-slate-400">+' + q.xp + " XP" + (q.intervalDays > 1 ? " • Alle " + q.intervalDays + " Tage" : "") + "</span>" +
@@ -4037,7 +4246,7 @@ if (r < 0.01 && surPool.length > 0) {
                             "<span>" + formatDeDate(entry.date) + "</span>" +
                             '<span class="text-purple-300 font-semibold">' + (entry.tags || []).join(" • ") + "</span>" +
                         "</div>" +
-                        '<p class="text-sm text-slate-100 leading-relaxed">' + bodyText + "</p>";
+                        '<p class="text-sm text-slate-100 leading-relaxed">' + escapeHtml(bodyText) + "</p>";
                     list.appendChild(card);
                 });
             }
@@ -4059,7 +4268,7 @@ if (r < 0.01 && surPool.length > 0) {
                     card.className = "bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 space-y-1";
                     card.innerHTML =
                         '<p class="text-[11px] text-blue-400 font-semibold">🔒 Eingeschlossen am ' + formatDeDate(v.date) + "</p>" +
-                        '<p class="text-xs text-slate-300">' + bodyText + "</p>";
+                        '<p class="text-xs text-slate-300">' + escapeHtml(bodyText) + "</p>";
                     archive.appendChild(card);
                 });
             }
@@ -4093,7 +4302,7 @@ if (r < 0.01 && surPool.length > 0) {
                             '<span class="text-pink-300 font-bold">' + catLabel + "</span>" +
                             "<span>" + formatDeDate(m.date) + "</span>" +
                         "</div>" +
-                        '<p class="text-sm text-white">' + bodyText + "</p>";
+                        '<p class="text-sm text-white">' + escapeHtml(bodyText) + "</p>";
                     list.appendChild(card);
                 });
             }
@@ -4117,6 +4326,9 @@ if (r < 0.01 && surPool.length > 0) {
             let localCatalogsPreloaded = false;
             let metCategoryFilterVal = "all";
             let metSortVal = "newest";
+            let metSearchQuery = "";
+            let metRarityFilterVal = "all";
+            let metOwnedFilterVal = "owned";
 
             async function loadCategoryCatalog(catKey) {
                 if (Array.isArray(localCatalogCache[catKey]) && localCatalogCache[catKey].length > 0) {
@@ -4260,6 +4472,7 @@ if (r < 0.01 && surPool.length > 0) {
                             existing.count = (existing.count || 1) + 1;
                             dupCount += 1;
                             dupXp += 20;
+                            gameData.duplicateDust = (Number(gameData.duplicateDust) || 0) + 8;
                         } else {
                             gameData.metCollection.unshift({
                                 uid: uid,
@@ -4308,6 +4521,35 @@ if (r < 0.01 && surPool.length > 0) {
                     showToast("Fehler: " + (err.message || "JSON nicht ladbar"), "error");
                     renderMetCollection();
                 }
+            }
+
+            function buildCollectionCardHtml(opts) {
+                const rarity = String(opts.rarity || "Common").toLowerCase();
+                const isHolo = rarity === "legendary" && !opts.isMissing;
+                const safeTitle = escapeHtml(opts.title || "Karte");
+                const safeSubtitle = escapeHtml(opts.subtitle || "");
+                const safeBadge = escapeHtml(opts.badge || opts.rarity || "Common");
+                const safeFooter = escapeHtml(opts.footer || "Sammlerstück");
+                const imgHtml = opts.image
+                    ? '<img src="' + opts.image + '" alt="' + safeTitle + '" class="w-full h-full object-cover" loading="lazy">'
+                    : '<div class="w-full h-full flex items-center justify-center text-slate-700 text-2xl font-bold">?</div>';
+                return (isHolo ? '<div class="absolute inset-0 tcg-card-holo z-10"></div>' : "") +
+                    '<div class="flex items-start justify-between gap-1 w-full z-20">' +
+                        '<div class="min-w-0">' +
+                            '<p class="text-[11px] font-extrabold truncate ' + (opts.isMissing ? "text-slate-500" : "text-white") + '">' + (opts.isMissing ? "???" : safeTitle) + '</p>' +
+                            '<p class="text-[9px] text-slate-400 truncate">' + safeSubtitle + '</p>' +
+                        '</div>' +
+                        '<span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold uppercase shrink-0 ' + getRarityColorClass(rarity) + '">' + safeBadge + '</span>' +
+                    '</div>' +
+                    '<div class="relative flex-1 min-h-0 w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800">' +
+                        imgHtml +
+                        (!opts.isMissing && (opts.count || 1) > 1
+                            ? '<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold text-amber-300">x' + opts.count + '</span>'
+                            : "") +
+                    '</div>' +
+                    '<div class="bg-slate-950/85 border border-slate-800 rounded-lg px-2 py-1 z-20">' +
+                        '<p class="text-[9px] font-semibold text-slate-200 truncate text-center">' + (opts.isMissing ? "Noch nicht gezogen" : safeFooter) + '</p>' +
+                    '</div>';
             }
 
             function renderMetCollection() {
@@ -4363,8 +4605,47 @@ if (r < 0.01 && surPool.length > 0) {
                 grid.innerHTML = "";
 
                 const RARITY_RANK = { legendary: 5, epic: 4, rare: 3, uncommon: 2, common: 1 };
-                const visible = list.filter(function (a) {
-                    return metCategoryFilterVal === "all" || a.categoryKey === metCategoryFilterVal;
+                const qMet = String(metSearchQuery || "").trim().toLowerCase();
+                let sourcePool = list.map(function (a) { return Object.assign({}, a, { _isMissing: false }); });
+                if (metOwnedFilterVal === "all" || metOwnedFilterVal === "missing") {
+                    const ownedUids = {};
+                    list.forEach(function (a) { ownedUids[a.uid || (a.categoryKey + ":" + a.objectID)] = true; });
+                    COLLECTION_CATEGORIES.forEach(function (cat) {
+                        const catArr = localCatalogCache[cat.key];
+                        if (!Array.isArray(catArr)) return;
+                        catArr.forEach(function (item) {
+                            const uid = cat.key + ":" + item.id;
+                            if (!ownedUids[uid]) {
+                                const rawImgPath = String(item.image || (cat.folder + "/" + item.id + ".jpg"));
+                                const cleanPath = rawImgPath.replace(/^\.\//, "").replace(/^\/+/, "");
+                                const imgPath = cleanPath.toLowerCase().startsWith("collection/") ? ("./" + cleanPath) : ("./collection/" + cleanPath);
+                                sourcePool.push({
+                                    uid: uid,
+                                    objectID: item.id,
+                                    title: item.name || "Unbenannt",
+                                    artistDisplayName: item.region || "",
+                                    categoryKey: cat.key,
+                                    categoryLabel: cat.label,
+                                    rarity: item.rarity || "Common",
+                                    image: imgPath,
+                                    count: 0,
+                                    _isMissing: true
+                                });
+                            }
+                        });
+                    });
+                }
+                const visible = sourcePool.filter(function (a) {
+                    if (metCategoryFilterVal !== "all" && a.categoryKey !== metCategoryFilterVal) return false;
+                    if (metRarityFilterVal !== "all" && String(a.rarity || "common").toLowerCase() !== metRarityFilterVal) return false;
+                    if (metOwnedFilterVal === "owned" && a._isMissing) return false;
+                    if (metOwnedFilterVal === "missing" && !a._isMissing) return false;
+                    if (metOwnedFilterVal === "duplicates" && (a._isMissing || (a.count || 1) < 2)) return false;
+                    if (qMet) {
+                        const hay = (String(a.title || "") + " " + String(a.artistDisplayName || "") + " " + String(a.categoryLabel || "")).toLowerCase();
+                        if (hay.indexOf(qMet) < 0) return false;
+                    }
+                    return true;
                 }).slice();
                 if (metSortVal === "rarity_desc") {
                     visible.sort(function (a, b) {
@@ -4404,31 +4685,20 @@ if (r < 0.01 && surPool.length > 0) {
 
                     const el = document.createElement("button");
                     el.type = "button";
-                    el.className = "col-card rarity-" + rarity + " cursor-pointer transition transform hover:scale-[1.02]";
-                    el.addEventListener("click", function () {
-                        openMetZoom(a.objectID);
+                    el.className = "col-card rarity-" + rarity + (a._isMissing ? " is-missing" : " cursor-pointer transition transform hover:scale-[1.02]");
+                    if (!a._isMissing) {
+                        el.addEventListener("click", function () { openMetZoom(a.objectID); });
+                    }
+                    el.innerHTML = buildCollectionCardHtml({
+                        title: titleWithFlag,
+                        subtitle: a.categoryLabel || "",
+                        badge: topRightBadge,
+                        rarity: rarity,
+                        image: a.image || a.imageLarge || "",
+                        footer: statParts || a.subCategory || "Sammlerstück",
+                        count: a.count || 1,
+                        isMissing: Boolean(a._isMissing)
                     });
-
-                    el.innerHTML =
-                        (isHolo ? '<div class="absolute inset-0 tcg-card-holo z-10"></div>' : "") +
-                        '<div class="flex items-start justify-between gap-1 w-full z-20">' +
-                            '<div class="min-w-0">' +
-                                '<p class="text-[11px] font-extrabold text-white truncate">' + titleWithFlag + '</p>' +
-                                '<p class="text-[9px] text-slate-400 truncate">' + (a.categoryLabel || "") + '</p>' +
-                            '</div>' +
-                            '<span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold uppercase shrink-0 ' + getRarityColorClass(rarity) + '">' +
-                                topRightBadge +
-                            '</span>' +
-                        '</div>' +
-                        '<div class="relative flex-1 min-h-0 w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800">' +
-                            '<img src="' + (a.image || a.imageLarge || "") + '" alt="' + String(a.title || "Karte").replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy">' +
-                            ((a.count || 1) > 1
-                                ? '<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold text-amber-300">x' + a.count + '</span>'
-                                : "") +
-                        '</div>' +
-                        '<div class="bg-slate-950/85 border border-slate-800 rounded-lg px-2 py-1 z-20">' +
-                            '<p class="text-[9px] font-semibold text-slate-200 truncate text-center">' + (statParts || a.subCategory || "Sammlerstück") + '</p>' +
-                        '</div>';
 
                     grid.appendChild(el);
                 });
@@ -4437,6 +4707,7 @@ if (r < 0.01 && surPool.length > 0) {
             // ==================== AMIIBO-REGAL (LOKALE amiibo.json & /images) ====================
             let amiiboCatalogCache = null;
             let amiiboSeriesFilterVal = "all";
+            let amiiboOwnedFilterVal = "owned";
             let currentAmiiboZoomList = [];
             let currentAmiiboZoomIndex = -1;
 
@@ -4569,7 +4840,8 @@ if (r < 0.01 && surPool.length > 0) {
                     if (existing) {
                         existing.count = (existing.count || 1) + 1;
                         gameData.xp = (Number(gameData.xp) || 0) + 25;
-                        showToast("🎮 Duplikat: " + pick.name + " (+25 XP)", "info");
+                        gameData.duplicateDust = (Number(gameData.duplicateDust) || 0) + 10;
+                        showToast("🎮 Duplikat: " + pick.name + " (+25 XP • +10 Staub)", "info");
                     } else {
                         gameData.amiiboCollection.unshift({
                             id: key,
@@ -4643,8 +4915,21 @@ if (r < 0.01 && surPool.length > 0) {
                 if (!grid) return;
                 grid.innerHTML = "";
 
-                const visible = list.filter(function (a) {
-                    return amiiboSeriesFilterVal === "all" || a.amiiboSeries === amiiboSeriesFilterVal;
+                let sourceAmiibo = list.map(function (a) { return Object.assign({}, a, { _isMissing: false }); });
+                if ((amiiboOwnedFilterVal === "all" || amiiboOwnedFilterVal === "missing") && Array.isArray(amiiboCatalogCache)) {
+                    const ownedKeys = {};
+                    list.forEach(function (a) { ownedKeys[getAmiiboKey(a)] = true; });
+                    amiiboCatalogCache.forEach(function (a) {
+                        const k = getAmiiboKey(a);
+                        if (!ownedKeys[k]) sourceAmiibo.push(Object.assign({}, a, { count: 0, _isMissing: true }));
+                    });
+                }
+                const visible = sourceAmiibo.filter(function (a) {
+                    if (amiiboSeriesFilterVal !== "all" && a.amiiboSeries !== amiiboSeriesFilterVal) return false;
+                    if (amiiboOwnedFilterVal === "owned" && a._isMissing) return false;
+                    if (amiiboOwnedFilterVal === "missing" && !a._isMissing) return false;
+                    if (amiiboOwnedFilterVal === "duplicates" && (a._isMissing || (a.count || 1) < 2)) return false;
+                    return true;
                 });
 
                 if (visible.length === 0) {
@@ -4655,10 +4940,8 @@ if (r < 0.01 && surPool.length > 0) {
                 visible.forEach(function (a) {
                     const el = document.createElement("button");
                     el.type = "button";
-                    el.className = "bg-slate-900 border border-rose-500/35 hover:border-rose-400 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative cursor-pointer transition transform hover:scale-[1.02]";
-                    el.addEventListener("click", function () {
-                        openAmiiboZoom(getAmiiboKey(a));
-                    });
+                    el.className = "bg-slate-900 border " + (a._isMissing ? "border-slate-800 border-dashed opacity-70 amiibo-missing" : "border-rose-500/35 hover:border-rose-400 cursor-pointer transition transform hover:scale-[1.02]") + " rounded-2xl p-2.5 flex flex-col items-center text-center gap-1.5 relative";
+                    if (!a._isMissing) el.addEventListener("click", function () { openAmiiboZoom(getAmiiboKey(a)); });
                     el.innerHTML =
                         ((a.count || 1) > 1
                             ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/90 border border-slate-700 text-[10px] font-extrabold text-rose-300 z-10">x' + a.count + "</span>"
@@ -4717,6 +5000,10 @@ if (r < 0.01 && surPool.length > 0) {
                 renderCardsAlbum();
                 renderMetCollection();
                 renderAmiiboCollection();
+                if (typeof renderElevationStats === "function") renderElevationStats();
+                if (typeof renderWpMuseum === "function") renderWpMuseum();
+                if (typeof updateHeaderPacksAndCompanions === "function") updateHeaderPacksAndCompanions();
+                if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
             }
 
             function downloadBackupJson() {
@@ -4759,8 +5046,17 @@ if (r < 0.01 && surPool.length > 0) {
 
             function getVisibleTcgCards() {
                 const cards = Array.isArray(gameData.tcgCards) ? gameData.tcgCards : [];
+                const q = String(cardSearchQuery || "").trim().toLowerCase();
+                const topRarities = ["Hyper Rare", "Special Illustration Rare", "Shiny Ultra Rare", "Secret Rare"];
                 const visible = cards.filter(function (c) {
-                    return cardRarityFilter === "all" || c.rarity === cardRarityFilter;
+                    if (cardRarityFilter !== "all" && c.rarity !== cardRarityFilter) return false;
+                    if (cardTopPullsOnly && topRarities.indexOf(c.rarity) < 0) return false;
+                    if (cardDuplicatesOnly && (c.count || 1) < 2) return false;
+                    if (q) {
+                        const hay = (String(c.name || "") + " " + String(c.setName || "") + " " + String(c.rarity || "")).toLowerCase();
+                        if (hay.indexOf(q) < 0) return false;
+                    }
+                    return true;
                 }).slice();
                 if (cardSortByDex) {
                     visible.sort(function (a, b) {
@@ -5106,16 +5402,22 @@ if (r < 0.01 && surPool.length > 0) {
                 if (byId("subTabCardsBtn")) byId("subTabCardsBtn").className = tab === "cards" ? "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" : inactiveCls;
                 if (byId("subTabMetBtn")) byId("subTabMetBtn").className = tab === "met" ? "py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition cursor-pointer" : inactiveCls;
                 if (byId("subTabAmiiboBtn")) byId("subTabAmiiboBtn").className = tab === "amiibo" ? "py-2.5 rounded-xl text-xs font-extrabold bg-rose-500 text-slate-950 transition cursor-pointer" : inactiveCls;
+                if (byId("subTabWpMuseumBtn")) byId("subTabWpMuseumBtn").className = tab === "wpmuseum" ? "py-2.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer" : inactiveCls;
 
                 if (byId("pokedexSubSection")) byId("pokedexSubSection").classList.toggle("hidden", tab !== "dex");
                 if (byId("cardsSubSection")) byId("cardsSubSection").classList.toggle("hidden", tab !== "cards");
                 if (byId("metSubSection")) byId("metSubSection").classList.toggle("hidden", tab !== "met");
                 if (byId("amiiboSubSection")) byId("amiiboSubSection").classList.toggle("hidden", tab !== "amiibo");
+                if (byId("wpMuseumSubSection")) byId("wpMuseumSubSection").classList.toggle("hidden", tab !== "wpmuseum");
 
                 if (tab === "met") { renderMetCollection(); preloadAllCollectionCatalogs(); }
                 if (tab === "amiibo") {
                     renderAmiiboCollection();
                     loadAmiiboCatalog().then(function () { renderAmiiboCollection(); }).catch(function () {});
+                }
+                if (tab === "wpmuseum") {
+                    renderWpMuseum();
+                    loadWpMuseumCatalog().then(function () { renderWpMuseum(); }).catch(function () {});
                 }
             }
 
@@ -5488,6 +5790,9 @@ if (r < 0.01 && surPool.length > 0) {
         // ==================== WALKING-PAD MUSEUM (120 KARTEN) ====================
         let wpMuseumCatalogCache = null;
         let wpMuseumCategoryFilterVal = "all";
+        let wpMuseumSearchQuery = "";
+        let wpMuseumRarityFilterVal = "all";
+        let wpMuseumOwnedFilterVal = "owned";
 
         async function loadWpMuseumCatalog() {
             if (Array.isArray(wpMuseumCatalogCache) && wpMuseumCatalogCache.length > 0) return wpMuseumCatalogCache;
@@ -5536,7 +5841,8 @@ if (r < 0.01 && surPool.length > 0) {
                 if (existing) {
                     existing.count = (existing.count || 1) + 1;
                     gameData.xp = (Number(gameData.xp) || 0) + 25;
-                    if (typeof showToast === "function") showToast("♻️ Duplikat: " + pick.name + " (+25 XP)", "info");
+                    gameData.duplicateDust = (Number(gameData.duplicateDust) || 0) + 10;
+                    if (typeof showToast === "function") showToast("♻️ Duplikat: " + pick.name + " (+25 XP • +10 Staub)", "info");
                 } else {
                     gameData.wpMuseumCollection.unshift({
                         id: pick.id,
@@ -5610,7 +5916,27 @@ if (r < 0.01 && surPool.length > 0) {
             if (!grid) return;
             grid.innerHTML = "";
 
-            const filtered = wpMuseumCategoryFilterVal === "all" ? col : col.filter(function (c) { return c.category === wpMuseumCategoryFilterVal; });
+            const qWp = String(wpMuseumSearchQuery || "").trim().toLowerCase();
+            let wpSource = col.map(function (c) { return Object.assign({}, c, { _isMissing: false }); });
+            if ((wpMuseumOwnedFilterVal === "all" || wpMuseumOwnedFilterVal === "missing") && Array.isArray(wpMuseumCatalogCache)) {
+                const ownedWpIds = {};
+                col.forEach(function (c) { ownedWpIds[String(c.id)] = true; });
+                wpMuseumCatalogCache.forEach(function (c) {
+                    if (!ownedWpIds[String(c.id)]) wpSource.push(Object.assign({}, c, { count: 0, _isMissing: true }));
+                });
+            }
+            const filtered = wpSource.filter(function (c) {
+                if (wpMuseumCategoryFilterVal !== "all" && c.category !== wpMuseumCategoryFilterVal) return false;
+                if (wpMuseumRarityFilterVal !== "all" && String(c.rarity || "common").toLowerCase() !== wpMuseumRarityFilterVal) return false;
+                if (wpMuseumOwnedFilterVal === "owned" && c._isMissing) return false;
+                if (wpMuseumOwnedFilterVal === "missing" && !c._isMissing) return false;
+                if (wpMuseumOwnedFilterVal === "duplicates" && (c._isMissing || (c.count || 1) < 2)) return false;
+                if (qWp) {
+                    const hay = (String(c.name || "") + " " + String(c.region || "") + " " + String(c.category || "")).toLowerCase();
+                    if (hay.indexOf(qWp) < 0) return false;
+                }
+                return true;
+            });
             if (filtered.length === 0) {
                 grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-8">Noch keine Karten in dieser Kategorie freigeschaltet. Absolviere eine Walking-Pad-Session für Packs!</p>';
                 return;
@@ -5624,71 +5950,273 @@ if (r < 0.01 && surPool.length > 0) {
 
                 const el = document.createElement("button");
                 el.type = "button";
-                el.className = "col-card rarity-" + rarity + " cursor-pointer transition transform hover:scale-[1.02]";
-                el.addEventListener("click", function () {
-                    openWpMuseumZoom(c.id);
+                el.className = "col-card rarity-" + rarity + (c._isMissing ? " is-missing" : " cursor-pointer transition transform hover:scale-[1.02]");
+                if (!c._isMissing) {
+                    el.addEventListener("click", function () { openWpMuseumZoom(c.id); });
+                }
+                el.innerHTML = buildCollectionCardHtml({
+                    title: titleWithFlag,
+                    subtitle: c.category || "WP-Museum",
+                    badge: c.rarity || "Common",
+                    rarity: rarity,
+                    image: c.image || c.img || "",
+                    footer: statParts || c.desc || "WP-Museum",
+                    count: c.count || 1,
+                    isMissing: Boolean(c._isMissing)
                 });
-
-                el.innerHTML =
-                    (isHolo ? '<div class="absolute inset-0 tcg-card-holo z-10"></div>' : "") +
-                    '<div class="flex items-start justify-between gap-1 w-full z-20">' +
-                        '<div class="min-w-0">' +
-                            '<p class="text-[11px] font-extrabold text-white truncate">' + titleWithFlag + '</p>' +
-                            '<p class="text-[9px] text-slate-400 truncate">' + (c.category || "WP-Museum") + '</p>' +
-                        '</div>' +
-                        '<span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold uppercase shrink-0 ' + getRarityColorClass(rarity) + '">' +
-                            (c.rarity || "Common") +
-                        '</span>' +
-                    '</div>' +
-                    '<div class="relative flex-1 min-h-0 w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800">' +
-                        '<img src="' + (c.image || c.img || "") + '" alt="' + String(c.name || "Karte").replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy">' +
-                        ((c.count || 1) > 1
-                            ? '<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/90 border border-slate-700 text-[9px] font-extrabold text-amber-300">x' + c.count + '</span>'
-                            : "") +
-                    '</div>' +
-                    '<div class="bg-slate-950/85 border border-slate-800 rounded-lg px-2 py-1 z-20">' +
-                        '<p class="text-[9px] font-semibold text-slate-200 truncate text-center">' + (statParts || c.desc || "WP-Museum") + '</p>' +
-                    '</div>';
 
                 grid.appendChild(el);
             });
         }
 
-        // ==================== EVENT-BINDINGS (WP-MUSEUM, 7%-BUTTON, KARTENSUCHE) ====================
-        (function initNewFeatures() {
-            const subTabWp = document.getElementById("subTabWpMuseumBtn");
-            const wpSection = document.getElementById("wpMuseumSubSection");
-            const otherSubIds = ["pokedexSubSection", "cardsSubSection", "metSubSection", "amiiboSubSection"];
-            const otherBtnIds = ["subTabDexBtn", "subTabCardsBtn", "subTabMetBtn", "subTabAmiiboBtn"];
+        // ==================== HEADER PACKS, BEGLEITER, BOTTOM-NAV & UNIFIED BINDINGS ====================
+        function getTotalUnopenedPacks() {
+            return (Number(gameData.unopenedBoosters) || 0) +
+                (Number(gameData.unopenedMetPacks) || 0) +
+                (Number(gameData.unopenedAmiiboPacks) || 0) +
+                (Number(gameData.unopenedWpMuseumPacks) || 0);
+        }
 
-            if (subTabWp && wpSection) {
-                subTabWp.addEventListener("click", function () {
-                    otherSubIds.forEach(function (id) { const el = document.getElementById(id); if (el) el.classList.add("hidden"); });
-                    otherBtnIds.forEach(function (id) {
-                        const b = document.getElementById(id);
-                        if (b) { b.className = "py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer"; }
-                    });
-                    wpSection.classList.remove("hidden");
-                    subTabWp.className = "py-2.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 transition cursor-pointer";
-                    renderWpMuseum();
+        function updateHeaderPacksAndCompanions() {
+            const total = getTotalUnopenedPacks();
+            if (byId("headerTotalPacksCount")) byId("headerTotalPacksCount").textContent = String(total);
+            const bar = byId("headerCompanionsBar");
+            if (bar) {
+                const pins = Array.isArray(gameData.pinnedCompanions) ? gameData.pinnedCompanions : [];
+                const todayEntry = (gameData.stepLogs || []).find(function (l) { return l.date === getTodayIso(); });
+                const celebrate = todayEntry && (Number(todayEntry.steps) || 0) >= 8000;
+                const caughtMap = getCaughtPokemonMap();
+                bar.innerHTML = "";
+                pins.slice(0, 3).forEach(function (id) {
+                    const entry = caughtMap[id];
+                    if (!entry) return;
+                    const img = document.createElement("img");
+                    img.src = getPokemonSpriteUrl(id, Boolean(entry.shiny));
+                    img.alt = getPokemonNameDe(id);
+                    img.title = getPokemonNameDe(id) + (celebrate ? " feiert dein Tagesziel! 🎉" : "");
+                    img.className = "w-7 h-7 object-contain cursor-pointer " + (celebrate ? "companion-celebrate" : "");
+                    img.style.imageRendering = "pixelated";
+                    img.addEventListener("click", function () { openPokeZoom(id); });
+                    bar.appendChild(img);
                 });
-                otherBtnIds.forEach(function (id) {
-                    const b = document.getElementById(id);
-                    if (b) b.addEventListener("click", function () {
-                        wpSection.classList.add("hidden");
-                        subTabWp.className = "py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-200 transition cursor-pointer";
-                    });
+            }
+        }
+
+        function syncMobileBottomNav() {
+            document.querySelectorAll(".mobile-tab-btn").forEach(function (btn) {
+                const t = btn.getAttribute("data-mobile-tab");
+                if (t === activeTab) {
+                    btn.classList.add("text-emerald-400", "bg-emerald-500/10");
+                    btn.classList.remove("text-slate-300");
+                } else {
+                    btn.classList.remove("text-emerald-400", "bg-emerald-500/10");
+                    btn.classList.add("text-slate-300");
+                }
+            });
+        }
+
+        function renderAllPacksModal() {
+            const grid = byId("allPacksSummaryGrid");
+            if (!grid) return;
+            const b = Number(gameData.unopenedBoosters) || 0;
+            const m = Number(gameData.unopenedMetPacks) || 0;
+            const a = Number(gameData.unopenedAmiiboPacks) || 0;
+            const w = Number(gameData.unopenedWpMuseumPacks) || 0;
+            grid.innerHTML =
+                '<div class="bg-slate-950 border border-amber-500/30 rounded-xl p-2.5 flex justify-between"><span>🎴 TCG-Booster</span><span class="font-extrabold text-amber-300">' + b + '</span></div>' +
+                '<div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-2.5 flex justify-between"><span>🏛️ Schatzkammer</span><span class="font-extrabold text-emerald-300">' + m + '</span></div>' +
+                '<div class="bg-slate-950 border border-rose-500/30 rounded-xl p-2.5 flex justify-between"><span>🎮 Amiibo</span><span class="font-extrabold text-rose-300">' + a + '</span></div>' +
+                '<div class="bg-slate-950 border border-cyan-500/30 rounded-xl p-2.5 flex justify-between"><span>🏃 WP-Museum</span><span class="font-extrabold text-cyan-300">' + w + '</span></div>';
+            const btn = byId("openAllPacksActionBtn");
+            if (btn) btn.disabled = (b + m + a + w) <= 0;
+        }
+
+        async function openAllPacksBatch() {
+            const btn = byId("openAllPacksActionBtn");
+            const resList = byId("allPacksResultsList");
+            if (btn) { btn.disabled = true; btn.textContent = "⏳ Öffne Packs..."; }
+            const results = [];
+            try {
+                while ((Number(gameData.unopenedMetPacks) || 0) > 0) {
+                    await openMetPack();
+                    results.push("🏛️ 1× Schatzkammer-Pack (3 Karten) geöffnet");
+                }
+                while ((Number(gameData.unopenedAmiiboPacks) || 0) > 0) {
+                    await openAmiiboPack();
+                    results.push("🎮 1× Amiibo-Pack geöffnet");
+                }
+                while ((Number(gameData.unopenedWpMuseumPacks) || 0) > 0) {
+                    await openWpMuseumPack();
+                    results.push("🏃 1× WP-Museum-Pack geöffnet");
+                }
+                while ((Number(gameData.unopenedBoosters) || 0) > 0) {
+                    await openAndDrawBoosterPack();
+                    results.push("🎴 1× TCG-Booster (3 Karten) geöffnet");
+                }
+                if (resList) {
+                    resList.classList.remove("hidden");
+                    resList.innerHTML = results.length
+                        ? results.map(function (r) { return '<p class="text-slate-200">' + r + '</p>'; }).join("")
+                        : '<p class="text-slate-400">Keine offenen Packs vorhanden.</p>';
+                }
+            } finally {
+                if (btn) { btn.textContent = "✨ Alle Packs öffnen"; }
+                renderAllPacksModal();
+                renderAll();
+            }
+        }
+
+        function jumpToWeeklySummary() {
+            activeTab = "tasks";
+            renderTabs();
+            const card = byId("weeklySummaryCard");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        (function initNewFeatures() {
+            if (byId("subTabWpMuseumBtn")) {
+                byId("subTabWpMuseumBtn").addEventListener("click", function () { setDexSubTab("wpmuseum"); });
+            }
+            if (byId("headerShieldBadge")) byId("headerShieldBadge").addEventListener("click", jumpToWeeklySummary);
+            if (byId("headerStreakBtn")) byId("headerStreakBtn").addEventListener("click", jumpToWeeklySummary);
+
+            if (byId("openAllPacksBtn")) {
+                byId("openAllPacksBtn").addEventListener("click", function () {
+                    const rl = byId("allPacksResultsList");
+                    if (rl) rl.classList.add("hidden");
+                    renderAllPacksModal();
+                    if (byId("allPacksModal")) byId("allPacksModal").classList.remove("hidden");
+                });
+            }
+            if (byId("closeAllPacksModalBtn")) byId("closeAllPacksModalBtn").addEventListener("click", function () { byId("allPacksModal").classList.add("hidden"); });
+            if (byId("closeAllPacksCancelBtn")) byId("closeAllPacksCancelBtn").addEventListener("click", function () { byId("allPacksModal").classList.add("hidden"); });
+            if (byId("openAllPacksActionBtn")) byId("openAllPacksActionBtn").addEventListener("click", openAllPacksBatch);
+
+            // Mobile Bottom Navigation
+            document.querySelectorAll(".mobile-tab-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    activeTab = btn.getAttribute("data-mobile-tab") || "tasks";
+                    if (byId("mobileMoreMenu")) byId("mobileMoreMenu").classList.add("hidden");
+                    renderTabs();
+                    syncMobileBottomNav();
+                    if (activeTab === "steps") renderStepsPanel();
+                    if (activeTab === "album") renderAlbum();
+                    if (activeTab === "pokedex") renderPokedex();
+                });
+            });
+            if (byId("mobileMoreBtn")) {
+                byId("mobileMoreBtn").addEventListener("click", function () {
+                    if (byId("mobileMoreMenu")) byId("mobileMoreMenu").classList.toggle("hidden");
                 });
             }
 
-            const wpFilter = document.getElementById("wpMuseumCategoryFilter");
-            if (wpFilter) wpFilter.addEventListener("change", function () { wpMuseumCategoryFilterVal = this.value; renderWpMuseum(); });
-            const drawBtn = document.getElementById("drawWpMuseumBtn");
-            if (drawBtn) drawBtn.addEventListener("click", openWpMuseumPack);
+            // Album "Fast geschafft"
+            if (byId("albumSortAlmostBtn")) {
+                byId("albumSortAlmostBtn").addEventListener("click", function () {
+                    albumSortAlmostDone = !albumSortAlmostDone;
+                    this.className = albumSortAlmostDone
+                        ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer"
+                        : "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-emerald-300 border border-emerald-500/40 hover:border-emerald-400 transition cursor-pointer";
+                    renderAlbum();
+                });
+            }
 
-            const wp7Btn = document.getElementById("quickWalkingPad7PctBtn");
-            if (wp7Btn) {
-                wp7Btn.addEventListener("click", function () {
+            // TCG Search (before pagination!), Top-Pulls, Duplicates, Dust Crafting
+            if (byId("cardSearchInput")) {
+                byId("cardSearchInput").addEventListener("input", function () {
+                    cardSearchQuery = this.value || "";
+                    cardsCurrentPage = 1;
+                    renderCardsAlbum();
+                });
+            }
+            if (byId("cardTopPullsBtn")) {
+                byId("cardTopPullsBtn").addEventListener("click", function () {
+                    cardTopPullsOnly = !cardTopPullsOnly;
+                    cardsCurrentPage = 1;
+                    this.className = cardTopPullsOnly
+                        ? "px-3 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+                        : "px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer";
+                    renderCardsAlbum();
+                });
+            }
+            if (byId("cardDupFilterBtn")) {
+                byId("cardDupFilterBtn").addEventListener("click", function () {
+                    cardDuplicatesOnly = !cardDuplicatesOnly;
+                    cardsCurrentPage = 1;
+                    this.className = cardDuplicatesOnly
+                        ? "px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+                        : "px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer";
+                    renderCardsAlbum();
+                });
+            }
+            if (byId("craftTcgPackBtn")) {
+                byId("craftTcgPackBtn").addEventListener("click", function () {
+                    const dust = Number(gameData.duplicateDust) || 0;
+                    if (dust < 50) {
+                        showToast("Noch " + (50 - dust) + " Duplikat-Staub nötig (50 Staub = 1 TCG-Booster).", "info");
+                        return;
+                    }
+                    gameData.duplicateDust = dust - 50;
+                    grantBooster(1, "Staub-Crafting");
+                    renderAll();
+                    scheduleCloudSave();
+                });
+            }
+
+            // Met search/rarity/owned filters
+            if (byId("metSearchInput")) byId("metSearchInput").addEventListener("input", function () { metSearchQuery = this.value || ""; renderMetCollection(); });
+            if (byId("metRarityFilter")) byId("metRarityFilter").addEventListener("change", function () { metRarityFilterVal = this.value || "all"; renderMetCollection(); });
+            if (byId("metOwnedFilter")) byId("metOwnedFilter").addEventListener("change", function () {
+                metOwnedFilterVal = this.value || "owned";
+                if (metOwnedFilterVal === "all" || metOwnedFilterVal === "missing") preloadAllCollectionCatalogs();
+                renderMetCollection();
+            });
+
+            // Amiibo owned filter
+            if (byId("amiiboOwnedFilter")) byId("amiiboOwnedFilter").addEventListener("change", function () {
+                amiiboOwnedFilterVal = this.value || "owned";
+                if (amiiboOwnedFilterVal === "all" || amiiboOwnedFilterVal === "missing") {
+                    loadAmiiboCatalog().then(renderAmiiboCollection).catch(function () {});
+                }
+                renderAmiiboCollection();
+            });
+
+            // WP-Museum filters
+            if (byId("wpMuseumCategoryFilter")) byId("wpMuseumCategoryFilter").addEventListener("change", function () { wpMuseumCategoryFilterVal = this.value; renderWpMuseum(); });
+            if (byId("wpMuseumSearchInput")) byId("wpMuseumSearchInput").addEventListener("input", function () { wpMuseumSearchQuery = this.value || ""; renderWpMuseum(); });
+            if (byId("wpMuseumRarityFilter")) byId("wpMuseumRarityFilter").addEventListener("change", function () { wpMuseumRarityFilterVal = this.value || "all"; renderWpMuseum(); });
+            if (byId("wpMuseumOwnedFilter")) byId("wpMuseumOwnedFilter").addEventListener("change", function () {
+                wpMuseumOwnedFilterVal = this.value || "owned";
+                if (wpMuseumOwnedFilterVal === "all" || wpMuseumOwnedFilterVal === "missing") {
+                    loadWpMuseumCatalog().then(renderWpMuseum).catch(function () {});
+                }
+                renderWpMuseum();
+            });
+            if (byId("drawWpMuseumBtn")) byId("drawWpMuseumBtn").addEventListener("click", openWpMuseumPack);
+
+            // Pin Companion button in Poké Zoom Modal
+            if (byId("pokePinCompanionBtn")) {
+                byId("pokePinCompanionBtn").addEventListener("click", function () {
+                    const entry = currentPokeZoomList && currentPokeZoomList[currentPokeZoomIndex];
+                    if (!entry) return;
+                    if (!Array.isArray(gameData.pinnedCompanions)) gameData.pinnedCompanions = [];
+                    const idx = gameData.pinnedCompanions.indexOf(entry.id);
+                    if (idx >= 0) {
+                        gameData.pinnedCompanions.splice(idx, 1);
+                        showToast(getPokemonNameDe(entry.id) + " als Begleiter entfernt.", "info");
+                    } else {
+                        if (gameData.pinnedCompanions.length >= 3) gameData.pinnedCompanions.shift();
+                        gameData.pinnedCompanions.push(entry.id);
+                        showToast("📌 " + getPokemonNameDe(entry.id) + " als Begleiter angepinnt!", "success");
+                    }
+                    updateHeaderPacksAndCompanions();
+                    scheduleCloudSave();
+                });
+            }
+
+            // Walking Pad buttons (cleanly separated elevation & WP-Pack grants)
+            if (byId("quickWalkingPad7PctBtn")) {
+                byId("quickWalkingPad7PctBtn").addEventListener("click", function () {
                     gameData.totalElevationHm = (Number(gameData.totalElevationHm) || 0) + 191;
                     addQuickStepsToday(3500, 30);
                     grantWpMuseumPack(1, "7% Steigung");
@@ -5696,30 +6224,16 @@ if (r < 0.01 && surPool.length > 0) {
                     scheduleCloudSave();
                 });
             }
-
-            const wp30Btn = document.getElementById("quickWalkingPadBtn");
-            if (wp30Btn) wp30Btn.addEventListener("click", function () { grantWpMuseumPack(1, "Walking Pad 30 Min."); });
-            const wp60Btn = document.getElementById("quickWalkingPad60Btn");
-            if (wp60Btn) wp60Btn.addEventListener("click", function () { grantWpMuseumPack(2, "Walking Pad 60 Min."); });
-
-            const cardSearch = document.getElementById("cardSearchInput");
-            if (cardSearch) {
-                cardSearch.addEventListener("input", function () {
-                    const q = (this.value || "").trim().toLowerCase();
-                    const grid = document.getElementById("cardsAlbumGrid");
-                    if (!grid) return;
-                    Array.from(grid.children).forEach(function (cardEl) {
-                        const txt = (cardEl.textContent || "").toLowerCase();
-                        cardEl.style.display = (!q || txt.includes(q)) ? "" : "none";
-                    });
-                });
-            }
+            if (byId("quickWalkingPadBtn")) byId("quickWalkingPadBtn").addEventListener("click", function () { grantWpMuseumPack(1, "Walking Pad 30 Min."); });
+            if (byId("quickWalkingPad60Btn")) byId("quickWalkingPad60Btn").addEventListener("click", function () { grantWpMuseumPack(2, "Walking Pad 60 Min."); });
 
             setTimeout(function () {
                 renderElevationStats();
                 renderWpMuseum();
+                updateHeaderPacksAndCompanions();
+                syncMobileBottomNav();
             }, 300);
-                })();
+        })();
         })();
 
     </script>
