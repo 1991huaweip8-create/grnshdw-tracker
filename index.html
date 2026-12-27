@@ -561,6 +561,10 @@
                         <span id="elevationNextPeakLabel" class="text-purple-300">Nächster Gipfel: Feldberg (1.493 hm)</span>
                         <span id="elevationNextPeakPct" class="text-white">0 %</span>
                     </div>
+                    <div id="galarDropProgressRow" class="flex items-center justify-between text-[11px] font-semibold bg-fuchsia-500/10 border border-fuchsia-500/30 rounded-xl px-2.5 py-1.5">
+                        <span id="galarNextCheckLabel" class="text-fuchsia-200">🕊️ Nächster Galar-Check in 500 hm</span>
+                        <span id="galarCurrentChanceLabel" class="text-fuchsia-300 font-extrabold">Chance: 75 %</span>
+                    </div>
                     <svg id="elevationProfileSvg" viewBox="0 0 400 100" class="w-full h-24 overflow-visible">
                         <defs>
                             <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
@@ -841,11 +845,12 @@
                 </div>
 
                 <!-- Generations-Tabs -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
                     <button type="button" data-poke-gen="all" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-cyan-500 text-slate-950 transition cursor-pointer">Alle (0/386)</button>
                     <button type="button" data-poke-gen="1" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Gen 1 Kanto</button>
                     <button type="button" data-poke-gen="2" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Gen 2 Johto</button>
                     <button type="button" data-poke-gen="3" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-slate-200 border border-slate-700 transition cursor-pointer">Gen 3 Hoenn</button>
+                    <button type="button" data-poke-gen="galar" class="poke-gen-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-950 text-fuchsia-300 border border-fuchsia-500/40 transition cursor-pointer">🕊️ Galar (0/3)</button>
                 </div>
 
                 <!-- Schnellfilter-Leiste -->
@@ -3249,7 +3254,71 @@
                 377, 378, 379, 380, 381, 382, 383, 384, 385, 386
             ];
 
+            const GALAR_BIRDS = [
+                {
+                    id: "144g",
+                    name: "Galar-Arktos",
+                    sprite: encodeURI("./galar/Galar-Arktos.gif"),
+                    shinySprite: encodeURI("./galar/Galar-Arktos_Shiny.gif"),
+                    fallbackSprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/144.png"
+                },
+                {
+                    id: "145g",
+                    name: "Galar-Zapdos",
+                    sprite: encodeURI("./galar/Galar-Zapdos.gif"),
+                    shinySprite: encodeURI("./galar/Galar-Zapdos_Shiny.gif"),
+                    fallbackSprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/145.png"
+                },
+                {
+                    id: "146g",
+                    name: "Galar-Lavados",
+                    sprite: encodeURI("./galar/Galar-Lavados.gif"),
+                    shinySprite: encodeURI("./galar/Galar-Lavados_Shiny.gif"),
+                    fallbackSprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/146.png"
+                }
+            ];
+
+            function getGalarBirdById(id) {
+                const s = String(id || "");
+                return GALAR_BIRDS.find(function (b) { return b.id === s; }) || null;
+            }
+
+            function isGalarPokemonId(id) {
+                return Boolean(getGalarBirdById(id));
+            }
+
+            function checkGalarBirdElevationDrop() {
+                const hm = Math.max(0, Math.round(Number(gameData && gameData.totalElevationHm) || 0));
+                const checkedCount = Math.max(0, Number(gameData.galarElevationChecks) || 0);
+                const availableChecks = Math.floor(hm / 500);
+                if (availableChecks <= checkedCount) return;
+
+                let misses = Math.max(0, Number(gameData.galarPityMisses) || 0);
+                for (let c = checkedCount; c < availableChecks; c++) {
+                    const chance = Math.min(1, 0.75 + misses * 0.25);
+                    if (Math.random() < chance) {
+                        misses = 0;
+                        const bird = GALAR_BIRDS[Math.floor(Math.random() * GALAR_BIRDS.length)];
+                        const isShiny = Math.random() < (1 / 16);
+                        awardRandomPokemon("Höhenmeter-Drop (500 hm)", null, false, {
+                            id: bird.id,
+                            shiny: isShiny
+                        });
+                    } else {
+                        misses = Math.min(1, misses + 1);
+                        if (typeof showToast === "function") {
+                            const nextPct = Math.min(100, 75 + misses * 25);
+                            showToast("🕊️ Kein Galar-Vogel bei 500 hm – Pity-Chance jetzt bei " + nextPct + "%!", "info");
+                        }
+                    }
+                }
+                gameData.galarElevationChecks = availableChecks;
+                gameData.galarPityMisses = misses;
+            }
+
             function getPokemonSpriteUrl(id, isShiny) {
+                const g = getGalarBirdById(id);
+                if (g) return isShiny ? g.shinySprite : g.sprite;
                 const base = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
                 return isShiny ? (base + "/shiny/" + id + ".png") : (base + "/" + id + ".png");
             }
@@ -3375,6 +3444,8 @@
             const POKEMON_NAMES_DE = ["Bisasam", "Bisaknosp", "Bisaflor", "Glumanda", "Glutexo", "Glurak", "Schiggy", "Schillok", "Turtok", "Raupy", "Safcon", "Smettbo", "Hornliu", "Kokuna", "Bibor", "Taubsi", "Tauboga", "Tauboss", "Rattfratz", "Rattikarl", "Habitak", "Ibitak", "Rettan", "Arbok", "Pikachu", "Raichu", "Sandan", "Sandamer", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Piepi", "Pixi", "Vulpix", "Vulnona", "Pummeluff", "Knuddeluff", "Zubat", "Golbat", "Myrapla", "Duflor", "Giflor", "Paras", "Parasek", "Bluzuk", "Omot", "Digda", "Digdri", "Mauzi", "Snobilikat", "Enton", "Entoron", "Menki", "Rasaff", "Fukano", "Arkani", "Quapsel", "Quaputzi", "Quappo", "Abra", "Kadabra", "Simsala", "Machollo", "Maschock", "Machomei", "Knofensa", "Ultrigaria", "Sarzenia", "Tentacha", "Tentoxa", "Kleinstein", "Georok", "Geowaz", "Ponita", "Gallopa", "Flegmon", "Lahmus", "Magnetilo", "Magneton", "Porenta", "Dodu", "Dodri", "Jurob", "Jugong", "Sleima", "Sleimok", "Muschas", "Austos", "Nebulak", "Alpollo", "Gengar", "Onix", "Traumato", "Hypno", "Krabby", "Kingler", "Voltobal", "Lektrobal", "Owei", "Kokowei", "Tragosso", "Knogga", "Kicklee", "Nockchan", "Schlurp", "Smogon", "Smogmog", "Rihorn", "Rizeros", "Chaneira", "Tangela", "Kangama", "Seeper", "Seemon", "Goldini", "Golking", "Sterndu", "Starmie", "Pantimos", "Sichlor", "Rossana", "Elektek", "Magmar", "Pinsir", "Tauros", "Karpador", "Garados", "Lapras", "Ditto", "Evoli", "Aquana", "Blitza", "Flamara", "Porygon", "Amonitas", "Amoroso", "Kabuto", "Kabutops", "Aerodactyl", "Relaxo", "Arktos", "Zapdos", "Lavados", "Dratini", "Dragonir", "Dragoran", "Mewtu", "Mew", "Endivie", "Lorblatt", "Meganie", "Feurigel", "Igelavar", "Tornupto", "Karnimani", "Tyracroc", "Impergator", "Wiesor", "Wiesenior", "Hoothoot", "Noctuh", "Ledyba", "Ledian", "Webarak", "Ariados", "Iksbat", "Lampi", "Lanturn", "Pichu", "Pii", "Fluffeluff", "Togepi", "Togetic", "Natu", "Xatu", "Voltilamm", "Waaty", "Ampharos", "Blubella", "Marill", "Azumarill", "Mogelbaum", "Quaxo", "Hoppspross", "Hubelupf", "Papungha", "Griffel", "Sonnkern", "Sonnflora", "Yanma", "Felino", "Morlord", "Psiana", "Nachtara", "Kramurx", "Laschoking", "Traunfugil", "Icognito", "Woingenau", "Girafarig", "Tannza", "Forstellka", "Dummisel", "Skorgla", "Stahlos", "Snubbull", "Granbull", "Baldorfish", "Scherox", "Pottrott", "Skaraborn", "Sniebel", "Teddiursa", "Ursaring", "Schneckmag", "Magcargo", "Quiekel", "Keifel", "Corasonn", "Remoraid", "Octillery", "Botogel", "Mantax", "Panzaeron", "Hunduster", "Hundemon", "Seedraking", "Phanpy", "Donphan", "Porygon2", "Damhirplex", "Farbeagle", "Rabauz", "Kapoera", "Kussilla", "Elekid", "Magby", "Miltank", "Heiteira", "Raikou", "Entei", "Suicune", "Larvitar", "Pupitar", "Despotar", "Lugia", "Ho-Oh", "Celebi", "Geckarbor", "Reptain", "Gewaldro", "Flemmli", "Jungglut", "Lohgock", "Hydropi", "Moorabbel", "Sumpex", "Fiffyen", "Magnayen", "Zigzachs", "Geradaks", "Waumpel", "Schaloko", "Papinella", "Panekon", "Pudox", "Loturzel", "Lombrero", "Kappalores", "Samurzel", "Blanas", "Tengulist", "Schwalbini", "Schwalboss", "Wingull", "Pelipper", "Trasla", "Kirlia", "Guardevoir", "Gehweiher", "Maskeregen", "Knilz", "Kapilz", "Bummelz", "Muntier", "Letarking", "Nincada", "Ninjask", "Ninjatom", "Flurmel", "Krakeelo", "Krawumms", "Makuhita", "Hariyama", "Azurill", "Nasgnet", "Eneco", "Enekoro", "Zobiris", "Flunkifer", "Stollunior", "Stollrak", "Stolloss", "Meditie", "Meditalis", "Frizelbliz", "Voltenso", "Plusle", "Minun", "Volbeat", "Illumise", "Roselia", "Schluppuck", "Schlukwech", "Kanivanha", "Tohaido", "Wailmer", "Wailord", "Camaub", "Camerupt", "Qurtel", "Spoink", "Groink", "Pandir", "Knacklion", "Vibrava", "Libelldra", "Tuska", "Noktuska", "Wablu", "Altaria", "Sengo", "Vipitis", "Lunastein", "Sonnfel", "Schmerbe", "Welsar", "Krebscorps", "Krebutack", "Puppance", "Lepumentas", "Liliep", "Wielie", "Anorith", "Armaldo", "Barschwa", "Milotic", "Formeo", "Kecleon", "Shuppet", "Banette", "Zwirrlicht", "Zwirrklop", "Tropius", "Palimpalim", "Absol", "Isso", "Schneppke", "Firnontor", "Seemops", "Seejong", "Walraisa", "Perlu", "Aalabyss", "Saganabyss", "Relicanth", "Liebiskus", "Kindwurm", "Draschel", "Brutalanda", "Tanhel", "Metang", "Metagross", "Regirock", "Regice", "Registeel", "Latias", "Latios", "Kyogre", "Groudon", "Rayquaza", "Jirachi", "Deoxys"];
 
             function getPokemonNameDe(id) {
+                const g = getGalarBirdById(id);
+                if (g) return g.name;
                 const idx = Number(id) - 1;
                 if (idx >= 0 && idx < POKEMON_NAMES_DE.length) {
                     return POKEMON_NAMES_DE[idx];
@@ -3500,7 +3571,7 @@
                 }
 
                 if (byId("pokedexCounter")) {
-                    byId("pokedexCounter").textContent = genCounts.all.c + " / 386 gefangen • ✨ " + shinyTotal;
+                    byId("pokedexCounter").textContent = (function () { const cm = getCaughtPokemonMap(); let gc = 0, gs = 0; GALAR_BIRDS.forEach(function (b) { if (cm[b.id]) { gc++; if (cm[b.id].shiny) gs++; } }); return genCounts.all.c + " / 386 gefangen • ✨ " + shinyTotal + (gc > 0 ? (" | 🕊️ Galar " + gc + "/3 ✨" + gs) : ""); })();
                 }
 
                 document.querySelectorAll(".poke-gen-btn").forEach(function (btn) {
@@ -5293,18 +5364,27 @@ if (r < 0.01 && surPool.length > 0) {
                 const numStr = "#" + String(entry.id).padStart(3, "0");
                 const nameStr = getPokemonNameDe(entry.id);
 
+                const isGalar = isGalarPokemonId(entry.id);
                 if (byId("pokeZoomName")) {
-                    byId("pokeZoomName").textContent = numStr + " " + nameStr + (isShiny ? " ✨" : "");
+                    byId("pokeZoomName").textContent = (isGalar ? "[GALAR] " : "") + numStr + " " + nameStr + (isShiny ? " ✨" : "");
                 }
                 if (byId("pokeZoomMeta")) {
                     byId("pokeZoomMeta").textContent = (entry.source || "Gefangen") + " • " + (isShiny ? "Shiny" : "Normal");
                 }
                 if (byId("pokeZoomImg")) {
                     const img = byId("pokeZoomImg");
-                    img.src = pokeZoomMode === "art"
-                        ? getPokemonArtworkUrl(entry.id, isShiny)
-                        : getPokemonSpriteUrl(entry.id, isShiny);
-                    img.style.imageRendering = pokeZoomMode === "pixel" ? "pixelated" : "auto";
+                    const gBird = getGalarBirdById(entry.id);
+                    const showShiny = gBird ? (isShiny && entry.hasNormal !== true) : isShiny;
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = gBird ? gBird.fallbackSprite : getPokemonSpriteUrl(entry.id, false);
+                    };
+                    img.src = gBird
+                        ? getPokemonSpriteUrl(entry.id, showShiny)
+                        : (pokeZoomMode === "art"
+                            ? getPokemonArtworkUrl(entry.id, showShiny)
+                            : getPokemonSpriteUrl(entry.id, showShiny));
+                    img.style.imageRendering = (pokeZoomMode === "pixel" && !gBird) ? "pixelated" : "auto";
                 }
                 if (byId("pokeZoomPos")) {
                     byId("pokeZoomPos").textContent = (idx + 1) + " / " + list.length;
@@ -5408,7 +5488,7 @@ if (r < 0.01 && surPool.length > 0) {
                 if (!modal) return;
                 const list = getVisibleCaughtPokemonList();
                 if (!list.length) return;
-                const idx = list.findIndex(function (t) { return Number(t.id) === Number(pokeId); });
+                const idx = list.findIndex(function (t) { return String(t.id) === String(pokeId); });
                 currentPokeZoomList = list;
                 renderPokeZoomAtIndex(idx >= 0 ? idx : 0);
                 modal.classList.remove("hidden");
@@ -5874,6 +5954,13 @@ if (r < 0.01 && surPool.length > 0) {
             if (wpStreakEl) {
                 wpStreakEl.textContent = "🔥 " + wpStreak + "d WP-Streak";
             }
+            const galarRem = 500 - (hm % 500);
+            const galarMisses = Math.max(0, Number(gameData && gameData.galarPityMisses) || 0);
+            const galarChance = Math.min(100, 75 + galarMisses * 25);
+            const gLbl = document.getElementById("galarNextCheckLabel");
+            const gChance = document.getElementById("galarCurrentChanceLabel");
+            if (gLbl) gLbl.textContent = "🕊️ Nächster Galar-Check in " + galarRem + " hm";
+            if (gChance) gChance.textContent = "Chance: " + galarChance + " %" + (galarMisses > 0 ? " (Pity)" : "");
 
             const badge = document.getElementById("totalElevationBadge");
             if (badge) badge.textContent = (typeof formatNumberDe === "function" ? formatNumberDe(hm) : hm) + " hm";
@@ -6335,6 +6422,7 @@ if (r < 0.01 && surPool.length > 0) {
             if (byId("quickWalkingPad7PctBtn")) {
                 byId("quickWalkingPad7PctBtn").addEventListener("click", function () {
                     gameData.totalElevationHm = (Number(gameData.totalElevationHm) || 0) + 191;
+                    checkGalarBirdElevationDrop();
                     addQuickStepsToday(3500, 30);
                     grantWpMuseumPack(1, "7% Steigung");
                     renderElevationStats();
