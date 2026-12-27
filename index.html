@@ -689,12 +689,24 @@
 
             <form id="journalForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-bold text-white">🙏 Dankbarkeits-Eintrag</h2>
+                    <h2 class="text-base font-bold text-white">📔 Journal & Tagebuch</h2>
                     <span class="text-xs font-bold text-emerald-400">+30 XP</span>
                 </div>
                 <div id="journalTagsContainer" class="flex flex-wrap gap-1.5"></div>
-                <textarea id="journalTextInput" rows="3" required placeholder="Wofür bist du heute konkret dankbar? (z. B. warmes Zuhause, sauberes Wasser, ruhiger Abend...)"
-                    class="w-full bg-slate-950 border border-slate-800 focus:border-purple-500 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+                <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Wie geht es dir?</label>
+                    <div id="journalMoodContainer" class="flex gap-1.5"></div>
+                </div>
+                <div>
+                    <label for="journalTextInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">🙏 Dankbarkeit</label>
+                    <textarea id="journalTextInput" rows="2" placeholder="Wofür bist du heute dankbar?"
+                        class="w-full bg-slate-950 border border-slate-800 focus:border-purple-500 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+                </div>
+                <div>
+                    <label for="journalDiaryInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">📔 Tagesnotiz</label>
+                    <textarea id="journalDiaryInput" rows="4" placeholder="Was war heute wichtig? Welche Gedanken, Erlebnisse oder Gefühle möchtest du festhalten?"
+                        class="w-full bg-slate-950 border border-slate-800 focus:border-purple-500 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+                </div>
                 <div class="flex justify-end">
                     <button type="submit" class="px-4 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
                         Eintrag speichern
@@ -1521,6 +1533,7 @@
             let selectedModalBadgeId = null;
             let currentAnchorIndex = 0;
             let selectedJournalTags = ["Alltagskomfort"];
+            let selectedJournalMood = "😐";
             let isVaultOpen = false;
             let saveTimer = null;
             let randomMemoryPointer = 0;
@@ -1690,8 +1703,8 @@
                 "Gesunde Beine, die jeden Tag über 8.000 Schritte tragen können, sind keine Selbstverständlichkeit.",
                 "Zeit mit der eigenen Familie und das Lachen der Tochter sind unbezahlbare Momente."
             ];
-
             const JOURNAL_TAGS = ["Alltagskomfort", "Familie", "Gesundheit", "Natur & Ruhe", "Fortschritt"];
+            const JOURNAL_MOODS = ["😞", "😕", "😐", "🙂", "😄"];
 
             const DEFAULT_MEMORY_CATEGORIES = [
                 { id: "mcat_quotes", label: "💬 Lustige Sprüche" },
@@ -2978,8 +2991,12 @@
             // ==================== JOURNAL, TRESOR, TOCHTER ====================
             function handleSaveJournalEntry(e) {
                 e.preventDefault();
-                const text = (byId("journalTextInput").value || "").trim();
-                if (!text) return;
+                const gratitude = (byId("journalTextInput").value || "").trim();
+                const diary = (byId("journalDiaryInput").value || "").trim();
+                if (!gratitude && !diary) {
+                    showToast("Schreib zuerst eine Notiz oder einen Dankbarkeits-Moment.", "error");
+                    return;
+                }
                 const _jToday = getTodayIso();
                 if (gameData.lastJournalDate !== _jToday) {
                     const _y = new Date(_jToday + "T12:00:00");
@@ -2992,13 +3009,16 @@
                     id: "j_" + Date.now(),
                     date: getTodayIso(),
                     tags: selectedJournalTags.slice(),
-                    text: text
+                    mood: selectedJournalMood,
+                    text: gratitude,
+                    diary: diary
                 });
                 gameData.xp += 30;
                 if (gameData.streak === 0) gameData.streak = 1;
                 gameData.bestStreak = Math.max(gameData.bestStreak, gameData.streak);
                 markTodayActiveInHistory();
                 byId("journalTextInput").value = "";
+                byId("journalDiaryInput").value = "";
                 checkTripleRingCompletion();
                 checkAndUnlockBadges();
                 renderAll();
@@ -4252,6 +4272,26 @@ if (r < 0.01 && surPool.length > 0) {
                     byId("perspectiveAnchorText").textContent = "„" + anchors[currentAnchorIndex % anchors.length] + "“";
                 }
 
+                const moodWrap = byId("journalMoodContainer");
+                if (moodWrap) {
+                    moodWrap.innerHTML = "";
+                    JOURNAL_MOODS.forEach(function (mood) {
+                        const active = selectedJournalMood === mood;
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = active
+                            ? "w-10 h-10 rounded-xl text-xl bg-purple-500/30 border border-purple-400 cursor-pointer"
+                            : "w-10 h-10 rounded-xl text-xl bg-slate-950 border border-slate-800 hover:border-slate-600 cursor-pointer";
+                        btn.textContent = mood;
+                        btn.setAttribute("aria-label", "Stimmung " + mood);
+                        btn.addEventListener("click", function () {
+                            selectedJournalMood = mood;
+                            renderJournal();
+                        });
+                        moodWrap.appendChild(btn);
+                    });
+                }
+
                 const tagsWrap = byId("journalTagsContainer");
                 if (tagsWrap) {
                     tagsWrap.innerHTML = "";
@@ -4280,14 +4320,16 @@ if (r < 0.01 && surPool.length > 0) {
                 list.innerHTML = "";
                 (gameData.journalEntries || []).slice(0, 25).forEach(function (entry) {
                     const bodyText = entry.text || entry.content || entry.note || entry.message || "";
+                    const diaryText = entry.diary || "";
                     const card = document.createElement("div");
                     card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-1.5";
                     card.innerHTML =
                         '<div class="flex items-center justify-between text-[11px] text-slate-400">' +
-                            "<span>" + formatDeDate(entry.date) + "</span>" +
+                            "<span>" + (entry.mood ? entry.mood + " " : "") + formatDeDate(entry.date) + "</span>" +
                             '<span class="text-purple-300 font-semibold">' + (entry.tags || []).join(" • ") + "</span>" +
                         "</div>" +
-                        '<p class="text-sm text-slate-100 leading-relaxed">' + escapeHtml(bodyText) + "</p>";
+                        (bodyText ? '<p class="text-sm text-slate-100 leading-relaxed"><span class="text-purple-300 font-semibold">Dankbarkeit:</span> ' + escapeHtml(bodyText) + "</p>" : "") +
+                        (diaryText ? '<p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"><span class="text-cyan-300 font-semibold">Tagesnotiz:</span> ' + escapeHtml(diaryText) + "</p>" : "");
                     list.appendChild(card);
                 });
             }
