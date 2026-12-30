@@ -946,6 +946,9 @@
                             <button type="button" id="openBoosterFromAlbumBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
                                 🎁 Öffnen (<span id="albumBoosterCount">0</span>)
                             </button>
+                            <button type="button" id="cardViewModeBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-slate-200 font-bold text-xs transition cursor-pointer whitespace-nowrap">
+                                📒 3×3 Binder
+                            </button>
                         </div>
                     </div>
                     <div id="tcgSetProgressWrap" class="hidden pt-2 border-t border-slate-800 space-y-1.5">
@@ -3727,7 +3730,9 @@
             let cardDuplicatesOnly = false;
             let activeDexSubTab = "dex";
             let cardsCurrentPage = 1;
+            let cardBinderMode = false;
             const CARDS_PER_PAGE = 24;
+            const CARDS_BINDER_PER_PAGE = 9;
 
             function grantBooster(amount, reason) {
                 const add = Math.max(1, Number(amount) || 1);
@@ -4015,6 +4020,9 @@ if (r < 0.01 && surPool.length > 0) {
                     pagination.innerHTML = "";
                     pagination.classList.add("hidden");
                 }
+                grid.className = cardBinderMode
+                    ? "grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-2xl mx-auto"
+                    : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3";
 
                 if (byId("tcgDustBadge")) {
                     byId("tcgDustBadge").textContent = "✨ " + (Number(gameData.duplicateDust) || 0) + " Staub";
@@ -4044,18 +4052,27 @@ if (r < 0.01 && surPool.length > 0) {
                     return;
                 }
 
-                const totalPages = Math.max(1, Math.ceil(visible.length / CARDS_PER_PAGE));
+                const cardsPerPage = cardBinderMode ? CARDS_BINDER_PER_PAGE : CARDS_PER_PAGE;
+                const totalPages = Math.max(1, Math.ceil(visible.length / cardsPerPage));
                 if (cardsCurrentPage > totalPages) cardsCurrentPage = totalPages;
                 if (cardsCurrentPage < 1) cardsCurrentPage = 1;
 
-                const startSlice = (cardsCurrentPage - 1) * CARDS_PER_PAGE;
-                const pageItems = visible.slice(startSlice, startSlice + CARDS_PER_PAGE);
+                const startSlice = (cardsCurrentPage - 1) * cardsPerPage;
+                const pageItems = visible.slice(startSlice, startSlice + cardsPerPage);
+
+                if (cardBinderMode) {
+                    grid.className = "grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-2xl mx-auto";
+                } else {
+                    grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3";
+                }
 
                 pageItems.forEach(function (c) {
                     const isSir = ["Special Illustration Rare", "Hyper Rare", "Secret Rare", "Shiny Rare", "Shiny Ultra Rare"].indexOf(c.rarity) >= 0;
                     const el = document.createElement("button");
                     el.type = "button";
-                    el.className = "text-left rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15 hover:border-amber-300" : "border-slate-700 hover:border-cyan-400/70") + " p-2 flex flex-col gap-1.5 relative transition transform hover:scale-[1.02] cursor-pointer";
+                    el.className = cardBinderMode
+                        ? "text-left rounded-xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15 hover:border-amber-300" : "border-slate-700 hover:border-cyan-400/70") + " p-1 sm:p-2 flex flex-col gap-1 relative transition transform hover:scale-[1.02] cursor-pointer"
+                        : "text-left rounded-2xl overflow-hidden bg-slate-900 border " + (isSir ? "border-amber-400/80 shadow-lg shadow-amber-500/15 hover:border-amber-300" : "border-slate-700 hover:border-cyan-400/70") + " p-2 flex flex-col gap-1.5 relative transition transform hover:scale-[1.02] cursor-pointer";
                     el.innerHTML =
                         '<div class="relative rounded-xl overflow-hidden aspect-[2.5/3.5] bg-slate-950 w-full">' +
                             '<img src="' + c.image + '" alt="' + c.name + '" class="w-full h-full object-cover" loading="lazy">' +
@@ -4080,12 +4097,21 @@ if (r < 0.01 && surPool.length > 0) {
                     grid.appendChild(el);
                 });
 
+                if (cardBinderMode) {
+                    for (let i = pageItems.length; i < CARDS_BINDER_PER_PAGE; i++) {
+                        const slot = document.createElement("div");
+                        slot.className = "rounded-xl border border-slate-800/70 bg-slate-950/45 aspect-[2.5/3.5]";
+                        slot.setAttribute("aria-hidden", "true");
+                        grid.appendChild(slot);
+                    }
+                }
+
                 if (pagination && totalPages > 1) {
                     pagination.classList.remove("hidden");
 
                     const prevBtn = document.createElement("button");
                     prevBtn.type = "button";
-                    prevBtn.textContent = "‹ Zurück";
+                    prevBtn.textContent = cardBinderMode ? "‹ Blatt zurück" : "‹ Zurück";
                     prevBtn.disabled = cardsCurrentPage === 1;
                     prevBtn.className = cardsCurrentPage === 1
                         ? "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-600 text-xs font-bold cursor-not-allowed"
@@ -4100,11 +4126,11 @@ if (r < 0.01 && surPool.length > 0) {
 
                     const info = document.createElement("span");
                     info.className = "px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-extrabold text-amber-300";
-                    info.textContent = "Seite " + cardsCurrentPage + " / " + totalPages;
+                    info.textContent = (cardBinderMode ? "Blatt " : "Seite ") + cardsCurrentPage + " / " + totalPages;
 
                     const nextBtn = document.createElement("button");
                     nextBtn.type = "button";
-                    nextBtn.textContent = "Weiter ›";
+                    nextBtn.textContent = cardBinderMode ? "Nächstes Blatt ›" : "Weiter ›";
                     nextBtn.disabled = cardsCurrentPage === totalPages;
                     nextBtn.className = cardsCurrentPage === totalPages
                         ? "px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-600 text-xs font-bold cursor-not-allowed"
@@ -5680,6 +5706,15 @@ if (r < 0.01 && surPool.length > 0) {
                                 : "px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/70 text-slate-200 font-bold text-xs transition cursor-pointer";
                             btn.textContent = cardSortByDex ? "#️⃣ Dex-Nr. aktiv" : "#️⃣ Nach Dex-Nr.";
                         }
+                        renderCardsAlbum();
+                    });
+                }
+
+                if (byId("cardViewModeBtn")) {
+                    byId("cardViewModeBtn").addEventListener("click", function () {
+                        cardBinderMode = !cardBinderMode;
+                        cardsCurrentPage = 1;
+                        this.textContent = cardBinderMode ? "▦ 4er-Raster" : "📒 3×3 Binder";
                         renderCardsAlbum();
                     });
                 }
