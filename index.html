@@ -918,18 +918,6 @@
                             </span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 pt-1">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Ansicht</span>
-                        <button type="button" data-card-mode="normal" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
-                            ▦ Raster
-                        </button>
-                        <button type="button" data-card-mode="3x3" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
-                            📒 3×3
-                        </button>
-                        <button type="button" data-card-mode="4x4" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
-                            📐 4×4
-                        </button>
-                    </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <input type="text" id="cardSearchInput" placeholder="Suche Karte oder Set..." class="flex-1 min-w-[160px] bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
                         <select id="cardRaritySelect" aria-label="Karten-Seltenheit filtern" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none focus:border-amber-400 cursor-pointer">
@@ -960,9 +948,23 @@
                             </button>
                         </div>
                     </div>
-                    <div id="tcgSetProgressWrap" class="hidden pt-2 border-t border-slate-800 space-y-1.5">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Top-Sets (gezogene Karten)</p>
-                        <div id="tcgSetProgressList" class="flex flex-wrap gap-1.5"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2 border-t border-slate-800">
+                        <div id="tcgSetProgressWrap" class="hidden min-w-0 flex-1 space-y-1.5">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Top-Sets (gezogene Karten)</p>
+                            <div id="tcgSetProgressList" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <div class="flex items-center gap-1.5 sm:ml-auto shrink-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Ansicht</span>
+                            <button type="button" data-card-mode="normal" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                                ▦ Raster
+                            </button>
+                            <button type="button" data-card-mode="3x3" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                                📒 3×3
+                            </button>
+                            <button type="button" data-card-mode="4x4" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                                📐 4×4
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div id="cardsAlbumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
