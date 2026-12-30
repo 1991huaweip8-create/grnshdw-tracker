@@ -918,6 +918,18 @@
                             </span>
                         </div>
                     </div>
+                    <div class="flex items-center gap-1.5 pt-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Ansicht</span>
+                        <button type="button" data-card-mode="normal" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                            ▦ Raster
+                        </button>
+                        <button type="button" data-card-mode="3x3" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                            📒 3×3
+                        </button>
+                        <button type="button" data-card-mode="4x4" class="card-mode-btn px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                            📐 4×4
+                        </button>
+                    </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <input type="text" id="cardSearchInput" placeholder="Suche Karte oder Set..." class="flex-1 min-w-[160px] bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
                         <select id="cardRaritySelect" aria-label="Karten-Seltenheit filtern" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 outline-none focus:border-amber-400 cursor-pointer">
@@ -931,9 +943,6 @@
                             <option value="Shiny Ultra Rare">Shiny Ultra Rare (SUR)</option>
                         </select>
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" id="cardViewModeBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-xs font-bold text-slate-200 transition cursor-pointer whitespace-nowrap">
-                                📒 3×3 Binder
-                            </button>
                             <button type="button" id="cardTopPullsBtn" class="px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">
                                 ⭐ Top-Pulls
                             </button>
@@ -4003,8 +4012,18 @@ if (r < 0.01 && surPool.length > 0) {
                 sel.value = currentVal;
             }
 
+            function updateCardModeButtons() {
+                document.querySelectorAll(".card-mode-btn").forEach(function (btn) {
+                    const active = btn.getAttribute("data-card-mode") === cardBinderMode;
+                    btn.className = active
+                        ? "card-mode-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 transition cursor-pointer"
+                        : "card-mode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-200 hover:border-amber-400 transition cursor-pointer";
+                });
+            }
+
             function renderCardsAlbum() {
                 const cards = Array.isArray(gameData.tcgCards) ? gameData.tcgCards : [];
+                updateCardModeButtons();
                 if (byId("cardsCounterBadge")) {
                     byId("cardsCounterBadge").textContent = cards.length + " Karten";
                 }
@@ -5574,6 +5593,7 @@ if (r < 0.01 && surPool.length > 0) {
                 if (byId("wpMuseumSubSection")) byId("wpMuseumSubSection").classList.toggle("hidden", tab !== "wpmuseum");
 
                 if (tab === "met") { renderMetCollection(); preloadAllCollectionCatalogs(); }
+                if (tab === "cards") { renderCardsAlbum(); }
                 if (tab === "amiibo") {
                     renderAmiiboCollection();
                     loadAmiiboCatalog().then(function () { renderAmiiboCollection(); }).catch(function () {});
@@ -6296,18 +6316,14 @@ if (r < 0.01 && surPool.length > 0) {
             }
 
             // TCG Search (before pagination!), Top-Pulls, Duplicates, Dust Crafting
-            if (byId("cardViewModeBtn")) {
-                byId("cardViewModeBtn").addEventListener("click", function () {
-                    if (cardBinderMode === "normal") cardBinderMode = "3x3";
-                    else if (cardBinderMode === "3x3") cardBinderMode = "4x4";
-                    else cardBinderMode = "normal";
+            document.querySelectorAll(".card-mode-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    cardBinderMode = btn.getAttribute("data-card-mode") || "normal";
                     cardsCurrentPage = 1;
-                    this.textContent = cardBinderMode === "3x3"
-                        ? "📐 4×4 Binder"
-                        : (cardBinderMode === "4x4" ? "▦ Rasteransicht" : "📒 3×3 Binder");
+                    updateCardModeButtons();
                     renderCardsAlbum();
                 });
-            }
+            });
             if (byId("cardSearchInput")) {
                 byId("cardSearchInput").addEventListener("input", function () {
                     cardSearchQuery = this.value || "";
