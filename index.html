@@ -6011,30 +6011,29 @@ if (r < 0.01 && surPool.length > 0) {
                     const shiny = Math.floor(Math.random() * 16) === 0;
                     const existing = gameData.galarTrophies.find(function (t) { return t.id === bird.id; });
                     if (existing) {
-                        existing.count = (Number(existing.count) || 1) + 1;
-                        existing.date = getTodayIso();
-                        if (shiny && !existing.shiny) {
-                            existing.shiny = true;
-                            existing.hasNormal = true;
-                            showToast("✨ Galar-SHINY-UPGRADE: " + bird.name + "!", "success");
-                        } else {
-                            showToast("♻️ Galar-Duplikat: " + bird.name + " (x" + existing.count + ")!", "info");
-                        }
-                    } else {
-                        gameData.galarTrophies.unshift({
-                            id: bird.id,
-                            shiny: shiny,
-                            hasNormal: !shiny,
-                            count: 1,
-                            firstDate: getTodayIso(),
-                            source: milestone + " hm",
-                            date: getTodayIso()
-                        });
-                        showToast((shiny ? "✨ SHINY " : "🎉 ") + bird.name + " bei " + milestone + " hm gefangen!", "success");
-                    }
+                existing.count = (Number(existing.count) || 1) + 1;
+                existing.date = getTodayIso();
+                if (shiny && !existing.shiny) {
+                    existing.shiny = true;
+                    existing.hasNormal = true;
+                    showToast("✨ Galar-SHINY-UPGRADE: " + bird.name + "!", "success");
+                } else {
+                    if (!shiny) existing.hasNormal = true;
+                    showToast("♻️ Galar-Duplikat: " + bird.name + " (x" + existing.count + ")!", "info");
                 }
+            } else {
+                gameData.galarTrophies.unshift({
+                    id: bird.id,
+                    shiny: shiny,
+                    hasNormal: !shiny,
+                    count: 1,
+                    firstDate: getTodayIso(),
+                    source: milestone + " hm",
+                    date: getTodayIso()
+                });
+                showToast((shiny ? "✨ SHINY " : "🎉 ") + bird.name + " bei " + milestone + " hm gefangen!", "success");
             }
-        }
+                     
 
         function getGalarTrophy(id) {
             return (gameData.galarTrophies || []).find(function (t) { return t.id === id; }) || null;
